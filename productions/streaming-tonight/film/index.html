@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming Tonight</title>
+<meta name="description" content="Draft portrait film player for data.promptugal.news/streaming, with a deterministic seek(t) for frame-by-frame export.">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="Streaming tonight, draft film">
+    <canvas id="bg" width="1080" height="1920"></canvas>
+    <div id="world">
+      <div id="phone">
+        <div class="phone-back"></div>
+        <div class="phone-front">
+          <div class="screen" id="screen">
+            <div class="island"></div>
+          </div>
+          <div class="glare" id="glare"></div>
+        </div>
+      </div>
+      <div id="panels"></div>
+    </div>
+    <canvas id="fx" width="1080" height="1920"></canvas>
+    <div id="band"></div>
+    <div id="type"></div>
+    <div id="captions"></div>
+    <div id="chips"></div>
+    <div id="endcard"></div>
+  </div>
+</div>
+<div id="controls" hidden>
+  <button id="play" type="button">Play</button>
+  <input id="scrub" type="range" min="0" max="41" step="0.0333" value="0" aria-label="Seek">
+  <span id="clock">0.00</span>
+</div>
+<script src="beats.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

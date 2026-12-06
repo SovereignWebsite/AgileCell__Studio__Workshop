@@ -1,0 +1,23 @@
+# Streaming tonight: script and beat sheet (draft v0.1)
+
+41.0 s, 1080 x 1920, 30 fps (1,230 frames). Picture is locked to these times in `film/beats.js` and `film/film.js`; the render has a silent stereo track. Made for sound off: every point is carried by captions. Narration is optional and suggested only; the music should carry it.
+
+Suggested music: one original bed, about 120 BPM (a bar is 2.0 s), bright and punchy. The cuts below land close to that grid: 2.2, 5.8, 9.0, 13.3, 15.2, 19.8, 26.4, 31.6, 35.4.
+
+| Time (s) | Picture | Caption on screen | Suggested narration (optional) | Music and sound cue |
+| --- | --- | --- | --- | --- |
+| 0.0 to 2.2 | Navy field. Four coloured light streaks race across (the four services' chart colours). "What's on" pops in, then "tonight?" letter by letter, a teal glow behind. At 1.95 the words push through the camera. | What's on tonight? | "What's on tonight?" | Cold open: riser or a single hit at 0.0; downbeat as "tonight?" lands at about 0.6; whoosh at 2.0 into the bed. |
+| 2.2 to 5.8 | Kinetic type: "4 services" with Netflix, Disney+, Prime Video, Apple TV+ pills; "2 countries" with United Kingdom, Portugal; "1 page" with the address. Rows fly up at 4.6; the phone rises from below, landing at 5.8. | 4 services, 2 countries, 1 page | "Four services. Two countries. One page." | Bed in at 2.2. Light ticks on each pill (2.5 to 2.8, 3.3 to 3.4, 4.1). Swell into the phone landing at 5.8. |
+| 5.8 to 9.0 | The phone shows the real page top: header, title, intro. At 7.0 the TMDB attribution lifts out as a floating panel, tagged "Credited on the page". | Top 20 films and series / Every service. Both countries. | "The top twenty, everywhere you stream." | Settle. Soft pop at 7.0 (panel). |
+| 9.0 to 13.3 | Smooth scroll down the UK Netflix films list, then whip cuts: Disney+ (11.0), Prime Video (11.75), Apple TV+ (12.5), each tagged UK and the service. | Scroll the lists | (none) | Whoosh on each whip: 11.0, 11.75, 12.5. Keep the pulse driving. |
+| 13.3 to 15.2 | The phone spins once (13.25 to 13.95) and lands on Portugal's lists, tagged "Portugal, Netflix". | ...and Portugal / Same four services | "...and in Portugal." | Spin whoosh 13.25 to 13.95; small hit at 13.6. |
+| 15.2 to 19.8 | Push in on a list. A finger tap on "Details" at 16.55; the details open downwards (16.7 to 17.15), poster and synopsis as the page shows them; slow push. | Tap a title (15.2) / Get the details (16.7) | "Tap any title for the details." | Tap click at 16.55; soft open swell at 16.7. |
+| 19.8 to 26.4 | Ribbon wipe (19.35 to 20.25). Explore: the filters; tap on the Service filter at 21.0; the page now shows one service and the charts redraw (scroll 21.45 to 22.45). At 22.6 back to all four: "Average TMDB rating by service" lifts out as a panel (22.9). At 24.4 slide to the pivot table. | Filter it. The charts redraw. (19.9) / Compare the services (22.6) / Pivot it (24.4) | "Filter it. Chart it. Pivot it." | Ribbon whoosh on the wipe at 19.8 (bar line). Tap at 21.0; rising arpeggio as the charts redraw; pop at 22.9; slide whoosh at 24.4. |
+| 26.4 to 31.6 | Slide up to SQL. Tap on the preset "UK and Portugal compared" at 27.9; the result table drops in (28.05 to 28.5) and lifts out as a panel at 28.75. | Ask it in SQL / SQLite, running in your browser (26.4); Answers in milliseconds / Nothing leaves the page (28.4) | "Even SQL, right in your browser." | Keyboard or tick texture 26.4 to 27.9; tap at 27.9; hit at 28.05. |
+| 31.6 to 35.4 | Ribbon wipe (31.15 to 32.05). The phone recedes; the site's header lifts out large: version and data-read line, underlined in teal (version at 32.6, data read at 33.2). | Version and data-read time, on the page / Read from TMDB when the site was built | "And it shows you when the data was read." | Wipe whoosh at 31.6; two small ticks at 32.6 and 33.2. Start the build to the end. |
+| 35.4 to 41.0 | Ribbon wipe (34.95 to 35.85) into the end card: "What's on tonight?", data.promptugal.news/streaming, four coloured bars, PrompTugal.news Data, the data credit, "Film made by AI agents, draft v0.1". Slow push. | data.promptugal.news/streaming; PrompTugal.news Data; Data: TMDB and JustWatch, as shown on PrompTugal.news | "data.promptugal.news/streaming" | Final hit at 35.4; resolve by about 39; tail out to 41.0. |
+
+Notes for the audio agent:
+- Any narration must leave the captions true; if a line changes, the caption should change with it. Say in the film that a voice is made by AI if one is used (Studio rule).
+- No downloaded or paid music or voice without Dinis's yes (BRIEF.md).
+- The end card holds from 37.2 to 41.0 with no new picture: room for a sting or the address read aloud.
