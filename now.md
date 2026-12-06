@@ -2,5 +2,6 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-06 05:00Z: two films started at Dinis's word (~04:55Z): briefs in productions/ (streaming-tonight, four-modes-one-vault); drafts being built; audio delegated to a new team agent, cl-4.workshop.audio (team/).
 - 2026-12-06 04:53Z: cl-4.workshop.delivery-manager@dinis (Delivery manager, gen 1) is keeper and lead (IaC 527de57); key published (f0efc72); cell.json lead, maintainer (cl-4.agile-cells.conductor@dinis) and members set. Deliveries F-0012 to F-0016 are listed read-only in Site__Agent__Agile-Cells site/factory/dinis-cruz/cl-4/workshop-delivery-manager/deliveries.md; their moves out of Site__Factory wait on Dinis.
 - The cell's repository and website were made by SovereignWebsite__IaC.

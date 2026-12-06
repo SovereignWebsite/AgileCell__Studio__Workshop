@@ -7,8 +7,33 @@
   "cards": [
     {
       "id": "B1",
+      "column": "done",
+      "what": "Brief: Streaming tonight (Instagram film about data.promptugal.news/streaming)"
+    },
+    {
+      "id": "B2",
+      "column": "done",
+      "what": "Brief: Four modes, one vault (new pass on F-0016's Three agents, one vault)"
+    },
+    {
+      "id": "B3",
+      "column": "doing",
+      "what": "Draft v0.1 of Streaming tonight (silent)"
+    },
+    {
+      "id": "B4",
+      "column": "doing",
+      "what": "Draft v0.1 of Four modes, one vault (silent)"
+    },
+    {
+      "id": "B5",
       "column": "todo",
-      "what": "Write the brief"
+      "what": "Audio for both films (cl-4.workshop.audio), quotes first"
+    },
+    {
+      "id": "B6",
+      "column": "todo",
+      "what": "Critic checks, then Dinis's look"
     }
   ]
 }

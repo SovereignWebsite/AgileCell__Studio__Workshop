@@ -2,7 +2,32 @@
   "backlog": [
     {
       "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
+      "what": "Brief: Streaming tonight (Instagram film about data.promptugal.news/streaming)",
+      "status": "done"
+    },
+    {
+      "id": "B2",
+      "what": "Brief: Four modes, one vault (new pass on F-0016's Three agents, one vault)",
+      "status": "done"
+    },
+    {
+      "id": "B3",
+      "what": "Draft v0.1 of Streaming tonight (silent)",
+      "status": "doing"
+    },
+    {
+      "id": "B4",
+      "what": "Draft v0.1 of Four modes, one vault (silent)",
+      "status": "doing"
+    },
+    {
+      "id": "B5",
+      "what": "Audio for both films (cl-4.workshop.audio), quotes first",
+      "status": "todo"
+    },
+    {
+      "id": "B6",
+      "what": "Critic checks, then Dinis's look",
       "status": "todo"
     }
   ]
