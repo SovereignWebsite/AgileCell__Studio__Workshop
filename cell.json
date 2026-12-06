@@ -1,0 +1,18 @@
+{
+  "cell": "AgileCell__Studio__Workshop",
+  "title": "Workshop",
+  "topic": "studio",
+  "name": "workshop",
+  "address": "https://workshop.studio.cells.sovereignweb.site",
+  "description": "The Studio's execution cell, beside the Production Office: it holds deliveries F-0012 to F-0016 as pieces of the puzzle, and their releases go through it.",
+  "lead": "cl-4.agile-cells.conductor@dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "members": [],
+  "status": "forming",
+  "started": "",
+  "ends": "",
+  "outputs": {
+    "video": "GitHub Releases of this repository, one per approved version",
+    "working_media": "sgit vault (not git)"
+  }
+}
