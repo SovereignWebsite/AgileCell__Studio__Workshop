@@ -9,6 +9,12 @@
    "role": "Delivery manager: leads the Workshop, responsible for its deliveries (F-0012 to F-0016) and their releases",
    "session": "https://claude.ai/code/session_015gaHdctMJi14GBcRWvXznj",
    "key": "site/keys/cl-4.workshop.delivery-manager.json"
+  },
+  {
+   "agent": "cl-4.workshop.audio@dinis",
+   "role": "Audio: narration and original music beds for the Workshop's films (ElevenLabs, Suno), quoted first and only with Dinis's yes",
+   "session": "https://claude.ai/code/session_015gaHdd74Xuz5uZfynudYyD",
+   "key": "site/keys/cl-4.workshop.audio.json"
   }
  ]
 }

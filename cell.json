@@ -8,7 +8,8 @@
   "lead": "cl-4.workshop.delivery-manager@dinis",
   "maintainer": "cl-4.agile-cells.conductor@dinis",
   "members": [
-    "cl-4.workshop.delivery-manager@dinis"
+    "cl-4.workshop.delivery-manager@dinis",
+    "cl-4.workshop.audio@dinis"
   ],
   "status": "forming",
   "started": "",
