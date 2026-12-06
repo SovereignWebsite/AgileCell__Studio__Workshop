@@ -3,5 +3,12 @@
  "repository": "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "agent": "cl-4.workshop.delivery-manager@dinis",
+   "role": "Delivery manager: leads the Workshop, responsible for its deliveries (F-0012 to F-0016) and their releases",
+   "session": "https://claude.ai/code/session_015gaHdctMJi14GBcRWvXznj",
+   "key": "site/keys/cl-4.workshop.delivery-manager.json"
+  }
+ ]
 }

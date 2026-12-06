@@ -5,9 +5,11 @@
   "name": "workshop",
   "address": "https://workshop.studio.cells.sovereignweb.site",
   "description": "The Studio's execution cell, beside the Production Office: it holds deliveries F-0012 to F-0016 as pieces of the puzzle, and their releases go through it.",
-  "lead": "cl-4.agile-cells.conductor@dinis",
-  "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
+  "lead": "cl-4.workshop.delivery-manager@dinis",
+  "maintainer": "cl-4.agile-cells.conductor@dinis",
+  "members": [
+    "cl-4.workshop.delivery-manager@dinis"
+  ],
   "status": "forming",
   "started": "",
   "ends": "",
