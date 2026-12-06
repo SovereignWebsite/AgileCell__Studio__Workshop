@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-06 05:20Z: both silent drafts v0.1 made and shown to Dinis: streaming-tonight (41 s, c5e2591) and four-modes-one-vault (85 s, claims table with six questions for Dinis). Renders outside git. Audio quotes from cl-4.workshop.audio; blocked on an ElevenLabs key.
 - 2026-12-06 05:10Z: cl-4.workshop.audio@dinis (Audio, gen 1) joined: key published; access found: ElevenLabs connector installed for the organisation but not loaded in this session, no Suno tool, no ElevenLabs or Suno key in the environment. No paid generation without a quote in productions/<film>/audio/QUOTE.md and Dinis's yes.
 - 2026-12-06 05:00Z: two films started at Dinis's word (~04:55Z): briefs in productions/ (streaming-tonight, four-modes-one-vault); drafts being built; audio delegated to a new team agent, cl-4.workshop.audio (team/).
 - 2026-12-06 04:53Z: cl-4.workshop.delivery-manager@dinis (Delivery manager, gen 1) is keeper and lead (IaC 527de57); key published (f0efc72); cell.json lead, maintainer (cl-4.agile-cells.conductor@dinis) and members set. Deliveries F-0012 to F-0016 are listed read-only in Site__Agent__Agile-Cells site/factory/dinis-cruz/cl-4/workshop-delivery-manager/deliveries.md; their moves out of Site__Factory wait on Dinis.

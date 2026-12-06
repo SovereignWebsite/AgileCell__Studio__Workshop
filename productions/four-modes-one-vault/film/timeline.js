@@ -1,0 +1,37 @@
+// Four modes, one vault: timed scenes and narration (draft v0.1).
+// Every line here is traced in ../CLAIMS.md. Times are seconds from the start.
+// The narration cues (vo) are what the audio agent voices; captions are split from them.
+window.FILM = {
+  title: 'Four modes, one vault',
+  version: 'draft v0.1',
+  duration: 85,
+  fps: 30,
+  scenes: [
+    { id: 'hook', start: 0, end: 4.6, kicker: 'The screening', headline: 'Four ChatGPT modes.<br>One vault.',
+      vo: [[0.3, 4.3, 'Four ChatGPT modes. One encrypted vault. And not one secret on screen.']] },
+    { id: 'chat', start: 4.6, end: 12.6, kicker: '1 · ChatGPT chat', headline: 'It began in a chat',
+      vo: [[4.8, 12.3, 'It began in ChatGPT chat: four prototypes, then a handover. Chat could not install SGit, so the build moved to Codex.']] },
+    { id: 'codex', start: 12.6, end: 22.4, kicker: '2 · Codex Agent', headline: 'Two gates, two jobs',
+      vo: [[12.8, 17.0, 'Codex installed SGit and made the vault. Its first push bounced: 401.'],
+           [17.4, 22.2, 'The vault key opens the files. The server also needs a valid access token.']] },
+    { id: 'push', start: 22.4, end: 27.4, kicker: '2 · Codex Agent', headline: 'Second push: accepted',
+      vo: [[22.6, 27.1, 'Dinis updated the token. The push went through, and a fresh clone could read it.']] },
+    { id: 'work', start: 27.4, end: 39.4, kicker: '3 · Work Agent', headline: 'A human carries the handoff',
+      vo: [[27.6, 31.4, "Work Agent's public key went to Codex, carried by Dinis."],
+           [31.7, 36.3, "Codex sealed a signed, encrypted QR that only Work's private key could open."],
+           [36.6, 39.0, 'Dinis carried it back.']] },
+    { id: 'dot', start: 39.4, end: 47.4, kicker: '4 · Dot', headline: 'A separate seal for Dot',
+      vo: [[39.6, 42.6, 'Dot joined the same way, with a key of its own.'],
+           [43.0, 47.2, 'When the token changed, each session got its own new envelope.']] },
+    { id: 'recap', start: 47.4, end: 54.0, kicker: 'Keep them apart', headline: 'Three different things',
+      vo: [[47.6, 53.8, 'So, three things. Public key: who can open it. Vault key: the files. Token: the push.']] },
+    { id: 'pull', start: 54.0, end: 62.0, kicker: 'One history', headline: 'Work it never wrote',
+      vo: [[54.2, 61.8, 'Work brought the comedy trailer. Dot wrote its introduction. Codex pulled both, and found work it never wrote.']] },
+    { id: 'merge', start: 62.0, end: 70.0, kicker: 'The iPad review', headline: 'Keep the cut. Fix the player.',
+      vo: [[62.2, 69.8, "On the iPad, the player was clipped. Codex kept Work's new cut, fixed the sizing and pushed the merge."]] },
+    { id: 'chatnow', start: 70.0, end: 76.5, kicker: '1 · Chat, now', headline: 'The fourth route',
+      vo: [[70.2, 76.2, 'Chat now works through the GitHub connector. How it reaches the vault is not in the record yet.']] },
+    { id: 'payoff', start: 76.5, end: 85, kicker: 'The screening', headline: 'Every change, traced',
+      vo: [[76.7, 82.6, 'And Dinis opened the vault on his iPad, played the trailer, and saw where every change came from.']] },
+  ],
+};

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four modes, one vault</title>
+<meta property="og:title" content="Four modes, one vault">
+<meta property="og:description" content="Draft v0.1 of a portrait WebGL film: one encrypted vault shared by four ChatGPT modes.">
+<meta property="og:type" content="video.other">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Four modes, one vault">
+<meta name="twitter:description" content="Draft v0.1 of a portrait WebGL film: one encrypted vault shared by four ChatGPT modes.">
+<meta name="description" content="Draft v0.1 of a portrait WebGL film: one encrypted vault shared by four ChatGPT modes, reconstructed from F-0016's record.">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="vignette"></div>
+  <div id="scrim"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <header id="head">
+    <div class="toprow"><span id="kicker" class="kicker"></span><span class="recon">Reconstruction · illustrated</span></div>
+    <h1 id="headline"></h1>
+    <ol id="strip" aria-label="The four modes">
+      <li data-st="chat"><span class="ic"></span>Chat</li>
+      <li data-st="work"><span class="ic"></span>Work</li>
+      <li data-st="codex"><span class="ic"></span>Codex</li>
+      <li data-st="dot"><span class="ic"></span>Dot</li>
+    </ol>
+  </header>
+  <div id="panels"></div>
+  <div id="caption" role="status" aria-live="polite"><p id="captext"></p></div>
+  <div id="progress"><i id="bar"></i></div>
+  <div id="endscrim"></div>
+  <div id="endcard"><div class="et">Four modes,<br>one vault</div><div class="es">Draft v0.1 · reconstructed from F-0016's record<br>No real key, token or QR code is shown</div></div>
+</div>
+<div id="controls" hidden>
+  <button id="play" type="button">Play</button>
+  <input id="scrub" type="range" min="0" max="85" step="0.033" value="0" aria-label="Seek">
+  <output id="tc">0.0 s</output>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="timeline.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

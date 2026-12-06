@@ -17,17 +17,17 @@
     },
     {
       "id": "B3",
-      "column": "doing",
+      "column": "done",
       "what": "Draft v0.1 of Streaming tonight (silent)"
     },
     {
       "id": "B4",
-      "column": "doing",
+      "column": "done",
       "what": "Draft v0.1 of Four modes, one vault (silent)"
     },
     {
       "id": "B5",
-      "column": "todo",
+      "column": "doing",
       "what": "Audio for both films (cl-4.workshop.audio), quotes first"
     },
     {
