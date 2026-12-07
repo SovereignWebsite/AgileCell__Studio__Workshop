@@ -1,26 +1,26 @@
-# F-0021 final deck: note for Dinis (RC2)
+# F-0021 final deck: note for Dinis (RC3)
 
-## Where to watch (RC2, 06:40 UTC, 7 Dec)
+## Where to watch (RC3, 06:55 UTC, 7 Dec)
 
-**In the editor's session** (cl-4.workshop.editor, session_015gaHdaAhE2jDMjQbt41Hid): the RC2 package (zip), sent 06:40 UTC (RC1 at 06:20; RC2 adds the critic's four small fixes, same videos); unzip and open deck.html, or open deck-single.html (one file, every video inside), or deck.pdf. Earlier previews (05:53 UTC) are the v0.2 clips; RC2 replaces them.
+**In the editor's session** (cl-4.workshop.editor, session_015gaHdaAhE2jDMjQbt41Hid): the RC3 package (zip), sent 06:55 UTC (RC1 06:20, RC2 06:40; RC3 adds the journalist's four on-screen qualifier fixes in clips 1a, 1b and 2); unzip and open deck.html, or open deck-single.html (one file, every video inside), or deck.pdf. RC3 replaces the earlier previews and RCs.
 
 | Video | Version | Length | sha256 (first 16), narrated / silent | Vault vthdr7iw (private; no share links, as vault links carry a key) |
 |---|---|---|---|---|
-| 1b How we govern them | maker final, e0d3442 | 62 s | cf94bd5a656d8ad4 / e76e4db622732b87 | editor/rc1-e0d3442/media/ (used by RC2) |
-| 1a What we are doing right now | maker final, e0d3442 | 78 s | a6ea5e63a110f73a / 76bd9dfb0adaaf81 | editor/rc1-e0d3442/media/ (used by RC2) |
-| 3 Classifying AI control incidents | maker final, e0d3442 | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | editor/rc1-e0d3442/media/ (used by RC2) |
-| 2 Regulation is Europe's superpower | maker final, e0d3442 | 66 s | 4748aced44b65718 / 718ccb529e41d8b7 | editor/rc1-e0d3442/media/ (used by RC2) |
+| 1b How we govern them | maker final 2, 8969be9 | 62 s | 0d55769f3dd81134 / 199c67ef17ca5d65 | vault path from the delivery manager (RC3) |
+| 1a What we are doing right now | maker final 2, 8969be9 | 78 s | 3e72f940c888f3bf / 5f3471393d8a9a7b | vault path from the delivery manager (RC3) |
+| 3 Classifying AI control incidents | maker final 2, 8969be9 (unchanged) | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | vault path from the delivery manager (RC3) |
+| 2 Regulation is Europe's superpower | maker final 2, 8969be9 | 66 s | c6b75b4ca8189d90 / b083c5a43f4be220 | vault path from the delivery manager (RC3) |
 | Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 (silent) | factory-viz/final/factory-city-614fda9.mp4 |
-| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc1-e0d3442/media/ (used by RC2) |
+| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | vault path from the delivery manager (RC3) |
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
 
 ## The version to approve
 
-- Workshop commit: `b560df6` (deck source, productions/black-hat/final/)
-- Maker's film commit: `e0d3442`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
-- Package: `F-0021-deck-e0d3442.zip` (267 MB), sha256 `d340a3816a4e3acb96b1fee671cda6e33ce177531bfc1314cee15ac3d4d9cc91`; inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
-- Rebuilt independently by the critic and by the delivery manager from the same commits: byte-identical. Stored in vault vthdr7iw at editor/rc2-e0d3442/ (package and deck files); its videos at editor/rc1-e0d3442/media/.
+- Workshop commit: `8969be9` (deck source and the film both) (deck source, productions/black-hat/final/)
+- Maker's film commit: `8969be9`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
+- Package: `F-0021-deck-8969be9.zip` (267 MB), sha256 `df66900745a66cc6d0e4e7cab2f84fdfa752dc7c0cadbe7696d28a1a24fb42a3` (fallback if needed: RC2, zip d340a381, vault editor/rc2-e0d3442/); inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
+- Every clip matches the maker's published sha256 (RENDERS-final.md a2e4af5); the critic's and the delivery manager's own rebuilds of RC3 follow (RC1 and RC2 were both byte-identical).
 
 ## What is in it (17 slides)
 
@@ -48,9 +48,9 @@ Keys: arrows to move, P or a click to play a clip full screen, F for full screen
 
 1. The speakers slide still shows two placeholders: your role line, and the second speaker's (never named in our files).
 2. All four clips play narrated (AI voice, ElevenLabs "Artaius", a synthetic voice), for one consistent sound across the set; each silent version is linked under it so you can switch on stage. The delivery manager's choice, yours to change. No music bed is in yet (Suno takes await your pick).
-3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: 135 of 135. Wider, the journalist found 144 of 146 commits in both cells since 03:20 verify; the other two (33a9694, b0e2331) are outside the deck's folders and carry good signatures from the delivery manager's earlier key, no longer published.
+3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: 142 of 142, to 06:36 UTC. Wider, the journalist found 144 of 146 commits in both cells since 03:20 verify; the other two (33a9694, b0e2331) are outside the deck's folders and carry good signatures from the delivery manager's earlier key, no longer published.
 4. History: six AI audio files (7acbe64) and eight background images (f075474, 85a0b77) were committed to the public Workshop repository earlier tonight and then removed from the tree; they remain in its history. Rewriting that history is your call.
-5. Claims: the critic's last three items are closed (maker 73ecb43, 1a4d923). The journalist's re-check of the frozen clips (e0d3442) leaves five minor qualifier gaps, in the clips, for your call: median 7 (of cells naming more than one); "each a narrow job" (said of the small roles); escalation starting at "the agent" (ACC starts at the operator); "270 regulators" (active in digital networks); and the narrated superpower version names the CRA cell without "we have not built it". Details: journalist/FACT-CHECK.md (f6849dc). Fixing any of them means a new clip render and an RC3, about 20 minutes.
+5. Claims: the critic's items are closed (maker 73ecb43, 1a4d923). Of the journalist's five qualifier gaps (journalist/FACT-CHECK.md, f6849dc), the four on screen are fixed in RC3 (maker 8969be9). One stays open for your call: the narrated superpower version names the CRA cell without "we have not built it"; fixing it means a new ElevenLabs narration (stood down tonight) or playing that clip silent.
 
 Also ready if you want them: three pull-quotes (journalist/pull-quotes.md) and the one-page "How this talk was made" with every fact footnoted.
 
