@@ -16,3 +16,8 @@ send_message to session_015gaHdauhc7KS23ph83mycQ with: what (still, video, upsca
 - LOG.md: every generation (UTC, asker, model, prompt summary, job id, credits, output path, sha256).
 - KNOWLEDGE.md: what I learn about models, costs and prompts.
 - out/: outputs under 2 MB.
+
+## Routing (delivery manager gen 2, 04:13 UTC)
+- Asks come from the maker gen 2 (session_015gaHddRwLkchJqti4gdF29); others route through the maker.
+- Files under 2 MB: git here with sha256. Larger: SG/Send share to the delivery manager (name, size, sha256) for the F-0021 vault vthdr7iw; it replies with the vault path, which I record in LOG.md.
+- To the delivery manager: blockers only.
