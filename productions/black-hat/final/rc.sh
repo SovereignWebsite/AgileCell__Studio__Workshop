@@ -6,7 +6,7 @@
 #    (narrated, voice at 0.6 s, no music), as the maker set it (message to the editor, 7 Dec ~04:13Z).
 # 3. Runs build.py with --inline --pdf --zip --manifest on the results; prints sha256 of every output.
 # Env: PO_DIR (a Production Office clone at the RC's commit, so the close slide counts both cells), NARR_DIR (narr-<id>.mp3) and ASSETS_DIR (bg-v1-1920.jpg, bg-v4-1920.jpg), both from the F-0021 vault, sha256 checked.
-# The factory visualisation MP4, if delivered, goes in <work>/media/ by hand (viz-factory.mp4) before step 3.
+# Factory City renders from FV_COMMIT (Workshop, default HEAD); my render of 6434298 matched factory-viz's sha256.
 set -euo pipefail
 C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
 ROOT="$(git rev-parse --show-toplevel)"; FINAL="$ROOT/productions/black-hat/final"
@@ -28,6 +28,14 @@ if [ "$SKIP" != --skip-render ]; then
     (cd "$FILM" && node export.cjs "$id" "$MEDIA/$f.mp4" --jobs 4 > "$W/$id.log" 2>&1) || { echo "render $id failed: $W/$id.log" >&2; exit 1; }
     bash "$FILM/mux.sh" "$MEDIA/$f.mp4" "$MEDIA/$f-narrated.mp4" --voice "$NARR/narr-$id.mp3"
   done
+  # Factory City, from factory-viz's folder at FV_COMMIT (default: the Workshop's HEAD), with its own README recipe:
+  # http.server on 8777 (record.js expects it), record.js through window.seek(t), ffmpeg (crf 20).
+  FV=$(git -C "$ROOT" rev-parse --short "${FV_COMMIT:-HEAD}"); echo "$(date -u +%T) render Factory City at $FV"
+  mkdir -p "$W/src-fv-$FV"; git -C "$ROOT" archive "$FV" productions/black-hat/factory-viz | tar -x -C "$W/src-fv-$FV"
+  ( cd "$W/src-fv-$FV/productions/black-hat/factory-viz" && { python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > srv.pid; } && sleep 1 &&
+    OUT=frames node record.js > "$W/viz.log" 2>&1 &&
+    ffmpeg -v error -y -framerate 30 -i frames/f%05d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "$MEDIA/viz-factory.mp4";
+    r=$?; kill "$(cat srv.pid)"; exit $r )
   if [ -n "${PO_DIR:-}" ]; then  # the audience panel's coda film, from the Production Office clone at its commit
     echo "$(date -u +%T) render coda at Production Office $(git -C "$PO_DIR" rev-parse --short HEAD)"
     CODA="$W/src-po-$(git -C "$PO_DIR" rev-parse --short HEAD)"; mkdir -p "$CODA"
