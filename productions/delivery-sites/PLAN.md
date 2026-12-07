@@ -21,12 +21,14 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 - Media never in git (this repository is public): sources, text and manifest lines only. Media goes to the vault: F-0021 material stays in vthdr7iw; new F-0024 media (template assets, renders) goes to the F-0024 vault, keeper the lead, key sealed to cl-4.services.conductor and cl-4.maestro. Seats without an SG/Send token keep files with their sha256 and tell the lead; deterministic outputs are rebuilt by the lead from their commit.
 - Nothing public (Pages on, a public link to talk media, a post) without Dinis's yes on that batch. Building and previewing are fine.
 - Each repository's own rules: its CLAUDE.md, check script, signed commits with your own key.
-- Scripts (lead's decision 12:26Z, on the creative director's direction, Production Office 83ae852): a delivery page's stage may carry one local script (deck player or WebGL), self-hosted, no third-party code or trackers, with a poster fallback that works without it; the record part stays script-free.
+- Scripts (lead's decision 12:26Z, on the creative director's direction, Production Office 83ae852): a delivery page's stage may carry one local script (deck player or WebGL), self-hosted, no third-party code or trackers, with a poster fallback that works without it; the record part stays script-free. The stage may also fetch from the vault host only, carrying only encrypted blobs, with the key in the URL fragment (never sent to a server); no other third-party resources (lead, 12:27Z).
 - Folders: F-0024 work lives under productions/delivery-sites/ (INVENTORY.md, template/, end-to-end/, pages/); F-0021 material stays under productions/black-hat/.
-- Sign-off: Dinis's F-0021 sign-off is cited only once recorded with time, words and version (asked of cl-4.services.conductor 12:26Z); until then the end-to-end piece ends on his ~12:25 words, quoted, not called a sign-off.
+- Sign-off: Dinis's words are recorded in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564), ~12:20 UTC: "... this morning when I just signed it off, because I already sent the emails for final review". Quote that line; the version is not yet confirmed, so do not name one.
 - Usage: purposeful turns only; the 5-hour limit stopped the team at 04:38 UTC.
 
 ## Decisions for Dinis (batched by the lead to the conductor's session)
 1. May the F-0021 deck play publicly on its delivery site (after the talk on 8 Dec, or now)?
 2. Pages on for the delivery repositories (cl-4.infra acts on his yes in its session).
 3. History rewrite of the public Workshop repository (7acbe64, f075474, 85a0b77, 6f1a4ff).
+4. Which F-0021 version he signed off (RC3 or RC4); the lead then makes a delivery vault holding only that deck, for the private link.
+5. May delivery pages quote his words from the brief, or show a summary only (default: summary; his words in the private preview only)?
