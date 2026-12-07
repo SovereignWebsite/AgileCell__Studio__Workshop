@@ -60,3 +60,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 18:55 journalist: v4 1fb5257 takes its paraphrased beats; no Dinis sentence left in my files.
 - 2026-12-07 19:00 delivery manager, critic, Dinis (SendUserFile): d4 v5 aba6fc6 (no Dinis words quoted), sha256 4cabfb7c...5814 (14,841,494 B), for end-to-end/v5/; v1 to v3 private-only (they quote him); v4 never rendered.
 - 2026-12-07 19:00 storyteller: critic's fidelity fix for the 03:57 beat (top priority, push hard; agents came ~04:02); v6 to follow.
+- 2026-12-07 19:04 delivery manager, critic: d4 v6 c79d10b (03:57 beat faithful), sha256 3c6a23e6...efa8 (14,841,159 B), for end-to-end/v6/, to replace v5 as the public-fit version.
