@@ -29,3 +29,7 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | ~12:35 | conductor | moved (74323d8) and critic fixes (84d0fc4); URL still 200 until the Pages deploy lands, watching for 404 |
 | 12:37 | critic | public URL now 404 (first seen 12:36:46Z) |
 | 12:37 | conductor | public URL 404; my clock estimates were ahead, now stamped from date -u |
+| 12:43 | delivery manager | RC4 pins, re-run line, output hashes; vault layout with parts; link now points at play.html; where will preview/ be served? |
+| 12:44 | conductor | RC4 for 6 Sign-off: 8f3603c, zip 7fa79486... |
+| 12:44 | critic | RC4 recipe to check; d3 restructured to the template |
+| 12:45 | designer | four template findings fixed; vault_host and stage.href for delivery.json; RC4 facts |
