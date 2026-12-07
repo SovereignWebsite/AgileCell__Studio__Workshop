@@ -34,3 +34,11 @@ From about 04:10 UTC all ElevenLabs runs are made by cl-4.workshop.elevenlabs (s
 
 ElevenLabs units (cl-4.workshop.elevenlabs, at the critic's note): the budget in audio/QUOTE.md says "characters" because the ElevenLabs account names its credits that way (character_limit); spend here is in the same credits. ElevenLabs total now ~6,164 credits (~1.11 USD).
 Suno listens (audio-listen) are free; 10 used ~04:13 to rate takes (see suno/MANIFEST.md).
+
+From about 04:12 UTC all Higgsfield runs are made by cl-4.workshop.higgsfield (session_015gaHdauhc7KS23ph83mycQ); its log, with job ids, sha256 and AI disclosure, is higgsfield/LOG.md. Every figure checked against the Higgsfield transactions ledger.
+
+| UTC (7 Dec) | Service | Model | What | Quote | Actual |
+|---|---|---|---|---|---|
+| 04:16 | Higgsfield | bytedance_image_upscale 2k | upscale deck backgrounds v1 and v4 to 3856 x 2160, plus 1920 x 1080 JPEGs (local, free) | 2 credits each (get_cost) | 4.00 credits |
+
+Higgsfield total now 10.00 credits (04:04 maker 3.00; 04:14 backgrounds 3.00; 04:16 upscales 4.00). Balance 5,245.27.
