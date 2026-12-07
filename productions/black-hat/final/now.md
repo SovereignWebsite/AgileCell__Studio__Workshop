@@ -62,3 +62,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 18:53 | critic | F-0021 161bffb: timeline quote paraphrased |
 | 18:54 | delivery manager | F-0021 paraphrase already in 161bffb |
 | 18:54 | critic | all five on d887d8d: F-0021 b0fbd3c, F-0012 1b83d89, F-0013 aca95cc, F-0014 0f2829f, F-0015 bfe23b8 |
+| 18:55 | critic | F-0021 7ef7a5b (journalist's timeline 9f5b35b) |
+| 18:55 | conductor | go-live list: F-0021 7ef7a5b, F-0012 1b83d89, F-0013 aca95cc, F-0014 0f2829f, F-0015 bfe23b8 |
