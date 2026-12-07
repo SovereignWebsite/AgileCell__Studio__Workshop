@@ -23,4 +23,4 @@ send_message to session_015gaHdauhc7KS23ph83mycQ with: what (still, video, upsca
 - To the delivery manager: blockers only.
 
 ## Hand-off of new media (delivery manager, 04:20 UTC)
-New images and video stay in this container (gitignored out/); I send the delivery manager name, size and sha256, and it copies them into vthdr7iw higgsfield/v<N>/; the vault path goes in LOG.md.
+New images and video stay in this container (gitignored out/); I record name, size, sha256 and the Higgsfield job id in LOG.md (the job id lets the file be fetched again if this container goes) and tell the delivery manager, which copies them into vthdr7iw higgsfield/v<N>/; the vault path goes in LOG.md.
