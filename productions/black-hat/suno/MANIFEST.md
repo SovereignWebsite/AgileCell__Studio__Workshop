@@ -52,7 +52,8 @@ Target lengths from the maker: 1a 78 s, 1b 62 s, 2 66 s, 3 63 s.
 | Clip 1a (alt) | e5a424fd | 105 BPM, clean start and end, 9/10 (maker's listen) | trim to 78 s with fade |
 | Clip 1b | 85e1258b | C minor ~100 BPM, pulse drops away at ~48 s to pads 15 to 20 dB under peak (the HOLD.md brake), no busy lead, smooth fade, 8/10 | trim 1.6 s |
 | Clip 1b (alt) | 5cf38799 | A# major 105 BPM, textural, no lead, clean ending, 8/10; its drop is at ~64 s, not 48 s | trim to 62 s, near full-scale peaks: leave headroom |
-| Clip 2 | cc09f342 | D major 104 BPM (maker's listen) | trim to 66 s with fade |
+| Clip 2 | 03541c4b | A# major 105 BPM, hopeful, room for voice, natural resolved ending, 9/10 | none (65.8 s) |
+| Clip 2 (alt) | cc09f342 | D major 104 BPM (maker's listen) | trim to 66 s with fade |
 | Clip 3 | 8e7859dc | D minor 100 BPM, spacious and restrained, clean start, natural fade, 9/10 | none (62.8 s) |
 | Clip 3 (alt) | 59e31c75 | C minor 100 BPM, clean ending hit (maker's listen) | trim to 63 s (loses the ending hit) |
 | Deck intro | 1bf9a593 | D minor 112 BPM, driving, clean resolved hit at ~22 s with short tail, 8/10; brief processed vocal-like chops | trim leading/trailing silence |
@@ -60,7 +61,7 @@ Target lengths from the maker: 1a 78 s, 1b 62 s, 2 66 s, 3 63 s.
 | Factory visualisation | 87e6bca5 | E minor 109 BPM, busy, curious, layers join gradually, clean start, reverb fade, 9/10 | none (89.6 s) |
 | Factory visualisation (alt) | 46a4da6b | 110 BPM, busy and layered, tidy ending, 9/10 | none |
 
-Clip 2 at exact length (66 s): 03541c4b-d1ba-485f-bf87-00f6b8210414 and e28ab4c0-fa7a-4666-85d0-8ce5a41b4c1d (Suno 04:19), not yet rated; until rated, cc09f342 trimmed with a fade.
+Clip 2 at exact length (66 s), Suno 04:19, rated 05:43: **03541c4b-d1ba-485f-bf87-00f6b8210414 recommended** (65.8 s, A# major 105 BPM, hopeful, room for voice, clean start, natural resolved ending, 9/10); alt e28ab4c0-fa7a-4666-85d0-8ce5a41b4c1d (65.9 s, D major 106 BPM, spacious opening, 9/10). Either replaces cc09f342 with no trim.
 
 Rejected or weaker: clip 3 13022022 (cut off, 6/10), intro e474cbd2 (cuts off mid-groove, 6/10), outro 62a6d4eb (abrupt end, 7/10), 1b baf7dc44 (ending cut mid-reverb, 7/10), 1b v2 0d8bb5af (busy lead, limiter pumping, 3/10).
 
