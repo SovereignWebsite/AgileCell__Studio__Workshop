@@ -1,5 +1,6 @@
 // F-0021 delivery page: plays the deck from its encrypted sgit vault, in this browser.
-// The link carries #vault=<id>&key=<read key>&at=<folder in the vault>. The key never leaves the page:
+// The link carries #vault=<id>&key=<read key>&at=<folder in the vault>[&server=dev|live]. The page removes the
+// fragment from the address bar as soon as it has read it. The key never leaves the page:
 // a URL fragment is not sent to any server, nothing is logged, and only the vault server is contacted.
 // The folder holds deck.html, stills/ and media/ exactly as in the deck's zip, plus SHA256SUMS when present;
 // every file is checked against SHA256SUMS before it is shown. A video may also be stored as parts under 4 MB
@@ -11,8 +12,15 @@
   const params = new URLSearchParams(location.hash.slice(1));
   const vaultId = params.get('vault'), readKey = params.get('key');
   const at = (params.get('at') || '').replace(/^\/+|\/+$/g, '');
-  const base = params.get('server') || undefined; // the reader's default API host (dev.send.sgraph.ai) unless the link names one
+  // The API host is pinned: a link cannot point this page at another server.
+  const HOSTS = { dev: 'https://dev.send.sgraph.ai', live: 'https://send.sgraph.ai' };
+  const base = HOSTS[params.get('server') || 'dev'];
+  // Whatever the link holds, a key is kept in memory only: drop the fragment from the address bar and this
+  // history entry, so a projected screen, a screenshot or the browser history never shows it.
+  if (readKey) history.replaceState(null, '', location.pathname + location.search);
   if (!vaultId || !readKey) return; // no key: the cover and the record stay as they are
+  const status0 = document.querySelector('#status');
+  if (!base) { status0.textContent = 'This link names a server this page does not use.'; status0.classList.add('bad'); return; }
   const status = $('#status'), bar = $('#progress');
   const say = (t, bad) => { status.textContent = t; status.classList.toggle('bad', !!bad); };
   const MIME = { html: 'text/html', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4', pdf: 'application/pdf' };
