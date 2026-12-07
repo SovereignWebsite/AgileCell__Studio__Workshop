@@ -76,7 +76,7 @@ for s in cfg['slides']:
         _d = json.loads(data_txt)  # the slide's numbers come from the same data the film draws
         for key in ('sub', 'hook'):
             if s.get(key):
-                s[key] = s[key].replace('{commits}', f"{_d['commits']:,}").replace('{repos}', str(_d['repos']))
+                s[key] = s[key].replace('{commits}', f"{len(_d['commits']):,}").replace('{repos}', str(len(_d['repos'])))
         if '__FC_DATA' in page_txt:
             page_txt = page_txt.replace('<script>', '<script>window.__FC_DATA=' + data_txt.strip() + ';</script><script>', 1)
             (out / 'media' / f"{s['id']}-live.html").write_text(page_txt)
