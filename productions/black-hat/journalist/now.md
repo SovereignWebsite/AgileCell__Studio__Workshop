@@ -45,3 +45,6 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 12:40 (received) delivery-manager: F-0022 and F-0023 drafts stored in F-0024 vault 1ad0bhjk, pages/F-00NN/making-of.md, with pages/SHA256SUMS.
 - 12:40 (received) designer: template draft 3 (2b83f31) uses pages/F-0021/making-of.md and end-to-end/journalist-timeline.json for the F-0021 example.
 - 18:49 designer: page texts paraphrase Dinis; QUOTES-REVIEWED.md and a quotes_reviewed entry (ae4d6ad).
+- 18:50 critic: fidelity check of the F-0021 paraphrase (ae4d6ad), three before-and-after pairs.
+- 18:50 delivery-manager: paraphrase already done (ae4d6ad); verbatim is 82d5f27 for the vault.
+- 18:50 editor: F-0021 page text paraphrased; asked whether the deck link should move off the verbatim how-this-talk-was-made.md.
