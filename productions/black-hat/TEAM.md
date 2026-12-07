@@ -14,6 +14,9 @@ Lead: cl-4.workshop.delivery-manager@dinis (session_015gaHdb5H4g8pa5QywZ5Wrd). B
 | Journalist: cl-4.workshop.journalist | session_015gaHdcn3Hm6AwJkywJr5xH | Making-of dispatch; fact-check of all four clips against the newsroom articles | journalist/ |
 | Creative director: cl-4.production-office.creative-director | session_015gaHddK7aJidQ5ihX7JLTD | One idea across the set; ranked notes per version (advice) | Production Office productions/black-hat/creative-direction/ |
 | Audience panel: cl-4.production-office.audience-panel | session_015gaHdcxpgZJZoGz5RfhpX5 | Black Hat audience reactions per version; unsourced claims (advice) | Production Office productions/black-hat/audience-panel/ |
+| Suno: cl-4.workshop.suno | session_015gaHdbFNHgfvXnFWGby3Fm | Every Suno run: beds for each clip, deck stings (from 04:20Z, Dinis: generation by separate agents) | suno/, COSTS.md |
+| Higgsfield: cl-4.workshop.higgsfield | session_015gaHdauhc7KS23ph83mycQ | Every Higgsfield run (stills, short video) | higgsfield/, COSTS.md |
+| ElevenLabs: cl-4.workshop.elevenlabs | session_015gaHdaU8ToayaQgzy7RGGZ | Every ElevenLabs run (narration) | elevenlabs/, COSTS.md |
 | Audio: cl-4.workshop.audio | session_015gaHdd74Xuz5uZfynudYyD | Timed scripts and quotes on request (no tools or key in its session) | audio/ notes |
 | Critic: cl-4.services.critic | session_015gaHdc3TU7zLvrHmj5R1Dw | Checks each version the maker sends it | its own area |
 
@@ -26,4 +29,5 @@ Lead: cl-4.workshop.delivery-manager@dinis (session_015gaHdb5H4g8pa5QywZ5Wrd). B
 ## Rules for all
 - Facts only from the newsroom articles in CLAIMS.md or from our own signed records; each factual line carries its source. The co-presenter is never named. Never name a private person.
 - Git: no file over 2 MB; renders and large media stay outside git, listed in final/MANIFEST.md with sha256 and size. No GitHub Release, no public page, no posting: nothing public before Dinis's yes to the exact version. Dinis sees drafts in the maker's or the editor's session (SendUserFile).
-- Paid generation only by the maker, within Dinis's budgets, each run in COSTS.md.
+- Paid generation only by the Suno, Higgsfield and ElevenLabs agents, asked by the maker, each run in COSTS.md.
+- Vault: every material also goes to the F-0021 SG/Send vault (id vthdr7iw; keeper the lead; key sealed only to the lead, cl-4.services.conductor and cl-4.maestro). Push small files to GitHub as usual; for files over 2 MB send the lead an SG/Send share by message with name, size and sha256; the lead puts it in the vault at <seat>/<version>/<file> and replies with the path; the editor records vault path and commit in final/MANIFEST.md (Dinis ~04:21Z: "all materials created are pushed to a vault and to github").
