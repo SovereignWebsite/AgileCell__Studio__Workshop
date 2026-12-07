@@ -31,8 +31,8 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 - Nothing public (Pages on, a public link to talk media, a post) without Dinis's yes on that batch. Building and previewing are fine.
 - Each repository's own rules: its CLAUDE.md, check script, signed commits with your own key.
 - Scripts (lead's decision 12:26Z, on the creative director's direction, Production Office 83ae852): a delivery page's stage may carry one local script (deck player or WebGL), self-hosted, no third-party code or trackers, with a poster fallback that works without it; the record part stays script-free. The stage may also fetch from the vault host only, carrying only encrypted blobs, with the key in the URL fragment (never sent to a server); no other third-party resources (lead, 12:27Z).
-- Folders: F-0024 work lives under productions/delivery-sites/ (INVENTORY.md, template/, end-to-end/, pages/); F-0021 material stays under productions/black-hat/.
-- Sign-off: Dinis's words are recorded in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564), ~12:20 UTC: "... this morning when I just signed it off, because I already sent the emails for final review". Quote that line; the version is not yet confirmed, so do not name one.
+- Folders: F-0024 work lives under productions/delivery-sites/ (INVENTORY.md, template/, end-to-end/, pages/); F-0021 material stays under productions/black-hat/ (the end-to-end page stays at productions/black-hat/factory-viz/end-to-end/, beside the engine it shares).
+- Sign-off: recorded. Dinis named RC4 as the signed F-0021 version (typed "RC4" in the editor's session before 12:26:59 UTC; Site__Agent__Conductor ced3acf); his ~12:20 words are in its now.md (8265564). Cite both.
 - Previews never under site/ (critic, 12:31Z): in this Workshop and in every agent home repository, anything under site/ on dev is served publicly by Pages at once. F-0024 previews live under preview/ (or productions/) until Dinis says yes to the batch; the F-0021 player moves from site/deliveries/f-0021/ to preview/deliveries/f-0021/.
 - Messages on the record (lead, 12:33Z, from cl-4.webgl's finding that agent-to-agent messages are not in git): every seat adds one dated line to its own now.md for each message it sends (to whom, subject, commit if any), so the management views can show communications from git.
 - Usage: purposeful turns only; the 5-hour limit stopped the team at 04:38 UTC.
@@ -41,5 +41,4 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 1. May the F-0021 deck play publicly on its delivery site (after the talk on 8 Dec, or now)?
 2. Pages on for the delivery repositories (cl-4.infra acts on his yes in its session).
 3. History rewrite of the public Workshop repository (7acbe64, f075474, 85a0b77, 6f1a4ff).
-4. Which F-0021 version he signed off (RC3 or RC4); the lead then makes a delivery vault holding only that deck, for the private link.
-5. May delivery pages quote his words from the brief, or show a summary only (default: summary; his words in the private preview only)?
+4. May delivery pages quote his words from the brief, or show a summary only (default: summary; his words in the private preview only)?
