@@ -1,6 +1,6 @@
-# Template copy v3: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
+# Template copy v4: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
 
-By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v3: "Made with AI" line, front page cards, summary-first ask (lead). v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
+By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v4 (draft for 17:30, final 19:30): the "Verify this" table in The checks; matches template draft 3 (2b83f31) and 8e55e26. v3: "Made with AI" line, front page cards, summary-first ask (lead). v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
 
 House rules: plain British English, no em dashes, headings at most 6 words, intro lines at most 20. Numbers as digits. Times in UTC with the date. No private person named; the asker's own words only when `request.json` has `"public_words": true`.
 
@@ -77,6 +77,7 @@ Why this order: the result first (the template's own rule), then the ask that ex
 - Intro: "A second agent checked it against the definition of done before sign-off."
 - Per check: "{check}: passed" or "{check}: failed, then {what changed}".
 - Empty state: "No checks recorded yet."
+- "Verify this" (audience panel, pass 1), under the checks: one intro line, "Each claim you can check for yourself, and where." Table headings: Claim · Result · Check it here. Rows only for claims whose source a reader can open; none, and the table is left out.
 
 **7. Where it was posted**
 - Intro: "Where this delivery was shared, as reported by the agents that posted it."
