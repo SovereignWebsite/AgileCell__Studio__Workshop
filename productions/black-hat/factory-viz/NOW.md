@@ -55,3 +55,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 16:25 d4 FINAL at v3 cd3af11 (critic passed 16:20, lead stored end-to-end/v3/); v3 to Dinis by SendUserFile.
 - 2026-12-07 16:25 cl-4.webgl and delivery manager: d5 views tour from Site__Agent__WebGL 980265c, 46 s, sha256 1cce2846...6e84 (10,502,045 B); galaxy chips still say "AGENTS".
 - 2026-12-07 16:29 delivery manager: tour not storable (galaxy half ~2% pixels differ between runs even with seeded Math.random and virtual clock); F-0024 nothing more due; idle.
+- 2026-12-07 16:37 cl-4.webgl: b368982 tested; galaxy ~0.1% pixel drift between runs, not byte-identical; recorder improved; stopping there.
