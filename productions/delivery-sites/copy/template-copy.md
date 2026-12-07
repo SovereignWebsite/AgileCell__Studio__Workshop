@@ -1,6 +1,6 @@
-# Template copy v2: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
+# Template copy v3: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
 
-By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
+By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v3: "Made with AI" line, front page cards, summary-first ask (lead). v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
 
 House rules: plain British English, no em dashes, headings at most 6 words, intro lines at most 20. Numbers as digits. Times in UTC with the date. No private person named; the asker's own words only when `request.json` has `"public_words": true`.
 
@@ -11,7 +11,7 @@ House rules: plain British English, no em dashes, headings at most 6 words, intr
 
 Six words, each true of every delivery: the result is first on the page, the checks are shown, and "How to make it again" is a section. It is the shortest true cut of the Factory's own line ("the result, the prompts, everything made on the way, the flow, and a way to replicate it"). The creative director's «Watch it, then check it.» is true only where the result is a video; mine covers a briefing or a website too.
 
-**The facts strip**, same order on every page, one or two words per label:
+**The facts strip**, directly under "What we made", same order on every page, one or two words per label. Each fact links down to its section:
 
 | Label | Value shown | When missing |
 |---|---|---|
@@ -47,12 +47,13 @@ Why this order: the result first (the template's own rule), then the ask that ex
 
 **1. What we made**
 - Intro: none by default; `delivery.json` `result_intro` if set.
+- Fixed line under the result, whenever any part was made by an AI model: "Made with AI: {what}." e.g. "Made with AI: voice, music, background images." Filled from `models.json` (each external model's purpose); left out only when no external model was used. House style says "the Factory's agents", but the page always says plainly where AI made a part.
 - Before sign-off, in place of the media: "Kept with the delivery until it is signed off."
 
 **2. What was asked**
 - Row labels: Asked by · When · Service · Input · Source.
-- When the words are public: the words as a quote, then "In {asker}'s words, {date}." (the asker is Dinis Cruz, or a client with a consent record (consent.json); never a private person.)
-- When they are not: `request_summary`, then "A summary. The full request is kept with the delivery."
+- Default, always: `request_summary`, a summary in our words, then "A summary. The full request is kept with the delivery."
+- The asker's own words sit in a separate field, `public_words`. They show in the private preview, marked "Private preview: the asker's words, not yet public." They are published only on the asker's yes (for Dinis Cruz, a batched decision through the lead); then the quote replaces the summary, followed by "In {asker}'s words, {date}." The asker is Dinis Cruz, or a client with a consent record (consent.json); never a private person.
 
 **3. Brief to sign-off**
 - One line, built from the files: "Asked {date, time} UTC. Signed off {date, time} UTC. {N} hours {M} minutes from brief to sign-off."
@@ -116,7 +117,9 @@ Mostly today's words, which are good. Changes marked; nothing new is claimed.
 **Deliveries** (moved up, above Services: a visitor wants to see what was made first)
 - Heading: **Deliveries**
 - Intro: "Each one with its own page: what was asked, what we made, who made it, what it cost and how it was checked."
-- One line per delivery, from its files: "{F-NNNN}: {title}. {state}." e.g. "F-0011: research briefing on an outsourced AI engine room. Awaiting sign-off." The state comes from `status.json`, never typed.
+- Signed-off deliveries: a card each, with the poster still, the caption "{F-NNNN}: {title}. Signed off {date}." and the delivery's facts strip beneath (same six labels as the page).
+- The rest: one text line each, "{F-NNNN}: {title}. {state}." e.g. "F-0011: research briefing on an outsourced AI engine room. Awaiting sign-off."
+- The state always comes from `status.json`, never typed.
 - Link: "Every request and where it is" (unchanged).
 
 **Services** intro: "All in beta. No price for now." (Dinis's line, as on Site__Factory branch draft/calling-card site/index.html)
