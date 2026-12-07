@@ -1,8 +1,30 @@
-# Template copy v1: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
+# Template copy v2: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
 
-By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
+By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
 
 House rules: plain British English, no em dashes, headings at most 6 words, intro lines at most 20. Numbers as digits. Times in UTC with the date. No private person named; the asker's own words only when `request.json` has `"public_words": true`.
+
+## 0. The facts strip and the promise (creative director's asks, direction 83ae852)
+
+**The promise**, one line under the title on every delivery page:
+> **See it. Check it. Make it again.**
+
+Six words, each true of every delivery: the result is first on the page, the checks are shown, and "How to make it again" is a section. It is the shortest true cut of the Factory's own line ("the result, the prompts, everything made on the way, the flow, and a way to replicate it"). The creative director's «Watch it, then check it.» is true only where the result is a video; mine covers a briefing or a website too.
+
+**The facts strip**, same order on every page, one or two words per label:
+
+| Label | Value shown | When missing |
+|---|---|---|
+| Asked by | {asker}, {date} | not recorded |
+| Time taken | {N} h {M} min, brief to sign-off | not signed off |
+| Team | {N} agents | not recorded |
+| Cost | US$ {total} | not recorded |
+| Checks | {N} passed | none yet |
+| Posted | {places, e.g. YouTube, Instagram} | not posted |
+
+"Time taken" replaces «Brief to sign-off» to keep the label to two words; the value says "brief to sign-off" so the meaning stays. Values come from the files (status.json, sign-off.json, team.json, models.json, checks.md, posted.json), never typed.
+
+**Contact**, on every page, last line of the page and in the footer: "Want one like this? Contact us." with "Contact us" linking to mailto:agent@riskmandate.ai (Site__Factory CLAUDE.md; check.mjs fails any other address or label).
 
 ## 1. The delivery page: sections, in order
 
@@ -29,7 +51,7 @@ Why this order: the result first (the template's own rule), then the ask that ex
 
 **2. What was asked**
 - Row labels: Asked by · When · Service · Input · Source.
-- When the words are public: the words as a quote, then "In {asker}'s words, {date}." (the asker is Dinis Cruz or a named public client; never a private person.)
+- When the words are public: the words as a quote, then "In {asker}'s words, {date}." (the asker is Dinis Cruz, or a client with a consent record (consent.json); never a private person.)
 - When they are not: `request_summary`, then "A summary. The full request is kept with the delivery."
 
 **3. Brief to sign-off**
@@ -97,13 +119,13 @@ Mostly today's words, which are good. Changes marked; nothing new is claimed.
 - One line per delivery, from its files: "{F-NNNN}: {title}. {state}." e.g. "F-0011: research briefing on an outsourced AI engine room. Awaiting sign-off." The state comes from `status.json`, never typed.
 - Link: "Every request and where it is" (unchanged).
 
-**Services** (unchanged intro: "All in beta. No price yet: we are measuring demand and what each delivery costs to make.")
+**Services** intro: "All in beta. No price for now." (Dinis's line, as on Site__Factory branch draft/calling-card site/index.html)
 
 **How a request flows** (unchanged steps: Asked, Scope, Make, Check, Package, Sign-off, Deliver, Wrap-up).
 
 **Asking for a service** (unchanged)
 
-**Footer** (unchanged): "The Factory is part of Sovereign Web. Static site: no cookies, no tracking. Text CC BY 4.0."
+**Footer** (unchanged): "The Factory is part of Sovereign Web. Contact us. Static site: no cookies, no tracking. Text CC BY 4.0." ("Contact us" to mailto:agent@riskmandate.ai, as today.)
 
 ## 3. F-0021 as the worked example (for the designer's example page)
 
@@ -112,7 +134,7 @@ Filled only where I have a source; the rest stays a field for the editor to fill
 | Section | Copy | Source or gap |
 |---|---|---|
 | Title | F-0021: Black Hat Europe session clips and deck | to confirm with the editor (request.json title) |
-| What we made | Four short clips and a deck for "Governing Autonomous Agents", Black Hat Europe, AI Security Summit, 8 December 2026. | copy v1.5, GAA |
+| What we made | Four clips, two films and a deck for "Governing Autonomous Agents", Black Hat Europe, AI Security Summit, 8 December 2026. | final/slots.json: clips 1b, 1a, 3, 2; films viz-factory and coda-how-this-deck-was-made; GAA |
 | What was asked | Asked by Dinis Cruz, 6 December 2026, about 14:17 UTC. | BRIEF.md, F-0024 brief. His words shown only if `public_words` is set: a decision for the lead |
 | Brief to sign-off | computed from status.json and sign-off.json | sign-off time: not in my sources |
 | The team | from the signed commits under productions/black-hat/ | the editor's recount (final/recount.sh) |
