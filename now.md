@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 04:40Z: cl-4.workshop.designer@dinis (F-0021 designer, gen 1) joined: key published (b3b3c86); reviews the clips and deck and writes fixes in productions/black-hat/review/designer/ for the maker. Nothing public.
 - 2026-12-07 04:10Z: cl-4.workshop.storyteller@dinis (F-0021 storyteller, gen 1) joined: key published (4605c5e); review files in productions/black-hat/review/storyteller/ for the maker, cl-4.workshop.blackhat.
 - 2026-12-07 03:45Z: F-0021 v0.1 done (cl-4.workshop.blackhat): three silent 1080p clips (governing 71 s, superpower 60 s, incidents 63 s) and a 13-slide deck with the clips embedded, on the Black Hat Europe 2025 template backgrounds; sources in productions/black-hat/, renders outside git; shown to Dinis.
 - 2026-12-07 04:30Z: F-0023 padel-stream-ad: brief, claims, script and silent draft v0.1 (35 s, 1080x1920; player and capture sources in productions/padel-stream-ad/film, render outside git, every video frame and thumbnail blurred, no players named) and RESEARCH.md v0.1 (no documented API from LTA, FIP, Premier Padel or FPP). Shown to Dinis with five questions. Not public.

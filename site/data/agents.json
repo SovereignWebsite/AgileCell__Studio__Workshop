@@ -39,6 +39,12 @@
    "role": "Storyteller for F-0021: proposes tighter arcs, on-screen lines with timings and sources, and deck flow for the Black Hat clips; writes only in productions/black-hat/review/storyteller/",
    "session": "https://claude.ai/code/session_015gaHdcH8ybwswW8CmbDSaH",
    "key": "site/keys/cl-4.workshop.storyteller.json"
+  },
+  {
+   "agent": "cl-4.workshop.designer@dinis",
+   "role": "Designer for F-0021: critiques stills of the Black Hat clips and deck and proposes drop-in visual fixes for the maker",
+   "session": "https://claude.ai/code/session_015gaHdcchDEC8Fhs3NHu2yy",
+   "key": "site/keys/cl-4.workshop.designer.json"
   }
  ]
 }
