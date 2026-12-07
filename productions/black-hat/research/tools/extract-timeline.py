@@ -9,18 +9,20 @@ Reads, for each repository (owner/name, one per line; default: the list in DEFAU
   2. Site__Factory team/pipeline/board.json: each item's owner, conductor, phase_history and feedback;
   3. requests/*/status.json in any repository: history (state changes), phase_history and feedback;
   4. outbox files in Site__Agent__Maestro site/factory/<owner>/<account>/outbox/<date>__to-<who>__<slug>.md:
-     one cross-account message each (from the account folder, to the name in the file name, dated by the file name);
+     one cross-account message each (from the account folder, to the name in the file name, timed by the commit that
+     added the file);
   5. signed decision records (Site__Agent__Decisions site/factory/<owner>/<account>/records/*.json): requested_by ->
-     recorded_by, with decided_by, kind and status, and whether a .sig sits beside it;
+     recorded_by, with decided_by, kind and status, and whether a .sig file sits beside it (not verified);
   6. now.md files: lines that start "- YYYY-MM-DD HH:MMZ:" become events, with any agent ids found in the line.
 Writes JSON: {generated_at, sources, agents{id: {...}}, events[{t, kind, from, to, repo, ref, ...}]}, events sorted by time.
 
-Privacy (CLAUDE.md: never name a private person without consent): commit subjects and outbox slugs are left out
+Privacy (CLAUDE.md: never name a private person without consent): commit subjects, outbox slugs and decision texts are
+left out (outbox and decision events point to the commit that added the file, ref_dir and a ref_id hash, not the file name)
 unless --subjects is given; agent ids whose owner part is not in OWNERS_CLEARED are replaced by "owner-N". Check the
 output before it goes into anything public.
 Clones are bare and blobless (git clone --bare --filter=blob:none) in --cache, so a second run only fetches.
 """
-import argparse, json, os, re, subprocess, sys, datetime, collections
+import argparse, json, os, re, subprocess, sys, datetime, collections, hashlib
 
 DEFAULT_REPOS = """SovereignWebsite/AgileCell__Studio__Workshop
 SovereignWebsite/AgileCell__Studio__Production-Office
@@ -85,7 +87,7 @@ def commits(d, br, full, since, subjects, paths=False):
             m = re.match(r"^(Agent|Claude-Session):\s*(.+)$", line.strip())
             if m: tr.setdefault(m.group(1), m.group(2).strip())
         e = {"t": cur["t"], "kind": "commit", "from": mask(tr.get("Agent")), "repo": full, "ref": cur["sha"][:7],
-             "signed": cur["sig"], "session": (re.search(r"session_[A-Za-z0-9]+", tr.get("Claude-Session", "")) or [None])[0]}
+             "sig_header": cur["sig"], "session": (re.search(r"session_[A-Za-z0-9]+", tr.get("Claude-Session", "")) or [None])[0]}
         if subjects: e["summary"] = (msg.strip().splitlines() or [""])[0][:160]
         if paths: e["paths"] = cur["paths"][:40]; e["n_paths"] = len(cur["paths"])
         out.append(e)
@@ -102,6 +104,17 @@ def commits(d, br, full, since, subjects, paths=False):
     close()
     return out
 
+def added_in(d, br, path):
+    """The commit that added a file: a source reference that does not repeat the file's name (slugs can carry names)."""
+    try: out = git(d, "log", br, "--diff-filter=A", "--format=%h %ct", "-1", "--", path).split()
+    except RuntimeError: return None, None
+    if len(out) < 2: return None, None
+    return out[0][:7], datetime.datetime.fromtimestamp(int(out[1]), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+def safe_ref(d, br, path):
+    h, t = added_in(d, br, path)
+    return {"ref": h, "ref_time": t, "ref_dir": path.rsplit("/", 1)[0], "ref_id": hashlib.sha1(path.encode()).hexdigest()[:10]}
+
 def show(d, br, path):
     try: return git(d, "show", f"{br}:{path}")
     except RuntimeError: return None
@@ -109,7 +122,11 @@ def show(d, br, path):
 def by_of(s):
     a = AGENT_RE.search(s or "")
     if a: return mask(a.group(1))
-    return "Dinis Cruz" if s and s.strip().startswith("Dinis") else (s or None)
+    if not s: return None
+    if s.strip().startswith("Dinis"): return "Dinis Cruz"
+    m = re.match(r"\s*([a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9-]+)+)", s)   # "cl-8.maestro gen 11, 11:50Z" -> cl-8.maestro
+    if m: return m.group(1)
+    return "other"
 
 def status_events(obj, full, path, req):
     ev = []
@@ -155,9 +172,11 @@ def main():
                 m = re.match(r".*/factory/([^/]+)/([^/]+)/outbox/(\d{4}-\d\d-\d\d)__to-([^_]+)__(.+)\.md$", p)
                 if not m: continue
                 if m.group(1).lower().split("-")[0] not in OWNERS_CLEARED: continue   # another owner's folder: left out
-                e = {"t": m.group(3) + "T12:00:00Z", "t_precision": "day", "kind": "message", "from": m.group(2) + ".maestro",
-                     "to": m.group(4), "repo": full, "ref": p}
-                if a.subjects: e["summary"] = m.group(5).replace("-", " ")
+                sr = safe_ref(d, br, p)
+                # time: the commit that added the letter (to the second); else the file name's day, placed at 12:00Z
+                e = {"t": sr["ref_time"] or m.group(3) + "T12:00:00Z", "t_precision": "commit" if sr["ref_time"] else "day",
+                     "kind": "message", "from": m.group(2) + ".maestro", "to": m.group(4), "repo": full, **sr}
+                if a.subjects: e["summary"] = m.group(5).replace("-", " "); e["path"] = p
                 events.append(e)
             elif re.search(r"/factory/([^/]+)/[^/]+/records/[^/]+\.json$", p):
                 if p.split("/factory/")[1].split("/")[0].split("-")[0] not in OWNERS_CLEARED: continue
@@ -166,9 +185,11 @@ def main():
                 t = norm_time(r.get("at"))
                 if not t: continue
                 e = {"t": t, "kind": "decision", "from": by_of(r.get("requested_by")), "to": by_of(r.get("recorded_by")),
-                     "decided_by": by_of(r.get("decided_by")), "decision_kind": r.get("kind"), "status": r.get("status"),
-                     "signed": (p + ".sig") in fileset, "repo": full, "ref": p}
-                if a.subjects: e["summary"] = str(r.get("item", ""))[:160]
+                     "decided_by": by_of(r.get("decided_by")), "on_dinis_behalf": "behalf" in str(r.get("decided_by", "")),
+                     "checked_by": by_of((r.get("security") or {}).get("by") if isinstance(r.get("security"), dict) else None),
+                     "decision_kind": r.get("kind"), "status": r.get("status"),
+                     "sig_file": (p + ".sig") in fileset, "repo": full, **safe_ref(d, br, p)}
+                if a.subjects: e["summary"] = str(r.get("item", ""))[:160]; e["path"] = p
                 events.append(e)
             elif p.endswith("now.md"):
                 txt = show(d, br, p) or ""

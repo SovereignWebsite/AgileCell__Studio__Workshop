@@ -1,6 +1,6 @@
 # How other people show agents, handovers and messages in motion
 
-For F-0021 (Black Hat presentation). By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026, about 04:25 UTC.
+For F-0021 (Black Hat presentation). By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026, first written 04:14 UTC (commit d07c7fb).
 Asked by Dinis (~04:08 UTC): "find out what are the 5 or 10 ways that other people are representing agents and moving
 them around". Ten ways below, each with who, link, what you see, what works, what we can borrow, licence, and whether
 we can run it on our own data today. Our data and the script that pulls it are in `our-data.md` and `tools/`.
@@ -16,8 +16,9 @@ could not be checked, it says so. Software licences do not cover artwork: check 
    writes `gource.log` and `captions.log` from our timeline. A 30 to 40 second shot of 6 to 7 Dec takes minutes once
    Gource is installed (`apt-get install gource`). GPL-3.0 applies to the tool, not to the video we render with it.
    **Tested 04:18 UTC 7 Dec**: `bash tools/render-gource.sh 2026-12-06T14:16:00Z out.mp4` rendered a 21.6 s 1080p
-   clip of the F-0021 window (1,560 log lines, 40 agents, colour by team) in about two minutes; a frame is in
-   `stills/gource-f0021-window-0416.jpg`. The clip itself is outside git (9 MB).
+   clip of the F-0021 window (1,560 log lines, 40 agent ids, colour by team) in about two minutes. The clip and its
+   frames stay outside git (media go to the vault); directory and file labels are hidden (`--hide dirnames,filenames`),
+   since outbox file names can carry names.
 2. **Requests as balls flying to role paddles** (way 3, Logstalgia; or our own canvas take on code_swarm, way 2):
    `tools/to-gource.py` writes `logstalgia.log` from messages, decisions, phase moves and feedback.
 3. **A closing still**: the aggregated handover graph (way 10's idea) or one real request as a sequence diagram

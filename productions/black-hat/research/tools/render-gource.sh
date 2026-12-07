@@ -8,7 +8,7 @@ WORK="${TMPDIR:-/tmp}/our-timeline"; mkdir -p "$WORK"
 python3 -I "$HERE/extract-timeline.py" --paths --since "${SINCE:0:10}" --cache "$WORK/cache" --out "$WORK/timeline.json"
 python3 -I "$HERE/to-gource.py" "$WORK/timeline.json" --since "$SINCE"
 xvfb-run -a -s "-screen 0 1920x1080x24" gource "$WORK/gource.log" --caption-file "$WORK/captions.log" --caption-size 28 \
-  --caption-duration 3 -1920x1080 -s "$SPD" --auto-skip-seconds 0.3 --hide filenames,mouse,progress --user-scale 1.6 \
+  --caption-duration 3 -1920x1080 -s "$SPD" --auto-skip-seconds 0.3 --hide dirnames,filenames,mouse,progress --user-scale 1.6 \
   --font-size 22 --title "Our agents at work, from our real git commits" --date-format "%d %b %H:%M UTC" --stop-at-end \
   --output-framerate 30 -o - | ffmpeg -loglevel error -y -r 30 -f image2pipe -vcodec ppm -i - -pix_fmt yuv420p -crf 22 "$OUT"
 echo "wrote $OUT"

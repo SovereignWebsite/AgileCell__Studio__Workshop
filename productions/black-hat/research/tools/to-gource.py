@@ -10,7 +10,7 @@ Writes, next to timeline.json:
   logstalgia.log  timestamp|from|/to/what|code|size|success|colour|||vhost   (one ball per message, decision, phase, feedback)
 Colours are by team (workshop, services, maestro, production-office, ...), so each team is one hue. Formats from the Gource and Logstalgia
 READMEs (https://github.com/acaudwell/Gource, https://github.com/acaudwell/Logstalgia).
-Example render (Gource 0.5x): xvfb-run -a -s "-screen 0 1920x1080x24" gource gource.log --caption-file captions.log -s 6 --hide filenames,mouse,progress \\
+Example render (Gource 0.5x): xvfb-run -a -s "-screen 0 1920x1080x24" gource gource.log --caption-file captions.log -s 6 --hide dirnames,filenames,mouse,progress \\
   --title "Our agents, 6 to 7 Dec 2026" -1920x1080 -o - | ffmpeg -y -r 60 -f image2pipe -vcodec ppm -i - -pix_fmt yuv420p out.mp4
 """
 import json, sys, os, re, hashlib, datetime, argparse

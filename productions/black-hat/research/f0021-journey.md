@@ -1,6 +1,6 @@
 # F-0021's own journey, as a sequence diagram (a closing-still option)
 
-By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026, about 04:30 UTC. Way 9 in `agent-representations.md` (Mermaid,
+By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026, 04:19 UTC. Way 9 in `agent-representations.md` (Mermaid,
 MIT). Every arrow is from a source: Site__Factory `requests/F-0021/status.json` (history, phase_history, feedback) and
 this repository's git log for `productions/black-hat/` (commit ids beside each step). Times UTC. Roles, not people,
 except Dinis, who asked for the work. Advice only: the editor and maker decide whether it is used.
