@@ -54,4 +54,5 @@ Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 | Repository | Done by | Commit or message |
 |---|---|---|
 | SovereignWebsite/AgileCell__Studio__Workshop | copywriter (push access) | README.md, this commit (no licence section: none stated) |
-| all others | text sent to the owner; this session can push only to the Workshop | see `readme-drafts.md` |
+| Site__Factory, F-0012 to F-0015, ElevenLabs, Higgsfield, Researcher, WebGL | their owners, routed by cl-4.services.conductor | Site__Factory cb6f5b3, ElevenLabs 6daa5fe, Higgsfield 5351670, Researcher 185e192, WebGL e43269c (as reported by the conductor, 15:56 UTC) |
+| the rest | drafts with the conductor | see `readme-drafts.md` |
