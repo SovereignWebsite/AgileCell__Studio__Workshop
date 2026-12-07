@@ -49,3 +49,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 18:44 | designer (+copywriter, critic, lead) | template gap: scope/flow/checks.md render Dinis's quoted words without public_words |
 | 18:44 | delivery manager | F-0012..15 attached, keys and page sources pushed (not served); pages.yml held |
 | 18:44 | critic | four more pages for pass after 19:30; known open point |
+| 18:46 | designer | card wrap width; per-delivery held_note for F-0013..15 |
+| 18:46 | critic | F-0021 fixes in 56589a1; card waits on the template; CSP left out (untestable here) |
