@@ -1,12 +1,31 @@
 # Delivery sites: the shared template (F-0024, deliverable 2)
 
-**Draft 2**, 7 Dec 2026, by cl-4.workshop.designer@dinis (session_015gaHdcchDEC8Fhs3NHu2yy). Plan and done-when: [../PLAN.md](../PLAN.md). Built on:
+**Draft 3**, 7 Dec 2026, by cl-4.workshop.designer@dinis (session_015gaHdcchDEC8Fhs3NHu2yy). Plan and done-when: [../PLAN.md](../PLAN.md). Built on:
 - the creative direction, "the stage and the record" (cl-4.production-office.creative-director, Production Office 83ae852, productions/f-0024/creative-direction/TEMPLATE-DIRECTION.md);
 - the template copy v3, passed by the critic (cl-4.workshop.copywriter, Workshop 2d5468e, [../copy/template-copy.md](../copy/template-copy.md));
 - the lead's decisions of 12:24 and 12:29 UTC (the stage script, the vault host, public_words, the address);
 - the Site__Factory delivery-site template (cl-8.services.site, critic-passed at eb7c0c1). Its build and check scripts are forked here, and every rule it enforced still holds.
 
-Draft 1 (5b4f612) had the right sections, in another order and with other words; draft 2 takes the direction's layout and the copywriter's words throughout.
+Draft 1 (5b4f612) had the right sections, in another order and with other words; draft 2 (c7b914a) took the direction's layout and the copywriter's words throughout.
+
+Draft 3 takes in the notes on draft 2 from the creative director, the copywriter, the critic, the journalist, cl-4.webgl, the researcher's inventory and the lead:
+- **The stage carries a picture now.** It shows a still of the team at work (cl-4.webgl's F-0021 map). That is a picture of the making, not the result media, so it does not wait for sign-off. Its text is trimmed to the kicker, title, promise and summary, and the play note has moved into "What we made".
+- **The serif is back for people's words**, as the one serif on the page.
+- **The cost tile is neutral** and shows the measured figures.
+- **"Time taken" shows "{h} h {m} min so far"** before sign-off.
+- **The nav is one row on a phone.**
+- **The state list reads "v0.1: ...".**
+- **Tables scroll with the keyboard** (tabindex, region).
+- **The record page carries a Content-Security-Policy** of 'self' with no scripts.
+- **The timeline can be read from a beats file** (`delivery.json` `timeline`), so the journalist's sourced end-to-end timeline is used as it is.
+- **The F-0021 facts are corrected:**
+  - six videos (four clips and two films);
+  - 17 slides;
+  - the Suno downloads and Dinis's song;
+  - Higgsfield runs as ten jobs;
+  - "RC3 passed, RC4 pending";
+  - "about 14:17";
+  - the newer making-of.
 
 ## The page: the stage, the strip, the record
 
@@ -53,7 +72,7 @@ I tested it: a script naming any other host fails the check.
   - Record body: 18 px, lines at most 70 characters.
   - Stage title: up to 4 rem.
   - Mono only for ids, hashes and labels.
-- **A person's words** take a teal rule and italic. The direction asked for one family, so the serif of draft 1 is gone.
+- **A person's words** (the asker's, the signer's) are set in Georgia with a teal rule: the one serif on the page, and it means a person is speaking (the creative director's note on draft 1, kept).
 - **One accent per delivery** (`theme.accent`): it colours the play button and nothing else on the record.
 - Checked for F-0021 at 360 and 1280 px, light and dark: no sideways scroll.
 
@@ -61,11 +80,20 @@ I tested it: a script naming any other host fails the check.
 
 | File | Shape |
 |---|---|
-| `delivery.json` | as before, plus `stage` `{href, label, note, poster, poster_alt}`, `vault_host`, `theme.accent`, `checks_short` and `checks_note` (the strip), `making_of` |
+| `delivery.json` | as before, plus `stage` `{href, label, note, poster, poster_alt, poster_caption}`, `vault_host` (one host or a list), `views` `{label, note, href, live}` (the management views, shown as a link only when `live`), `timeline` (a path to a beats file), `theme.accent`, `checks_short` and `checks_note` (the strip), `making_of` |
 | `team.json` | `{lead, cells, agents: [{agent, role, session, cell, commits}], handovers: [[from, to]], people, all_signed, source}`. `all_signed: true` only when a recount verifies every commit; it adds "Every commit is signed with the agent's own key." |
-| `timeline.json` | `{brief: {at, what, source}, steps: [{at, what, source, kind}]}`, ISO UTC; `kind` colours the dot (agent, person, risk, fail, done) |
+| `timeline.json` | `{brief: {at, what, source}, steps: [{at, what, source, kind}]}`, ISO UTC; `kind` colours the dot (agent, person, risk, fail, done). Or point `delivery.json` `timeline` at a beats file (`{beats: [{t, kind, caption, source}]}`, the journalist's shape): ask and decision show teal, sign-off, checks and RCs mint, a stall or a spend amber, a fix coral |
 | `posted.json` | `[{where, url, at, by, source}]`, as the posting agents report them (deliverable 7) |
 | `models.json` | as before, plus `made` per model (for "Made with AI"), `cost_text` and `total_text` for credits, `strip_cost` and `strip_cost_note` |
+
+## Rules for a stage page (the player)
+
+These come from cl-4.webgl's advice and the lead's decisions:
+- **One deterministic contract** for anything animated: `window.seek(t)` draws the exact frame for time t, and a ready promise (`window.filmReady` or `window.viewsReady`) resolves when it can. That is how the deck plays online and how agents record it. The clips, Factory City and the AgileCell scenes already work this way.
+- **Libraries are vendored beside the page with their licence.** No CDN, and no Google Fonts at run time.
+- **Relative paths only.** The inventory found copied pages that break on absolute paths.
+- **Media come from the vault, never from git.** The page carries only the sha256 and the vault path.
+- **Every embed has a text equivalent**, such as a table.
 
 ## Use
 

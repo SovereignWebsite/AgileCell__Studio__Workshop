@@ -25,7 +25,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 
 /* hero */
 header.hero{padding-top:1.1rem;padding-bottom:1.4rem}
-header nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.93rem}header nav a{font-weight:600;text-decoration:none}
+header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:1.1rem;font-size:.93rem;padding-bottom:.3rem;scrollbar-width:thin}header nav a{white-space:nowrap}header nav a{font-weight:600;text-decoration:none}
 header nav a:hover{text-decoration:underline}
 .kicker{margin:1.6rem 0 0;color:var(--muted);font:600 .8rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
 .beta{border:1px solid currentColor;border-radius:999px;padding:0 .5rem;letter-spacing:.08em}
@@ -65,9 +65,9 @@ section>h2::before{content:attr(data-n);display:block;font:600 .72rem/1 ui-monos
 .btn:hover{filter:brightness(1.1)}
 .dl{display:inline-block;font-weight:700;padding:.5rem 1rem;border:2px solid var(--accent);border-radius:10px;text-decoration:none}
 
-/* a person's words: a teal rule (the grammar's person colour) and italic; agents' words are plain */
+/* a person's words in serif with a teal rule (the one serif on the page, and it means a person is speaking) */
 blockquote{margin:1rem 0;padding:.4rem 1.1rem;border-left:4px solid var(--person);background:var(--card);border-radius:0 var(--radius) var(--radius) 0}
-blockquote.words p{font-size:1.12rem;font-style:italic}
+blockquote.words p{font:1.14rem/1.55 Georgia,"Times New Roman",serif}
 blockquote.words cite{display:block;font:500 .85rem/1.4 system-ui,sans-serif;color:var(--muted);margin:-.3rem 0 .5rem}
 
 /* team */
@@ -129,7 +129,7 @@ dl.facts-strip dt{font:600 .7rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,
 dl.facts-strip dd{margin:.2rem 0 0;font-size:1.12rem;font-weight:800;line-height:1.2}
 dl.facts-strip dd a{color:var(--fg);text-decoration:none}dl.facts-strip dd a:hover{text-decoration:underline}
 dl.facts-strip small{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:.15rem}
-.f-asked{--g:var(--person)}.f-time{--g:var(--person)}.f-team{--g:var(--agent)}.f-cost{--g:var(--risk)}.f-checks{--g:var(--done)}.f-posted{--g:var(--person)}
+.f-asked{--g:var(--person)}.f-time{--g:var(--person)}.f-team{--g:var(--agent)}.f-cost{--g:var(--muted)}.f-checks{--g:var(--done)}.f-posted{--g:var(--person)}
 /* ---- the team as lights: a still slice of the city */
 figure.city{margin:1rem 0;background:#07060c;border-radius:var(--radius);padding:.4rem;max-width:60rem}
 svg.lights{display:block;width:100%;height:auto}
@@ -144,3 +144,10 @@ ol.timeline.states{margin-top:.6rem}
 .ai{font-size:.92rem;color:var(--muted);border-left:3px solid var(--agent);padding-left:.7rem}
 .preview-words{border:2px dashed var(--risk);border-radius:var(--radius);padding:.4rem 1rem;margin:1rem 0}
 .contact{font-size:1.1rem;font-weight:700;margin:2rem 0 0}
+
+/* stage with a poster: text left, picture right; on a phone the picture follows the text */
+.stage.has-poster .stage-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"nav nav" "text poster";gap:0 2rem;align-items:center}
+.stage.has-poster nav{grid-area:nav}.stage.has-poster .stage-text{grid-area:text}.stage.has-poster .poster{grid-area:poster;margin:1.2rem 0 0}
+.stage .poster figcaption{color:#b4b1c8;font-size:.8rem}
+@media (max-width:860px){.stage.has-poster .stage-in{grid-template-columns:1fr;grid-template-areas:"nav" "text" "poster"}}
+.play.views{border-left-color:var(--agent)}

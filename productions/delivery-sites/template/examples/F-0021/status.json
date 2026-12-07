@@ -1,6 +1,6 @@
 {
  "state": "release candidate",
- "updated": "2026-12-07T11:21Z",
+ "updated": "2026-12-07T12:27Z",
  "history": [
   {
    "state": "v0.1",
@@ -20,12 +20,17 @@
   {
    "state": "RC3",
    "at": "2026-12-07T07:00Z",
-   "note": "critic passed; shown to Dinis"
+   "note": "critic passed; delivered for Dinis's review"
   },
   {
-   "state": "RC4 working build",
+   "state": "RC4",
    "at": "2026-12-07T11:21Z",
-   "note": "Dinis's changes in the editor's session; not yet pinned"
+   "note": "a working build with Dinis's changes, 17 slides, six videos"
+  },
+  {
+   "state": "named",
+   "at": "2026-12-07T12:27Z",
+   "note": "Dinis named RC4 as the signed version (Site__Agent__Conductor ced3acf); not yet recorded on the board"
   }
  ]
 }

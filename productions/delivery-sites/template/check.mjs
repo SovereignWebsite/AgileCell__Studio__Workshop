@@ -109,7 +109,7 @@ else {
   for (const k of ['flow.md', 'replicate.md', 'checks.md']) if (!fs.existsSync(path.join(SRC, k))) console.warn(`warning: no ${k}`);
   // F-0024: the stage first, then the facts strip with its six facts in order, each linking to its section
   const head_ = html.split(/<section\b/i)[0];
-  if (!/<div class="stage">/.test(head_)) bad(index, 'no stage at the top of the page');
+  if (!/<div class="stage[" ]/.test(head_)) bad(index, 'no stage at the top of the page');
   const strip = (head_.match(/<dl class="facts-strip"[\s\S]*?<\/dl>/) || [''])[0];
   const labels = [...strip.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m => m[1]);
   if (labels.join('|') !== 'Asked by|Time taken|Team|Cost|Checks|Posted') bad(index, `the facts strip must read Asked by, Time taken, Team, Cost, Checks, Posted (found: ${labels.join(', ') || 'none'})`);

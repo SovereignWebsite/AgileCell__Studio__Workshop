@@ -6,5 +6,6 @@
  "words": "slides with some animations that basically just explain ... a couple of the topics, which are like 30-second, almost like clips or 1-minute clips ... that introduce a topic that we want to talk about.",
  "source": "Site__Factory requests/F-0021/request.json; relayed in [BRIEF.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/BRIEF.md)",
  "input": "the session's three newsroom articles",
- "public_words": false
+ "public_words": false,
+ "asked_short": "6 Dec, about 14:17 UTC"
 }

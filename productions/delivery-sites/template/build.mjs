@@ -61,7 +61,7 @@ function markdown(md, shift = 1) {
       const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const head = row(l); i += 2; const body = [];
       while (i < lines.length && isTable(lines[i])) body.push(row(lines[i++]));
-      out.push(`<div class="table"><table><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="table" tabindex="0" role="region" aria-label="A table; scroll sideways on a small screen"><table><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if (/^>\s?/.test(l)) { const buf = []; while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, '')); out.push(`<blockquote>${markdown(buf.join('\n'), shift)}</blockquote>`); continue; }
@@ -90,7 +90,17 @@ const st = json('status.json') || {};
 const models = json('models.json');
 const signoff = json('sign-off.json');
 const team = json('team.json');
-const timeline = json('timeline.json');
+// timeline: timeline.json, or delivery.json "timeline": a path to a beats file ({beats:[{t, kind, caption, source}]})
+const KIND = { ask: 'person', decision: 'person', signoff: 'done', done: 'done', check: 'done', rc: 'done', freeze: 'done', delivery: 'done', stall: 'risk', spend: 'risk', fix: 'fail' };
+const timeline = (() => {
+  if (d.timeline && fs.existsSync(path.resolve(SRC, d.timeline))) {
+    const j = JSON.parse(fs.readFileSync(path.resolve(SRC, d.timeline), 'utf8'));
+    const beats = (j.beats || j.steps || []).map(b => ({ at: b.at || b.t, what: b.what || b.caption, source: b.source, kind: KIND[b.kind] || (['person', 'done', 'risk', 'fail', 'agent'].includes(b.kind) ? b.kind : 'agent') }));
+    const brief = beats.find(b => b.kind === 'person') || beats[0];
+    return { brief: { ...brief, at_text: (j.brief_at_text || null) }, steps: beats.filter(b => b !== brief) };
+  }
+  return json('timeline.json');
+})();
 const posted = json('posted.json');
 const makingOf = d.making_of ? (fs.existsSync(path.resolve(SRC, d.making_of)) ? fs.readFileSync(path.resolve(SRC, d.making_of), 'utf8') : null) : read('making-of.md');
 const accent = /^#[0-9a-f]{6}$/i.test((d.theme || {}).accent || '') ? d.theme.accent : null;
@@ -167,6 +177,7 @@ const items = !showMedia ? [] : (d.result || []).map(r => {
   return `<div class="result file"><p><a class="dl" href="${f}">${esc(r.title || path.basename(r.file))}</a> <span class="meta">${esc(path.extname(r.file).slice(1).toUpperCase())}, ${(size / 1024 / 1024).toFixed(1)} MB</span></p>${prev ? `<figure><img src="${prev}" alt="${esc(r.alt || 'A preview of ' + (r.title || r.file))}" loading="lazy"></figure>` : ''}${cap}</div>`;
 });
 let made = d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : '';
+if ((d.stage || {}).note) made += `<div class="play">${(d.stage || {}).href ? `<a class="btn" href="${esc(d.stage.href)}">${esc(d.stage.label || 'Play it')}</a>` : ''}<p>${inline(d.stage.note)}</p></div>\n`;
 const list = `<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title || path.basename(r.file))}${r.caption ? `: <span class="meta">${inline(r.caption)}</span>` : ''}</li>`).join('')}</ul>`;
 if (!showMedia) made += `<p class="held">Kept with the delivery until it is signed off.</p>\n${list}`;
 else {
@@ -196,7 +207,9 @@ ${read('scope.md') ? `<details><summary>The scope: what was and was not to be ma
 // 3. Brief to sign-off
 const briefAt = timeline && timeline.brief && timeline.brief.at;
 const took = briefAt && signoff ? span(briefAt, signoff.signed_at) : null;
-const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `. ${inline(h.note)}` : ''}</li>`).join('');
+const lastAt = timeline && (timeline.steps || []).length ? timeline.steps[timeline.steps.length - 1].at : null;
+const sofar = !signoff && briefAt && lastAt ? span(briefAt, lastAt) : null;
+const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `: ${inline(h.note)}` : ''}</li>`).join('');
 const steps = timeline && (timeline.steps || []).length ? `<details><summary>Every step from brief to ${signoff ? 'sign-off' : 'today'}</summary><ol class="timeline">${[{ ...timeline.brief, kind: 'person' }, ...timeline.steps].map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmtShort(x.at)}</time>${inline(x.what || '')}${x.source ? ` <span class="meta">(${inline(x.source)})</span>` : ''}</li>`).join('')}</ol></details>` : '';
 section('time', 'Brief to sign-off', `<p class="time-line">${briefAt ? `Asked ${fmt(briefAt)}. ` : ''}${signoff ? `Signed off ${fmt(signoff.signed_at)}.${took ? ` <strong>${took.replace(' h ', ' hours ').replace(' min', ' minutes')} from brief to sign-off.</strong>` : ''}` : '<span class="wait">Not signed off yet.</span>'}</p>
 ${hist ? `<ol class="timeline states">${hist}</ol>` : ''}
@@ -224,7 +237,7 @@ ${ag.map(a => { const [x, y] = pos[a.agent]; const r = 6 + 10 * Math.sqrt((a.com
 </svg>`;
   teamHtml = `<p>The agents that made it.${team.all_signed ? ' Every commit is signed with the agent’s own key.' : ''}</p>
 <figure class="city">${svg}</figure>
-<div class="table"><table><thead><tr><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Commits</th><th scope="col">Session</th></tr></thead><tbody>${ag.map(a => `<tr><td><code>${esc(a.agent)}</code>${a.agent === team.lead ? ' <span class="tag">lead</span>' : ''}</td><td>${inline(a.role || '')}</td><td>${a.commits === undefined || a.commits === null ? '<span class="meta">not recorded</span>' : esc(a.commits)}</td><td>${a.session ? `<a href="${esc(a.session)}">session</a>` : '<span class="meta">not recorded</span>'}</td></tr>`).join('')}</tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="A table; scroll sideways on a small screen"><table><thead><tr><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Commits</th><th scope="col">Session</th></tr></thead><tbody>${ag.map(a => `<tr><td><code>${esc(a.agent)}</code>${a.agent === team.lead ? ' <span class="tag">lead</span>' : ''}</td><td>${inline(a.role || '')}</td><td>${a.commits === undefined || a.commits === null ? '<span class="meta">not recorded</span>' : esc(a.commits)}</td><td>${a.session ? `<a href="${esc(a.session)}">session</a>` : '<span class="meta">not recorded</span>'}</td></tr>`).join('')}</tbody></table></div>
 <p class="meta">${team.people ? `People: ${esc(team.people)}.` : signoff ? 'One person asked and signed off.' : 'One person asked.'}${team.source ? ` Source: ${inline(team.source)}` : ''}</p>`;
 } else teamHtml = '<p>Team not recorded.</p>';
 section('team', 'The team', teamHtml);
@@ -237,7 +250,7 @@ if (models) {
   cost = `<p>What each model and agent session cost, as measured.</p>`;
   const rows = [...ext.map(m => [`<code>${esc(m.model)}</code>${m.note ? `<br><span class="meta">${inline(m.note)}</span>` : ''}`, `${esc(m.runs ?? '')}${m.rejected ? ` <span class="meta">(${esc(m.rejected)} rejected)</span>` : ''}`, m.prompt_tokens === undefined && m.completion_tokens === undefined ? '<span class="meta">n/a</span>' : `${esc(m.prompt_tokens ?? '')} / ${esc(m.completion_tokens ?? '')}`, m.cost_text ? inline(m.cost_text) : money(m.cost_usd)]),
     ...(models.agent_sessions || []).map(a => [`${esc(a.agent)} <span class="meta">agent session</span>`, '', '', money(a.cost_usd)])];
-  if (rows.length) cost += `<div class="table"><table><thead><tr><th scope="col">Model or agent</th><th scope="col">Runs</th><th scope="col">Tokens</th><th scope="col">Cost</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (rows.length) cost += `<div class="table" tabindex="0" role="region" aria-label="A table; scroll sideways on a small screen"><table><thead><tr><th scope="col">Model or agent</th><th scope="col">Runs</th><th scope="col">Tokens</th><th scope="col">Cost</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   cost += models.total_text ? `<p><strong>Total: ${inline(models.total_text)}.</strong></p>` : models.total_cost_usd !== undefined ? `<p><strong>Total: US$ ${Number(models.total_cost_usd).toFixed(2)}.</strong></p>` : '';
   if (models.cost_note) cost += `<p class="meta">${inline(models.cost_note)}</p>`;
 } else cost = '<p>Cost not recorded.</p>';
@@ -254,6 +267,7 @@ ${posted && posted.length ? `<ul class="posted">${posted.map(p => `<li><strong>$
 
 // 8. How it was made: the flow, every prompt, everything made on the way, how to make it again, and the story
 let how = `<p>Every prompt, model and run, and what was rejected on the way.</p>`;
+if (d.views) how += `<div class="play views">${d.views.href && d.views.live ? `<a class="btn" href="${esc(d.views.href)}">${esc(d.views.label)}</a>` : `<strong>${esc(d.views.label)}</strong>`}<p>${inline(d.views.note || '')}</p></div>`;
 if (read('flow.md')) how += `<h3>The flow</h3>\n${long(read('flow.md').replace(/^#\s.*\n/, ''))}`;
 const pdir = path.join(SRC, 'prompts');
 if (fs.existsSync(pdir)) {
@@ -274,8 +288,8 @@ section('how', 'How it was made', how);
 // ---- the facts strip (creative direction 83ae852; labels and empty states: template copy v3). Each fact links to its section.
 const nAgents = team && team.agents ? team.agents.length : null;
 const facts = [
-  ['asked', 'Asked by', req.asker ? `${esc(req.asker)}${briefAt ? `, ${fmtShort(briefAt)}` : ''}` : 'not recorded'],
-  ['time', 'Time taken', took ? `${took}<small>brief to sign-off</small>` : 'not signed off'],
+  ['asked', 'Asked by', req.asker ? `${esc(req.asker)}${req.asked_short ? `<small>${esc(req.asked_short)}</small>` : briefAt ? `<small>${fmtShort(briefAt)}</small>` : ''}` : 'not recorded'],
+  ['time', 'Time taken', took ? `${took}<small>brief to sign-off</small>` : sofar ? `${sofar} so far<small>not signed off</small>` : 'not signed off'],
   ['team', 'Team', nAgents ? `${nAgents} agents${team.cells ? `<small>${team.cells.length} cell${team.cells.length === 1 ? '' : 's'}</small>` : ''}` : 'not recorded'],
   ['cost', 'Cost', models ? (models.strip_cost ? `${esc(models.strip_cost)}${models.strip_cost_note ? `<small>${esc(models.strip_cost_note)}</small>` : ''}` : models.total_cost_usd !== undefined ? `US$ ${Number(models.total_cost_usd).toFixed(2)}` : 'not recorded') : 'not recorded'],
   ['checks', 'Checks', d.checks_short ? `${esc(d.checks_short)}${d.checks_note ? `<small>${esc(d.checks_note)}</small>` : ''}` : 'none yet'],
@@ -288,19 +302,22 @@ const strip = `<dl class="facts-strip" aria-label="The facts">${facts.map(([k, l
 const stg = d.stage || {};
 const posterOk = stg.poster && (showMedia || !/^(result|outputs)\//.test(stg.poster));
 const poster = posterOk ? copy(stg.poster) : null;
-const stageHtml = `<div class="stage">
-<div class="stage-in">
-<nav aria-label="This delivery">
+const navHtml = `<nav aria-label="This delivery">
 ${[['made', 'Made'], ['asked', 'Asked'], ['time', 'Time'], ['team', 'Team'], ['cost', 'Cost'], ['checks', 'Checks'], ['posted', 'Posted'], ['how', 'How']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('\n')}
-</nav>
+</nav>`;
+const stageHtml = `<div class="stage${poster ? ' has-poster' : ''}">
+<div class="stage-in">
+${navHtml}
+<div class="stage-text">
 <p class="kicker">${esc(id)} · ${esc(req.service || 'delivery')} · <span class="beta">beta</span></p>
 <h1>${esc(title)}</h1>
 <p class="promise">See it. Check it. Make it again.</p>
 ${summary ? `<p class="lede">${inline(summary)}</p>` : ''}
-${poster ? `<figure class="poster"><img src="${poster}" alt="${esc(stg.poster_alt || title)}"></figure>` : ''}
-${stg.href ? `<p class="play"><a class="btn" href="${esc(stg.href)}">${esc(stg.label || 'Play it')}</a>${stg.note ? ` <span>${inline(stg.note)}</span>` : ''}</p>` : stg.note ? `<p class="play"><span>${inline(stg.note)}</span></p>` : ''}
+${stg.href ? `<p class="play"><a class="btn" href="${esc(stg.href)}">${esc(stg.label || 'Play it')}</a></p>` : ''}
 ${signoff ? '' : `<p class="wait banner" role="note"><strong>Awaiting sign-off.</strong> Shown marked as a draft, and shared only once it is signed off.</p>`}
 ${PREVIEW ? `<p class="wait banner" role="note"><strong>A private link.</strong> Please do not share it.</p>` : ''}
+</div>
+${poster ? `<figure class="poster"><img src="${poster}" alt="${esc(stg.poster_alt || title)}">${stg.poster_caption ? `<figcaption>${inline(stg.poster_caption)}</figcaption>` : ''}</figure>` : ''}
 </div>
 </div>`;
 
@@ -311,6 +328,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
 ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(`${id}: ${title}`)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website">

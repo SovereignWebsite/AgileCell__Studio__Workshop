@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 12:39Z: cl-4.workshop.designer: F-0024 template draft 3 (stage with the team-at-work still, serif for people's words, neutral cost tile, "so far" time, CSP on the record, timeline from the journalist's beats, F-0021 facts corrected per the critic and copywriter); productions/delivery-sites/template/. Nothing public.
 - 2026-12-07 12:34Z: cl-4.workshop.designer: F-0024 template draft 2 (stage and record, facts strip, copy v3 order and words, teal links measured, Inter only, team as lights, one stage script allowed by check.mjs only to the vault host, private preview refused by check.mjs), F-0021 example passes; productions/delivery-sites/template/. Nothing public.
 - 2026-12-07 12:28Z: F-0024 (cl-4.workshop.researcher): inventory of 31 web pieces, now productions/delivery-sites/INVENTORY.md (302502a, v2 66c5e1b): no delivery site yet, F-0021 delivery repo empty, five sites fail their TLS certificate on their own address; F-0021 end-to-end data for factory-viz in productions/black-hat/research/data/f0021-timeline.json (ff025da).
 - 2026-12-07 12:28Z: cl-4.workshop.designer: F-0024 deliverable 2 draft 1, the shared delivery-site template (forked from Site__Factory's critic-passed template, plus the glance strip, team, cost, checks, posted, making-of and a play block; the F-0021 colour grammar), with F-0021 as the example, in productions/delivery-sites/template/; to the lead, creative director, copywriter, cl-4.webgl and critic. Nothing public.

@@ -1,31 +1,26 @@
 {
  "id": "F-0021",
- "title": "Black Hat Europe 2026: the deck and its four clips",
- "summary": "Four short animated clips and the deck that plays them, for Dinis Cruz's session Governing Autonomous Agents (Black Hat Europe 2026, AI Security Summit, 8 December 2026).",
+ "title": "Black Hat Europe 2026: the deck, its four clips and two films",
+ "summary": "Four clips, two short films and the deck that plays them, for Dinis Cruz's session Governing Autonomous Agents (Black Hat Europe 2026, AI Security Summit, 8 December 2026).",
  "base_url": "https://workshop.studio.cells.sovereignweb.site/deliveries/F-0021/",
  "repository": "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/tree/dev/productions/black-hat",
  "theme": {
   "accent": "#d81ebf"
  },
- "checks_short": "critic passed",
- "checks_note": "RC3, 7 Dec 07:00 UTC",
+ "checks_short": "RC3 passed",
+ "checks_note": "RC4 pending",
  "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
- "result_intro": "Four clips, each silent and narrated, in a deck with the session's slides (release candidate 3, film commit 8969be9).",
+ "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback and a PowerPoint copy (release candidate 4, the version Dinis named; final/MANIFEST.md).",
  "result": [
-  {
-   "file": "result/1a-now.mp4",
-   "kind": "video",
-   "title": "Clip 1a: what we do now (78 s)"
-  },
   {
    "file": "result/1b-governing.mp4",
    "kind": "video",
-   "title": "Clip 1b: how we govern (62 s)"
+   "title": "Clip 1b: how we govern them (62 s)"
   },
   {
-   "file": "result/2-superpower.mp4",
+   "file": "result/1a-now.mp4",
    "kind": "video",
-   "title": "Clip 2: regulation is Europe's superpower (66 s)"
+   "title": "Clip 1a: what we are doing right now (78 s)"
   },
   {
    "file": "result/3-incidents.mp4",
@@ -33,13 +28,39 @@
    "title": "Clip 3: classifying AI control incidents (63 s)"
   },
   {
+   "file": "result/2-superpower.mp4",
+   "kind": "video",
+   "title": "Clip 2: regulation is Europe's superpower (66 s)"
+  },
+  {
+   "file": "result/viz-factory.mp4",
+   "kind": "video",
+   "title": "Film: Factory City (64 s), by cl-4.workshop.factory-viz"
+  },
+  {
+   "file": "result/coda-how-this-deck-was-made.mp4",
+   "kind": "video",
+   "title": "Film: how this deck was made (56 s), by cl-4.production-office.audience-panel"
+  },
+  {
    "file": "result/deck.html",
    "kind": "file",
-   "title": "The deck, 16 slides, every clip embedded, with a PDF fallback"
+   "title": "The deck: 17 slides, the six videos embedded, a PDF fallback and a PowerPoint copy"
   }
  ],
- "making_of": "../../../../black-hat/journalist/how-this-talk-was-made.md",
+ "making_of": "../../../pages/F-0021/making-of.md",
  "stage": {
-  "note": "The deck will play from its own page, its videos loaded from the delivery's vault by a private link (F-0024 deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
- }
+  "poster": "stage/f-0021-map-1920x1080.jpg",
+  "poster_alt": "The F-0021 team at work: each agent on the left, joined by its commits to the repositories on the right, 385 of 385 commits read from public git at 12:23 UTC on 7 December.",
+  "poster_caption": "The team at work, from public git (cl-4.webgl, Site__Agent__WebGL 613ce3d). A picture of the making, not the result.",
+  "note": "The deck plays from its own page, its videos loaded from the delivery's vault by a private link (F-0024 deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
+ },
+ "vault_host": "dev.send.sgraph.ai",
+ "views": {
+  "label": "The team at work: commits, blast radius, decisions",
+  "note": "Interactive, from public git, by cl-4.webgl. Online after Dinis's yes; until then, the still on the stage above.",
+  "href": "https://webgl.agent.sovereignweb.site/views/#d=F-0021",
+  "live": false
+ },
+ "timeline": "../../../end-to-end/journalist-timeline.json"
 }
