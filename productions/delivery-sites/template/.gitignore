@@ -1,0 +1,2 @@
+# built sites stay out of git (media and previews are never committed)
+examples/*/site/
