@@ -242,6 +242,10 @@ if A.inline:
     (out / 'deck-single.html').write_text(page(True))
 if A.pdf:
     subprocess.run(['node', str(HERE / 'pdf.cjs'), str(out / 'deck.html'), str(out / 'deck.pdf')], check=True)
+    import re as _re  # pin the PDF's dates (same length, so its byte offsets stay valid) for byte-identical rebuilds
+    _pdf = (out / 'deck.pdf').read_bytes()
+    _pdf = _re.sub(rb"/(CreationDate|ModDate) \(D:\d{14}\+00'00'\)", lambda m: b'/' + m.group(1) + b" (D:20261208143000+00'00')", _pdf)
+    (out / 'deck.pdf').write_bytes(_pdf)
 if A.zip:  # fixed timestamps and order, so two builds of the same inputs give the same zip
     import zipfile
     with zipfile.ZipFile(f'{out}.zip', 'w', zipfile.ZIP_STORED) as z:

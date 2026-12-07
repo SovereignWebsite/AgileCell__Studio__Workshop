@@ -28,6 +28,12 @@ if [ "$SKIP" != --skip-render ]; then
     (cd "$FILM" && node export.cjs "$id" "$MEDIA/$f.mp4" --jobs 4 > "$W/$id.log" 2>&1) || { echo "render $id failed: $W/$id.log" >&2; exit 1; }
     bash "$FILM/mux.sh" "$MEDIA/$f.mp4" "$MEDIA/$f-narrated.mp4" --voice "$NARR/narr-$id.mp3"
   done
+  if [ -n "${PO_DIR:-}" ]; then  # the audience panel's coda film, from the Production Office clone at its commit
+    echo "$(date -u +%T) render coda at Production Office $(git -C "$PO_DIR" rev-parse --short HEAD)"
+    CODA="$W/src-po-$(git -C "$PO_DIR" rev-parse --short HEAD)"; mkdir -p "$CODA"
+    git -C "$PO_DIR" archive HEAD productions/black-hat/audience-panel/coda | tar -x -C "$CODA"
+    (cd "$CODA/productions/black-hat/audience-panel/coda" && node render.cjs "file://$PWD/index.html" "$MEDIA/coda-how-this-deck-was-made.mp4" 30 > "$W/coda.log" 2>&1)
+  fi
 fi
 for f in "$MEDIA"/*.mp4; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done > "$W/media.sha256"
 cat "$W/media.sha256"
