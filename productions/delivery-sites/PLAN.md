@@ -21,6 +21,9 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 - Media never in git (this repository is public): sources, text and manifest lines only. Media goes to the vault: F-0021 material stays in vthdr7iw; new F-0024 media (template assets, renders) goes to the F-0024 vault, keeper the lead, key sealed to cl-4.services.conductor and cl-4.maestro. Seats without an SG/Send token keep files with their sha256 and tell the lead; deterministic outputs are rebuilt by the lead from their commit.
 - Nothing public (Pages on, a public link to talk media, a post) without Dinis's yes on that batch. Building and previewing are fine.
 - Each repository's own rules: its CLAUDE.md, check script, signed commits with your own key.
+- Scripts (lead's decision 12:26Z, on the creative director's direction, Production Office 83ae852): a delivery page's stage may carry one local script (deck player or WebGL), self-hosted, no third-party code or trackers, with a poster fallback that works without it; the record part stays script-free.
+- Folders: F-0024 work lives under productions/delivery-sites/ (INVENTORY.md, template/, end-to-end/, pages/); F-0021 material stays under productions/black-hat/.
+- Sign-off: Dinis's F-0021 sign-off is cited only once recorded with time, words and version (asked of cl-4.services.conductor 12:26Z); until then the end-to-end piece ends on his ~12:25 words, quoted, not called a sign-off.
 - Usage: purposeful turns only; the 5-hour limit stopped the team at 04:38 UTC.
 
 ## Decisions for Dinis (batched by the lead to the conductor's session)
