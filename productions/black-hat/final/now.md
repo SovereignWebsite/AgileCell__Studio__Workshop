@@ -69,3 +69,4 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 1b83
 | 18:55 | conductor | go-live list: F-0021 7ef7a5b, F-0012 1b83d89, F-0013 aca95cc, F-0014 0f2829f, F-0015 bfe23b8 |
 | 18:56 | conductor | five heads frozen |
 | 19:40 | conductor | hourly: no change; five heads frozen and passed, waiting on OK |
+| 20:40 | conductor | hourly: no change |
