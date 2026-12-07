@@ -35,3 +35,4 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 12:45 | designer | four template findings fixed; vault_host and stage.href for delivery.json; RC4 facts |
 | 12:46 | conductor | hourly: RC4 pinned, d3 fits the template; waiting on Dinis's song to the DM and the designer's delivery.json |
 | 12:46 | delivery manager | one host only (887e4c1); live-check expectation |
+| 12:47 | designer | live host already dropped (887e4c1); build and check pass at dev |
