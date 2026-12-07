@@ -45,8 +45,8 @@ M = [
  ['2026-12-07T03:39Z', 'Deck v0.1 shown to Dinis', 'Workshop e825983', SF + ' phase_history 3'],
  ['2026-12-07T03:57Z', 'Top priority for the Factory', 'Dinis, in the maestro\'s session', SF + ' feedback 2'],
  ['2026-12-07T04:04Z', 'Both cells, many agents', 'a dozen new seats; their keys land 03:58 to 04:09', SF + ' feedback 3; Workshop productions/black-hat/TEAM.md'],
- ['2026-12-07T04:38Z', 'Usage limit: every session stops', 'no commit in these repositories from 04:26 to 05:41', CN + ' (~05:43 entry); git log'],
- ['2026-12-07T05:40Z', 'The limit resets; the team resumes', 'resumed lean before 08:00', CN + ' (~05:43 entry)'],
+ ['2026-12-07T04:26Z', 'Usage limit: every agent stops', 'dated by commits: none from 04:26 to 05:41', 'git log of these repositories; ' + CN + ' (~05:43 entry: reported ~04:38 to 05:40)'],
+ ['2026-12-07T05:41Z', 'The team wakes and carries on', 'each reads its own files; first commit 05:41', 'git log; ' + CN + ' (~05:43 entry)'],
  ['2026-12-07T06:19Z', 'Critic passes the four final clips', 'byte-identical re-render, OCR clean; RC1 built', SF + ' phase_history 4'],
  ['2026-12-07T06:21Z', 'RC1 stored in the vault', 'vthdr7iw editor/rc1-e0d3442/', SF + ' phase_history 5'],
  ['2026-12-07T06:36Z', 'RC2 stored in the vault', 'vthdr7iw editor/rc2-e0d3442/', SF + ' phase_history 5'],
@@ -57,7 +57,7 @@ M = [
  ['2026-12-07T12:25Z', 'In his words: emails sent for final review', 'Dinis, about 12:25, in the services conductor\'s session', CN + ' (~12:25 entry)'],
 ]
 M = [{'t': ts(m[0]), 'title': m[1], 'sub': m[2], 'source': m[3]} for m in M]
-# captions: the journalist's sourced beats (productions/delivery-sites/end-to-end/journalist-caption-beats.json), without the optional one
+# captions: sourced beats (the storyteller's storyteller-beats.json, the journalist's facts), without any marked optional
 BEATS = os.environ.get('BEATS'); B = []
 if BEATS and os.path.exists(BEATS):
     B = [{'t': ts(b['t']), 'headline': b['headline'], 'subline': b['subline'], 'source': b['source']} for b in json.load(open(BEATS))['beats'] if not b.get('optional')]

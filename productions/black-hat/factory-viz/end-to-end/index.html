@@ -23,8 +23,8 @@ const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 const U = s => Date.UTC(2026, 11, +s.slice(0, 2), +s.slice(3, 5), +s.slice(6, 8)) / 1000   // 'DD HH MM' to seconds
 let D, A, C, M, REPOS, tower = [], repoPos = [], sparks = [], arcs = [], rings = []
 // film time (s) to data time: the afternoon, a fast night, the push slowly, the stall, the release candidates, the morning
-const KEY = [[0, U('06 14 00')], [4, U('06 14 00')], [14, U('06 19 00')], [18, U('07 03 20')], [40, U('07 04 38')], [46, U('07 05 40')], [60, U('07 08 10')], [63, U('07 11 00')], [72, U('07 12 30')], [80, U('07 12 30')]]
-const LOOP = 80, STALL = [U('07 04 38'), U('07 05 40')]
+const KEY = [[0, U('06 14 00')], [4, U('06 14 00')], [14, U('06 19 00')], [18, U('07 03 20')], [40, U('07 04 26')], [46, U('07 05 41')], [60, U('07 08 10')], [63, U('07 11 00')], [72, U('07 12 30')], [80, U('07 12 30')]]
+const LOOP = 80, STALL = [U('07 04 26'), U('07 05 41')]
 function dataAt(s) { for (let i = 0; i < KEY.length - 1; i++) if (s <= KEY[i + 1][0]) { const [a, ta] = KEY[i], [b, tb] = KEY[i + 1]; return ta + (tb - ta) * Math.min(1, Math.max(0, (s - a) / Math.max(1e-6, b - a))) } return KEY[KEY.length - 1][1] }
 window.filmReady = (window.__E2E_DATA ? Promise.resolve(window.__E2E_DATA) : fetch('e2e.json').then(r => r.json())).then(d => { D = d; init(); reset(); if (EXPORT) renderAt(0); else requestAnimationFrame(frame) })
 
@@ -135,7 +135,7 @@ function draw(s, T) {
   g.globalCompositeOperation = 'source-over'
   if (stall > 0) { g.fillStyle = `rgba(4,6,14,${0.72 * stall})`; g.fillRect(0, 0, 1360, H)
     g.textAlign = 'center'; g.fillStyle = `rgba(255,255,255,${stall})`; g.font = '800 54px Inter,system-ui,sans-serif'; g.fillText('Usage limit', 680, 470)
-    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('The account\'s five-hour cap, about 04:38 to 05:40 UTC: no commit from 04:26 to 05:41', 680, 512) }
+    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('Between 04:26 and 05:41 UTC, the account\'s five-hour cap stopped every agent', 680, 512) }
   g.restore()
   track(s, T); hud(s, T)
 }
@@ -180,7 +180,7 @@ function hud(s, T) {
   g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'
   g.textAlign = 'left'; g.fillText('6 Dec 14:00', ax, ay + 20); g.textAlign = 'right'; g.fillText('7 Dec 12:40 UTC', ax + aw, ay + 20)
   g.textAlign = 'center'; g.fillText('usage limit', (X(STALL[0]) + X(STALL[1])) / 2, ay + 20)
-  g.fillText(`source: git logs of ${D.repos.length} public repositories (Agent: trailers), Site__Factory F-0021 status.json, the services conductor's now.md; captions: the journalist's sourced beats; extracted ${D.made}`, ax + aw / 2, ay + 36)
+  g.fillText(`source: git logs of ${D.repos.length} public repositories (Agent: trailers), Site__Factory F-0021 status.json, the services conductor's now.md; captions: the storyteller's beats on the journalist's facts; extracted ${D.made}`, ax + aw / 2, ay + 36)
 }
 </script>
 </body></html>
