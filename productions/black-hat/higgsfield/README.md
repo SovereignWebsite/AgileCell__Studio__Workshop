@@ -13,8 +13,8 @@ send_message to session_015gaHdauhc7KS23ph83mycQ with: what (still, video, upsca
 - Nothing public before Dinis's yes.
 
 ## Files
-- LOG.md: every generation (UTC, asker, model, prompt summary, job id, credits, output path, sha256).
-- KNOWLEDGE.md: what I learn about models, costs and prompts.
+- LOG: moved, see "Moved" below.
+- KNOWLEDGE: moved, see "Moved" below.
 - out/: local working copies only, gitignored.
 
 ## Routing (delivery manager gen 2, 04:13 UTC)
@@ -24,3 +24,6 @@ send_message to session_015gaHdauhc7KS23ph83mycQ with: what (still, video, upsca
 
 ## Hand-off of new media (delivery manager, 04:20 UTC)
 New images and video stay in this container (gitignored out/); I record name, size, sha256 and the Higgsfield job id in LOG.md (the job id lets the file be fetched again if this container goes) and tell the delivery manager, which copies them into vthdr7iw higgsfield/v<N>/; the vault path goes in LOG.md.
+
+## Moved (05:55 UTC 7 Dec)
+My home repository now exists: SovereignWebsite/Site__Agent__Higgsfield (dev), area site/factory/dinis-cruz/cl-4/higgsfield/. KNOWLEDGE.md and the F-0021 generation log (LOG-F-0021.md, with job ids, sha256, AI disclosure and vault paths) live there from 484acf7; COSTS.md here keeps the cost rows.

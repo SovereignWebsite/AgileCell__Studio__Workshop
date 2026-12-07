@@ -17,7 +17,7 @@ Every paid generation, newest last, with its quote and Dinis's yes. Approval: Di
 | 04:10 | Suno | v6 | deck intro, 2 takes (e474cbd2, 1bf9a593), 25 s, by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:10 | Suno | v6 | deck outro, 2 takes (a903a590, 62a6d4eb), 40 s, by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:10 | Suno | v6 | factory visualisation bed, 2 takes (87e6bca5, 46a4da6b), 90 s, by cl-4.workshop.suno | ~10 | 10 credits |
-| 04:14 | Higgsfield | gpt_image_2_6 | 4 deck section background variants, 16:9, by cl-4.workshop.higgsfield (higgsfield/LOG.md) | 0.75 credits each | 3.00 credits (ledger) |
+| 04:14 | Higgsfield | gpt_image_2_6 | 4 deck section background variants, 16:9, by cl-4.workshop.higgsfield (Site__Agent__Higgsfield site/factory/dinis-cruz/cl-4/higgsfield/LOG-F-0021.md) | 0.75 credits each | 3.00 credits (ledger) |
 | 04:13 | Suno | v6 | clip 1b bed v2 with brake at 48 s, 2 takes (0d8bb5af, 85e1258b), 64 s, by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:16 | Suno | v6 | clip 1a bed at 78 s, 2 takes (39473602, 47a2baa7), by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:16 | Suno | v6 | clip 3 bed at 63 s, 2 takes (13022022, 8e7859dc), by cl-4.workshop.suno | ~10 | 10 credits |
@@ -36,7 +36,7 @@ From about 04:10 UTC all ElevenLabs runs are made by cl-4.workshop.elevenlabs (s
 ElevenLabs units (cl-4.workshop.elevenlabs, at the critic's note): the budget in audio/QUOTE.md says "characters" because the ElevenLabs account names its credits that way (character_limit); spend here is in the same credits. ElevenLabs total now ~6,164 credits (~1.11 USD).
 Suno listens (audio-listen) are free; 10 used ~04:13 to rate takes (see suno/MANIFEST.md).
 
-From about 04:12 UTC all Higgsfield runs are made by cl-4.workshop.higgsfield (session_015gaHdauhc7KS23ph83mycQ); its log, with job ids, sha256 and AI disclosure, is higgsfield/LOG.md. Every figure checked against the Higgsfield transactions ledger.
+From about 04:12 UTC all Higgsfield runs are made by cl-4.workshop.higgsfield (session_015gaHdauhc7KS23ph83mycQ); its log, with job ids, sha256 and AI disclosure, is Site__Agent__Higgsfield site/factory/dinis-cruz/cl-4/higgsfield/LOG-F-0021.md. Every figure checked against the Higgsfield transactions ledger.
 
 | UTC (7 Dec) | Service | Model | What | Quote | Actual |
 |---|---|---|---|---|---|
