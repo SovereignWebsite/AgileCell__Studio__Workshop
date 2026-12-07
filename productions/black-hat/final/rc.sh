@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build a release candidate of the F-0021 package from one commit of the maker's film sources, outside git.
 # Usage, from anywhere in this repository:  bash productions/black-hat/final/rc.sh <commit> <work dir outside git> [--skip-render]
-# 1. Exports productions/black-hat/film and elevenlabs/out at <commit> into <work>/src-<commit>.
+# 1. Exports productions/black-hat/film at <commit> into <work>/src-<commit>; narration from NARR_DIR, sha256 checked.
 # 2. Renders each clip with the maker's own recipe: node export.cjs <id> (silent), then mux.sh --voice narr-<id>.mp3
 #    (narrated, voice at 0.6 s, no music), as the maker set it (message to the editor, 7 Dec ~04:13Z).
 # 3. Runs build.py with --inline --pdf --zip --manifest on the results; prints sha256 of every output.
@@ -11,8 +11,15 @@ C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
 ROOT="$(git rev-parse --show-toplevel)"; FINAL="$ROOT/productions/black-hat/final"
 case "$W/" in "$ROOT"/*) echo "rc.sh: work dir must be outside the repository" >&2; exit 1;; esac
 C=$(git -C "$ROOT" rev-parse --short "$C"); SRC="$W/src-$C"; MEDIA="$W/media"; mkdir -p "$SRC" "$MEDIA"
-git -C "$ROOT" archive "$C" productions/black-hat/film productions/black-hat/elevenlabs/out | tar -x -C "$SRC"
-FILM="$SRC/productions/black-hat/film"; NARR="$SRC/productions/black-hat/elevenlabs/out"
+git -C "$ROOT" archive "$C" productions/black-hat/film | tar -x -C "$SRC"
+FILM="$SRC/productions/black-hat/film"
+# Narration: NARR_DIR (from the vault; the MP3s are leaving git, conductor ~04:16Z), checked against elevenlabs/MANIFEST.md.
+NARR="${NARR_DIR:?set NARR_DIR to the folder holding narr-<id>.mp3 from the F-0021 vault}"
+for id in now governing incidents superpower; do
+  want=$(grep "out/narr-$id.mp3" "$ROOT/productions/black-hat/elevenlabs/MANIFEST.md" | grep -o "[0-9a-f]\{64\}" | head -1)
+  got=$(sha256sum "$NARR/narr-$id.mp3" | cut -c1-64)
+  [ "$want" = "$got" ] || { echo "narr-$id.mp3 sha256 $got does not match elevenlabs/MANIFEST.md ($want)" >&2; exit 1; }
+done
 if [ "$SKIP" != --skip-render ]; then
   for pair in now:1a-now governing:1b-governing incidents:3-incidents superpower:2-superpower; do
     id=${pair%%:*}; f=${pair##*:}

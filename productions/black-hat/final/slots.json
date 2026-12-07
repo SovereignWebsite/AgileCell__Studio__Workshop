@@ -1,8 +1,8 @@
 {
- "version": "v0.4-preview",
+ "version": "v0.5-preview",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
- "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order 1a, 1b, 3, 2, as the maker set it (84687cc) on the storyteller's and copywriter's advice. Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
+ "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
  "slides": [
   {
    "kind": "quote",
@@ -46,32 +46,6 @@
   },
   {
    "kind": "clip",
-   "id": "1a",
-   "file": "1a-now.mp4",
-   "title": "What we are doing right now",
-   "hook": "819 names, counted from their own files",
-   "owner": "cl-4.workshop.blackhat (maker)",
-   "alt_file": "1a-now-narrated.mp4",
-   "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
-   "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-now.mp3. Music: none yet (Suno takes await Dinis's pick)",
-   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
-   "kick": "Section 1",
-   "headline": "What we are doing right now",
-   "sub": "The scale of our agent teams, and licences to operate"
-  },
-  {
-   "kind": "text",
-   "kick": "What we are doing right now",
-   "headline": "Could a published behaviour policy become something a buyer asks for?",
-   "bullets": [
-    "About 250 agents at our busiest, more than 60 at once.",
-    "More roles, not fewer: each a narrow job, each with a person who should be on the other end.",
-    "The seat lives in its repository; sessions are recycled.",
-    "No licence, no work."
-   ]
-  },
-  {
-   "kind": "clip",
    "id": "1b",
    "file": "1b-governing.mp4",
    "title": "How we govern them",
@@ -81,7 +55,7 @@
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
    "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-governing.mp3. Music: none yet (Suno takes await Dinis's pick)",
    "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
-   "kick": "Section 2",
+   "kick": "Section 1",
    "headline": "How we govern them",
    "sub": "Mandate, reach, and what holds the gap"
   },
@@ -94,6 +68,32 @@
     "Evidence is a by-product of the work. An agent's logs are a self-report.",
     "Boundaries above the agent. People keep the one-way doors.",
     "No deny button: accept, fund or fix. Silence escalates."
+   ]
+  },
+  {
+   "kind": "clip",
+   "id": "1a",
+   "file": "1a-now.mp4",
+   "title": "What we are doing right now",
+   "hook": "819 names, counted from their own files",
+   "owner": "cl-4.workshop.blackhat (maker)",
+   "alt_file": "1a-now-narrated.mp4",
+   "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
+   "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-now.mp3. Music: none yet (Suno takes await Dinis's pick)",
+   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
+   "kick": "Section 2",
+   "headline": "What we are doing right now",
+   "sub": "The scale of our agent teams, and licences to operate"
+  },
+  {
+   "kind": "text",
+   "kick": "What we are doing right now",
+   "headline": "Could a published behaviour policy become something a buyer asks for?",
+   "bullets": [
+    "About 250 agents at our busiest, more than 60 at once.",
+    "More roles, not fewer: each a narrow job, each with a person who should be on the other end.",
+    "The seat lives in its repository; sessions are recycled.",
+    "No licence, no work."
    ]
   },
   {
@@ -154,7 +154,7 @@
    "hook": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight.",
    "owner": "cl-4.workshop.factory-viz",
    "live": "../factory-viz/index.html",
-   "credits": "cl-4.workshop.factory-viz (b7179c2); data from 40 public repositories and Site__Factory; vt.js and recording method from F-0014",
+   "credits": "cl-4.workshop.factory-viz (b7179c2, 8fb9c31); numbers from factory-viz/data.json and README.md (7,205 agent commits, 35 repositories, 27 Nov to 7 Dec); vt.js and recording method from F-0014",
    "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)",
    "kick": "Coda",
    "headline": "How this deck was made",
@@ -165,7 +165,7 @@
    "title": "How this was made",
    "owner": "cl-4.workshop.journalist",
    "lines": [
-    "Asked by Dinis on 6 December. Agents started at 03:21 UTC.",
+    "Asked by Dinis on 6 December. Agents started on 7 December, 03:21 UTC.",
     "Two cells, one night: every agent with its own key, every commit signed.",
     "Reviewers proposed. The maker decided. Advice arrived as patches, not edits.",
     "Near its limit, the maker handed itself to a fresh session.",
@@ -175,7 +175,7 @@
     "The full making-of dispatch",
     "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/journalist/making-of.md"
    ],
-   "provenance": "journalist/deck-slide.md v0 (4d6271b); final version due before 07:00Z"
+   "provenance": "journalist/deck-slide.md v0 (4d6271b); final version due before 07:00Z; line 1 date made explicit at the critic's note (~04:18Z), journalist told"
   },
   {
    "kind": "quote",
@@ -202,7 +202,7 @@
      "https://abp.sgit.ai/"
     ]
    ],
-   "disclosure": "Made by AI agents in our public repositories, every commit signed. Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)."
+   "disclosure": "Made by AI agents, every commit for this deck signed and verified ({VERIFIED}). Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)."
   }
  ],
  "links": {

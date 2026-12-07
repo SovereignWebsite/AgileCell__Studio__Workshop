@@ -71,13 +71,12 @@ for s in cfg['slides']:
         src_html = (HERE / s['live']).resolve()
         page_txt = src_html.read_text()
         data_txt = (src_html.parent / 'data.json').read_text()
-        call = "fetch('data.json').then(r => r.json())"
-        if call in page_txt:
-            page_txt = page_txt.replace(call, 'Promise.resolve(' + data_txt.strip() + ')')
+        if '__FC_DATA' in page_txt:
+            page_txt = page_txt.replace('<script>', '<script>window.__FC_DATA=' + data_txt.strip() + ';</script><script>', 1)
             (out / 'media' / f"{s['id']}-live.html").write_text(page_txt)
             a['live'] = f"media/{s['id']}-live.html"
         else:
-            print(f"  warning: {s['live']} no longer loads data.json the way build.py expects; live copy skipped")
+            print(f"  warning: {s['live']} has no window.__FC_DATA hook; live copy skipped")
     assets.append(a)
     s['_asset'] = a
 (out / 'assets.json').write_text(json.dumps({'version': cfg['version'], 'assets': assets}, indent=1) + '\n')
@@ -102,6 +101,22 @@ def bg_style(key, inline):
         return ''
     url = data_uri(BG[key], 'image/jpeg') if inline else f'stills/{BG[key].name}'
     return f' style="background-image:url({url})"'
+
+
+# The verified-commit count for the close slide, from recount.sh, at build time.
+_rc = subprocess.run(['bash', str(HERE / 'recount.sh')], capture_output=True, text=True)
+_first = (_rc.stdout.splitlines() or [''])[0]
+import re, datetime
+_m = re.match(r'C=(\d+) .*G=(\d+) verified, S=(\d+)', _first)
+if _m and _m.group(1) == _m.group(2):
+    VERIFIED = f"{_m.group(2)} of {_m.group(1)} commits, {datetime.datetime.now(datetime.timezone.utc):%d %b %Y %H:%M} UTC"
+else:
+    VERIFIED = None
+    print('  warning: recount.sh did not verify every commit; the close slide drops the verified claim:', _first)
+for _s in cfg['slides']:
+    if _s['kind'] == 'close' and '{VERIFIED}' in _s.get('disclosure', ''):
+        _s['disclosure'] = (_s['disclosure'].replace('{VERIFIED}', VERIFIED) if VERIFIED else
+                            _s['disclosure'].replace(', every commit for this deck signed and verified ({VERIFIED})', ''))
 
 
 def bullets(items):
