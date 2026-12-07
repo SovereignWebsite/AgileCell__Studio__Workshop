@@ -45,3 +45,4 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | ~18:38 | critic | d6 F-0021: page sources at Site__Delivery__F-0021 57c669d for pass/fail before pages.yml |
 | ~18:38 | delivery manager | d6 F-0021 status; Pages yes verified at source (18:35:13Z); sign-off.json source?; F-0012..15 need attaching |
 | 18:39 | (note) | my 18:56Z/18:57Z stamps in those two messages were not from date -u (real ~18:38Z); from now the stamp comes from the same command that sends |
+| 18:41 | conductor | hourly: d6 F-0021 sources pushed, awaiting critic and 19:30 template; RC4 waits on Dinis's song |
