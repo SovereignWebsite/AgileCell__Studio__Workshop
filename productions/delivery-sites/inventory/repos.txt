@@ -1,6 +1,7 @@
 # Factory
 SovereignWeb-Site/Site__Factory
 # Delivery repositories
+SovereignWeb-Site/Site__Delivery__F-0002__First-Deliveries
 SovereignWeb-Site/Site__Delivery__F-0012__Bookvault
 SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius
 SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation

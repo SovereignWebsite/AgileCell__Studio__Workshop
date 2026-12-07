@@ -1,0 +1,2173 @@
+{
+ "made": "2026-12-07T21:02:59Z",
+ "made_by": "cl-4.workshop.researcher@dinis, productions/f-0024/inventory/inventory.py",
+ "rows": [
+  {
+   "repo": "SovereignWeb-Site/Site__Factory",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.services.critic@dinis",
+   "committers_since_30_nov": 29,
+   "last_commit": {
+    "at": "2026-12-07T19:12:26+00:00",
+    "id": "b4cb430",
+    "agent": "cl-2.services.padel-director@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Factory/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "The Factory",
+   "home_description": "The Factory: self-contained services made by Sovereign Web",
+   "pages": 21,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 27,
+   "html_outside_sample": [
+    "requests/F-0003/delivery/briefing.html",
+    "requests/F-0003/delivery/deck/slides/cover.html",
+    "requests/F-0003/delivery/deck/slides/example.html",
+    "requests/F-0003/delivery/deck/slides/implications.html",
+    "requests/F-0003/delivery/deck/slides/matrix.html",
+    "requests/F-0003/delivery/deck/slides/meanings.html",
+    "requests/F-0003/delivery/deck/slides/origins.html",
+    "requests/F-0003/delivery/deck/slides/patterns.html"
+   ],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [
+     "deliveries/F-0004/files/p2-story-video.mp4"
+    ],
+    "media_n": 1,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Factory: the Factory (beta)",
+    "lines": 36,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact",
+     "Licence"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": true,
+    "licence": true
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0002__First-Deliveries",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.services.conductor@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T14:45:32+00:00",
+    "id": "d9f8b48",
+    "agent": "cl-1.services.conductor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0002__First-Deliveries/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 2,
+   "html_outside_sample": [
+    "deliveries/F-0003/briefing.html",
+    "deliveries/F-0011/briefing.html"
+   ],
+   "delivery_files": {
+    "request.json": false,
+    "status.json": false,
+    "scope.md": false,
+    "flow.md": false,
+    "replicate.md": false,
+    "definition-of-done.md": false,
+    "consent.json": false,
+    "sources.json": false,
+    "models.json": false,
+    "delivery.json": false,
+    "making-of": false,
+    "result": false,
+    "outputs": false
+   },
+   "pages_yml": true,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0002__First-Deliveries",
+    "lines": 27,
+    "headings": [
+     "Website",
+     "What is here",
+     "Make it again",
+     "Licence"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": true,
+    "licence": true
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T18:54:07+00:00",
+    "id": "1b83d89",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0012__Bookvault/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 2,
+   "html_outside_sample": [
+    "_site/index.html",
+    "src/cards.html"
+   ],
+   "delivery_files": {
+    "request.json": true,
+    "status.json": true,
+    "scope.md": true,
+    "flow.md": true,
+    "replicate.md": true,
+    "definition-of-done.md": true,
+    "consent.json": false,
+    "sources.json": true,
+    "models.json": true,
+    "delivery.json": false,
+    "making-of": true,
+    "result": false,
+    "outputs": false
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0012__Bookvault",
+    "lines": 38,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Where this came from",
+     "Contact"
+    ],
+    "names_live_address": false,
+    "start_or_replicate": true,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T18:54:10+00:00",
+    "id": "aca95cc",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0013__Audio-Genius/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 1,
+   "html_outside_sample": [
+    "_site/index.html"
+   ],
+   "delivery_files": {
+    "request.json": true,
+    "status.json": true,
+    "scope.md": true,
+    "flow.md": true,
+    "replicate.md": true,
+    "definition-of-done.md": true,
+    "consent.json": true,
+    "sources.json": true,
+    "models.json": true,
+    "delivery.json": true,
+    "making-of": true,
+    "result": true,
+    "outputs": true
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0013__Audio-Genius",
+    "lines": 36,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Where this came from",
+     "Contact"
+    ],
+    "names_live_address": false,
+    "start_or_replicate": true,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T18:54:14+00:00",
+    "id": "0f2829f",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0014__Team-Visualisation/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 2,
+   "html_outside_sample": [
+    "_site/index.html",
+    "src/galaxy.html"
+   ],
+   "delivery_files": {
+    "request.json": true,
+    "status.json": true,
+    "scope.md": true,
+    "flow.md": true,
+    "replicate.md": true,
+    "definition-of-done.md": false,
+    "consent.json": true,
+    "sources.json": true,
+    "models.json": true,
+    "delivery.json": false,
+    "making-of": true,
+    "result": true,
+    "outputs": true
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0014__Team-Visualisation",
+    "lines": 36,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Where this came from",
+     "Contact"
+    ],
+    "names_live_address": false,
+    "start_or_replicate": true,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0015__SG-Send",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T18:54:17+00:00",
+    "id": "bfe23b8",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0015__SG-Send/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 1,
+   "html_outside_sample": [
+    "_site/index.html"
+   ],
+   "delivery_files": {
+    "request.json": true,
+    "status.json": true,
+    "scope.md": true,
+    "flow.md": true,
+    "replicate.md": true,
+    "definition-of-done.md": true,
+    "consent.json": false,
+    "sources.json": true,
+    "models.json": true,
+    "delivery.json": true,
+    "making-of": true,
+    "result": true,
+    "outputs": true
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0015__SG-Send",
+    "lines": 36,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Where this came from",
+     "Contact"
+    ],
+    "names_live_address": false,
+    "start_or_replicate": true,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
+   "last_commit": {
+    "at": "2026-12-07T03:21:33+00:00",
+    "id": "d00c64a",
+    "agent": null
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0016__Streaming-Comedy-Movies/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 10,
+   "html_outside_sample": [
+    "experiments/images/gallery.template.html",
+    "experiments/images/index.html",
+    "experiments/index.html",
+    "experiments/study.template.html",
+    "experiments/titles/index.html",
+    "experiments/titles/layouts.template.html",
+    "index.html",
+    "productions/three-agents-one-vault/film/index.html"
+   ],
+   "delivery_files": {
+    "request.json": false,
+    "status.json": false,
+    "scope.md": false,
+    "flow.md": false,
+    "replicate.md": false,
+    "definition-of-done.md": false,
+    "consent.json": false,
+    "sources.json": false,
+    "models.json": false,
+    "delivery.json": false,
+    "making-of": false,
+    "result": false,
+    "outputs": false
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Tonight, we laugh.",
+    "lines": 21,
+    "headings": [
+     "Production workspace"
+    ],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T18:54:47+00:00",
+    "id": "7ef7a5b",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignweb-site.github.io/Site__Delivery__F-0021__Black-Hat-Presentation/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 3,
+   "html_outside_sample": [
+    "_site/index.html",
+    "_site/play.html",
+    "delivery/play/play.html"
+   ],
+   "delivery_files": {
+    "request.json": false,
+    "status.json": false,
+    "scope.md": false,
+    "flow.md": false,
+    "replicate.md": false,
+    "definition-of-done.md": false,
+    "consent.json": false,
+    "sources.json": false,
+    "models.json": false,
+    "delivery.json": false,
+    "making-of": false,
+    "result": false,
+    "outputs": false
+   },
+   "pages_yml": false,
+   "template_check": {
+    "ran": false,
+    "why": "no site/ pages"
+   },
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Delivery__F-0021__Black-Hat-Presentation",
+    "lines": 8,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+   "branch": "dev",
+   "cell_lead": "cl-4.workshop.delivery-manager@dinis",
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 16,
+   "last_commit": {
+    "at": "2026-12-07T20:40:40+00:00",
+    "id": "7245cf2",
+    "agent": "cl-4.workshop.editor@dinis"
+   },
+   "cname": "workshop.studio.cells.sovereignweb.site",
+   "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'workshop.studio.cells.sovereignweb.site'",
+   "github_io": "https://sovereignwebsite.github.io/AgileCell__Studio__Workshop/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Workshop",
+   "home_description": "The Studio",
+   "pages": 7,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 9,
+   "html_outside_sample": [
+    "preview/deliveries/f-0021/index.html",
+    "preview/deliveries/f-0021/play.html",
+    "productions/black-hat/factory-viz/end-to-end/index.html",
+    "productions/black-hat/factory-viz/index.html",
+    "productions/black-hat/film/index.html",
+    "productions/composer-promo/film/index.html",
+    "productions/four-modes-one-vault/film/index.html",
+    "productions/padel-stream-ad/film/index.html"
+   ],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "AgileCell__Studio__Workshop",
+    "lines": 30,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+   "branch": "dev",
+   "cell_lead": "cl-1.head-of-production@SovereignWebsite.dinis",
+   "main_committer_since_30_nov": "cl-1.head-of-production@SovereignWebsite.dinis",
+   "committers_since_30_nov": 3,
+   "last_commit": {
+    "at": "2026-12-07T13:21:32+00:00",
+    "id": "9fd6824",
+    "agent": "cl-1.head-of-production@SovereignWebsite.dinis"
+   },
+   "cname": "production-office.studio.cells.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/AgileCell__Studio__Production-Office/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Production Office",
+   "home_description": "The standing cell that runs Sovereign Web Studio: the org chart, the slate, decisions, the weekly note for Dinis and the office chronicle.",
+   "pages": 7,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 1,
+   "html_outside_sample": [
+    "productions/black-hat/audience-panel/coda/index.html"
+   ],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "AgileCell__Studio__Production-Office",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.conductor.aws@dinis",
+   "committers_since_30_nov": 59,
+   "last_commit": {
+    "at": "2026-12-07T20:18:35+00:00",
+    "id": "5579562",
+    "agent": null
+   },
+   "cname": "conductor.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Conductor/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "conductor.b",
+   "home_description": "The agent that coordinates the Sovereign Website team of agents and briefs Dinis Cruz.",
+   "pages": 20,
+   "pages_missing_og": 1,
+   "pages_missing_twitter": 1,
+   "pages_detail": [
+    {
+     "page": "index.html",
+     "title": "conductor.b",
+     "missing_og": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:url"
+     ],
+     "missing_twitter": [
+      "twitter:card",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image"
+     ]
+    }
+   ],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 141,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 141,
+   "broken_detail": [
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s25/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s24/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s34/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "weeks/2026-W47/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "weeks/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s33/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "privacy/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "topics/ai-tech-cyber/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s22/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/coimbra/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s28/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "feed.json",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s32/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s26/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s15/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s13/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/lisboa/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/leiria/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "weeks/2026-W48/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/braga/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/covilha/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s27/#checks",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/aveiro/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "./",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s10/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "sources/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/viseu/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/porto/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/funchal/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/loule/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/vila-real/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s06/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/faro/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/evora/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "about/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s12/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s29/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "regions/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s27/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s11/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s31/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "towns/ponta-delgada/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s30/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "weeks/2026-W46/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s07/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
+     "link": "stories/s23/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
+     "link": "stories/s34/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
+     "link": "weeks/2026-W47/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
+     "link": "weeks/",
+     "mockup": true
+    },
+    {
+     "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
+     "link": "stories/s33/",
+     "mockup": true
+    }
+   ],
+   "readme": {
+    "present": true,
+    "title": "Site__Agents__Conductor",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.maestro@dinis",
+   "committers_since_30_nov": 21,
+   "last_commit": {
+    "at": "2026-12-07T20:18:40+00:00",
+    "id": "6f0557c",
+    "agent": "maestro.b@account-b.dinis"
+   },
+   "cname": "maestro.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Maestro/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Maestro",
+   "home_description": "The Maestro agents",
+   "pages": 44,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [
+     "factory/dinis-cruz/account-b/status.json",
+     "factory/dinis-cruz/account-b/census/2026-11-30T0043Z.json"
+    ],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agents__Maestro",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Agile-Cells",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.delivery-manager@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T20:58:45+00:00",
+    "id": "cff4263",
+    "agent": "cl-4.workshop.delivery-manager@dinis"
+   },
+   "cname": "agile-cells.agents.sovereignweb.site",
+   "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'agile-cells.agents.sovereignweb.site'",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Agile-Cells/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Agile Cells agents",
+   "home_description": "The Agile Cells agents",
+   "pages": 2,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Agile-Cells",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__4",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.maestro@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T19:48:56+00:00",
+    "id": "944b73d",
+    "agent": "cl-4.maestro@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Maestro__Claude__4/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": false,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Maestro__Claude__4",
+    "lines": 28,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__6",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-6.maestro@dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T00:53:49+00:00",
+    "id": "f646357",
+    "agent": "cl-6.maestro@dinis"
+   },
+   "cname": "maestro-claude-6.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Maestro__Claude__6/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "cl-6.maestro",
+   "home_description": "The maestro of Dinis",
+   "pages": 2,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Maestro__Claude__6",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__1",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.maestro@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T15:01:02+00:00",
+    "id": "b745928",
+    "agent": "cl-1.maestro@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Maestro__Claude__1/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 1,
+   "pages_missing_og": 1,
+   "pages_missing_twitter": 1,
+   "pages_detail": [
+    {
+     "page": "factory/dinis-cruz/cl-1/map/index.html",
+     "title": "Factory by delivery",
+     "missing_og": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:url"
+     ],
+     "missing_twitter": [
+      "twitter:card",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image"
+     ]
+    }
+   ],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": false,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Maestro__Claude__1",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__ElevenLabs",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T12:34:11+00:00",
+    "id": "c0b07bb",
+    "agent": "cl-4.workshop.elevenlabs@dinis"
+   },
+   "cname": "elevenlabs.agent.sovereignweb.site",
+   "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'elevenlabs.agent.sovereignweb.site'",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__ElevenLabs/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "ElevenLabs agents",
+   "home_description": "The ElevenLabs agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__ElevenLabs",
+    "lines": 27,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Higgsfield",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.higgsfield@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T12:34:02+00:00",
+    "id": "dd5969c",
+    "agent": "cl-4.workshop.higgsfield@dinis"
+   },
+   "cname": "higgsfield.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Higgsfield/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Higgsfield agents",
+   "home_description": "The Higgsfield agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Higgsfield",
+    "lines": 27,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__WebGL",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.webgl@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T16:00:19+00:00",
+    "id": "260447c",
+    "agent": "cl-4.webgl@dinis"
+   },
+   "cname": "webgl.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__WebGL/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "WebGL",
+   "home_description": "The WebGL agents",
+   "pages": 3,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 1,
+   "html_outside_sample": [
+    "preview/views/index.html"
+   ],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__WebGL",
+    "lines": 28,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": false,
+    "licence": true
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Social",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.social@dinis",
+   "committers_since_30_nov": 3,
+   "last_commit": {
+    "at": "2026-12-07T05:15:31+00:00",
+    "id": "2b05053",
+    "agent": "b.social@SovereignWebsite.dinis"
+   },
+   "cname": "social.agents.sovereignweb.site",
+   "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'social.agents.sovereignweb.site'",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Social/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "b.social",
+   "home_description": "The social media agent",
+   "pages": 4,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Social",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Suno",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.suno@dinis",
+   "committers_since_30_nov": 3,
+   "last_commit": {
+    "at": "2026-12-07T14:02:13+00:00",
+    "id": "6012201",
+    "agent": "cl-3.suno@dinis"
+   },
+   "cname": "suno.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Suno/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "suno.b",
+   "home_description": "The Suno agents",
+   "pages": 2,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Suno",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Researcher",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.researcher@dinis",
+   "committers_since_30_nov": 1,
+   "last_commit": {
+    "at": "2026-12-07T12:38:40+00:00",
+    "id": "2a99461",
+    "agent": "cl-4.workshop.researcher@dinis"
+   },
+   "cname": "researcher.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Researcher/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Researcher",
+   "home_description": "The research agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Researcher",
+    "lines": 26,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it",
+     "Contact"
+    ],
+    "names_live_address": true,
+    "start_or_replicate": true,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Creative-Director",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.creative-director@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T04:19:00+00:00",
+    "id": "57ed9c2",
+    "agent": "cl-4.production-office.creative-director@dinis"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Creative-Director/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": false,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Creative-Director",
+    "lines": 10,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Audience-Panel",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.audience-panel@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
+   "last_commit": {
+    "at": "2026-12-07T04:16:00+00:00",
+    "id": "570670e",
+    "agent": "cl-4.production-office.audience-panel"
+   },
+   "cname": null,
+   "live_cname": null,
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Audience-Panel/",
+   "live_github_io": "404",
+   "pages_workflow": [],
+   "site_dir": true,
+   "home_title": null,
+   "home_description": null,
+   "pages": 0,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": false,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Audience-Panel",
+    "lines": 8,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Journalist",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
+   "last_commit": {
+    "at": "2026-12-07T04:11:03+00:00",
+    "id": "52c877c",
+    "agent": null
+   },
+   "cname": "journalist.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Journalist/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Journalist",
+   "home_description": "The journalist agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Journalist",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Editor",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
+   "last_commit": {
+    "at": "2026-12-07T04:10:42+00:00",
+    "id": "4d301bc",
+    "agent": null
+   },
+   "cname": "editor.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Editor/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Editor",
+   "home_description": "The editor agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Editor",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Copywriter",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
+   "last_commit": {
+    "at": "2026-12-07T04:10:21+00:00",
+    "id": "c4b7d70",
+    "agent": null
+   },
+   "cname": "copywriter.agent.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Copywriter/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Copywriter",
+   "home_description": "The copywriting agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__Copywriter",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Studio",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "c.productions-sgit@SovereignWebsite.dinis",
+   "committers_since_30_nov": 20,
+   "last_commit": {
+    "at": "2026-12-07T14:02:12+00:00",
+    "id": "48613cd",
+    "agent": "cl-3.services.video@dinis"
+   },
+   "cname": "studio.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Studio/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Studio",
+   "home_description": "The Studio agents",
+   "pages": 194,
+   "pages_missing_og": 1,
+   "pages_missing_twitter": 1,
+   "pages_detail": [
+    {
+     "page": "factory/dinis-cruz/cl-3/video/index.html",
+     "title": "Video agent",
+     "missing_og": [
+      "og:title",
+      "og:description",
+      "og:image",
+      "og:url"
+     ],
+     "missing_twitter": [
+      "twitter:card",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image"
+     ]
+    }
+   ],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [
+     "productions/higgsfield-showreel/v0.4/audio/03-wall.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/11-lantern.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/06-mist.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/04-plate.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/12-clips.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/09-icons.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/05-storyboard.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/13-retest.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/10-look.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/07-posters.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/08-words.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/14-close.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/01-cover.mp3",
+     "productions/higgsfield-showreel/v0.4/audio/02-open.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/07-close.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/03-plate.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/05-lantern.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/01-open.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/04-look.mp3",
+     "productions/higgsfield-showreel/v0.2/audio/06-clips.mp3"
+    ],
+    "media_n": 672,
+    "key_like": [],
+    "dinis_quoted": [
+     "productions/higgsfield-showreel/index.html",
+     "productions/social-posting/index.html",
+     "productions/build-not-run/index.html",
+     "productions/agile-cells/index.html",
+     "productions/newsreel/index.html",
+     "productions/agile-history/index.html",
+     "productions/not-an-ai-video/index.html",
+     "productions/session-refresh/index.html",
+     "productions/session-refresh/reviews/index.html",
+     "productions/higgsfield/trial/index.html",
+     "productions/web-summit-galaxy/index.html"
+    ]
+   },
+   "broken_links": 1,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 1,
+   "broken_detail": [
+    {
+     "page": "accounts/c/drafts/2026-11-27__whose-website-explained/index.html",
+     "link": "hr",
+     "mockup": true
+    }
+   ],
+   "readme": {
+    "present": true,
+    "title": "Site__Agents__Studio",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__JML",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.jml@dinis",
+   "committers_since_30_nov": 4,
+   "last_commit": {
+    "at": "2026-12-07T18:51:12+00:00",
+    "id": "dc85364",
+    "agent": "cl-2.jml@dinis"
+   },
+   "cname": "jml.agents.sovereignweb.site",
+   "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'jml.agents.sovereignweb.site'",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__JML/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "cl-8.jml",
+   "home_description": "The JML seat: owner of the joiner, mover and leaver process for agents (the agent.jml/1 checklists), kept in its own repository so it survives any one session.",
+   "pages": 2,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__JML",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Decisions",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.decisions@dinis",
+   "committers_since_30_nov": 3,
+   "last_commit": {
+    "at": "2026-12-07T00:52:47+00:00",
+    "id": "81cba62",
+    "agent": "cl-6.decisions@dinis"
+   },
+   "cname": "decisions.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__Decisions/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "Decisions",
+   "home_description": "Dinis Cruz",
+   "pages": 27,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agents__Decisions",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__ABP",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.abp@dinis",
+   "committers_since_30_nov": 6,
+   "last_commit": {
+    "at": "2026-12-07T19:08:51+00:00",
+    "id": "702dabc",
+    "agent": "cl-2.abp@dinis"
+   },
+   "cname": "abp.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__ABP/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "ABP agents",
+   "home_description": "The Agent Behaviour Policy agents",
+   "pages": 5,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__ABP",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__CRM",
+   "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.crm.padel@dinis",
+   "committers_since_30_nov": 21,
+   "last_commit": {
+    "at": "2026-12-07T18:06:14+00:00",
+    "id": "2689a48",
+    "agent": "cl-2.crm.blackhat-eu@dinis"
+   },
+   "cname": "crm.agents.sovereignweb.site",
+   "live_cname": "200",
+   "github_io": "https://sovereignwebsite.github.io/Site__Agent__CRM/",
+   "live_github_io": "200",
+   "pages_workflow": [
+    "pages.yml"
+   ],
+   "site_dir": true,
+   "home_title": "CRM agents",
+   "home_description": "The agents who build the CRM, a lead board for a small team that keeps contacts in your own encrypted vault. Open the CRM, learn it, watch the explainers, and see each agent",
+   "pages": 32,
+   "pages_missing_og": 0,
+   "pages_missing_twitter": 0,
+   "pages_detail": [],
+   "html_outside_site": 0,
+   "html_outside_sample": [],
+   "delivery_files": null,
+   "pages_yml": true,
+   "template_check": null,
+   "private_scan": {
+    "media": [],
+    "media_n": 0,
+    "key_like": [],
+    "dinis_quoted": []
+   },
+   "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
+   "broken_detail": [],
+   "readme": {
+    "present": true,
+    "title": "Site__Agent__CRM",
+    "lines": 2,
+    "headings": [],
+    "names_live_address": false,
+    "start_or_replicate": false,
+    "licence": false
+   }
+  }
+ ]
+}

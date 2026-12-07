@@ -12,6 +12,9 @@ For each owner/name in repos.txt (shallow clone of dev, else main; blobs over 2 
   - internal links (href/src not http(s), mailto, tel, data, #) resolved inside site/: missing targets;
   - HTML outside site/ (count and sample), and for delivery repositories the standard files (request, status,
     scope, flow, replicate, definition of done, consent, sources, models, delivery.json, making-of, result, outputs);
+  - for delivery repositories: the F-0024 template's own check.mjs run on site/ (--template-check PATH), and
+    pages.yml present; for every repository, a scan of site/ for media files, key-like strings and, in HTML text, Dinis followed
+    by words in typographic quotes (a heuristic: a hit needs a human look, it is not a finding by itself);
   - README.md: present, title, ## headings, and whether it names the live address, a "start here" or
     replicate section, and a licence.
 Owner for routing: the cell's lead (cell.json) where there is one, else the agent id with most commits since
@@ -69,6 +72,31 @@ def resolve(site, page_rel, u):
     if not t.startswith(os.path.normpath(site)): return True       # outside site/: not checked
     return os.path.isfile(t) or os.path.isfile(os.path.join(t, "index.html")) or os.path.isfile(t + ".html")
 
+MEDIA = (".mp4", ".mov", ".webm", ".mkv", ".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".zip")
+KEYPAT = re.compile(r"(#key=|[#&?]k=[A-Za-z0-9_-]{16,}|vault[_ -]?key\s*[:=]\s*\S{12,}|sgit[_-]?key\s*[:=]|BEGIN [A-Z ]*PRIVATE KEY)", re.I)
+QUOTE = re.compile(r"Dinis(?: Cruz)?[^<>]{0,80}?(?:\u201c|&ldquo;)(?P<q>[^\u201d<]{12,})", re.I)   # typographic quotes only
+
+def private_scan(site):
+    """Under site/: media files, key-like strings, and Dinis followed by a quotation (heuristic)."""
+    media, keys, quotes = [], [], []
+    for root, _, files in os.walk(site):
+        for f in files:
+            p = os.path.join(root, f); rel = os.path.relpath(p, site)
+            if f.lower().endswith(MEDIA): media.append(rel)
+            if f.lower().endswith((".html", ".json", ".md", ".js", ".txt")):
+                s = open(p, encoding="utf-8", errors="replace").read()
+                if KEYPAT.search(s): keys.append(rel)
+                if f.endswith(".html") and QUOTE.search(re.sub(r"<[^>]+>", " ", s)): quotes.append(rel)
+    return {"media": media[:20], "media_n": len(media), "key_like": keys[:20], "dinis_quoted": quotes[:20]}
+
+def template_check(d, check_js):
+    site = os.path.join(d, "site")
+    if not (check_js and os.path.isdir(site) and any(f.endswith(".html") for f in os.listdir(site))):
+        return {"ran": False, "why": "no site/ pages"}
+    rc, out, err = sh("node", check_js, site, d)
+    lines = [l for l in (out + err).splitlines() if l.strip()]
+    return {"ran": True, "pass": rc == 0, "problems_n": max(0, len(lines) - 1) if rc else 0, "first": lines[:6]}
+
 def readme(d):
     f = os.path.join(d, "README.md")
     if not os.path.isfile(f): return {"present": False}
@@ -82,6 +110,7 @@ def readme(d):
 
 def main():
     repos = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")]
+    check_js = sys.argv[sys.argv.index("--template-check") + 1] if "--template-check" in sys.argv else None
     out = sys.argv[2]; cache = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else "/tmp/inv-cache"
     os.makedirs(cache, exist_ok=True); rows = []
     for full in repos:
@@ -135,6 +164,9 @@ def main():
                      "pages_detail": [p for p in pages if p["missing_og"] or p["missing_twitter"]][:50],
                      "html_outside_site": len(outside), "html_outside_sample": sorted(outside)[:8],
                      "delivery_files": {k: os.path.exists(os.path.join(d, k)) for k in std} if "Site__Delivery__" in full else None,
+                     "pages_yml": os.path.isfile(os.path.join(d, ".github", "workflows", "pages.yml")),
+                     "template_check": template_check(d, check_js) if "Site__Delivery__" in full else None,
+                     "private_scan": private_scan(site) if os.path.isdir(site) else None,
                      "broken_links": len(broken), "broken_on_real_pages": sum(1 for b in broken if not b["mockup"]),
                      "broken_in_mockups": sum(1 for b in broken if b["mockup"]), "broken_detail": broken[:50], "readme": readme(d)})
         print(full, rows[-1].get("live_cname"), rows[-1]["pages"], "pages", rows[-1]["broken_links"], "broken", file=sys.stderr)

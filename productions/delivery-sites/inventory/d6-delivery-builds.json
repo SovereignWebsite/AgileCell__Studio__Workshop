@@ -1,0 +1,117 @@
+{
+ "0012__Bookvault": {
+  "scan": {
+   "media": [],
+   "media_n": 0,
+   "key_like": [],
+   "dinis_quoted": []
+  },
+  "tags": [
+   [
+    "index.html",
+    []
+   ]
+  ],
+  "broken": [],
+  "files": [
+   "card.png",
+   "card.svg",
+   "delivery.css",
+   "index.html"
+  ]
+ },
+ "0013__Audio-Genius": {
+  "scan": {
+   "media": [],
+   "media_n": 0,
+   "key_like": [],
+   "dinis_quoted": []
+  },
+  "tags": [
+   [
+    "index.html",
+    []
+   ]
+  ],
+  "broken": [],
+  "files": [
+   "card.png",
+   "card.svg",
+   "delivery.css",
+   "index.html"
+  ]
+ },
+ "0014__Team-Visualisation": {
+  "scan": {
+   "media": [],
+   "media_n": 0,
+   "key_like": [],
+   "dinis_quoted": []
+  },
+  "tags": [
+   [
+    "index.html",
+    []
+   ]
+  ],
+  "broken": [],
+  "files": [
+   "card.png",
+   "card.svg",
+   "delivery.css",
+   "index.html"
+  ]
+ },
+ "0015__SG-Send": {
+  "scan": {
+   "media": [],
+   "media_n": 0,
+   "key_like": [],
+   "dinis_quoted": []
+  },
+  "tags": [
+   [
+    "index.html",
+    []
+   ]
+  ],
+  "broken": [],
+  "files": [
+   "card.png",
+   "card.svg",
+   "delivery.css",
+   "index.html"
+  ]
+ },
+ "0021__Black-Hat-Presentation": {
+  "scan": {
+   "media": [],
+   "media_n": 0,
+   "key_like": [],
+   "dinis_quoted": [
+    "index.html"
+   ]
+  },
+  "tags": [
+   [
+    "index.html",
+    []
+   ],
+   [
+    "play.html",
+    []
+   ]
+  ],
+  "broken": [],
+  "files": [
+   "card.png",
+   "card.svg",
+   "delivery.css",
+   "files/stage/f-0021-map-1920x1080.jpg",
+   "index.html",
+   "play.html",
+   "poster.jpg",
+   "stage.js"
+  ]
+ }
+}
