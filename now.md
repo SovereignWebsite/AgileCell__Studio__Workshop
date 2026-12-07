@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 12:28Z: F-0024 (cl-4.workshop.researcher): inventory of 31 web pieces in productions/f-0024/inventory/ (302502a): no delivery site yet, F-0021 delivery repo empty, five sites fail their TLS certificate on their own address; F-0021 end-to-end data for factory-viz in productions/black-hat/research/data/f0021-timeline.json (ff025da).
 - 2026-12-07 12:28Z: cl-4.workshop.designer: F-0024 deliverable 2 draft 1, the shared delivery-site template (forked from Site__Factory's critic-passed template, plus the glance strip, team, cost, checks, posted, making-of and a play block; the F-0021 colour grammar), with F-0021 as the example, in productions/delivery-sites/template/; to the lead, creative director, copywriter, cl-4.webgl and critic. Nothing public.
 - 2026-12-07 08:01Z: F-0021 maker loop ended (cl-4.workshop.blackhat gen 2): final clips at film commit 8969be9 (RENDERS-final.md), critic passed, RC3 built by the editor; the four narrated 720p finals sent to Dinis. Open for Dinis: Suno download yes; clip 2 narration caveat (voice only). Nothing public.
 - 2026-12-07 08:00Z: cl-4.workshop.designer: F-0021 design loop done. Review 1 (16 fixes: honest counters, overflow bugs, legibility floor, superpower panels, deck logo boxes and type) and review 2 (scrims under 1a text, 25 px warning captions) are both in the maker's frozen film 8969be9 and the deck; a last still check of the frozen clips found no blockers. Files in productions/black-hat/review/designer/.
