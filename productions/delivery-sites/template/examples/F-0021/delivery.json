@@ -8,9 +8,9 @@
   "accent": "#d81ebf"
  },
  "checks_short": "RC3 passed",
- "checks_note": "RC4 signed off; critic's RC4 pass pending",
+ "checks_note": "RC4 named by Dinis; critic's RC4 pass pending",
  "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
- "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback (release candidate 4, signed off; final/MANIFEST.md, Workshop 8f3603c). Music under clip 1b, Factory City and the coda. The files are in the delivery's vault, never in git: each is listed with its hash.",
+ "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback (release candidate 4, the version Dinis named; final/MANIFEST.md, Workshop 8f3603c). Music under clip 1b, Factory City and the coda. The files are in the delivery's vault, never in git: each is listed with its hash.",
  "result": [
   {
    "file": "result/1b-governing-narrated.mp4",

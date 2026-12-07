@@ -1,5 +1,5 @@
 {
- "state": "signed off",
+ "state": "RC4 named",
  "updated": "2026-12-07T12:42Z",
  "history": [
   {
@@ -28,9 +28,9 @@
    "note": "a working build with Dinis's changes, 17 slides, six videos"
   },
   {
-   "state": "signed off",
+   "state": "named",
    "at": "2026-12-07T12:26Z",
-   "note": "Dinis: \"RC4\" (final/MANIFEST.md, Workshop 8f3603c); outputs pinned and built 12:27 to 12:42 UTC"
+   "note": "Dinis: \"RC4\" (final/MANIFEST.md, Workshop 8f3603c; Site__Agent__Conductor ced3acf). Sign-off not yet recorded by the Factory (Site__Factory requests/F-0021/status.json)"
   }
  ]
 }
