@@ -77,7 +77,7 @@ Why this order: the result first (the template's own rule), then the ask that ex
 
 **6. The checks**
 - Intro: "A second agent checked it against the definition of done before sign-off."
-- Lead with what the checks caught, one line each, from checks.md: "Caught: {what was wrong}, fixed in {commit}." e.g. for F-0021 "Caught: on-screen counters that were not honest, fixed in 84687cc (designer review 1: \"honest counters\")." and "Caught: \"stopped by one file\" where the 9 November stop was a message, corrected in a2142c5." Then the full list of checks.
+- Lead with what the checks caught, one line each, from checks.md: "Caught: {what was wrong}, fixed in {commit}." e.g. for F-0021 "Caught: count-ups that showed false figures on paused or exported frames, fixed in 84687cc." (designer REVIEW.md, fix G1) and "Caught: \"stopped by one file\" where the 9 November stop was a message, corrected in a2142c5." Then the full list of checks.
 - Per check: "{check}: passed" or "{check}: failed, then {what changed}".
 - Empty state: "No checks recorded yet."
 - "Verify this" (audience panel, pass 1), under the checks: one intro line, "Each claim you can check for yourself, and where." Table headings: Claim · Result · Check it here. Rows only for claims whose source a reader can open; none, and the table is left out.
