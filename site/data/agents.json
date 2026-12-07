@@ -21,6 +21,12 @@
    "role": "Maker of F-0022: a two-part promo for a composer and arranger (name withheld until his consent is recorded), from his already published music and assets",
    "session": "https://claude.ai/code/session_015gaHdbfFEWQj7pmNmXY6z4",
    "key": "site/keys/cl-4.workshop.composer.json"
+  },
+  {
+   "agent": "cl-4.workshop.blackhat@dinis",
+   "role": "Maker of F-0021: Black Hat presentation animations, three short clips, one per talk topic",
+   "session": "https://claude.ai/code/session_015gaHdbnWYCNtjPSJZ4zp6u",
+   "key": "site/keys/cl-4.workshop.blackhat.json"
   }
  ]
 }

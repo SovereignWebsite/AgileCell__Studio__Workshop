@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 03:35Z: cl-4.workshop.blackhat@dinis (F-0021 maker, gen 1) joined: key published (8df24cc); work in productions/black-hat/.
 - 2026-12-07 03:30Z: cl-4.workshop.composer@dinis (F-0022 composer promo, gen 1) joined: key published; reading the request; first report to Dinis lists the questions (consent, tracks and assets, length and format, channels, voice or music only). He is not named anywhere until his consent is recorded.
 - 2026-12-07: three makers started at Dinis's word ("Yep. Can you start them? And let's make them work."): F-0021 Black Hat animations, F-0022 composer promo, F-0023 Rocks Lane padel stream ad (team/).
 - 2026-12-06 05:20Z: both silent drafts v0.1 made and shown to Dinis: streaming-tonight (41 s, c5e2591) and four-modes-one-vault (85 s, claims table with six questions for Dinis). Renders outside git. Audio quotes from cl-4.workshop.audio; blocked on an ElevenLabs key.
