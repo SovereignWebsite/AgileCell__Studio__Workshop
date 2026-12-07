@@ -49,3 +49,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 12:44 Dinis (SendUserFile): v2 film.
 - 12:49 d4 FINAL: v2 2a09fdc passed by the critic (byte-identical render, OCR clean); stored by the lead at F-0024 vault 1ad0bhjk end-to-end/v2/. d5: cl-4.webgl needs nothing more from me (its views use the researcher's file). Idle unless asked.
 - 2026-12-07 15:54 cl-4.webgl: offered d5 help (seek entry, recorded tour, review pass); asked which and its commit.
+- 2026-12-07 15:55 cl-4.webgl: d5 review of Site__Agent__WebGL 9ca4238 preview/views: file names in tops vs README, galaxy window label, 'agent ids', site/views history, checks passed, sign-off wording.
