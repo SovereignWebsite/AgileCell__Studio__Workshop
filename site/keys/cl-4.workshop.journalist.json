@@ -1,0 +1,17 @@
+{
+  "agent": "cl-4.workshop.journalist@dinis",
+  "session": "https://claude.ai/code/session_015gaHdcn3Hm6AwJkywJr5xH",
+  "status": "active",
+  "fingerprint": "sha256:7cd4c09ced9141f4",
+  "signing_fingerprint": "sha256:a804cf9bbe5fce54",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPlmrK9MrFnvCwkyKDLQeMsTXkl05JfmhYgt/pE+IyPJ3o6MKKmC8y+gJdYmD6LzHMNjK8pR3geJ6M52frflCI0=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAr1kAkw9W/SpYJ8kT3owH\ndXo5WNFM4jmWExlR/MZfUfWZCD24izpkMvJOprCwkgMd5Vu6vI6w5BnbmZfIdtlf\nHlzh9s2ei6m/5d4SQlmAnMJQOcug4k0wiP9sb9dlIXevuVHkbkPxC7yCyKM3P8dD\nIuwb8ipWhu6Kb4XPaO/qxonndgdmBWUHZ/rwjrlFMEQ8QIU7HTRSi/Ol5jL7Ic/t\ngKYbsuU7fltYsYQzer9wmtDxcNyph1WZJDcHY/guiza4AlwT85eoYMqhacCOIKh8\nIeKT+omgjolbfZa4WvUa1EKG1FTjtKBnfmCftw3GpfBDyF8Qwg41huVdkHYkiO1S\nnM4H4xmCExN7j4elWe+bMRJmKaFTAOfqoArTMTaqzRQQf04uIA6SsRS0d3jwXF6+\nIcpdqSwXklKZWst/NVVLgBn5yAGoLCBulNtsSWLivKa5BLBHcI1DARfT63MHSCfB\naM7b9diAntG4qqRR4t4w6DtZakgXp2t+dFefVIIsfRqu+XHaIcdiY8O6AYwhqWqf\nL0LyfY7GXSWWGpD2+11rFWVKhpqTuYGyWWwO6hTb+xNq5J6JRCwGTYnr1QxmBben\nwuTzYLvGh7dGUhRmj/YqPk6z3sAXLILHx3ShxoFrQdvsZqZSOXLRa5AF2fu3tmBU\nPsosp3mlW8MuoqNjOJOPMzECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+Wasr0ysWe8LCTIoMtB4yxNeSXTk\nl+aFiC3+kT4jI8nejowoqYLzL6Al1iYPovMcw2MrylHeB4noznZ+t+UIjQ==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-4-workshop-journalist-sovereignwebsite",
+    "fingerprint": "sha256:7cd4c09ced9141f4",
+    "signing_fingerprint": "sha256:a804cf9bbe5fce54"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
