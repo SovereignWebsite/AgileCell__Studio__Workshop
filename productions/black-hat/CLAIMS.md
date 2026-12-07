@@ -30,6 +30,7 @@ Paraphrases are marked (p). The co-presenter is not named anywhere in the clips 
 | 0:53 | There is no deny button: accept for a stated interval, fund the work, fix it; silence escalates; agent, operator, business owner, C-level | ACC "In short"; "from the operator to the business owners ... all the way to the C-Level" |
 | 0:58 | One brake: HOLD.md stops every agent on every account at its next step | GAA "One brake" |
 | 1:00 | 100 agents, 6 accounts, 9 November; pausing took seconds; hearing the order took 5 min to 2 h 36 min | GAA "Stopping is fast; hearing is slow" |
+| 1b brake | "9 November: 100 agents, 6 accounts. The Big Stop was a message. Since 12 November, a stop is a file." | STOP (stopping-a-hundred-agents): "could we actually stop a hundred agents across six people's accounts?"; "The Big Stop was a message. The two stops that followed, on 12 November, were files" (fix from the journalist's fact-check, fda607d) |
 | 1:03 | Since 2 December our conductors are woken by messages, not timers | GAA, same paragraph |
 | 1:06 | An Agent Behaviour Policy: the mandate, the real reach, and what holds every row of the gap | GAA "The thread" (p) |
 

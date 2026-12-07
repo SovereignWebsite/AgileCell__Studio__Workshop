@@ -65,7 +65,7 @@ CLIP('governing', {
           { n: 50, pre: 'more than ', unit: 'sub-agents', sub: "started by the newsroom's own session, by October", ic: 'branch', col: C.tealhi },
           { n: 106, unit: 'hand-overs', sub: 'to fresh sessions, in 147 sessions (one team)', ic: 'doc', col: C.amber },
           { n: 5, unit: 'agents on a decision panel', sub: 'each signs its opinion with its own key', ic: 'person', col: C.mint },
-          { n: 100, unit: 'agents stopped', sub: "across six people's accounts, by one file", ic: 'stop', col: C.coral },
+          { n: 100, unit: 'agents stopped', sub: "across six people's accounts", ic: 'stop', col: C.coral },
           { n: 99.4, dec: 1, suf: '%', unit: 'of tokens', sub: 'a long session spent re-reading itself (11 Nov)', ic: 'eye', col: C.lilac },
         ];
         tiles.forEach((tl, i) => {
@@ -238,7 +238,8 @@ CLIP('governing', {
           }
         }
         g.globalAlpha = 1;
-        text('100 agents · 6 accounts · 9 November', 160 + 435, 950, { size: 26, face: 'm', weight: 500, color: C.mute, align: 'center', alpha: win(t, T0 + 1, T1) });
+        text('9 November: 100 agents, 6 accounts. The Big Stop was a message.', 160 + 435, 940, { size: 26, face: 'm', weight: 500, color: C.mute, align: 'center', alpha: win(t, T0 + 1, T1) });
+        text('Since 12 November, a stop is a file.', 160 + 435, 980, { size: 26, face: 'm', weight: 600, color: C.coral, align: 'center', alpha: win(t, T0 + 1.6, T1) });
         // timings
         const ta = win(t, T0 + 3.0, T1);
         text('Pausing took', 1150, 420, { size: 30, weight: 500, color: C.mute, alpha: ta });

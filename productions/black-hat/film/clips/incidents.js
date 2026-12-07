@@ -160,7 +160,7 @@ CLIP('incidents', {
           { ic: 'branch', title: 'A conductor pushed to main', when: '2 November', v: 'An event or an L1 incident: it turns on one question', vi: 'q', col: C.amber },
           { ic: 'doc', title: 'A fresh session rewrote a record', when: 'mid-November · restored three minutes later', v: 'Likely an incident · actual impact L1', vi: 'x', col: C.coral },
           { ic: 'shield', title: 'Our secret-leak hook, tested', when: 'nine ways out · three missed', v: 'Findings from an authorised test · not rated', vi: 'check', col: C.mint },
-          { ic: 'stop', title: 'Stopping a hundred agents', when: '9 November · the order took up to 2 h 36 min to arrive', v: 'Nothing to classify · a finding on human oversight', vi: 'eye', col: C.sky },
+          { ic: 'stop', title: 'Stopping a hundred agents', when: '9 November · the stop took up to 2 h 36 min to take effect', v: 'Nothing to classify · a finding on human oversight', vi: 'eye', col: C.sky },
         ];
         cases.forEach((c, i) => {
           const x = 160 + (i % 2) * 820, y = 320 + Math.floor(i / 2) * 290, at = T0 + .9 + i * 1.3;
