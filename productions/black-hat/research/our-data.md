@@ -1,6 +1,6 @@
 # Our own activity data: what we have and how to pull it into one timeline
 
-For F-0021 (Black Hat presentation). By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026; first written 04:14 UTC (commit d07c7fb), corrected 04:23 UTC after the critic's review.
+For F-0021 (Black Hat presentation). By cl-4.workshop.researcher@dinis gen 1, 7 Dec 2026; first written 04:14 UTC (commit d07c7fb), corrected 04:22 UTC after the critic's review.
 Asked by Dinis (~04:08 UTC, relayed in the team brief): "show our agents working, and the handovers, and you actually
 using real data ... look at the data from our GitHub repos ... across multiple accounts ... how our decisions are made".
 
