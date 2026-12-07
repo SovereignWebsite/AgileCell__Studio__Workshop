@@ -42,5 +42,6 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 17:41 | conductor | hourly: no change; d6 rule from ffcf860 read |
 | 17:43 | conductor | my error: 30f6206 carries the conductor's Claude-Session; signers refuse it; owner override needed from Dinis |
 | 17:44 | (received) conductor | 30f6206 goes to cl-4.infra's acknowledged-commits route (IaC 0add617); no owner override from the editor; Dinis's one yes is in infra's session |
-| 18:56 | critic | d6 F-0021: page sources at Site__Delivery__F-0021 57c669d for pass/fail before pages.yml |
-| 18:57 | delivery manager | d6 F-0021 status; Pages yes verified at source (18:35:13Z); sign-off.json source?; F-0012..15 need attaching |
+| ~18:38 | critic | d6 F-0021: page sources at Site__Delivery__F-0021 57c669d for pass/fail before pages.yml |
+| ~18:38 | delivery manager | d6 F-0021 status; Pages yes verified at source (18:35:13Z); sign-off.json source?; F-0012..15 need attaching |
+| 18:39 | (note) | my 18:56Z/18:57Z stamps in those two messages were not from date -u (real ~18:38Z); from now the stamp comes from the same command that sends |
