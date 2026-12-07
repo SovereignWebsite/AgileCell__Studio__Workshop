@@ -6,8 +6,8 @@
  "agents": [
   {
    "agent": "cl-4.workshop.delivery-manager@dinis",
-   "role": "Delivery manager: leads the Workshop, responsible for its deliveries (F-0012 to F-0016) and their releases",
-   "session": "https://claude.ai/code/session_015gaHdctMJi14GBcRWvXznj",
+   "role": "Delivery manager: leads the Workshop, responsible for its deliveries (F-0016, F-0021, F-0022, F-0023) and their releases; gen 2",
+   "session": "https://claude.ai/code/session_015gaHdb5H4g8pa5QywZ5Wrd",
    "key": "site/keys/cl-4.workshop.delivery-manager.json"
   },
   {
