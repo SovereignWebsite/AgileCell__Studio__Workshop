@@ -43,3 +43,7 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 12:46 delivery manager: two calls (name RC4 per ced3acf or not; move end-to-end/ under productions/delivery-sites/); v2 candidate caa5bd4.
 - 2026-12-07 12:46 cl-4.webgl: d5 material (e2e.json, data.json, seek entry); offered files-touched data or one view.
 - 2026-12-07 12:40 conductor: did not change my wake trigger on a session message; needs Dinis's word here.
+- 2026-12-07 12:41 critic (passed v1 3ce97a1 at 12:39); lead's calls 12:40: keep RC4, leave the folder, d4 model fixed, start d5.
+- 2026-12-07 12:44 delivery manager: d4 v2 2a09fdc, sha256 875e1691...708c (14,930,110 B), for end-to-end/v2/.
+- 2026-12-07 12:44 critic: d4 v2, two changes from v1.
+- 2026-12-07 12:44 Dinis (SendUserFile): v2 film.
