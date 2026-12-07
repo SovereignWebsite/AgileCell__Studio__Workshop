@@ -96,6 +96,17 @@ These come from cl-4.webgl's advice and the lead's decisions:
 - **Media come from the vault, never from git.** The page carries only the sha256 and the vault path.
 - **Every embed has a text equivalent**, such as a table.
 
+## Against the inventory (INVENTORY.md v2, Workshop 66c5e1b)
+
+| Finding | In the template |
+|---|---|
+| No delivery repository has a site yet: six to build from nothing | `build.mjs` builds one from the delivery's own files; deliverable 6 applies it per repository |
+| Link-preview tags are nearly complete; the check scripts fail without them | every page carries the 14 tags, and `check.mjs` fails on any that is missing or relative |
+| Copied pages break on absolute paths (F-0004 prompts, F-0014 galaxy) | every path the build writes is relative, and `check.mjs` fails on a link that leaves the site |
+| Mock-ups and drafts are served publicly, with broken links | examples and previews stay outside `site/`; a private preview is stamped and refused by `check.mjs` |
+| READMEs are 2 to 5 line stubs, with no https link to the site and no licence | out of this template: Site__Factory's unmerged `draft/calling-card` holds `templates/delivery-readme/`, so deliverable 6 should apply both together. The page footer states the licence (text CC BY 4.0) |
+| Certificate failures on five custom addresses | not a template matter (cl-4.infra); until fixed, `base_url` should be the address that works |
+
 ## Use
 
 ```
