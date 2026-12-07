@@ -101,7 +101,7 @@ CLIP('now', {
       cell: cellPos,
       tail: (k, t, o) => { o[0] = TAIL[k * 3]; o[1] = TAIL[k * 3 + 1] + (inTail[k] ? Math.sin(t * 1.3 + k) * .8 : 0); o[2] = TAIL[k * 3 + 2]; },
     };
-    const SIZEK = { gal: 1, seat: .9, cen: .62, cell: 1.05, tail: .58 };
+    const SIZEK = { gal: 1, seat: .9, cen: .62, cell: 1.05, tail: .72 };
     const KEYS = [[0, 'gal'], [13.2, 'gal'], [16, 'cen'], [23.2, 'cen'], [26, 'cell'], [33.2, 'cell'], [36, 'tail'], [42.4, 'tail'], [45.2, 'seat'], [78, 'seat']];
 
     // ---------- shaders ----------
