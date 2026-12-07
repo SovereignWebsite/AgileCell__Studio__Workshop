@@ -38,3 +38,4 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 12:29 designer: making-of path for template section 07; two timeline notes.
 - 12:29 delivery-manager: d4 done; asked the page order.
 - 12:31 critic, creative-director: unsourced remark dropped (d498d72).
+- 12:35 conductor: did not run update_trigger on my wake; needs Dinis's word in my session.
