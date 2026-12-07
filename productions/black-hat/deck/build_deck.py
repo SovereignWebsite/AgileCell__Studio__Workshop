@@ -29,6 +29,8 @@ ap.add_argument('--clips', required=True)
 ap.add_argument('--stills', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--photo', default=None)
+ap.add_argument('--hf', default=None, help='dir with bg-1..4.png section backgrounds (Higgsfield stills)')
+ap.add_argument('--suffix', default='', help='clip file suffix, e.g. -narrated')
 A = ap.parse_args()
 assets, clips, stills = Path(A.assets), Path(A.clips), Path(A.stills)
 
@@ -92,7 +94,11 @@ def content_title(s, title):
 
 
 def section(num, title, subtitle, note):
-    s = slide('bg-section-divider.jpg')
+    hfbg = Path(A.hf) / f'bg-{num}.png' if A.hf else None
+    if hfbg and hfbg.exists():
+        s = prs.slides.add_slide(BLANK); s.shapes.add_picture(str(hfbg), 0, 0, W, H)
+    else:
+        s = slide('bg-section-divider.jpg')
     tb(s, Inches(5.6), Inches(2.6), Inches(7.1), Inches(0.5), f'TOPIC {num}', size=16, bold=True, color=MAGENTA, align=PP_ALIGN.RIGHT)
     tb(s, Inches(5.6), Inches(3.0), Inches(7.1), Inches(1.4), title, size=36, bold=True, align=PP_ALIGN.RIGHT, upper=True, anchor=MSO_ANCHOR.BOTTOM)
     rule(s, Inches(8.7), Inches(4.5), Inches(4.0), TEAL)
@@ -104,7 +110,7 @@ def section(num, title, subtitle, note):
 def video(name, note):
     s = prs.slides.add_slide(BLANK)
     bg = s.background.fill; bg.solid(); bg.fore_color.rgb = RGBColor(0, 0, 0)
-    mv = s.shapes.add_movie(str(clips / f'{name}.mp4'), 0, 0, W, H, poster_frame_image=str(stills / f'{name}-poster.png'), mime_type='video/mp4')
+    mv = s.shapes.add_movie(str(clips / f'{name}{A.suffix}.mp4'), 0, 0, W, H, poster_frame_image=str(stills / f'{name}-poster.png'), mime_type='video/mp4')
     notes(s, note)
     return s
 
@@ -159,13 +165,28 @@ tb(s, Inches(0.6), Inches(5.6), Inches(12), Inches(0.8), 'From the session abstr
 logo_spot(s)
 notes(s, 'The three questions and the two quotes are from the session abstract, as quoted in governing-autonomous-agents.')
 
-# Topic 1
-section(1, 'What we do', 'Two months of running agent teams in the open',
-        'Clip 1 follows (71 s). Source: governing-autonomous-agents, accountable-all-the-way-up, the-first-licences-to-operate.')
-video('governing', 'Clip 1, about 71 seconds, silent. Numbers on screen: about 250 agents at our busiest, more than 60 at once, across many '
-      "people's accounts; more than fifty sub-agents started by the newsroom's own session by October; 106 hand-overs in 147 sessions "
-      '(Storm Charles team); a decision panel of five agents; 100 agents stopped across six accounts on 9 November; 99.4% of tokens re-reading '
-      'itself (11 November); nine licences to six agents in the first 12.5 hours (6 December), one withheld.')
+# Topic 1a
+section(1, 'What we are doing right now', 'The scale of our agent teams, and licences to operate',
+        'Clip 1a follows (78 s). Sources: types-seats-and-sessions, more-roles-not-fewer, the-first-licences-to-operate.')
+video('now', 'Clip 1a, 78 s. 819 names in 124 public repositories (census of 5 December 2026): 690 agents, 83 conductors, 20 maestros, '
+      '14 sub-agents, 7 outside models, 5 panel members; about 390 seats and about 250 role types (estimates); 58 agile cells, median 7 '
+      'members; 155 of 252 role types held by exactly one agent; PrompTugal.news 19 to 49 kinds of agent in 17 days; one seat with 11 '
+      'sessions; licences to operate, 6 December, one account, one night: nine licences to six agents in 12.5 hours, one withheld.')
+discuss('What we are doing right now',
+        ['About 250 agents at our busiest, more than 60 at once, across many accounts.',
+         'More roles, not fewer: each a narrow job, each with a person who should be on the other end.',
+         'Types, seats and sessions: the seat lives in its repository, so sessions can be recycled.',
+         'No licence, no work: four reviews by other agents, then the maestro signs.',
+         '[your points]'],
+        ["[The co-presenter's view]", '', 'Questions to explore:',
+         'Could a published behaviour policy, beside the vendor\'s prompt, become something a buyer asks for?'],
+        'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
+
+# Topic 1b
+section(2, 'How we govern them', 'Mandate, reach, and what holds the gap',
+        'Clip 1b follows (62 s). Sources: governing-autonomous-agents, accountable-all-the-way-up.')
+video('governing', 'Clip 1b, 62 s. Mandate and reach (the site factory example); the four barriers; who is responsible, audit at '
+      'machine speed, controls; no deny button (accept, fund, fix; silence escalates); one brake, HOLD.md: 100 agents, 6 accounts, 9 November.')
 discuss('Who is responsible? How do we audit?',
         ['A person or a company, always: a key per agent, every commit signed.',
          'Evidence is a by-product of the work, not a report written afterwards. An agent\'s logs are a self-report.',
@@ -180,7 +201,7 @@ discuss('Who is responsible? How do we audit?',
         'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
 
 # Topic 2
-section(2, "Regulation is Europe's superpower", 'And now it can scale', 'Clip 2 follows (60 s). Source: regulation-is-europes-superpower.')
+section(3, "Regulation is Europe's superpower", 'And now it can scale', 'Clip 2 follows (66 s). Source: regulation-is-europes-superpower.')
 video('superpower', "Clip 2, 60 seconds, silent. The Brussels effect (Anu Bradford, 2020); around 100 tech-focused laws and over 270 regulators "
       '(Draghi report, September 2024, as reported by Legal Dive); the CRA reporting cell is a sketch, not built; CRA reporting obligations since '
       '11 September 2026, in full from 11 December 2027; our AI Act graph has 1,523 nodes.')
@@ -197,7 +218,7 @@ discuss('Making regulation scale',
         'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
 
 # Topic 3
-section(3, 'Classifying AI control incidents', "OpenAI and MITRE's draft, tested on our own cases",
+section(4, 'Classifying AI control incidents', "OpenAI and MITRE's draft, tested on our own cases",
         'Clip 3 follows (63 s). Source: classifying-our-own-control-incidents, see-the-storm-coming.')
 video('incidents', 'Clip 3, about 63 seconds, silent. OpenAI, with MITRE, published the draft framework v0.1 on 16 November; the incident test '
       '(1a and 1b, then 2 or 3); findings, events, suspected incidents, blocked attempts, near misses; actual and potential impact, L1 Low to '

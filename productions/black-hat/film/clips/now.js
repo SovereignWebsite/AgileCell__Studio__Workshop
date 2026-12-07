@@ -2,6 +2,7 @@
 // does: a galaxy, the kinds of agent, 58 cells, the long tail of role types, more roles, seats and sessions, a licence.
 // Numbers from types-seats-and-sessions, more-roles-not-fewer, governing-autonomous-agents and the-first-licences-to-operate,
 // traced in ../../CLAIMS.md (clip 1a). WebGL layer: positions are a pure function of t (seeded, no clock).
+// Purely visual additions that claim nothing: glow halos, nebula haze, cell membranes, soft arcs, depth fog.
 CLIP('now', {
   title: 'What we are doing right now',
   kicker: 'GOVERNING AUTONOMOUS AGENTS · WHAT WE DO NOW',
@@ -9,134 +10,270 @@ CLIP('now', {
   duration: 78,
   accent: '#d81ebf',
   gl(THREE, renderer, H) {
-    const { clamp, lerp, ease, smooth, seg, rng } = H;
-    // kinds, in census order: [count, colour, size]
+    const { clamp, lerp, ease, out, smooth, seg, rng } = H;
+    // kinds, in census order: [name, count, colour, sprite size in px at z=0]
     const KINDS = [
-      ['agents', 690, [0.50, 0.70, 0.88], 7],
-      ['conductors', 83, [0.85, 0.12, 0.75], 10],
-      ['maestros', 20, [1.0, 1.0, 1.0], 13],
-      ['sub-agents', 14, [0.37, 0.94, 0.77], 8],
-      ['outside models', 7, [0.77, 0.55, 1.0], 9],
-      ['panel members', 5, [1.0, 0.75, 0.28], 11],
+      ['agents', 690, [0.50, 0.70, 0.88], 20],
+      ['conductors', 83, [0.85, 0.12, 0.75], 28],
+      ['maestros', 20, [1.0, 1.0, 1.0], 34],
+      ['sub-agents', 14, [0.37, 0.94, 0.77], 24],
+      ['outside models', 7, [0.77, 0.55, 1.0], 26],
+      ['panel members', 5, [1.0, 0.75, 0.28], 28],
     ];
     const N = KINDS.reduce((n, k) => n + k[1], 0) + 1; // + the person
     const kind = new Int16Array(N), r = rng(1234);
     let i = 1; KINDS.forEach((k, ki) => { for (let j = 0; j < k[1]; j++) kind[i++] = ki; });
     kind[0] = -1;
     const P = (n) => new Float32Array(n * 3);
-    // ---------- layouts (pixels in the z=0 plane map 1:1 to the screen; y up) ----------
-    const GAL = P(N), CEN = P(N), CELL = P(N), TAIL = P(N), FIELD = P(N), SEAT = P(N);
     const set = (A, k, x, y, z = 0) => { A[k * 3] = x; A[k * 3 + 1] = y; A[k * 3 + 2] = z; };
-    // galaxy: the person at the centre, maestros close, conductors in a ring, agents along four arms, the rest scattered
+    const shuffle = (a) => { for (let x = a.length - 1; x > 0; x--) { const y = Math.floor(r() * (x + 1)); [a[x], a[y]] = [a[y], a[x]]; } return a; };
+    const TILT = 0.5;
+    const rot = (x, y, z, a, tilt) => { const c = Math.cos(a), s = Math.sin(a); const X = x * c - z * s, Z = x * s + z * c; const ct = Math.cos(tilt), st = Math.sin(tilt); return [X, y * ct - Z * st, y * st + Z * ct]; };
+    const spin = (t) => 0.35 + t * 0.055;
+
+    // ---------- galaxy (galactic plane is x,z; y is thickness) ----------
+    const GAL = P(N);
     for (let k = 0; k < N; k++) {
       const kd = kind[k];
       if (kd < 0) { set(GAL, k, 0, 0, 0); continue; }
       let rad, an, y;
-      if (kd === 2) { rad = 70 + r() * 50; an = r() * 6.283; y = (r() - .5) * 30; }
-      else if (kd === 1) { rad = 150 + r() * 90; an = r() * 6.283; y = (r() - .5) * 40; }
-      else if (kd === 0) { const arm = k % 4, u = r(); rad = 200 + u * 420; an = arm * Math.PI / 2 + u * 2.6 + (r() - .5) * .5; y = (r() - .5) * 50 * (1 - u * .5); }
-      else { rad = 300 + r() * 380; an = r() * 6.283; y = (r() - .5) * 120; }
+      if (kd === 2) { rad = 80 + r() * 90; an = r() * 6.283; y = (r() - .5) * 40; }
+      else if (kd === 1) { rad = 170 + r() * 190; an = r() * 6.283; y = (r() - .5) * 60; }
+      else if (kd === 0) { const arm = k % 4, u = Math.pow(r(), 0.8); rad = 240 + u * 1000; an = arm * Math.PI / 2 + u * 3.0 + (r() - .5) * (.35 + u * .5); y = (r() - .5) * 90 * (1 - u * .6); }
+      else { rad = 380 + r() * 820; an = r() * 6.283; y = (r() - .5) * 160; }
       set(GAL, k, Math.cos(an) * rad, y, Math.sin(an) * rad);
     }
-    // census: one packed disc per kind, area by count, along the screen; the person hides at the far left
-    const discs = [[-520, 0], [-60, 60], [150, 60], [300, 60], [420, 60], [530, 60]];
-    const counters = new Int16Array(KINDS.length);
+    // ---------- census: one packed disc per kind, area by count ----------
+    const DISC = [[-580, 10.5], [-140, 12], [70, 12], [200, 12], [318, 12], [425, 12]];
+    const CEN = P(N), counters = new Int16Array(KINDS.length);
     for (let k = 0; k < N; k++) {
-      const kd = kind[k]; if (kd < 0) { set(CEN, k, -900, -480); continue; }
-      const j = counters[kd]++, ang = j * 2.39996, rr = 9 * Math.sqrt(j + .5) * (kd === 0 ? 1.15 : 1.25);
-      set(CEN, k, discs[kd][0] + Math.cos(ang) * rr, discs[kd][1] + Math.sin(ang) * rr - 40);
+      const kd = kind[k]; if (kd < 0) { set(CEN, k, 0, 0, -1500); continue; }
+      const j = counters[kd]++, ang = j * 2.39996, rr = DISC[kd][1] * Math.sqrt(j + .5);
+      set(CEN, k, DISC[kd][0] + Math.cos(ang) * rr, Math.sin(ang) * rr);
     }
-    // cells: 58 rings in a grid; members drawn from all kinds; sizes from 3 to 13, most near 7
-    const CELLS = 58, cols = 15, sizes = [];
-    for (let c = 0; c < CELLS; c++) sizes.push(c < 15 ? 1 : Math.max(3, Math.min(13, Math.round(7 + (r() - .5) * 6 + (c % 11 === 0 ? 5 : 0)))));
-    const cellC = []; for (let c = 0; c < CELLS; c++) cellC.push([-780 + (c % cols) * 112, 230 - Math.floor(c / cols) * 150]);
-    const order = Array.from({ length: N }, (_, k) => k).sort((a, b) => (kind[a] - kind[b]) || 0);
-    let ptr = 0; const inCell = new Int16Array(N).fill(-1);
-    // spread members: take every few points so each cell mixes kinds
-    const pool = Array.from({ length: N - 1 }, (_, k) => k + 1); for (let a = pool.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [pool[a], pool[b]] = [pool[b], pool[a]]; }
-    for (let c = 0; c < CELLS; c++) for (let m = 0; m < sizes[c]; m++) { const k = pool[ptr++]; inCell[k] = c; const an = m / sizes[c] * 6.283 + c; const rr = sizes[c] === 1 ? 0 : 30; set(CELL, k, cellC[c][0] + Math.cos(an) * rr, cellC[c][1] + Math.sin(an) * rr); }
-    // the field: everything not placed drifts far back, dim
-    for (let k = 0; k < N; k++) { const an = r() * 6.283, rr = 500 + r() * 700; set(FIELD, k, Math.cos(an) * rr * 1.4, Math.sin(an) * rr * .7, -600 - r() * 900); }
-    for (let k = 0; k < N; k++) if (inCell[k] < 0) { CELL[k * 3] = FIELD[k * 3]; CELL[k * 3 + 1] = FIELD[k * 3 + 1]; CELL[k * 3 + 2] = FIELD[k * 3 + 2]; }
-    // long tail: 252 role types as columns; 155 hold exactly one agent; the top 10 hold about a third
-    const TYPES = 252, heights = [];
-    for (let c = 0; c < TYPES; c++) heights.push(c < 10 ? Math.round(52 - c * 3.6) : c < 97 ? Math.max(2, Math.round(9 - (c - 10) * 0.085)) : 1);
-    let q = 0; const colW = 1500 / TYPES;
-    for (let c = 0; c < TYPES && q < N; c++) for (let h = 0; h < heights[c] && q < N; h++, q++) set(TAIL, pool[q % pool.length], -760 + c * colW, -300 + h * 11);
-    const tailUsed = q;
-    for (let k = 0; k < N; k++) { let used = false; for (let z = 0; z < tailUsed; z++) if (pool[z] === k) { used = true; break; } if (!used) { TAIL[k * 3] = FIELD[k * 3]; TAIL[k * 3 + 1] = FIELD[k * 3 + 1]; TAIL[k * 3 + 2] = FIELD[k * 3 + 2]; } }
-    // seat: one seat, eleven sessions stacked as rings (drawn by the overlay); the points go back to a slow galaxy, far
-    for (let k = 0; k < N; k++) { SEAT[k * 3] = GAL[k * 3] * 1.3; SEAT[k * 3 + 1] = GAL[k * 3 + 1] - 120; SEAT[k * 3 + 2] = GAL[k * 3 + 2] * 1.3 - 900; }
-    // ---------- timeline of layouts ----------
-    // [time, layout, rotation weight (1 = spinning galaxy in 3D)]
-    const KEYS = [[0, GAL, 1], [13.5, GAL, 1], [15.5, CEN, 0], [23.5, CEN, 0], [25.5, CELL, 0], [33.5, CELL, 0], [35.5, TAIL, 0], [42.5, TAIL, 0], [44.5, SEAT, 1], [78, SEAT, 1]];
-    const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N), alpha = new Float32Array(N);
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
-    geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
-    const mat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: 'attribute float size; attribute float alpha; attribute vec3 color; varying vec3 vC; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = size * (2015.0 / -mv.z); vC = color; vA = alpha; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; float core = smoothstep(0.22, 0.0, d); float glow = exp(-d*d*16.0); gl_FragColor = vec4(vC * (core*1.2 + glow*0.7), vA * (core + glow*0.8)); }',
-    });
+    // ---------- the far field: whatever a layout does not use waits deep behind, dim ----------
+    const FIELD = P(N);
+    for (let k = 0; k < N; k++) { const an = r() * 6.283, rr = 400 + r() * 1300; set(FIELD, k, Math.cos(an) * rr * 1.5, Math.sin(an) * rr * .8, -900 - r() * 1600); }
+    // ---------- cells: 58 membranes; sizes 3 to 13 with median 7 (sorted 29th and 30th are both 7) ----------
+    const CELLS = 58, sizes = [];
+    [[3, 4], [4, 5], [5, 7], [6, 8], [7, 9], [8, 7], [9, 6], [10, 4], [11, 3], [12, 3], [13, 2]].forEach(([s, n]) => { for (let x = 0; x < n; x++) sizes.push(s); });
+    shuffle(sizes);
+    const cellC = [], cellR = [], cellCol = [];
+    const PAL = [[0.50, 0.70, 0.88], [0.85, 0.12, 0.75], [0.37, 0.94, 0.77], [1.0, 0.75, 0.28], [0.77, 0.55, 1.0], [0.29, 0.49, 0.67]];
+    for (let c = 0, slot = 0; c < CELLS; slot++) {
+      const row = Math.floor(slot / 12), col = slot % 12;
+      if ((row === 0 && col === 0) || (row === 4 && col === 11)) continue; // 60 slots, 58 cells
+      const x = -800 + col * 140 + (row % 2) * 70 + (r() - .5) * 36, y = 245 - row * 124 + (r() - .5) * 26;
+      cellC.push([x, y]); cellR.push(16 + 7 * Math.sqrt(sizes[c])); cellCol.push(PAL[c % 7 === 3 ? 1 : c % 5 === 2 ? 2 : c % 11 === 4 ? 3 : c % 13 === 6 ? 4 : c % 3 === 0 ? 5 : 0]);
+      c++;
+    }
+    const pool = shuffle(Array.from({ length: N - 1 }, (_, k) => k + 1));
+    const inCell = new Int16Array(N).fill(-1), slotIn = new Int16Array(N), cellBorn = new Float32Array(CELLS);
+    let ptr = 0;
+    for (let c = 0; c < CELLS; c++) { cellBorn[c] = 24.4 + r() * 1.6; for (let m = 0; m < sizes[c]; m++) { const k = pool[ptr++]; inCell[k] = c; slotIn[k] = m; } }
+    const cellW = Float32Array.from({ length: CELLS }, () => (r() < .5 ? -1 : 1) * (.18 + r() * .25));
+    const cellPos = (k, t, o) => {
+      const c = inCell[k]; if (c < 0) { o[0] = FIELD[k * 3]; o[1] = FIELD[k * 3 + 1]; o[2] = FIELD[k * 3 + 2]; return; }
+      const m = slotIn[k], n = sizes[c], rr = cellR[c] * .62 * Math.sqrt((m + .5) / n), an = m * 2.39996 + t * cellW[c];
+      o[0] = cellC[c][0] + Math.cos(an) * rr; o[1] = cellC[c][1] + Math.sin(an) * rr; o[2] = 0;
+    };
+    // ---------- long tail: 252 role types; top 10 hold 32% of 798 entries; 155 hold exactly one ----------
+    const top = [44, 36, 31, 27, 24, 22, 20, 19, 17, 15]; // 255 = 32% of 798
+    const MID = 87, midSum = 798 - 255 - 155, wts = [], heights = top.slice();
+    for (let j = 0; j < MID; j++) wts.push(Math.exp(-j / 15));
+    const wsum = wts.reduce((a, b) => a + b, 0), extra = midSum - 2 * MID;
+    const raw = wts.map((w) => w / wsum * extra), mid = raw.map(Math.floor);
+    let left = extra - mid.reduce((a, b) => a + b, 0);
+    raw.map((x, j) => [x - Math.floor(x), j]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, j]) => mid[j]++);
+    mid.forEach((h) => heights.push(h + 2));
+    for (let j = 0; j < 155; j++) heights.push(1);
+    const TYPES = heights.length; // 252
+    const TX0 = -840, TCW = 1680 / (TYPES - 1), TY0 = -398, TSTEP = 13.2;
+    const TAIL = P(N), inTail = new Uint8Array(N);
+    let q = 0;
+    for (let c = 0; c < TYPES; c++) for (let h = 0; h < heights[c]; h++, q++) { const k = pool[q]; inTail[k] = 1; set(TAIL, k, TX0 + c * TCW, TY0 + h * TSTEP); }
+    for (let k = 0; k < N; k++) if (!inTail[k]) set(TAIL, k, FIELD[k * 3], FIELD[k * 3 + 1], FIELD[k * 3 + 2]);
+    // ---------- layouts as functions of t ----------
+    const L = {
+      gal: (k, t, o) => { const v = rot(GAL[k * 3], GAL[k * 3 + 1], GAL[k * 3 + 2], spin(t), TILT); o[0] = v[0]; o[1] = v[1]; o[2] = v[2]; },
+      seat: (k, t, o) => { const v = rot(GAL[k * 3] * 1.25, GAL[k * 3 + 1], GAL[k * 3 + 2] * 1.25, spin(t), TILT + .12); o[0] = v[0] + 260; o[1] = v[1] - 80; o[2] = v[2] - 1300; },
+      cen: (k, t, o) => { o[0] = CEN[k * 3] + Math.sin(t * .9 + k) * 1.2; o[1] = CEN[k * 3 + 1] + Math.cos(t * .8 + k * 1.3) * 1.2; o[2] = CEN[k * 3 + 2]; },
+      cell: cellPos,
+      tail: (k, t, o) => { o[0] = TAIL[k * 3]; o[1] = TAIL[k * 3 + 1] + (inTail[k] ? Math.sin(t * 1.3 + k) * .8 : 0); o[2] = TAIL[k * 3 + 2]; },
+    };
+    const SIZEK = { gal: 1, seat: .9, cen: .62, cell: 1.05, tail: .58 };
+    const KEYS = [[0, 'gal'], [13.2, 'gal'], [16, 'cen'], [23.2, 'cen'], [26, 'cell'], [33.2, 'cell'], [36, 'tail'], [42.4, 'tail'], [45.2, 'seat'], [78, 'seat']];
+
+    // ---------- shaders ----------
+    const VERT = 'attribute float size; attribute float alpha; attribute vec3 color; varying vec3 vC; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); float dist = -mv.z; gl_PointSize = size * (2015.0 / dist); float fog = clamp(1.0 - (dist - 2700.0) / 2600.0, 0.16, 1.0); vC = color; vA = alpha * fog; gl_Position = projectionMatrix * mv; }';
+    const mk = (frag) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, vertexShader: VERT, fragmentShader: frag });
+    const STAR = 'varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float core = exp(-d*d*36.0); float glow = exp(-d*d*6.0) * 0.42 + exp(-d*d*2.0) * 0.12; vec3 c = vC * (core * 1.5 + glow) + vec3(core * core * 0.7); gl_FragColor = vec4(c, vA); }';
+    const SOFT = 'varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float g = exp(-d*d*4.5) * (1.0 - d); gl_FragColor = vec4(vC * g, vA); }';
+    const RING = 'varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard; float ring = exp(-pow((d - 0.84) / 0.03, 2.0)); float halo = exp(-pow((d - 0.84) / 0.11, 2.0)) * 0.32; float fill = smoothstep(0.86, 0.0, d) * 0.09 + smoothstep(0.86, 0.6, d) * 0.08; gl_FragColor = vec4(vC * (ring * 0.95 + halo + fill), vA); }';
+    const pointsLayer = (n, frag) => {
+      const geo = new THREE.BufferGeometry(), a = { pos: P(n), col: P(n), size: new Float32Array(n), alpha: new Float32Array(n) };
+      geo.setAttribute('position', new THREE.BufferAttribute(a.pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(a.col, 3));
+      geo.setAttribute('size', new THREE.BufferAttribute(a.size, 1)); geo.setAttribute('alpha', new THREE.BufferAttribute(a.alpha, 1));
+      const pts = new THREE.Points(geo, mk(frag)); pts.frustumCulled = false;
+      a.done = () => { for (const key of ['position', 'color', 'size', 'alpha']) geo.attributes[key].needsUpdate = true; };
+      a.obj = pts; return a;
+    };
     const scene = new THREE.Scene();
-    scene.add(new THREE.Points(geo, mat));
-    // links: person to maestros, maestros to conductors (galaxy); agents shared between cells (cells)
-    const linkPairs = [];
-    for (let k = 1; k < N; k++) if (kind[k] === 2) linkPairs.push([0, k]);
-    const conds = [], maes = []; for (let k = 1; k < N; k++) { if (kind[k] === 1) conds.push(k); if (kind[k] === 2) maes.push(k); }
-    conds.forEach((c, j) => linkPairs.push([maes[j % maes.length], c]));
-    const orgLinks = linkPairs.length;
-    for (let s = 0; s < 17; s++) { const a = 15 + Math.floor(r() * 43), b = 15 + Math.floor(r() * 43); const ka = pool.findIndex((k) => inCell[k] === a), kb = pool.findIndex((k) => inCell[k] === b); if (ka >= 0 && kb >= 0 && a !== b) linkPairs.push([pool[ka], pool[kb]]); }
-    const lpos = new Float32Array(linkPairs.length * 6), lgeo = new THREE.BufferGeometry();
-    lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3));
-    const lmat = new THREE.LineBasicMaterial({ color: 0xd81ebf, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-    const lines = new THREE.LineSegments(lgeo, lmat); scene.add(lines);
-    const camera = new THREE.PerspectiveCamera(30, 16 / 9, 1, 8000); camera.position.set(0, 0, 2015);
-    const born = new Float32Array(N); for (let k = 0; k < N; k++) born[k] = k === 0 ? 0.3 : 3.2 + (kind[k] === 2 ? 0 : kind[k] === 1 ? .8 : 1.6) + r() * 6.5;
-    const delay = new Float32Array(N); for (let k = 0; k < N; k++) delay[k] = r() * .9;
-    const rot = (x, y, z, a, tilt) => { const c = Math.cos(a), s = Math.sin(a); const X = x * c - z * s, Z = x * s + z * c; const ct = Math.cos(tilt), st = Math.sin(tilt); return [X, y * ct - Z * st, y * st + Z * ct]; };
+    // nebula haze for the galaxy (decorative), drawn first
+    const NH = 90, haze = pointsLayer(NH, SOFT), hazeBase = P(NH), hazeA = new Float32Array(NH);
+    for (let h = 0; h < NH; h++) {
+      if (h === 0) { set(hazeBase, h, 0, 0, 0); haze.size[h] = 900; hazeA[h] = .55; set(haze.col, h, .95, .35, .85); continue; }
+      if (h === 1) { set(hazeBase, h, 0, 0, 0); haze.size[h] = 380; hazeA[h] = .6; set(haze.col, h, 1, .85, .95); continue; }
+      const arm = h % 4, u = .05 + r() * .95, rad = 200 + u * 1000, an = arm * Math.PI / 2 + u * 3.0 + (r() - .5) * .4;
+      set(hazeBase, h, Math.cos(an) * rad, (r() - .5) * 60, Math.sin(an) * rad);
+      haze.size[h] = 220 + r() * 380; hazeA[h] = .08 + r() * .08;
+      const c = h % 3 === 0 ? [.85, .12, .75] : h % 3 === 1 ? [.29, .49, .67] : [.5, .7, .88]; set(haze.col, h, c[0], c[1], c[2]);
+    }
+    scene.add(haze.obj);
+    // six account orbits round the person (decorative, for "six Claude accounts")
+    const ORB = 6, OSEG = 120, opos = new Float32Array(ORB * OSEG * 6), ocol = new Float32Array(ORB * OSEG * 6), ogeo = new THREE.BufferGeometry();
+    ogeo.setAttribute('position', new THREE.BufferAttribute(opos, 3)); ogeo.setAttribute('color', new THREE.BufferAttribute(ocol, 3));
+    const orbits = new THREE.LineSegments(ogeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+    orbits.frustumCulled = false; scene.add(orbits);
+    // cell membranes
+    const mem = pointsLayer(CELLS, RING); scene.add(mem.obj);
+    for (let c = 0; c < CELLS; c++) { set(mem.pos, c, cellC[c][0], cellC[c][1], 0); set(mem.col, c, cellCol[c][0], cellCol[c][1], cellCol[c][2]); }
+    // soft arcs between neighbouring cells, for the 17 agents that sit in more than one cell
+    const ARCS = 17, AS = 28, arcPairs = [];
+    const used = new Set();
+    while (arcPairs.length < ARCS) {
+      const a = Math.floor(r() * CELLS); let best = -1, bd = 1e9;
+      for (let b = 0; b < CELLS; b++) { if (b === a) continue; const d = Math.hypot(cellC[a][0] - cellC[b][0], cellC[a][1] - cellC[b][1]); const dd = d + r() * 140; if (d > 120 && dd < bd) { bd = dd; best = b; } }
+      const key = Math.min(a, best) + ':' + Math.max(a, best); if (used.has(key)) continue; used.add(key); arcPairs.push([a, best]);
+    }
+    const apos = new Float32Array(ARCS * AS * 2 * 3), acol = new Float32Array(ARCS * AS * 2 * 3), aidx = [];
+    for (let s = 0; s < ARCS; s++) for (let j = 0; j < AS - 1; j++) { const b = (s * AS + j) * 2; aidx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+    const ageo = new THREE.BufferGeometry(); ageo.setAttribute('position', new THREE.BufferAttribute(apos, 3)); ageo.setAttribute('color', new THREE.BufferAttribute(acol, 3)); ageo.setIndex(aidx);
+    const arcMesh = new THREE.Mesh(ageo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+    arcMesh.frustumCulled = false; scene.add(arcMesh);
+    const arcPt = []; // sampled once: [x, y, nx, ny]
+    arcPairs.forEach(([a, b], s) => {
+      const [ax, ay] = cellC[a], [bx, by] = cellC[b], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), px = -dy / len, py = dx / len, bow = (s % 2 ? 1 : -1) * len * .28;
+      const t0 = (cellR[a] + 2) / len, t1 = 1 - (cellR[b] + 2) / len, pts = [];
+      for (let j = 0; j < AS; j++) { const u = lerp(t0, t1, j / (AS - 1)), bw = 4 * u * (1 - u) * bow; pts.push([ax + dx * u + px * bw, ay + dy * u + py * bw]); }
+      pts.forEach((p, j) => { const pa = pts[Math.max(0, j - 1)], pb = pts[Math.min(AS - 1, j + 1)], tx = pb[0] - pa[0], ty = pb[1] - pa[1], tl = Math.hypot(tx, ty) || 1; arcPt.push([p[0], p[1], -ty / tl, tx / tl]); });
+    });
+    // the org links (person to maestros, maestros to conductors) in the galaxy
+    const linkPairs = [], conds = [], maes = [];
+    for (let k = 1; k < N; k++) { if (kind[k] === 1) conds.push(k); if (kind[k] === 2) maes.push(k); }
+    maes.forEach((m) => linkPairs.push([0, m])); conds.forEach((c, j) => linkPairs.push([maes[j % maes.length], c]));
+    const lpos = new Float32Array(linkPairs.length * 6), lcol = new Float32Array(linkPairs.length * 6), lgeo = new THREE.BufferGeometry();
+    lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3)); lgeo.setAttribute('color', new THREE.BufferAttribute(lcol, 3));
+    const lines = new THREE.LineSegments(lgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+    lines.frustumCulled = false; scene.add(lines);
+    // the names, on top
+    const S = pointsLayer(N, STAR); scene.add(S.obj);
+    for (let k = 0; k < N; k++) { const c = kind[k] < 0 ? [1, .88, .62] : KINDS[kind[k]][2]; set(S.col, k, c[0], c[1], c[2]); }
+
+    // ---------- timing ----------
+    // births follow the on-screen counter (819 * ease over 3.2 to 11 s): maestros first, then conductors, then the rest
+    const invEase = (y) => y < .5 ? Math.cbrt(y / 4) : 1 - Math.cbrt(2 * (1 - y)) / 2;
+    const birthOrder = [...maes, ...conds, ...shuffle(Array.from({ length: N - 1 }, (_, k) => k + 1).filter((k) => kind[k] !== 1 && kind[k] !== 2))];
+    const born = new Float32Array(N); born[0] = 0.15;
+    birthOrder.forEach((k, j) => { born[k] = 3.2 + 7.8 * invEase((j + 1) / (N - 1)); });
+    const delay = new Float32Array(N), swirl = new Float32Array(N), lift = new Float32Array(N), twinkle = new Float32Array(N);
+    for (let k = 0; k < N; k++) { delay[k] = r(); swirl[k] = (r() - .5) * .9; lift[k] = 150 + r() * 450; twinkle[k] = r() * 6.283; }
+    const camera = new THREE.PerspectiveCamera(30, 16 / 9, 1, 12000);
+    const A = [0, 0, 0], B = [0, 0, 0];
     return {
       render(t) {
         let kI = 0; while (kI < KEYS.length - 2 && t >= KEYS[kI + 1][0]) kI++;
-        const [t0, A, ra] = KEYS[kI], [t1, B, rb] = KEYS[kI + 1];
-        const angle = t * 0.11, tilt = 0.42;
+        const [t0, la] = KEYS[kI], [t1, lb] = KEYS[kI + 1], D = t1 - t0, moving = la !== lb;
+        const galW = 1 - smooth((t - 13.2) / 2.4), seatW = smooth((t - 43) / 2.2) * (t > 64 ? lerp(1, .55, smooth((t - 64) / 2)) : 1);
         for (let k = 0; k < N; k++) {
-          const kk = clamp((t - t0 - delay[k] * (t1 - t0 > 3 ? 0 : 1)) / Math.max(.001, t1 - t0 - .9));
-          const e = A === B ? 0 : ease(kk);
-          let a = [A[k * 3], A[k * 3 + 1], A[k * 3 + 2]], b = [B[k * 3], B[k * 3 + 1], B[k * 3 + 2]];
-          if (ra) a = rot(a[0], a[1], a[2], angle, tilt);
-          if (rb) b = rot(b[0], b[1], b[2], angle, tilt);
-          pos[k * 3] = lerp(a[0], b[0], e); pos[k * 3 + 1] = lerp(a[1], b[1], e); pos[k * 3 + 2] = lerp(a[2], b[2], e);
-          const kd = kind[k], c = kd < 0 ? [1, .85, .55] : KINDS[kd][2];
-          col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
-          const appear = smooth((t - born[k]) / .8);
-          let al = appear;
-          // focus: dim what the current layout does not use
-          const far = pos[k * 3 + 2] < -400 ? .25 : 1;
-          al *= far;
-          if (t > 64) al *= lerp(1, .45, smooth((t - 64) / 2));
-          alpha[k] = al;
-          size[k] = (kd < 0 ? 26 : KINDS[kd][3]) * (kd < 0 ? 1 + .15 * Math.sin(t * 2) : 1);
+          L[la](k, t, A);
+          let e = 0, x, y, z;
+          if (moving) {
+            e = ease(clamp((t - t0 - delay[k] * 1.1) / (D - 1.1)));
+            L[lb](k, t, B);
+            const dx = B[0] - A[0], dy = B[1] - A[1], bump = Math.sin(Math.PI * e);
+            x = lerp(A[0], B[0], e) - dy * swirl[k] * bump; y = lerp(A[1], B[1], e) + dx * swirl[k] * bump; z = lerp(A[2], B[2], e) + lift[k] * bump;
+          } else { x = A[0]; y = A[1]; z = A[2]; }
+          // births: each name flies out of the person to its place in the galaxy
+          let al = 1;
+          if (t < born[k] + 1.8) { const f = out(seg(t, born[k], born[k] + 1.8)); x *= f; y *= f; z *= f; al = smooth((t - born[k]) / .35); }
+          // whatever a layout does not use waits far back; keep it dim
+          const inA = la === 'cell' ? inCell[k] >= 0 : la === 'tail' ? inTail[k] > 0 : true, inB = lb === 'cell' ? inCell[k] >= 0 : lb === 'tail' ? inTail[k] > 0 : true;
+          al *= lerp(inA ? 1 : .32, inB ? 1 : .32, e);
+          if (k === 0) al *= Math.max(galW, seatW * .8);
+          else if (lb === 'seat' || la === 'seat') al *= lerp(la === 'seat' ? .62 : 1, .62, la === 'seat' ? 1 : e) * (t > 64 ? lerp(1, .55, smooth((t - 64) / 2)) : 1);
+          al *= .85 + .15 * Math.sin(t * 2.1 + twinkle[k]);
+          S.pos[k * 3] = x; S.pos[k * 3 + 1] = y; S.pos[k * 3 + 2] = z; S.alpha[k] = al;
+          const kd = kind[k], sk = lerp(SIZEK[la], SIZEK[lb], e);
+          S.size[k] = kd < 0 ? 80 * (1 + .12 * Math.sin(t * 2.2)) : KINDS[kd][3] * sk;
         }
-        geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.attributes.size.needsUpdate = true; geo.attributes.alpha.needsUpdate = true;
-        for (let L = 0; L < linkPairs.length; L++) { const [a, b] = linkPairs[L]; for (let d = 0; d < 3; d++) { lpos[L * 6 + d] = pos[a * 3 + d]; lpos[L * 6 + 3 + d] = pos[b * 3 + d]; } }
-        lgeo.attributes.position.needsUpdate = true;
-        // org links in the galaxy, cell links among the cells (by draw range)
-        const orgA = smooth((t - 5) / 2) * (1 - smooth((t - 12.5) / 1.5)), cellA = smooth((t - 28) / 1.5) * (1 - smooth((t - 33.5) / 1));
-        if (orgA > cellA) { lgeo.setDrawRange(0, orgLinks * 2); lmat.opacity = .28 * orgA; lmat.color.setRGB(.85, .12, .75); }
-        else { lgeo.setDrawRange(orgLinks * 2, (linkPairs.length - orgLinks) * 2); lmat.opacity = .7 * cellA; lmat.color.setRGB(1, .75, .28); }
-        // camera: a slow push in, then frontal for the flat charts
-        camera.position.z = 2015 + (1 - smooth(t / 14)) * 500;
+        S.done();
+        // nebula haze and the person's glow
+        const hazeK = Math.max(galW * smooth((t - .2) / 2.5), seatW * .6);
+        for (let h = 0; h < NH; h++) {
+          const bx = hazeBase[h * 3], by = hazeBase[h * 3 + 1], bz = hazeBase[h * 3 + 2];
+          const v = t < 30 ? rot(bx, by, bz, spin(t), TILT) : rot(bx * 1.25, by, bz * 1.25, spin(t), TILT + .12);
+          if (t >= 30) { v[0] += 260; v[1] -= 80; v[2] -= 1300; }
+          set(haze.pos, h, v[0], v[1], v[2]);
+          const grow = h < 2 ? 1 : smooth((t - 3 - (h % 9) * .6) / 3);
+          haze.alpha[h] = hazeA[h] * hazeK * grow * (h < 2 ? .85 + .15 * Math.sin(t * 2.2) : 1);
+        }
+        haze.done();
+        // six account orbits, appearing with the subtitle
+        for (let o = 0; o < ORB; o++) {
+          const rad = 105 + o * 52, ap = smooth((t - 1.5 - o * .22) / .7) * (1 - smooth((t - 9) / 3)), cc = o % 2 ? [.85, .12, .75] : [.5, .7, .88];
+          for (let s = 0; s < OSEG; s++) {
+            const a0 = s / OSEG * 6.283, a1 = (s + 1) / OSEG * 6.283, draw = s / OSEG < smooth((t - 1.5 - o * .22) / 1.2) ? 1 : 0;
+            const p0 = rot(Math.cos(a0) * rad, 0, Math.sin(a0) * rad, spin(t) + o, TILT), p1 = rot(Math.cos(a1) * rad, 0, Math.sin(a1) * rad, spin(t) + o, TILT);
+            const b = (o * OSEG + s) * 6, br = .35 * ap * draw * (.55 + .45 * Math.cos(a0 * 1 - t * 1.5 + o));
+            opos.set(p0, b); opos.set(p1, b + 3);
+            for (let d = 0; d < 3; d++) { ocol[b + d] = cc[d] * br; ocol[b + 3 + d] = cc[d] * br; }
+          }
+        }
+        ogeo.attributes.position.needsUpdate = true; ogeo.attributes.color.needsUpdate = true;
+        // org links
+        const orgA = smooth((t - 4.5) / 2) * (1 - smooth((t - 12.4) / 1.4));
+        for (let l = 0; l < linkPairs.length; l++) {
+          const [a, b] = linkPairs[l];
+          for (let d = 0; d < 3; d++) { lpos[l * 6 + d] = S.pos[a * 3 + d]; lpos[l * 6 + 3 + d] = S.pos[b * 3 + d]; }
+          const ka = a === 0 ? .9 : .45;
+          lcol[l * 6] = .85 * orgA * ka; lcol[l * 6 + 1] = .12 * orgA * ka; lcol[l * 6 + 2] = .75 * orgA * ka;
+          lcol[l * 6 + 3] = .85 * orgA * .3; lcol[l * 6 + 4] = .12 * orgA * .3; lcol[l * 6 + 5] = .75 * orgA * .3;
+        }
+        lgeo.attributes.position.needsUpdate = true; lgeo.attributes.color.needsUpdate = true;
+        // membranes: inflate as members arrive, breathe, then dissolve
+        const memOut = 1 - smooth((t - 33.2) / 1.4);
+        for (let c = 0; c < CELLS; c++) {
+          const g = smooth((t - cellB(c)) / 1.1) * memOut;
+          mem.size[c] = (cellR[c] * 2 / .84) * (0.4 + .6 * out(g)) * (1 + .03 * Math.sin(t * 1.7 + c));
+          mem.alpha[c] = g * .95;
+        }
+        mem.done();
+        // arcs: grow one after another, a soft band with a bright core
+        const arcIn = (s) => smooth((t - 28 - s * .16) / 1.1), arcOut = 1 - smooth((t - 32.8) / 1.2);
+        for (let s = 0; s < ARCS; s++) {
+          const grow = arcIn(s);
+          for (let j = 0; j < AS; j++) {
+            const [px, py, nx, ny] = arcPt[s * AS + j], u = j / (AS - 1), w = 7;
+            const b = (s * AS + j) * 6, vis = (u <= grow ? 1 : 0) * arcOut * Math.pow(Math.sin(Math.PI * (.04 + .92 * u)), .5), pulse = .8 + .2 * Math.sin(u * 9 - t * 3 + s);
+            apos[b] = px + nx * w; apos[b + 1] = py + ny * w; apos[b + 2] = 0; apos[b + 3] = px - nx * w; apos[b + 4] = py - ny * w; apos[b + 5] = 0;
+            const br = .75 * vis * pulse;
+            acol[b] = br; acol[b + 1] = .75 * br; acol[b + 2] = .28 * br; acol[b + 3] = br; acol[b + 4] = .75 * br; acol[b + 5] = .28 * br;
+          }
+        }
+        ageo.attributes.position.needsUpdate = true; ageo.attributes.color.needsUpdate = true;
+        // camera: starts close on the person, pulls back as the galaxy fills, then frontal at 1:1 for the charts
+        const pull = ease(seg(t, .5, 12)), cz = lerp(lerp(1150, 2350, pull), 2015, smooth((t - 13.2) / 2.6));
+        const drift = galW + seatW;
+        camera.position.set(Math.sin(t * .13) * 90 * drift, Math.cos(t * .11) * 50 * drift, cz);
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
       },
     };
+    function cellB(c) { return cellBorn[c]; }
   },
   draw(g, t, H) {
-    const { C, text, card, pill, line, glow, icon, win, seg, out, ease, smooth, lerp, clamp, rr } = H;
+    const { C, text, card, line, glow, icon, win, seg, ease, smooth, clamp } = H;
     const X = (x) => 960 + x, Y = (y) => 540 - y;
 
     // A: one person, many accounts, a galaxy (0 - 13.5)
@@ -150,27 +287,29 @@ CLIP('now', {
       const legend = [['690 agents', C.tealhi], ['83 conductors', C.magenta], ['20 maestros', '#ffffff'], ['14 sub-agents', C.mint], ['7 outside models', C.lilac], ['5 panel members', C.amber]];
       legend.forEach(([s, c], i) => {
         const la = Math.min(a, win(t, 6 + i * .5, 13.8));
-        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 820 + i * 38, 9, 0, 7); g.fill(); g.restore();
-        text(s, 156, 829 + i * 38, { size: 26, weight: 600, alpha: la });
+        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 790 + i * 38, 9, 0, 7); g.fill(); g.restore();
+        text(s, 156, 799 + i * 38, { size: 26, weight: 600, alpha: la });
       });
     }
     // B: the census (13.5 - 24.5)
     {
-      const T0 = 14.5, T1 = 24.5, a = win(t, T0, T1);
+      const T0 = 14.5, T1 = 24.2, a = win(t, T0, T1);
       if (a > 0) {
         text('The census, *5 December 2026*', 120, 170, { size: 56, weight: 800, face: 'd', acc: C.magenta, alpha: win(t, T0, T1), rise: 20 });
         text('An agent read every public repository it could reach, citing a file for every number.', 120, 228, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
-        const labs = [['690', 'agents', -520, C.tealhi], ['83', 'conductors', -60, C.magenta], ['20', 'maestros', 150, '#fff'], ['14', 'sub-agents', 300, C.mint], ['7', 'outside', 420, C.lilac], ['5', 'panel', 530, C.amber]];
-        labs.forEach(([n, s, x, c], i) => {
-          const la = Math.min(a, win(t, T0 + 1.6 + i * .2, T1));
-          text(n, X(x), Y(-250), { size: i ? 40 : 72, weight: 800, face: 'd', color: c, align: 'center', alpha: la });
-          text(s, X(x), Y(-290), { size: 22, weight: 600, align: 'center', alpha: la });
+        // under each disc (x and radius match the WebGL census layout)
+        const labs = [['690', 'agents', -580, 276, C.tealhi], ['83', 'conductors', -140, 109, C.magenta], ['20', 'maestros', 70, 54, '#fff'], ['14', 'sub-agents', 200, 45, C.mint], ['7', 'outside', 318, 32, C.lilac], ['5', 'panel', 425, 27, C.amber]];
+        labs.forEach(([n, s, x, rad, c], i) => {
+          const la = Math.min(a, win(t, T0 + 1.6 + i * .2, T1)), y = i >= 2 ? 650 : 540 + rad + (i ? 56 : 66);
+          text(n, X(x), y, { size: i ? 40 : 72, weight: 800, face: 'd', color: c, align: 'center', alpha: la });
+          text(s, X(x), y + (i ? 32 : 38), { size: 22, weight: 600, align: 'center', alpha: la });
         });
         const stats = [['124', 'public repositories read'], ['798', 'agent entries'], ['~390', 'seats'], ['~250', 'role types']];
+        g.save(); g.globalAlpha = a * .6; g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(1440, 300, 2, 520); g.restore();
         stats.forEach(([n, s], i) => {
-          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1240 + (i % 2) * 300, y = 380 + Math.floor(i / 2) * 150;
-          text(n, x, y, { size: 64, weight: 800, face: 'd', color: C.text, alpha: sa });
-          text(s, x, y + 40, { size: 22, weight: 600, color: C.mute, alpha: sa });
+          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1480, y = 360 + i * 135;
+          text(n, x, y, { size: 60, weight: 800, face: 'd', color: C.text, alpha: sa });
+          text(s, x, y + 38, { size: 22, weight: 600, color: C.mute, alpha: sa });
         });
       }
     }
@@ -181,20 +320,31 @@ CLIP('now', {
         text('*58* agile cells', 120, 150, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
         text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 206, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
         const fa = win(t, T0 + 2.5, T1);
-        text('median *7* members', 120, 930, { size: 34, weight: 700, acc: C.amber, alpha: fa });
-        text('film cells lasted *one or two days*', 560, 930, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
-        text('*17* agents sit in more than one cell', 1150, 930, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.9, T1) });
+        text('median *7* members', 120, 950, { size: 34, weight: 700, acc: C.amber, alpha: fa });
+        text('film cells lasted *one or two days*', 560, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
+        text('*17* agents sit in more than one cell', 1150, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.9, T1) });
       }
     }
     // D: the long tail of role types (34.5 - 43.5)
     {
-      const T0 = 35.5, T1 = 43.5, a = win(t, T0, T1);
+      const T0 = 35.5, T1 = 43.3, a = win(t, T0, T1);
       if (a > 0) {
         text('About *250* role types', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.tealhi, alpha: win(t, T0, T1), rise: 20 });
         text('More roles, not fewer: each a narrow job one agent does well.', 120, 226, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
+        // chart geometry matches the WebGL layout: columns from screen x 120 to 1800, base at screen y 938
+        const cw = 1680 / 251, colX = (c) => 120 + c * cw;
         const ba = win(t, T0 + 2.2, T1);
-        text('the top 10 hold *32%*', X(-700), Y(330), { size: 32, weight: 700, acc: C.magenta, alpha: ba });
-        text('*155* role types (62%) are held by exactly one agent', X(-60), Y(-10), { size: 32, weight: 700, acc: C.magenta, alpha: win(t, T0 + 3, T1), maxW: 760 });
+        line(colX(0) - 6, 954, 1806, 954, { color: 'rgba(255,255,255,.22)', lw: 2, alpha: a });
+        // the top 10 bracket
+        line(colX(0) - 4, 352, colX(9) + 4, 352, { color: C.magenta, lw: 3, alpha: ba, k: ease(seg(t, T0 + 2.2, T0 + 2.8)) });
+        line(colX(9) + 4, 352, colX(9) + 40, 380, { color: C.magenta, lw: 2, alpha: ba });
+        text('the top 10 hold *32%*', colX(9) + 52, 392, { size: 32, weight: 700, acc: C.magenta, alpha: ba });
+        // the 155 singles bracket
+        const sa = win(t, T0 + 3, T1);
+        line(colX(97) - 3, 912, colX(251) + 3, 912, { color: C.magenta, lw: 3, alpha: sa, k: ease(seg(t, T0 + 3, T0 + 3.8)) });
+        line(colX(97) - 3, 912, colX(97) - 3, 924, { color: C.magenta, lw: 3, alpha: sa });
+        line(colX(251) + 3, 912, colX(251) + 3, 924, { color: C.magenta, lw: 3, alpha: sa });
+        text('*155* role types (62%) are held by exactly one agent', colX(97), 890, { size: 32, weight: 700, acc: C.magenta, alpha: sa });
         text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
         const pa = win(t, T0 + 4.2, T1);
         card(1240, 300, 560, 150, { alpha: pa, bar: C.amber });
@@ -218,6 +368,7 @@ CLIP('now', {
         // one seat, eleven sessions
         const sa = win(t, T0 + 2.4, T1);
         const cx = 1380, cy = 450;
+        g.save(); g.globalAlpha = sa * .75; const bg = g.createRadialGradient(cx, cy, 0, cx, cy, 260); bg.addColorStop(0, 'rgba(0,0,0,.85)'); bg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = bg; g.fillRect(cx - 260, cy - 260, 520, 520); g.restore();
         for (let s = 0; s < 11; s++) {
           const k = smooth(seg(t, T0 + 2.6 + s * .25, T0 + 3.0 + s * .25));
           g.save(); g.globalAlpha = sa * k; g.strokeStyle = s === 10 ? C.mint : 'rgba(255,255,255,.35)'; g.lineWidth = s === 10 ? 5 : 2;
@@ -235,11 +386,10 @@ CLIP('now', {
       const T0 = 55, T1 = 70.5, a = win(t, T0, T1);
       if (a > 0) {
         text('No licence, *no work*', 120, 170, { size: 64, weight: 800, face: 'd', acc: C.mint, alpha: win(t, T0, T1), rise: 20 });
-        text('Since 6 December, a new agent session stays offline until other agents have reviewed it and the maestro has signed.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1600, alpha: win(t, T0 + .4, T1) });
+        text('6 December, one account, one night: a new agent session stays offline until other agents have reviewed it and the maestro has signed.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1600, alpha: win(t, T0 + .4, T1) });
         // the new agent in the middle, four reviewers orbiting, each signing in turn
         const cx = 700, cy = 600;
         const rev = [['joiners and leavers', C.tealhi], ['behaviour policies', C.magenta], ['security', C.amber], ['budget', C.lilac]];
-        const lit = Math.floor(clamp((t - T0 - 1.8) / .9, 0, 4.99));
         rev.forEach(([n, c], i) => {
           const an = -Math.PI / 2 + i * Math.PI / 2 + (t - T0) * .15, x = cx + Math.cos(an) * 250, y = cy + Math.sin(an) * 190;
           const ra = Math.min(a, win(t, T0 + 1 + i * .2, T1)), signed = t > T0 + 1.8 + i * .9;
@@ -272,7 +422,7 @@ CLIP('now', {
       if (a > 0) {
         glow(960, 470, 650, 'rgba(216,30,191,.25)', a);
         text('A name, a key, a policy.', 960, 420, { size: 80, weight: 800, face: 'd', align: 'center', alpha: a, rise: 20 });
-        text('And now, *a licence to operate*.', 960, 520, { size: 64, weight: 800, face: 'd', align: 'center', acc: C.mint, alpha: win(t, 71.2, 78.4), rise: 20 });
+        text('And now, *licences to operate*.', 960, 520, { size: 64, weight: 800, face: 'd', align: 'center', acc: C.mint, alpha: win(t, 71.2, 78.4), rise: 20 });
         text('newsroom.sgit.ai · types, seats and sessions · the first licences to operate', 960, 700, { size: 26, face: 'm', weight: 500, color: C.tealhi, align: 'center', alpha: win(t, 72, 78.4) });
       }
     }
