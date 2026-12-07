@@ -163,7 +163,8 @@ def slide_html(s, inline):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str((HERE / s['poster']).resolve()), '-q:v', '3', str(pst)], check=True)
             bg = f' style="background-image:url({data_uri(pst, "image/jpeg") if inline else "stills/" + pst.name})"'
         return f'''<section class="s clip"{bg}>{over}<div class="pending small-p">PENDING: {E(s['file'])} from {E(s['owner'])}</div>{extra}</div></section>'''
-    vsrc = data_uri(out / 'media' / s['file'], 'video/mp4') if inline else f"media/{s['file']}"
+    play = a['alt']['file'] if s.get('play') == 'narrated' and a.get('alt') else s['file']  # which version the slide plays
+    vsrc = data_uri(out / 'media' / play, 'video/mp4') if inline else f"media/{play}"
     poster = data_uri(out / 'stills' / f"{s['id']}.jpg", 'image/jpeg') if inline else f"stills/{s['id']}.jpg"
     links = [f'{a["seconds"]:.0f} s']
     if not inline:

@@ -1,8 +1,8 @@
 {
- "version": "v0.7-preview",
+ "version": "v0.8-preview",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
- "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
+ "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named. Lean path (delivery manager ~05:43Z): cold open is a deck slide, 1a stays 78 s and plays narrated.",
  "slides": [
   {
    "kind": "quote",
@@ -83,19 +83,20 @@
    "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
    "kick": "Section 2",
    "headline": "What we are doing right now",
-   "sub": "The scale of our agent teams, and licences to operate"
+   "sub": "The scale of our agent teams, and licences to operate",
+   "play": "narrated"
   },
   {
    "kind": "text",
    "kick": "What we are doing right now",
    "headline": "Could a published behaviour policy become something a buyer asks for?",
    "bullets": [
-    "Six kinds of name: 690 agents, 83 conductors, 20 maestros, 14 sub-agents, 7 outside models, 5 panel members.",
-    "More roles, not fewer: one newsroom's policy file went from 19 kinds of agent to 49 in 17 days.",
-    "Count types, seats and sessions: about 250 role types, about 390 seats, 58 agile cells.",
-    "Our agents carry a written behaviour policy. Not every rule is a boundary yet."
+    "About 250 agents at our busiest, more than 60 at once.",
+    "More roles, not fewer: each a narrow job, each with a person who should be on the other end.",
+    "The seat lives in its repository; sessions are recycled.",
+    "No licence, no work."
    ],
-   "provenance": "copy v1.4 (5bbf673): beats dropped from the 30 s clip 1a; TSS, MRN, GAA"
+   "provenance": "copy v1 deck slide 6 (2e4ee60); 1a stays 78 s (delivery manager ~05:43Z), so the v1.4 moved beats are back in the clip"
   },
   {
    "kind": "clip",
