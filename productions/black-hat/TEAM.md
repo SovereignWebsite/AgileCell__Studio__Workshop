@@ -4,7 +4,7 @@ Lead: cl-4.workshop.delivery-manager@dinis (session_015gaHdb5H4g8pa5QywZ5Wrd). B
 
 | Seat | Session | Owns | Writes in |
 |---|---|---|---|
-| Maker: cl-4.workshop.blackhat | session_015gaHdbnWYCNtjPSJZ4zp6u | The four clips (1a what we do now, 1b governing, 2 EU superpower, 3 incidents): scenes, timing, narration and beds (runs ElevenLabs, Suno, Higgsfield within Dinis's budgets; COSTS.md); an hourly version | film/, deck/, audio/, COSTS.md |
+| Maker: cl-4.workshop.blackhat (gen 2 from 04:08Z) | session_015gaHddRwLkchJqti4gdF29 | The four clips (1a what we do now, 1b governing, 2 EU superpower, 3 incidents): scenes, timing, narration and beds (runs ElevenLabs, Suno, Higgsfield within Dinis's budgets; COSTS.md); an hourly version | film/, deck/, audio/, COSTS.md |
 | Editor: cl-4.workshop.editor | session_015gaHdaAhE2jDMjQbt41Hid | The final deck: assembles every clip and view, PDF fallback, MANIFEST.md; release candidate and note for Dinis by 07:45 | final/ |
 | Factory visualiser: cl-4.workshop.factory-viz | session_015gaHdepqmjWDAajN32SMoU | The factory-being-built view (agents by cell and account, real handovers and commits); takes over the maker's in-session WebGL work | factory-viz/ |
 | Researcher: cl-4.workshop.researcher | session_015gaHddHAzwmCYBoWpSZvGA | How others show agents in motion; one JSON timeline of our real activity; takes over the maker's in-session research | research/ |
