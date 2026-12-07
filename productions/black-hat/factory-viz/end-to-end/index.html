@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Hat, End to End</title>
+<style>
+html,body{margin:0;height:100%;background:#060a14;color:#dfe7f5;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:block}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="1920" height="1080" aria-label="F-0021 from Dinis's brief to his sign-off: the team's agents as towers growing with each commit, sparks to repositories, a track of sourced milestones"></canvas></div>
+<script>
+'use strict';
+// Black Hat, end to end (F-0024 deliverable 4). F-0021 from Dinis's brief (6 Dec 14:16 UTC) to his sign-off words
+// (~12:25 UTC 7 Dec). Towers are account cl-4's agents (the F-0021 team), born at their first commit in the window and
+// growing with each commit carrying their Agent: trailer; sparks fly to the repository; mint arcs are handovers
+// (phase steps on the Factory board, and the maker's generation change); mint rings are the critic's checks; the
+// track on the right is the sourced milestones (e2e.json). Deterministic: ?export=1 gives window.filmReady and seek(t).
+const W = 1920, H = 1080, cv = document.getElementById('c'), g = cv.getContext('2d')
+const EXPORT = /export=1/.test(location.search), NOCAP = /nocap=1/.test(location.search)
+const CELL = { workshop: ['the Workshop', [190, 120, 255]], services: ['Factory services', [92, 200, 255]], office: ['the Production Office', [255, 150, 90]], account: ['account cl-4: maestro, infra, WebGL', [120, 230, 230]] }
+const MINT = [95, 240, 196], PINK = [255, 120, 220]
+const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
+const U = s => Date.UTC(2026, 11, +s.slice(0, 2), +s.slice(3, 5), +s.slice(6, 8)) / 1000   // 'DD HH MM' to seconds
+let D, A, C, M, REPOS, tower = [], repoPos = [], sparks = [], arcs = [], rings = []
+// film time (s) to data time: the afternoon, a fast night, the push slowly, the stall, the release candidates, the morning
+const KEY = [[0, U('06 14 00')], [4, U('06 14 00')], [14, U('06 19 00')], [18, U('07 03 20')], [40, U('07 04 38')], [46, U('07 05 40')], [60, U('07 08 10')], [63, U('07 11 00')], [72, U('07 12 30')], [80, U('07 12 30')]]
+const LOOP = 80, STALL = [U('07 04 38'), U('07 05 40')]
+function dataAt(s) { for (let i = 0; i < KEY.length - 1; i++) if (s <= KEY[i + 1][0]) { const [a, ta] = KEY[i], [b, tb] = KEY[i + 1]; return ta + (tb - ta) * Math.min(1, Math.max(0, (s - a) / Math.max(1e-6, b - a))) } return KEY[KEY.length - 1][1] }
+window.filmReady = (window.__E2E_DATA ? Promise.resolve(window.__E2E_DATA) : fetch('e2e.json').then(r => r.json())).then(d => { D = d; init(); reset(); if (EXPORT) renderAt(0); else requestAnimationFrame(frame) })
+
+function init() {
+  A = D.agents; C = D.commits; M = D.milestones; REPOS = D.repos
+  // four districts in a row of plots; agents in each, busiest first
+  const order = ['workshop', 'services', 'office', 'account'], ST = 46, GAP = 80; let ox = 0
+  D.district = {}
+  for (const c of order) { const ids = A.map((a, i) => i).filter(i => A[i].cell === c); if (!ids.length) continue
+    const cols = c === 'workshop' ? 4 : 2
+    ids.forEach((i, k) => { tower[i] = { x: ox + (k % cols) * ST + ST / 2, y: Math.floor(k / cols) * ST + ST / 2, h: 0, glow: 0, born: 0, w: ST * 0.58 } })
+    const w = cols * ST, h = Math.ceil(ids.length / cols) * ST; D.district[c] = { x: ox, y: 0, w, h, n: ids.length }; ox += w + GAP }
+  D.cityW = ox - GAP; D.cityH = Math.max(...Object.values(D.district).map(d => d.h))
+  const cnt = REPOS.map(() => 0); C.forEach(c => cnt[c[1]]++)
+  REPOS.map((r, i) => i).sort((a, b) => cnt[b] - cnt[a]).forEach((ri, k) => { const n = REPOS.length, ang = Math.PI * 0.62 + (k / Math.max(1, n - 1)) * Math.PI * 1.26
+    repoPos[ri] = { x: D.cityW / 2 + Math.cos(ang) * 330, y: D.cityH / 2 + Math.sin(ang) * 330, z: 230, glow: 0, n: 0 } })
+  const id = s => A.findIndex(a => a.id === s.replace(/ .*/, '').replace(/^cl-4\./, ''))
+  // handovers: a Factory phase step recorded by a different agent from the step before; and the maker's generation change
+  D.hand = []; let prev = -1
+  D.steps.forEach(st => { const k = id(st.by); if (prev >= 0 && k >= 0 && k !== prev) D.hand.push({ t: st.t, a: prev, b: k, label: 'F-0021 phase ' + st.phase }); if (k >= 0) prev = k })
+  const m1 = A.findIndex(a => a.id === 'workshop.blackhat'), m2 = A.findIndex(a => a.id === 'workshop.blackhat-2')
+  if (m1 >= 0 && m2 >= 0) D.hand.push({ t: A[m2].first, a: m1, b: m2, label: 'maker, gen 1 to gen 2' })
+  D.hand.sort((a, b) => a.t - b.t)
+  D.critic = A.findIndex(a => a.id === 'services.critic')
+  D.hist = new Array(240).fill(0); const [w0, w1] = D.window; C.forEach(c => { const k = Math.floor((c[0] - w0) / (w1 - w0) * 240); if (k >= 0 && k < 240) D.hist[k]++ })
+}
+
+const cam = { x: 0, y: 0, s: 1 }
+function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; return [660 + (sx - cam.x) * cam.s, 560 + (sy - cam.y) * cam.s] }
+function camAt(s) { const cx = D.cityW / 2, cy = D.cityH / 2, k = ease((s - 16) / 24) * (1 - ease((s - 60) / 10))
+  return [(cx - cy) * 0.866 - 20, (cx + cy) * 0.5 - 60 - 20 * k, 1.2 + 0.22 * k] }
+
+const FPS = 30, DT = 1 / FPS
+let nSim = -1, seed = 7, ci = 0, hi = 0, nCrit = 0
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
+function reset() { tower.forEach(t => { t.h = 0; t.glow = 0; t.born = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); sparks = []; arcs = []; rings = []; ci = 0; hi = 0; nCrit = 0; nSim = -1; seed = 7 }
+function simStep() {
+  nSim++; const T = dataAt(nSim * DT)
+  for (const t of tower) { t.glow *= 0.93; if (t.h > 0) t.born = Math.min(1, t.born + DT * 2) }
+  for (const r of repoPos) r.glow *= 0.94
+  sparks = sparks.filter(p => (p.t += DT * p.sp) < 1); arcs = arcs.filter(a => (a.t += DT * 0.4) < 1); rings = rings.filter(r => (r.t += DT * 0.7) < 1)
+  let fired = 0
+  while (ci < C.length && C[ci][0] <= T) { const c = C[ci++], tw = tower[c[2]], rp = repoPos[c[1]]
+    tw.h++; tw.glow = 1; rp.n++; rp.glow = Math.min(1, rp.glow + 0.3)
+    if (fired++ < 30) sparks.push({ a: c[2], r: c[1], t: 0, sp: 0.8 + rnd() * 0.5 })
+    if (c[2] === D.critic) { rings.push({ a: c[2], t: 0 }); nCrit++ } }
+  while (hi < D.hand.length && D.hand[hi].t <= T) { const h = D.hand[hi++]; arcs.push({ ...h, t: 0 }) }
+}
+function renderAt(t) { const n = Math.max(0, Math.round(t * FPS)); if (n < nSim) reset(); while (nSim < n) simStep()
+  const s = nSim * DT, cm = camAt(s); cam.x = cm[0]; cam.y = cm[1]; cam.s = cm[2]; draw(s, dataAt(s)) }
+window.seek = t => { if (D) renderAt(t) }
+window.duration = LOOP
+let tStart = null
+function frame(now) { requestAnimationFrame(frame); if (tStart === null) tStart = now; let s = (now - tStart) / 1000; if (s > LOOP) { tStart = now; s = 0 } renderAt(s) }
+
+function box(x, y, w, h, col, glow, alpha) {
+  const d = w / 2, p = (dx, dy, dz) => iso(x + dx, y + dy, dz)
+  const poly = (pts, f) => { g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = f; g.fill() }
+  const k = 0.35 + glow * 0.65
+  poly([p(-d, d, 0), p(d, d, 0), p(d, d, h), p(-d, d, h)], rgba(col.map(v => v * 0.35 * k + 8), 0.95 * alpha))
+  poly([p(d, -d, 0), p(d, d, 0), p(d, d, h), p(d, -d, h)], rgba(col.map(v => v * 0.55 * k + 10), 0.95 * alpha))
+  poly([p(-d, -d, h), p(d, -d, h), p(d, d, h), p(-d, d, h)], rgba(col.map(v => Math.min(255, v * (0.7 + glow * 0.5))), alpha))
+  if (glow > 0.05) { const q = iso(x, y, h); g.fillStyle = rgba(col, glow * 0.35 * alpha); g.beginPath(); g.arc(q[0], q[1], (8 + glow * 16) * cam.s, 0, 7); g.fill() }
+}
+const topZ = t => 4 + Math.sqrt(t.h) * 13
+
+function draw(s, T) {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#070b18'); bg.addColorStop(1, '#0b1226'); g.fillStyle = bg; g.fillRect(0, 0, W, H)
+  const stall = T >= STALL[0] && T < STALL[1] ? Math.min(1, (T - STALL[0]) / 600, (STALL[1] - T) / 300) : 0
+  g.save(); g.beginPath(); g.rect(0, 0, 1360, H); g.clip()
+  g.strokeStyle = 'rgba(80,110,170,0.08)'; g.lineWidth = 1
+  for (let i = -300; i <= 1200; i += 46) { let a = iso(i, -300, 0), b = iso(i, 900, 0); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); a = iso(-300, i, 0); b = iso(1200, i, 0); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke() }
+  for (const c in D.district) { const d = D.district[c], col = CELL[c][1], m = 12
+    const pts = [iso(d.x - m, d.y - m, 0), iso(d.x + d.w + m, d.y - m, 0), iso(d.x + d.w + m, d.y + d.h + m, 0), iso(d.x - m, d.y + d.h + m, 0)]
+    g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach(p => g.lineTo(...p)); g.closePath(); g.fillStyle = rgba(col, 0.08); g.fill(); g.strokeStyle = rgba(col, 0.5); g.lineWidth = 1.5; g.stroke() }
+  const ord = tower.map((t, i) => i).sort((a, b) => (tower[a].x + tower[a].y) - (tower[b].x + tower[b].y))
+  for (const i of ord) { const t = tower[i]; if (!t.born) { const q = iso(t.x, t.y, 0); g.strokeStyle = 'rgba(120,140,180,0.25)'; g.strokeRect(q[0] - 3, q[1] - 2, 6, 4); continue }
+    box(t.x, t.y, t.w, topZ(t), CELL[A[i].cell][1], t.glow, t.born) }
+  // labels, kept apart
+  g.font = `500 ${Math.round(13 * Math.min(1.3, cam.s))}px Inter,system-ui,sans-serif`; g.textAlign = 'left'; const placed = []
+  for (const i of ord) { const t = tower[i]; if (!t.born) continue; const p = iso(t.x, t.y, topZ(t)), lbl = A[i].id.replace(/^(workshop|services|production-office)\./, ''), w = g.measureText(lbl).width
+    for (let n = 0; n < 8 && placed.some(r => p[0] + 8 < r[0] + r[2] && r[0] < p[0] + 8 + w && Math.abs(r[1] - p[1]) < 16); n++) p[1] -= 16
+    placed.push([p[0] + 8, p[1], w]); g.fillStyle = `rgba(230,236,250,${0.85 * t.born})`; g.fillText(lbl, p[0] + 8, p[1] - 4) }
+  // district pills
+  const pills = []
+  for (const c in D.district) { const d = D.district[c], col = CELL[c][1], lp = iso(d.x + d.w + 12, d.y + d.h + 12, 0), txt = CELL[c][0] + '  ·  ' + d.n
+    g.font = '600 16px Inter,system-ui,sans-serif'; g.textAlign = 'center'; const w = g.measureText(txt).width + 18; let x = lp[0], y = lp[1] + 12
+    for (let n = 0; n < 6 && pills.some(r => Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < 28); n++) y += 28
+    pills.push([x, y, w]); g.fillStyle = 'rgba(7,11,24,0.85)'; g.strokeStyle = rgba(col, 0.6); g.beginPath(); g.roundRect(x - w / 2, y, w, 26, 13); g.fill(); g.stroke(); g.fillStyle = rgba(col, 1); g.fillText(txt, x, y + 18) }
+  // repositories
+  g.textAlign = 'center'
+  repoPos.forEach((r, i) => { const p = iso(r.x, r.y, r.z), rad = (4 + Math.sqrt(r.n) * 0.8) * cam.s * 0.8
+    g.fillStyle = rgba([255, 255, 255], 0.18 + r.glow * 0.6); g.beginPath(); g.arc(p[0], p[1], rad, 0, 7); g.fill()
+    if (r.glow > 0.02) { g.fillStyle = rgba([120, 220, 255], r.glow * 0.25); g.beginPath(); g.arc(p[0], p[1], rad * 2.4, 0, 7); g.fill() }
+    if (p[1] > 140 && r.n > 0) { g.font = '500 13px Inter,system-ui,sans-serif'; g.fillStyle = 'rgba(190,205,230,0.8)'; g.fillText(REPOS[i].replace(/__/g, ' ').replace(/^Site |^AgileCell /, ''), p[0], p[1] - rad - 6) } })
+  g.globalCompositeOperation = 'lighter'
+  for (const sp of sparks) { const t = tower[sp.a], r = repoPos[sp.r], col = CELL[A[sp.a].cell][1], a = [t.x, t.y, topZ(t)], b = [r.x, r.y, r.z]
+    const at = u => { const k = ease(u); return iso(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k + Math.sin(k * Math.PI) * 140) }
+    const p = at(sp.t), q = at(Math.max(0, sp.t - 0.07)); g.strokeStyle = rgba(col, 0.9 * (1 - sp.t * 0.5)); g.lineWidth = 2.4 * cam.s; g.beginPath(); g.moveTo(...q); g.lineTo(...p); g.stroke()
+    g.fillStyle = 'rgba(255,255,255,0.95)'; g.beginPath(); g.arc(p[0], p[1], 2.4 * cam.s, 0, 7); g.fill() }
+  for (const a of arcs) { const t1 = tower[a.a], t2 = tower[a.b], k = ease(Math.min(1, a.t * 1.6)), fade = a.t > 0.6 ? 1 - (a.t - 0.6) / 0.4 : 1
+    g.strokeStyle = rgba(MINT, 0.9 * fade); g.lineWidth = 3.5 * cam.s; g.beginPath()
+    for (let i = 0; i <= 40 * k; i++) { const u = i / 40, p = iso(t1.x + (t2.x - t1.x) * u, t1.y + (t2.y - t1.y) * u, 40 + Math.sin(u * Math.PI) * 240); i ? g.lineTo(...p) : g.moveTo(...p) }
+    g.stroke(); const p = iso(t1.x + (t2.x - t1.x) * k, t1.y + (t2.y - t1.y) * k, 40 + Math.sin(k * Math.PI) * 240)
+    g.fillStyle = rgba([200, 255, 235], fade); g.beginPath(); g.arc(p[0], p[1], 6 * cam.s, 0, 7); g.fill()
+    if (a.t < 0.7) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('handover: ' + a.label, p[0], p[1] - 14) } }
+  for (const r of rings) { const t = tower[r.a], p = iso(t.x, t.y, topZ(t)); g.strokeStyle = rgba(MINT, 1 - r.t); g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + r.t * 44) * cam.s, 0, 7); g.stroke() }
+  g.globalCompositeOperation = 'source-over'
+  if (stall > 0) { g.fillStyle = `rgba(4,6,14,${0.72 * stall})`; g.fillRect(0, 0, 1360, H)
+    g.textAlign = 'center'; g.fillStyle = `rgba(255,255,255,${stall})`; g.font = '800 54px Inter,system-ui,sans-serif'; g.fillText('Usage limit', 680, 470)
+    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('The account\'s five-hour cap: every session stops, about 04:38 to 05:40 UTC', 680, 512) }
+  g.restore()
+  track(s, T); hud(s, T)
+}
+
+// the right-hand track: every milestone, sourced; past ones lit, the latest one open
+function track(s, T) {
+  const x0 = 1380, y0 = 92
+  g.fillStyle = 'rgba(10,16,32,0.94)'; g.fillRect(1360, 0, 560, H); g.strokeStyle = 'rgba(120,150,210,0.25)'; g.beginPath(); g.moveTo(1360, 0); g.lineTo(1360, H); g.stroke()
+  g.textAlign = 'left'; g.font = '700 22px Inter,system-ui,sans-serif'; g.fillStyle = '#e6edf8'; g.fillText('F-0021, end to end', x0 + 4, 42)
+  g.font = '500 14px Inter,system-ui,sans-serif'; g.fillStyle = '#9aa8c4'; g.fillText('every step from a record: board, commits, now.md', x0 + 4, 66)
+  let cur = -1; M.forEach((m, i) => { if (m.t <= T) cur = i })
+  const rh = 52
+  M.forEach((m, i) => { const y = y0 + i * rh, on = m.t <= T, isCur = i === cur
+    g.fillStyle = on ? (isCur ? rgba(MINT, 1) : 'rgba(110,190,255,0.9)') : 'rgba(80,95,130,0.6)'; g.beginPath(); g.arc(x0 + 12, y + 14, isCur ? 7 : 5, 0, 7); g.fill()
+    if (i < M.length - 1) { g.strokeStyle = on ? 'rgba(110,190,255,0.5)' : 'rgba(80,95,130,0.35)'; g.beginPath(); g.moveTo(x0 + 12, y + 22); g.lineTo(x0 + 12, y + rh + 6); g.stroke() }
+    const d = new Date(m.t * 1000).toISOString(), lbl = (d.slice(8, 10) === '06' ? '6 Dec ' : '7 Dec ') + d.slice(11, 16)
+    g.font = '600 13px Inter,system-ui,sans-serif'; g.fillStyle = on ? '#9fb0cc' : '#5d6a86'; g.fillText(lbl, x0 + 30, y + 10)
+    g.font = `${isCur ? 700 : 500} 15px Inter,system-ui,sans-serif`; g.fillStyle = on ? (isCur ? '#ffffff' : '#d5deee') : '#6c7894'; g.fillText(m.title, x0 + 30, y + 29)
+    if (isCur) { g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = rgba(MINT, 0.9); g.fillText(m.sub, x0 + 30, y + 45) } })
+}
+
+function hud(s, T) {
+  const sh = g.createLinearGradient(0, 0, 0, 130); sh.addColorStop(0, 'rgba(7,11,24,0.95)'); sh.addColorStop(1, 'rgba(7,11,24,0)'); g.fillStyle = sh; g.fillRect(0, 0, 1360, 130)
+  const sb = g.createLinearGradient(0, H - 230, 0, H); sb.addColorStop(0, 'rgba(7,11,24,0)'); sb.addColorStop(1, 'rgba(7,11,24,0.95)'); g.fillStyle = sb; g.fillRect(0, H - 230, 1360, 230)
+  const d = new Date(T * 1000), born = tower.filter(t => t.h > 0).length, el = Math.max(0, T - M[0].t)
+  g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(d.toISOString().slice(0, 16).replace('T', '  ') + ' UTC', 36, 58)
+  g.font = '500 18px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
+  g.fillText(`${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
+  // captions: the title, then the current milestone
+  if (!NOCAP) { let cap, sub, a
+    if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his sign-off. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
+    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours, ${born} agent identities, ${ci} commits.`; sub = 'From one dictated brief to a deck Dinis sent for final review.'; a = Math.min(1, (s - 72.5) / 0.8) }
+    else { let cur = -1; M.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = M[cur].title; sub = M[cur].sub; a = 1 } }
+    if (cap && a > 0) { g.font = '800 44px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cap, 36, H - 112)
+      g.font = '500 22px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(190,205,230,${a})`; g.fillText(sub, 36, H - 78) } }
+  // the real-time axis: commits per slot, the stall, the play head
+  const ax = 36, aw = 1290, ay = H - 40, [w0, w1] = D.window, X = t => ax + (t - w0) / (w1 - w0) * aw, mx = Math.max(...D.hist)
+  g.fillStyle = 'rgba(255,120,120,0.18)'; g.fillRect(X(STALL[0]), ay - 26, X(STALL[1]) - X(STALL[0]), 30)
+  D.hist.forEach((v, i) => { if (!v) return; const x = ax + i / 240 * aw, h = 4 + 22 * v / mx; g.fillStyle = (ax + (i + 1) / 240 * aw) <= X(T) ? 'rgba(124,200,255,0.9)' : 'rgba(124,200,255,0.25)'; g.fillRect(x, ay + 4 - h, aw / 240 - 1, h) })
+  g.fillStyle = '#ffffff'; g.fillRect(X(T) - 1, ay - 30, 2, 36)
+  g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'
+  g.textAlign = 'left'; g.fillText('6 Dec 14:00', ax, ay + 20); g.textAlign = 'right'; g.fillText('7 Dec 12:40 UTC', ax + aw, ay + 20)
+  g.textAlign = 'center'; g.fillText('usage limit', (X(STALL[0]) + X(STALL[1])) / 2, ay + 20)
+  g.fillText(`source: git logs of ${D.repos.length} public repositories (Agent: trailers), Site__Factory F-0021 status.json, the services conductor's now.md; extracted ${D.made}`, ax + aw / 2, ay + 36)
+}
+</script>
+</body></html>
