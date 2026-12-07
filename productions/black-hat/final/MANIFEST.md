@@ -65,6 +65,8 @@ Dinis, in the editor's session ~11:07 to ~11:20 UTC: speakers and session detail
 
 Cost: two Suno download credits (119 before, 117 after); no new generation.
 
+**Social pack** (Dinis ~12:00 UTC, for the social team): `F-0021-social-videos.zip`, sha256 `4ace3a96fe01bf109a7f8df59a853b4ea7fed5ff7646282b2382ab1440cb2e5e`, 145,857,523 B. Each of the six clips the deck plays (the RC4 media above), in landscape (as is) and portrait (portrait.py: 1080 x 1920, the whole clip across the middle on the deck background, title above, slide line below, audio copied), a thumbnail, and a README with length, sound, the disclosure line and a draft post from the deck's own lines; per-file hashes in its README. Made by social_pack.py. Not yet in the vault.
+
 ## Package outputs (RC3)
 
 Built by `rc.sh` from four pinned commits: Workshop **8969be9** (WS_REV; RC2 b560df6, RC1 a85fa22), film **8969be9** (RC1/RC2 e0d3442), Factory City **614fda9**, Production Office **78da758**; narration and backgrounds from the vault, each checked by sha256. Every video above matches its maker's published sha256 (RENDERS-final.md, factory-viz, coda README). Close-slide count at build: 142 of 142 commits verified, to 06:36 UTC (RC2 135 of 135; RC1 131 of 131).
