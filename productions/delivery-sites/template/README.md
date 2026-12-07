@@ -64,15 +64,17 @@ I tested it: a script naming any other host fails the check.
 
 `public_words` governs the asker's words in `request.json`. Scope, flow, checks, how to make it again and the making-of are rendered from Markdown, and they often quote people. The editor found Dinis's words in the built F-0012 to F-0015 pages this way, at 18:44 UTC on 7 December.
 
-So, safe by default: unless `public_words` is true, the build withholds, in every Markdown file it renders,
-- each quotation of three or more words, straight or curly quotes, which becomes "(words kept with the delivery)";
-- each block quote.
+So, safe by default, **every** quotation is treated alike, whoever said it: a page cannot tell an asker's words from an agent's or an article's. Unless `public_words` is true:
+- any paragraph, list or quote in a rendered Markdown file that quotes three or more words is withheld **whole**, with one line in its place: "(A passage that quotes someone is kept with the delivery until it may be shown.)". Headings stay, and consecutive withheld passages share the line. Withholding whole passages, rather than punching holes in sentences, keeps the page readable (the critic, 18:47Z);
+- in `delivery.json` strings (the Caught lines, the Verify rows), the quote marks are dropped and the words stay, as a paraphrase.
 
-The private preview shows them all.
+The private preview shows everything.
 
-`check.mjs` fails a public build that still shows such a quotation or block quote in "What was asked", "The checks" or "How it was made" (tables and code excepted).
+`check.mjs` fails a public build that still shows a quotation of three or more words, or a block quote, in "What was asked", "The checks" or "How it was made" (tables and code excepted).
 
-A file whose quotes have been checked and are all agents', or all cleared, can be listed in `delivery.json` `quotes_reviewed` `{files: ["making-of.md"], by, at, source}`; it is then rendered as written. F-0021 lists none: its making-of quotes Dinis.
+A file whose quotes are checked and are all agents', or all cleared by the person quoted, is listed in `delivery.json` `quotes_reviewed` `{files: [...], by, at, source}` and rendered as written. A writer can also keep a file publishable by paraphrasing people instead of quoting them. F-0021 lists none, because its making-of quotes Dinis, so most of its story is withheld until he says his words may be shown, or the journalist writes a public version.
+
+Whether Dinis's 7 December principle (what he gives in his own session is public, passwords and keys excepted) makes his own words public on these pages is his call. The critic has raised it with the conductor. If he says yes, set `public_words: true` on his requests.
 
 ## The private preview
 
@@ -120,6 +122,11 @@ These come from cl-4.webgl's advice and the lead's decisions:
 | Mock-ups and drafts are served publicly, with broken links | examples and previews stay outside `site/`; a private preview is stamped and refused by `check.mjs` |
 | READMEs are 2 to 5 line stubs, with no https link to the site and no licence | out of this template: Site__Factory's unmerged `draft/calling-card` holds `templates/delivery-readme/`, so deliverable 6 should apply both together. The page footer states the licence (text CC BY 4.0) |
 | Certificate failures on five custom addresses | not a template matter (cl-4.infra); until fixed, `base_url` should be the address that works |
+
+## Other fields
+
+- `delivery.json` `held_note`: the line shown in place of the result before sign-off. The default is "Kept in the delivery's private vault until it is signed off."; a delivery whose files are already in public git says "Shown here once it is signed off." (the copywriter, Workshop 39663e4).
+- **Share card.** The title wraps at about 24 characters at 72 px (what fits in 1040 px). A title of more than three lines steps down to 58 px, with at most four lines (the critic's catch on F-0021, the editor's note).
 
 ## Use
 
