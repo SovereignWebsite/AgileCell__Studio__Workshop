@@ -195,7 +195,11 @@ function draw(s, T, dt) {
   // labels in the focused district (agent names are fine; no people)
   if (foc) { g.textAlign = 'left'; g.font = '500 13px Inter,system-ui,sans-serif'
     const k = ease((s - 38) / 2.5)
+    const placed = []
     ordr.filter(i => A[i].account === foc && A[i].n >= 4 && /^(workshop|production-office|services)$/.test(A[i].area)).forEach(i => { const t = tower[i], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
+      const lbl = A[i].id.replace(/^cl-\d+\./, '').replace(/@.*/, ''), w = g.measureText(lbl).width
+      for (let n = 0; n < 8 && placed.some(r => p[0] + 8 < r[0] + r[2] && r[0] < p[0] + 8 + w && Math.abs(r[1] - p[1]) < 16); n++) p[1] += 16
+      placed.push([p[0] + 8, p[1], w])
       g.fillStyle = `rgba(230,236,250,${0.85 * k})`; g.fillText(A[i].id.replace(/^cl-\d+\./, '').replace(/@.*/, ''), p[0] + 8, p[1] - 6) }) }
   // repository beacons
   g.textAlign = 'center'
@@ -245,23 +249,23 @@ function panel(s, T) {
   g.fillStyle = 'rgba(10,16,32,0.92)'; g.fillRect(1400, 0, 520, H)
   g.strokeStyle = 'rgba(120,150,210,0.25)'; g.beginPath(); g.moveTo(1400, 0); g.lineTo(1400, H); g.stroke()
   g.textAlign = 'left'; g.font = '700 20px Inter,system-ui,sans-serif'; g.fillStyle = '#e6edf8'; g.fillText('The Factory board', x0, 40)
-  g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = '#8a97b4'; g.fillText('requests F-0001 to F-0023, phase by phase (Site__Factory)', x0, 60)
+  g.font = '500 14px Inter,system-ui,sans-serif'; g.fillStyle = '#9aa8c4'; g.fillText('requests F-0001 to F-0023, phase by phase (Site__Factory)', x0, 60)
   const cw = 30, cx0 = x0 + 196
-  g.font = '600 10px Inter,system-ui,sans-serif'; g.fillStyle = '#8a97b4'; g.textAlign = 'center'
+  g.font = '600 11px Inter,system-ui,sans-serif'; g.fillStyle = '#9aa8c4'; g.textAlign = 'center'
   PH_SHORT.forEach((p, i) => g.fillText(p, cx0 + i * (cw + 4) + cw / 2, y0 + 8))
   R.forEach((r, i) => { const y = y0 + 22 + i * rh, b = D.board[i]
     if (b.flash > 0.01) { g.fillStyle = `rgba(255,205,90,${b.flash * 0.18})`; g.fillRect(x0 - 8, y - 4, rw + 10, rh - 4) }
     g.textAlign = 'left'; g.font = '700 14px Inter,system-ui,sans-serif'; g.fillStyle = r.id === 'F-0021' ? '#ffd36a' : '#dbe4f4'; g.fillText(r.id, x0, y + 17)
-    g.font = '500 11px Inter,system-ui,sans-serif'; g.fillStyle = '#8492ae'; g.fillText(r.title.replace(/[:(].*/, '').slice(0, 19) + (r.title.replace(/[:(].*/, '').length > 19 ? '…' : ''), x0 + 66, y + 17)
+    g.font = '500 13px Inter,system-ui,sans-serif'; g.fillStyle = '#9aa8c4'; g.fillText(r.title.replace(/[:(].*/, '').slice(0, 16) + (r.title.replace(/[:(].*/, '').length > 16 ? '…' : ''), x0 + 66, y + 17)
     for (let p = 1; p <= 8; p++) { const cx = cx0 + (p - 1) * (cw + 4), on = b.phase >= p
       g.fillStyle = on ? (p === b.phase ? `rgba(255,205,90,${0.75 + b.flash * 0.25})` : 'rgba(110,190,255,0.75)') : 'rgba(60,75,110,0.35)'
       g.fillRect(cx, y + 4, cw, rh - 14)
       if (!on && p <= (r.phase || 0)) { g.strokeStyle = 'rgba(255,205,90,0.35)'; g.lineWidth = 1; g.strokeRect(cx + 0.5, y + 4.5, cw - 1, rh - 15) } } })
   // legend
   const ly = y0 + 22 + R.length * rh + 18
-  g.font = '500 12px Inter,system-ui,sans-serif'; g.textAlign = 'left'
+  g.font = '500 15px Inter,system-ui,sans-serif'; g.textAlign = 'left'
   const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
-  leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 18, 12, 10); g.fillStyle = '#9fb0cc'; g.fillText(l[1], x0 + 20, ly + 9 + i * 18) })
+  leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 22, 14, 12); g.fillStyle = '#b4c2dc'; g.fillText(l[1], x0 + 22, ly + 12 + i * 22) })
 }
 
 function hud(s, T) {
@@ -271,7 +275,7 @@ function hud(s, T) {
   let n = 0, act = new Set(); for (let i = 0; i < ci; i++) { n++; if (C[i][0] > T - 3600 * 6) act.add(C[i][2]) }
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(ds, 36, 60)
   g.font = '500 17px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`${n.toLocaleString('en-GB')} commits with an Agent: trailer   ·   ${nm} messages between accounts   ·   ${act.size} agents at work in the last six hours`, 36, 92)
+  g.fillText(`${n.toLocaleString('en-GB')} commits with an Agent: trailer   ·   ${nm} messages between accounts   ·   ${act.size} agent ids at work in the last six hours`, 36, 92)
   // captions
   const cur = SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
   if (cur) { const age = s - cur.at, a = Math.min(1, age / 0.8) * (age > 8 ? Math.max(0, 1 - (age - 8) / 1.2) : 1)
