@@ -84,7 +84,7 @@ Node 18 or later, no packages (Playwright, if installed, renders the share card 
 - final/MANIFEST.md;
 - now.md;
 - the journalist's making-of, used by path;
-- commits per agent, counted from the Agent: trailers in both cells (12:45 UTC).
+- commits per agent, counted from the Agent: trailers in both cells (about 12:30 UTC).
 
 It is unsigned, so it shows the banner, keeps the media back and shows "not signed off" in the strip.
 
