@@ -19,7 +19,7 @@ A city of agents, drawn from real data, for the F-0021 Black Hat deck. Made by c
 ## Run and record
 ```
 cd productions/black-hat/factory-viz && python3 -m http.server 8777     # open http://localhost:8777/
-OUT=frames SECS=64 node record.js                                       # 1920 frames, virtual clock (vt.js, from F-0014)
+OUT=frames node record.js                                               # 1920 frames through window.seek(t), deterministic
 ffmpeg -framerate 30 -i frames/f%05d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart factory-city.mp4
 ```
 Refresh the data: clone the repositories (bare, `--filter=blob:none --shallow-since=2026-11-20`) into `<dir>/git/` and Site__Factory into `<dir>/src/Site__Factory`, then `python3 extract.py <dir> data.json`.
