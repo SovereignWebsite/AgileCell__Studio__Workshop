@@ -1,5 +1,5 @@
 // F-0021 delivery page: plays the deck from its encrypted sgit vault, in this browser.
-// The link carries #vault=<id>&key=<read key>&at=<folder in the vault>[&server=dev|live]. The page removes the
+// The link carries #vault=<id>&key=<read key>&at=<folder in the vault>. The page removes the
 // fragment from the address bar as soon as it has read it. The key never leaves the page:
 // a URL fragment is not sent to any server, nothing is logged, and only the vault server is contacted.
 // The folder holds deck.html, stills/ and media/ exactly as in the deck's zip, plus SHA256SUMS when present;
@@ -12,9 +12,8 @@
   const params = new URLSearchParams(location.hash.slice(1));
   const vaultId = params.get('vault'), readKey = params.get('key');
   const at = (params.get('at') || '').replace(/^\/+|\/+$/g, '');
-  // The API host is pinned: a link cannot point this page at another server.
-  const HOSTS = { dev: 'https://dev.send.sgraph.ai', live: 'https://send.sgraph.ai' };
-  const base = HOSTS[params.get('server') || 'dev'];
+  // One API host, pinned (lead, 12:36Z 7 Dec: all our vaults live there); a link cannot name another.
+  const base = params.has('server') ? null : 'https://dev.send.sgraph.ai';
   // Whatever the link holds, a key is kept in memory only: drop the fragment from the address bar and this
   // history entry, so a projected screen, a screenshot or the browser history never shows it.
   if (readKey) history.replaceState(null, '', location.pathname + location.search);
