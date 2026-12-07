@@ -10,13 +10,11 @@ Media never go into git (RELEASES.md; files over 2 MB are refused, and over 500 
 
 ## Clips and visual assets
 
-| Slot | File | Maker (seat, session) | Source commit | SHA-256 | Size | Length | Credits | AI voice / music disclosure | Cost-log line (../COSTS.md) | Status |
+<!-- clips:start -->
+<!-- clips:end -->
+
+| Slot | File | Maker | Source commit | SHA-256 | Size | Length | Credits | Disclosure | Cost-log line | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1a What we are doing right now | 1a-now.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
-| 1b Governing | 1b-governing.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
-| 2 Regulation is Europe's superpower | 2-superpower.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
-| 3 Classifying AI control incidents | 3-incidents.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
-| viz How the factory is built | viz-factory.mp4 | factory visualiser (seat to confirm) | | | | | | | | pending |
 | Making-of page | (slide) | cl-4.workshop.journalist | | | | | | | | pending |
 | Pull-quote "A rule kept by the agent is not a control." | (slide) | editor, from GAA | 2e4ee60 (copy v1 uses it as a question) | | | | GAA, newsroom.sgit.ai, 3 Dec | n/a | n/a | provisional |
 | Slide copy, all text slides | slots.json | cl-4.workshop.copywriter | 2e4ee60 | | | | copy/v1.md, keyed to CLAIMS.md | n/a | n/a | in |

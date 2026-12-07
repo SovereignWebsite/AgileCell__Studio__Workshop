@@ -23,6 +23,7 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--inline', action='store_true')
 ap.add_argument('--pdf', action='store_true')
 ap.add_argument('--zip', action='store_true')
+ap.add_argument('--manifest', action='store_true', help='rewrite the clip table in MANIFEST.md from slots.json and what was measured')
 A = ap.parse_args()
 media, out = Path(A.media), Path(A.out)
 if HERE in out.resolve().parents or out.resolve() == HERE:
@@ -168,6 +169,21 @@ if A.pdf:
     subprocess.run(['node', str(HERE / 'pdf.cjs'), str(out / 'deck.html'), str(out / 'deck.pdf')], check=True)
 if A.zip:
     shutil.make_archive(str(out), 'zip', out.parent, out.name)
+if A.manifest:
+    rows = ['| Slot | File | Maker | Source commit | SHA-256 | Size | Length | Credits | AI voice / music disclosure | Cost-log line (../COSTS.md) | Status |',
+            '|---|---|---|---|---|---|---|---|---|---|---|']
+    for s in cfg['slides']:
+        if s['kind'] != 'clip':
+            continue
+        a = s['_asset']
+        got = a['present']
+        rows.append('| ' + ' | '.join([
+            f"{s['id']} {s['title']}", s['file'], s['owner'], s.get('commit', ''),
+            f"`{a['sha256']}`" if got else '', f"{a['size']:,} B" if got else '', f"{a['seconds']} s, {a['width']}x{a['height']}" + (', sound' if a['audio'] else ', silent') if got else '',
+            s.get('credits', ''), s.get('disclosure', ''), s.get('cost', ''), s.get('status', 'in' if got else 'pending')]) + ' |')
+    m = (HERE / 'MANIFEST.md').read_text()
+    a0, a1 = m.index('<!-- clips:start -->'), m.index('<!-- clips:end -->')
+    (HERE / 'MANIFEST.md').write_text(m[:a0] + '<!-- clips:start -->\n' + '\n'.join(rows) + '\n' + m[a1:])
 have = sum(a['present'] for a in assets)
 print(f"built {cfg['version']}: {have}/{len(assets)} clips present -> {out}")
 for a in assets:
