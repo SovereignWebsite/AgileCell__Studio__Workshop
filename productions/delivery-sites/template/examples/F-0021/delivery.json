@@ -102,5 +102,37 @@
   "href": "https://webgl.agent.sovereignweb.site/views/#d=F-0021",
   "live": false
  },
- "timeline": "../../../end-to-end/journalist-timeline.json"
+ "timeline": "../../../end-to-end/journalist-timeline.json",
+ "verify": [
+  {
+   "what": "Every commit in the deck's folders is signed by its agent's own published key",
+   "result": "164 of 164 verified, to 12:27 UTC on 7 December",
+   "where": "[final/recount.sh](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/final/recount.sh); counts in [final/MANIFEST.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/final/MANIFEST.md)"
+  },
+  {
+   "what": "The critic passed release candidate 3",
+   "result": "passed at 07:00 UTC, after its own byte-identical rebuild",
+   "where": "Site__Factory c973467; [final/MANIFEST.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/final/MANIFEST.md)"
+  },
+  {
+   "what": "Dinis named RC4",
+   "result": "his word \"RC4\", about 12:26 UTC; not yet recorded by the Factory",
+   "where": "Site__Agent__Conductor ced3acf; Workshop 8f3603c"
+  },
+  {
+   "what": "Each video is the file listed here",
+   "result": "sha256 per file",
+   "where": "[final/MANIFEST.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/final/MANIFEST.md); the files in vault vthdr7iw"
+  },
+  {
+   "what": "The package can be rebuilt from its commits",
+   "result": "RC3 rebuilt byte for byte by the critic and the delivery manager",
+   "where": "[final/rc.sh](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/final/rc.sh)"
+  },
+  {
+   "what": "Every paid run, with its quote and Dinis's yes",
+   "result": "Suno, ElevenLabs and Higgsfield, each run listed",
+   "where": "[COSTS.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/COSTS.md)"
+  }
+ ]
 }

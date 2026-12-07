@@ -81,6 +81,7 @@ I tested it: a script naming any other host fails the check.
 | File | Shape |
 |---|---|
 | `delivery.json` | as before, plus `stage` `{href, label, note, poster, poster_alt, poster_caption}`, `vault_host` (one host or a list), `views` `{label, note, href, live}` (the management views, shown as a link only when `live`), `timeline` (a path to a beats file), `theme.accent`, `checks_short` and `checks_note` (the strip), `making_of` |
+| `delivery.json` `verify` | `[{what, result, where}]`: the "Verify this" table at the end of The checks: each claim a reviewer can check, its result and where to check it (the audience panel's pass 1, after the Decisions site's "chain anyone can check") |
 | `team.json` | `{lead, cells, agents: [{agent, role, session, cell, commits}], handovers: [[from, to]], people, all_signed, source}`. `all_signed: true` only when a recount verifies every commit; it adds "Every commit is signed with the agent's own key." |
 | `timeline.json` | `{brief: {at, what, source}, steps: [{at, what, source, kind}]}`, ISO UTC; `kind` colours the dot (agent, person, risk, fail, done). Or point `delivery.json` `timeline` at a beats file (`{beats: [{t, kind, caption, source}]}`, the journalist's shape): ask and decision show teal, sign-off, checks and RCs mint, a stall or a spend amber, a fix coral |
 | `posted.json` | `[{where, url, at, by, source}]`, as the posting agents report them (deliverable 7) |
