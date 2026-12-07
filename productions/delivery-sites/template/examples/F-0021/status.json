@@ -1,6 +1,6 @@
 {
- "state": "release candidate",
- "updated": "2026-12-07T12:27Z",
+ "state": "signed off",
+ "updated": "2026-12-07T12:42Z",
  "history": [
   {
    "state": "v0.1",
@@ -28,9 +28,9 @@
    "note": "a working build with Dinis's changes, 17 slides, six videos"
   },
   {
-   "state": "named",
-   "at": "2026-12-07T12:27Z",
-   "note": "Dinis named RC4 as the signed version (Site__Agent__Conductor ced3acf); not yet recorded on the board"
+   "state": "signed off",
+   "at": "2026-12-07T12:26Z",
+   "note": "Dinis: \"RC4\" (final/MANIFEST.md, Workshop 8f3603c); outputs pinned and built 12:27 to 12:42 UTC"
   }
  ]
 }

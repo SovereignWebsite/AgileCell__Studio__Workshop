@@ -168,7 +168,8 @@ const span = (a, b) => { const ms = Date.parse(b) - Date.parse(a); if (!(ms > 0)
 const ext = (models && models.external) || [];
 
 // 1. What we made
-const items = !showMedia ? [] : (d.result || []).map(r => {
+const inVault = r => r.vault && !r.file_in_site;
+const items = !showMedia ? [] : (d.result || []).filter(r => !inVault(r)).map(r => {
   const f = copy(r.file); const cap = r.caption ? `<figcaption>${inline(r.caption)}</figcaption>` : '';
   const prev = r.preview ? copy(r.preview) : null;
   if (r.kind === 'image') return `<figure class="result"><a href="${f}"><img src="${f}" alt="${esc(r.alt || r.title || '')}"${r.width ? ` width="${r.width}" height="${r.height}"` : ''} loading="lazy"></a>${cap}</figure>`;
@@ -182,9 +183,11 @@ const list = `<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title ||
 if (!showMedia) made += `<p class="held">Kept with the delivery until it is signed off.</p>\n${list}`;
 else {
   if (!signoff && draft) made += `<p class="meta">Shown before sign-off because ${esc(draft.by)} allowed it on ${esc(draft.at || '')} (${inline(draft.source)}).</p>\n`;
+  const vaulted = (d.result || []).filter(inVault);
+  if (vaulted.length) made += `<ul class="vault-items">${vaulted.map(r => `<li><strong>${esc(r.title || path.basename(r.file))}</strong>${r.caption ? `: ${inline(r.caption)}` : ''} <span class="meta">in the vault, <code>${esc(r.vault.path || '')}</code>${r.vault.sha256 ? `, sha256 <code>${esc(String(r.vault.sha256).slice(0, 12))}</code>` : ''}${r.vault.size ? `, ${(r.vault.size / 1024 / 1024).toFixed(1)} MB` : ''}</span></li>`).join('')}</ul>\n`;
   const groups = d.result_groups || null;
   made += groups ? groups.map(g => `<h3>${esc(g.title)}</h3>${g.note ? `<p>${inline(g.note)}</p>` : ''}<div class="results">${g.files.map(f => items[(d.result || []).findIndex(r => r.file === f)]).join('\n')}</div>`).join('\n')
-    : `<div class="results">${items.join('\n')}</div>`;
+    : items.length ? `<div class="results">${items.join('\n')}</div>` : '';
   if ((d.result || []).length > 6) made += `<details><summary>Every file (${d.result.length})</summary>${list}</details>`;
 }
 const aiWhat = [...new Set(ext.map(m => m.made).filter(Boolean))];
@@ -302,6 +305,11 @@ const strip = `<dl class="facts-strip" aria-label="The facts">${facts.map(([k, l
 const stg = d.stage || {};
 const posterOk = stg.poster && (showMedia || !/^(result|outputs)\//.test(stg.poster));
 const poster = posterOk ? copy(stg.poster) : null;
+if (stg.page_dir) {
+  const pd = path.resolve(SRC, stg.page_dir);
+  if (!fs.existsSync(pd)) console.warn(`warning: stage.page_dir not found: ${stg.page_dir}`);
+  else for (const f of fs.readdirSync(pd)) { if (f === 'index.html' || /\.(sh|md|py|mjs|cjs)$/.test(f) || f.startsWith('.')) continue; const from = path.join(pd, f); if (fs.statSync(from).isFile()) fs.copyFileSync(from, path.join(OUT, f)); }
+}
 const navHtml = `<nav aria-label="This delivery">
 ${[['made', 'Made'], ['asked', 'Asked'], ['time', 'Time'], ['team', 'Team'], ['cost', 'Cost'], ['checks', 'Checks'], ['posted', 'Posted'], ['how', 'How']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('\n')}
 </nav>`;

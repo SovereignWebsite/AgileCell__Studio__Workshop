@@ -8,44 +8,79 @@
   "accent": "#d81ebf"
  },
  "checks_short": "RC3 passed",
- "checks_note": "RC4 pending",
+ "checks_note": "RC4 signed off; critic's RC4 pass pending",
  "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
- "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback and a PowerPoint copy (release candidate 4, the version Dinis named; final/MANIFEST.md).",
+ "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback (release candidate 4, signed off; final/MANIFEST.md, Workshop 8f3603c). Music under clip 1b, Factory City and the coda. The files are in the delivery's vault, never in git: each is listed with its hash.",
  "result": [
   {
-   "file": "result/1b-governing.mp4",
+   "file": "result/1b-governing-narrated.mp4",
    "kind": "video",
-   "title": "Clip 1b: how we govern them (62 s)"
+   "title": "Clip 1b: how we govern them, narrated, with music (62 s)",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "689a00322faf0f914e702406fc0ef5a89be2182899f81cb432cd7f8d14c2c95c",
+    "size": 8265431
+   }
   },
   {
-   "file": "result/1a-now.mp4",
+   "file": "result/1a-now-narrated.mp4",
    "kind": "video",
-   "title": "Clip 1a: what we are doing right now (78 s)"
+   "title": "Clip 1a: what we are doing right now, narrated (78 s)",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "3e72f940c888f3bfe57a5c525f23425fe1febd0d6fe59aae249d5f15a16b5af1",
+    "size": 27766006
+   }
   },
   {
-   "file": "result/3-incidents.mp4",
+   "file": "result/3-incidents-narrated.mp4",
    "kind": "video",
-   "title": "Clip 3: classifying AI control incidents (63 s)"
+   "title": "Clip 3: classifying AI control incidents, narrated (63 s)",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "b4800f65b5b9df246aaf7e1fd06cbe75f8bd869f3b606be410f3a642aff766dc",
+    "size": 8973008
+   }
   },
   {
-   "file": "result/2-superpower.mp4",
+   "file": "result/2-superpower-narrated.mp4",
    "kind": "video",
-   "title": "Clip 2: regulation is Europe's superpower (66 s)"
+   "title": "Clip 2: regulation is Europe's superpower, narrated (66 s)",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "c6b75b4ca8189d900d30e135524f9dfe7736e7420e52e69d109263beb9d24122",
+    "size": 9043360
+   }
   },
   {
    "file": "result/viz-factory.mp4",
    "kind": "video",
-   "title": "Film: Factory City (64 s), by cl-4.workshop.factory-viz"
+   "title": "Film: Factory City, with Dinis's own Suno song (64 s), by cl-4.workshop.factory-viz",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "1f4e39c6b1ecc729629cc73af317280b5213506c386f6d6591da1e9f3481946b",
+    "size": 31834585
+   }
   },
   {
    "file": "result/coda-how-this-deck-was-made.mp4",
    "kind": "video",
-   "title": "Film: how this deck was made (56 s), by cl-4.production-office.audience-panel"
+   "title": "Film: how this deck was made, with music (56 s), by cl-4.production-office.audience-panel",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "b3db9856e9d9712ea23ce88afec411cbf84eab92eadccc442964abb269ba3e9d",
+    "size": 8165603
+   }
   },
   {
-   "file": "result/deck.html",
+   "file": "result/F-0021-deck-27420a2.zip",
    "kind": "file",
-   "title": "The deck: 17 slides, the six videos embedded, a PDF fallback and a PowerPoint copy"
+   "title": "The deck package: deck.html (17 slides), every video, a one-file deck and the PDF",
+   "vault": {
+    "path": "vthdr7iw",
+    "sha256": "7fa7948646266d4b968893d2f791775a974b3e59cadb2cd260d60eeea6fffbb6",
+    "size": 273768059
+   }
   }
  ],
  "making_of": "../../../pages/F-0021/making-of.md",
@@ -53,9 +88,14 @@
   "poster": "stage/f-0021-map-1920x1080.jpg",
   "poster_alt": "Account cl-4 at work in F-0021's window (6 December 14:20 to 7 December 12:23 UTC): each agent on the left, joined by its commits to the repositories on the right; the count includes other deliveries' work in the same hours.",
   "poster_caption": "Account cl-4 at work in F-0021's window, from public git (cl-4.webgl, Site__Agent__WebGL 613ce3d): its count includes other deliveries' commits in the same hours. A picture of the making, not the result.",
-  "note": "The deck plays from its own page, its videos loaded from the delivery's vault by a private link (F-0024 deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
+  "note": "The deck plays from its own page, its videos loaded from the delivery's vault; your private link carries the key after the #, which stays in your browser (cl-4.workshop.editor, F-0024 deliverable 3). Nothing is public before Dinis's yes.",
+  "href": "play.html",
+  "label": "Play the deck",
+  "page_dir": "../../../../../preview/deliveries/f-0021"
  },
- "vault_host": "dev.send.sgraph.ai",
+ "vault_host": [
+  "dev.send.sgraph.ai"
+ ],
  "views": {
   "label": "The team at work: commits, blast radius, decisions",
   "note": "Interactive, from public git, by cl-4.webgl. Online after Dinis's yes; until then, the still on the stage above.",

@@ -143,7 +143,7 @@ else {
     const pw = win(html);
     for (const w of said) { const n = [...win(w)].filter(x => pw.has(x)).length; if (n) bad(index, `shows the asker's words (${n} ten-word window${n === 1 ? '' : 's'}) but request.json does not set "public_words": true`); }
   }
-  if (showMedia && !/class="results"[\s\S]*?(<img|<video|class="dl")/.test(html)) bad(index, 'the "What we made" section shows no result (image, video or download)');
+  if (showMedia && !/class="results"[\s\S]*?(<img|<video|class="dl")/.test(html) && !/class="vault-items"/.test(html)) bad(index, 'the "What we made" section shows no result (image, video or download)');
   if (!showMedia) {
     if (/<(img|video|audio)\b/i.test(html.split(/<section id="asked"/)[0].split(/<section id="made"/)[1] || '')) bad(index, 'result media shown before sign-off without a publish_draft record');
     for (const f of files) { const r = path.relative(SITE, f).split(path.sep).join('/'); if (/^files\/(result|outputs|prompts)\//.test(r)) bad(f, 'published before sign-off without a publish_draft record'); }
