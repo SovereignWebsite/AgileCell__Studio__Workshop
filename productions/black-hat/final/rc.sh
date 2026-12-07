@@ -26,7 +26,12 @@ if [ "$SKIP" != --skip-render ]; then
     id=${pair%%:*}; f=${pair##*:}
     echo "$(date -u +%T) render $id at $C"
     (cd "$FILM" && node export.cjs "$id" "$MEDIA/$f.mp4" --jobs 4 > "$W/$id.log" 2>&1) || { echo "render $id failed: $W/$id.log" >&2; exit 1; }
-    bash "$FILM/mux.sh" "$MEDIA/$f.mp4" "$MEDIA/$f-narrated.mp4" --voice "$NARR/narr-$id.mp3"
+    VOICE="$NARR/narr-$id.mp3"
+    if [ "$id" = now ]; then  # maker, ~05:57Z: 1a follows 1b now, so its narration ends on "That is the scale."
+      ffmpeg -v error -y -i "$VOICE" -af "atrim=0:62.3,afade=t=out:st=62.0:d=0.3" -c:a libmp3lame -q:a 2 "$W/narr-now-trim.mp3"
+      VOICE="$W/narr-now-trim.mp3"
+    fi
+    bash "$FILM/mux.sh" "$MEDIA/$f.mp4" "$MEDIA/$f-narrated.mp4" --voice "$VOICE"
   done
   # Factory City, from factory-viz's folder at FV_COMMIT (default: the Workshop's HEAD), with its own README recipe:
   # http.server on 8777 (record.js expects it), record.js through window.seek(t), ffmpeg (crf 20).
