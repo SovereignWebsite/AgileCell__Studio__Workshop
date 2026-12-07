@@ -51,8 +51,8 @@
  "making_of": "../../../pages/F-0021/making-of.md",
  "stage": {
   "poster": "stage/f-0021-map-1920x1080.jpg",
-  "poster_alt": "The F-0021 team at work: each agent on the left, joined by its commits to the repositories on the right, 385 of 385 commits read from public git at 12:23 UTC on 7 December.",
-  "poster_caption": "The team at work, from public git (cl-4.webgl, Site__Agent__WebGL 613ce3d). A picture of the making, not the result.",
+  "poster_alt": "Account cl-4 at work in F-0021's window (6 December 14:20 to 7 December 12:23 UTC): each agent on the left, joined by its commits to the repositories on the right; the count includes other deliveries' work in the same hours.",
+  "poster_caption": "Account cl-4 at work in F-0021's window, from public git (cl-4.webgl, Site__Agent__WebGL 613ce3d): its count includes other deliveries' commits in the same hours. A picture of the making, not the result.",
   "note": "The deck plays from its own page, its videos loaded from the delivery's vault by a private link (F-0024 deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
  },
  "vault_host": "dev.send.sgraph.ai",
