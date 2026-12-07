@@ -130,8 +130,8 @@ for _s in cfg['slides']:
                             _s['disclosure'].replace(', every commit for this deck signed and verified ({VERIFIED})', ''))
 
 
-def bullets(items):
-    return ''.join(f'<li>{E(b)}</li>' for b in items)
+def bullets(items):  # an item is text, or [text, url] for a linked line
+    return ''.join(f'<li><a href="{E(b[1])}">{E(b[0])}</a></li>' if isinstance(b, list) else f'<li>{E(b)}</li>' for b in items)
 
 
 def slide_html(s, inline):
@@ -139,11 +139,14 @@ def slide_html(s, inline):
     bg = bg_style(s.get('bg', 'text'), inline)
     if k == 'title':
         return f'''<section class="s title"{bg}><h1>{E(s['headline'])}</h1><div class="rule"></div>
-<p class="lede">{'<br>'.join(E(b) for b in s['body'])}</p><p class="who">{E(cfg['presenter'])}</p><p class="when">{' · '.join(E(m) for m in s['meta'])}</p></section>'''
+<p class="lede">{'<br>'.join(E(b) for b in s['body'])}</p><p class="when">{' · '.join(E(m) for m in s['meta'])}</p>{f'<p class="when"><a href="{E(s["link"][1])}">{E(s["link"][0])}</a></p>' if s.get('link') else ''}</section>'''
     if k == 'text':
         pend = ''.join(f'<div class="pending small-p">PENDING: {E(x)}</div>' for x in s.get('pending', []))
         return f'''<section class="s text"{bg}><div class="kick">{E(s['kick'])}</div><h2>{E(s['headline'])}</h2><div class="rule"></div>
 <ul>{bullets(s['bullets'])}</ul>{pend}</section>'''
+    if k == 'speakers':
+        ppl = ''.join(f'<div class="person"><a class="pname" href="{E(u)}">{E(n)}</a><div class="prole">{E(r)}</div></div>' for n, r, u in s['people'])
+        return f'''<section class="s speakers"{bg}><div class="kick">{E(s['kick'])}</div><div class="rule"></div>{ppl}</section>'''
     if k == 'close':
         links = ''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t, u in s['links'])
         return f'''<section class="s close"{bg}><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="who">{E(cfg['presenter'])}</p>
@@ -199,6 +202,7 @@ h1{font-size:104px;line-height:1.08;margin:0 0 30px}h2{font-size:80px;line-heigh
 .text ul,.close ul{font-size:46px;line-height:1.35;margin:0;padding-left:50px;max-width:1520px}.text li{margin-bottom:24px}
 .text li::marker{color:var(--mag)}
 .close ul{list-style:none;padding:0;font-size:40px}.close li{margin-bottom:16px}.close .small{max-width:1500px;line-height:1.4;margin-top:40px}
+.person{margin:0 0 56px}.pname{font-size:88px;font-weight:bold;color:var(--fg);text-decoration:none}.prole{font-size:44px;color:var(--mute);margin-top:10px}
 .quote{align-items:center;text-align:center}
 .quote blockquote{font-size:112px;line-height:1.12;margin:0 0 50px;max-width:1600px;font-weight:bold}
 .quote .sub{font-size:52px;color:var(--mute);margin:0 0 50px;max-width:1450px;line-height:1.3}.quote .src{font-size:30px}.quote .pre{font-size:48px;color:var(--mute);margin:0 0 40px}
