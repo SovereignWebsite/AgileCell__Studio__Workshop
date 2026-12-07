@@ -39,3 +39,7 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 12:35 delivery manager: d4 v1 3ce97a1, render sha256 f2c7ed46...7a79 (14,689,541 B, 80 s), for vault 1ad0bhjk.
 - 2026-12-07 12:35 critic: d4 v1 for check, points to verify (stall by commits, RC4 by ced3acf, scope).
 - 2026-12-07 12:35 Dinis (SendUserFile, this session): the v1 film.
+- 2026-12-07 12:45 storyteller: beat 2 "Nothing moves" vs the account's other commits; suggested "Nothing moves on F-0021".
+- 2026-12-07 12:46 delivery manager: two calls (name RC4 per ced3acf or not; move end-to-end/ under productions/delivery-sites/); v2 candidate caa5bd4.
+- 2026-12-07 12:46 cl-4.webgl: d5 material (e2e.json, data.json, seek entry); offered files-touched data or one view.
+- 2026-12-07 12:40 conductor: did not change my wake trigger on a session message; needs Dinis's word here.
