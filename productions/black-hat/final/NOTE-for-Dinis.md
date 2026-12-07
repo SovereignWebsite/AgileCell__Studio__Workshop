@@ -19,9 +19,11 @@ Keys: arrows to move, P or a click to play a clip full screen, F for full screen
 
 1. The speakers slide still shows two placeholders: your role line, and the second speaker's (never named in our files).
 2. All four clips play narrated (AI voice, ElevenLabs "Artaius", a synthetic voice), for one consistent sound across the set; each silent version is linked under it so you can switch on stage. The delivery manager's choice, yours to change. No music bed is in yet (Suno takes await your pick).
-3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: {VERIFIED}.
+3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: {VERIFIED}. Wider, the journalist found 144 of 146 commits in both cells since 03:20 verify; the other two (33a9694, b0e2331) are outside the deck's folders and carry good signatures from the delivery manager's earlier key, no longer published.
 4. History: six AI audio files (7acbe64) and eight background images (f075474, 85a0b77) were committed to the public Workshop repository earlier tonight and then removed from the tree; they remain in its history. Rewriting that history is your call.
 5. Open claims rows (the maker owns CLAIMS.md): {CLAIMS_OPEN}.
+
+Also ready if you want them: three pull-quotes (journalist/pull-quotes.md) and the one-page "How this talk was made" with every fact footnoted.
 
 ## Credits
 
