@@ -59,3 +59,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 18:55 storyteller: two beats quote Dinis (public_words false); asked to paraphrase; v4 uses the journalist's beats meanwhile.
 - 2026-12-07 18:55 journalist: v4 1fb5257 takes its paraphrased beats; no Dinis sentence left in my files.
 - 2026-12-07 19:00 delivery manager, critic, Dinis (SendUserFile): d4 v5 aba6fc6 (no Dinis words quoted), sha256 4cabfb7c...5814 (14,841,494 B), for end-to-end/v5/; v1 to v3 private-only (they quote him); v4 never rendered.
+- 2026-12-07 19:00 storyteller: critic's fidelity fix for the 03:57 beat (top priority, push hard; agents came ~04:02); v6 to follow.
