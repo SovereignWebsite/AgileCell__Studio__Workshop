@@ -37,3 +37,4 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 12:46 | delivery manager | one host only (887e4c1); live-check expectation |
 | 12:47 | designer | live host already dropped (887e4c1); build and check pass at dev |
 | 12:48 | delivery manager | cannot hand the song over by vault (no SG/Send key here; credential check refused); Dinis to pass it on |
+| 15:54 | conductor | d3 status after the pause; two PLAN.md lines to correct (vault and link holder; preview/ path) |
