@@ -23,7 +23,7 @@ const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 const U = s => Date.UTC(2026, 11, +s.slice(0, 2), +s.slice(3, 5), +s.slice(6, 8)) / 1000   // 'DD HH MM' to seconds
 let D, A, C, M, REPOS, tower = [], repoPos = [], sparks = [], arcs = [], rings = []
 // film time (s) to data time: the afternoon, a fast night, the push slowly, the stall, the release candidates, the morning
-const KEY = [[0, U('06 14 00')], [4, U('06 14 00')], [14, U('06 19 00')], [18, U('07 03 20')], [40, U('07 04 26')], [46, U('07 05 41')], [60, U('07 08 10')], [63, U('07 11 00')], [72, U('07 12 30')], [80, U('07 12 30')]]
+const KEY = [[0, U('06 14 00')], [4, U('06 14 00')], [14, U('06 19 00')], [18, U('07 03 20')], [40, U('07 04 26')], [46, U('07 05 41')], [60, U('07 08 10')], [63, U('07 11 00')], [70.5, U('07 12 25')], [74.5, U('07 12 27')], [77, U('07 12 30')], [80, U('07 12 30')]]
 const LOOP = 80, STALL = [U('07 04 26'), U('07 05 41')]
 function dataAt(s) { for (let i = 0; i < KEY.length - 1; i++) if (s <= KEY[i + 1][0]) { const [a, ta] = KEY[i], [b, tb] = KEY[i + 1]; return ta + (tb - ta) * Math.min(1, Math.max(0, (s - a) / Math.max(1e-6, b - a))) } return KEY[KEY.length - 1][1] }
 window.filmReady = (window.__E2E_DATA ? Promise.resolve(window.__E2E_DATA) : fetch('e2e.json').then(r => r.json())).then(d => { D = d; init(); reset(); if (EXPORT) renderAt(0); else requestAnimationFrame(frame) })
@@ -143,8 +143,7 @@ function draw(s, T) {
   for (const r of rings) { const t = tower[r.a], p = iso(t.x, t.y, topZ(t)); g.strokeStyle = rgba(MINT, 1 - r.t); g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + r.t * 44) * cam.s, 0, 7); g.stroke() }
   g.globalCompositeOperation = 'source-over'
   if (stall > 0) { g.fillStyle = `rgba(4,6,14,${0.72 * stall})`; g.fillRect(0, 0, 1360, H)
-    g.textAlign = 'center'; g.fillStyle = `rgba(255,255,255,${stall})`; g.font = '800 54px Inter,system-ui,sans-serif'; g.fillText('Usage limit', 680, 470)
-    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('Between 04:26 and 05:41 UTC, the account\'s five-hour cap stopped every agent', 680, 512) }
+    g.textAlign = 'center'; g.fillStyle = `rgba(255,255,255,${stall})`; g.font = '800 54px Inter,system-ui,sans-serif'; g.fillText('Usage limit', 680, 470) }
   g.restore()
   track(s, T); hud(s, T)
 }
@@ -176,7 +175,7 @@ function hud(s, T) {
   // captions: the title, then the current milestone
   if (!NOCAP) { let cap, sub, a
     if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his words this morning. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
-    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours. One account: ${ci} commits by ${born} agent identities.`; sub = 'F-0021 among their work: from one dictated brief to RC4, the version Dinis signed.'; a = Math.min(1, (s - 72.5) / 0.8) }
+    else if (s > 77) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours. One account: ${ci} commits by ${born} agent identities.`; sub = 'F-0021 among their work: from one dictated brief to RC4, the version Dinis signed.'; a = Math.min(1, (s - 77) / 0.6) }
     else { const B = D.beats && D.beats.length ? D.beats.map(b => ({ t: b.t, title: b.headline, sub: b.subline })) : M
       let cur = -1; B.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = B[cur].title; sub = B[cur].sub; a = 1 } }
     if (cap && a > 0) { g.font = '800 44px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cap, 36, H - 112)

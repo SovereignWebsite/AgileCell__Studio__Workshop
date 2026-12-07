@@ -9,7 +9,7 @@ F-0021 from Dinis's brief (6 Dec 2026, 14:16 UTC, dictated in the services condu
 - **The track** on the right: 17 milestones, each from a record (`e2e.json` gives the source of each): Site__Factory `requests/F-0021/status.json` (history, phase_history, feedback), the services conductor's `now.md`, this repository's `final/MANIFEST.md` and `research/f0021-journey.md`.
 - **The stall**: between 04:26 and 05:41 UTC (dated by commits: none in these repositories in that gap) the account's five-hour usage limit stopped every agent; the conductor's now.md (~05:43 entry) reported ~04:38 to 05:40. The city goes dark.
 - **The axis** at the bottom is real time, 6 Dec 14:00 to 7 Dec 12:40 UTC, with the commits per slot: the long quiet night, the push, the stall, the release candidates.
-- Pacing: the afternoon (10 s), the night (4 s), 03:20 to 04:38 slowly (22 s), the stall (6 s), the release candidates (14 s), the morning to 12:30 (12 s), then the closing numbers.
+- Pacing: the afternoon (10 s), the night (4 s), 03:20 to 04:38 slowly (22 s), the stall (6 s), the release candidates (14 s), the morning to 12:25 (7.5 s), Dinis's 12:25 words (4 s), RC4 (2.5 s), then the closing numbers (3 s).
 
 ## Data and run
 - `BEATS=<Workshop>/productions/delivery-sites/end-to-end/storyteller-beats.json python3 extract_e2e.py <dir> e2e.json`: the same bare clones as `../extract.py` (`<dir>/git/`, plus Site__Agent__WebGL), and Site__Factory in `<dir>/src/`. Counts at 12:23Z: 465 commits, 23 agent identities, 13 repositories, 7 phase steps, 17 milestones.
