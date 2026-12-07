@@ -123,7 +123,7 @@ CLIP('governing', {
     {
       const T0 = 31, T1 = 40, a = win(t, T0, T1);
       if (a > 0) {
-        text('What stands in the gap?', 160, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, T0 + .1, T1), rise: 20 });
+        text('What stands in the gap?', 160, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, T0, T1) });
         const rows = [
           ['nothing', 'x', C.coral],
           ['an expectation: a rule in prose only the agent keeps', 'q', C.amber],
@@ -131,7 +131,7 @@ CLIP('governing', {
           ['a boundary, enforced above the grant, out of its reach', 'lock', C.mint],
         ];
         rows.forEach(([r, ic, col], i) => {
-          const at = T0 + .7 + i * .7, ra = Math.min(a, win(t, at, T1)), dx = (1 - out(seg(t, at, at + .5))) * -50;
+          const at = T0 + .15 + i * .6, ra = Math.min(a, win(t, at, T1)), dx = (1 - out(seg(t, at, at + .5))) * -50;
           const y = 290 + i * 120, last = i === 3;
           card(160 + dx, y, 1180, 96, { alpha: ra, stroke: last ? C.mint : C.line, lw: last ? 3 : 2, bar: col });
           icon(ic, 230 + dx, y + 48, 44, col, ra);
@@ -154,7 +154,7 @@ CLIP('governing', {
         const qs = [
           ['Who is responsible?', 'A person or a company, always. An agent can carry a key and a mandate, but it cannot be accountable.', 'person', C.magenta],
           ['How do you audit at machine speed?', "Evidence is a by-product of the work: signed, in files, in public. An agent's logs are a self-report.", 'sign', C.tealhi],
-          ['What keeps agents inside their boundaries?', 'Boundaries above the agent, tiered by what an action can reach and whether it can be undone. Deny by default.', 'shield', C.mint],
+          ['What keeps agents inside their boundaries?', 'Boundaries above the agent, tiered by what an action can reach and whether it can be undone. No access unless granted.', 'shield', C.mint],
         ];
         qs.forEach(([q, ans, ic, col], i) => {
           const x = 160 + i * 540, at = T0 + .7 + i * 1.6, qa = Math.min(a, win(t, at, T1)), dy = (1 - out(seg(t, at, at + .6))) * 40;
@@ -193,26 +193,26 @@ CLIP('governing', {
         text('licences to six agents in the first 12.5 hours, every one with conditions; one withheld', 300, 730, { size: 26, weight: 500, maxW: 520, lh: 1.3, alpha: sa });
         text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: 0 });
         // right: no deny button
-        const ra2 = win(t, T0 + 0.9, T1);
-        text('THERE IS NO DENY BUTTON', 160, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
+        const ra2 = win(t, T0 + 0.1, T1);
+        text('THERE IS NO DENY BUTTON', 160, 300, { size: 28, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
         const doors = [['Accept', 'for a stated interval', C.amber], ['Fund', 'the work that reduces it', C.tealhi], ['Fix', 'so it stops being true', C.mint]];
         doors.forEach(([d, sub, col], i) => {
-          const at = T0 + 1.2 + i * .35, da = Math.min(a, win(t, at, T1)), x = 160 + i * 260;
-          card(x, 340, 240, 170, { alpha: da, bar: col });
-          text(d, x + 30, 410, { size: 40, weight: 800, face: 'd', color: col, alpha: da });
-          text(sub, x + 30, 452, { size: 26, weight: 500, color: C.mute, maxW: 200, lh: 1.15, alpha: da });
+          const at = T0 + .2 + i * .3, da = Math.min(a, win(t, at, T1)), x = 160 + i * 520;
+          card(x, 340, 480, 200, { alpha: da, bar: col });
+          text(d, x + 40, 430, { size: 64, weight: 800, face: 'd', color: col, alpha: da });
+          text(sub, x + 40, 490, { size: 32, weight: 500, color: C.mute, maxW: 420, alpha: da });
         });
         // floors: silence escalates
         const floors = ['the agent', 'its operator', 'the business owner', 'the C-level'];
-        const up = seg(t, T0 + 2.8, T0 + 5.2);
+        const up = seg(t, T0 + 2.0, T0 + 4.4);
         floors.forEach((f, i) => {
-          const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 2.4 + i * .15, T1));
+          const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 1.6 + i * .15, T1));
           const lit = up * 4 > i;
           card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
           text(f, 1030, y + 2, { size: 28, weight: 600, alpha: fa });
         });
         line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
-        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 3.6, T1) });
+        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 2.8, T1) });
       }
     }
 

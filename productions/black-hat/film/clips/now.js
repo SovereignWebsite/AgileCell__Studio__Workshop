@@ -282,7 +282,7 @@ CLIP('now', {
       text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
       text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
       H.odo('819', 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) }, seg(t, 3.2, 4.2));
-      text('names in our public repositories', 1800, 920, { size: 30, weight: 600, align: 'right', alpha: win(t, 3.6, 13.8) });
+      text("names across our team's public repositories", 1800, 920, { size: 30, weight: 600, align: 'right', alpha: win(t, 3.6, 13.8) });
       const legend = [['690 agents', C.tealhi], ['83 conductors', C.magenta], ['20 maestros', '#ffffff'], ['14 sub-agents', C.mint], ['7 outside models', C.lilac], ['5 panel members', C.amber]];
       legend.forEach(([s, c], i) => {
         const la = Math.min(a, win(t, 6 + i * .5, 13.8));

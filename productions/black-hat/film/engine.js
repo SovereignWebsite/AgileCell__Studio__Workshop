@@ -165,7 +165,7 @@
   function chrome(clip, t) {
     const a = smooth(t / .8) * smooth((clip.duration - .6 - t) / .6);
     text(clip.kicker, 96, 92, { size: 24, weight: 600, face: 'm', color: C.mute, track: 3, alpha: a * .9 });
-    if (clip.draft) text(clip.draft, W - 96, 92, { size: 22, weight: 500, face: 'm', color: C.mute, align: 'right', alpha: a * .7 });
+    if (clip.draft && /[?&]draft=1/.test(location.search)) text(clip.draft, W - 96, 92, { size: 22, weight: 500, face: 'm', color: C.mute, align: 'right', alpha: a * .7 });
     g.save(); g.globalAlpha = .9; g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(96, Hh - 54, W - 192, 4);
     g.fillStyle = clip.accent || C.magenta; g.fillRect(96, Hh - 54, (W - 192) * clamp(t / clip.duration), 4); g.restore();
   }

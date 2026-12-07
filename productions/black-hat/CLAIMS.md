@@ -43,7 +43,7 @@ Sources added: TSS `types-seats-and-sessions` (5 Dec), MRN `more-roles-not-fewer
 | Time | On screen | Source |
 |---|---|---|
 | 0:00 | One person. Six Claude accounts. | TSS: "Dinis Cruz owns six Claude accounts"; "Each account has a maestro" |
-| 0:03 | 819 names in our public repositories: 690 agents, 83 conductors, 20 maestros, 14 sub-agents, 7 outside models, 5 panel members | TSS: "819 names: 690 agents, 83 conductors, 20 maestros, 5 panel members, 14 sub-agents and 7 outside models" |
+| 0:03 | 819 names across our team's public repositories: 690 agents, 83 conductors, 20 maestros, 14 sub-agents, 7 outside models, 5 panel members | TSS: "819 names: 690 agents, 83 conductors, 20 maestros, 5 panel members, 14 sub-agents and 7 outside models" |
 | 0:15 | The census, 5 December 2026: 124 public repositories read, 798 agent entries, about 390 seats, about 250 role types | TSS "The census" (seats and role types are estimates, kept as "~") |
 | 0:26 | 58 agile cells; a small team of people and agents, formed for a piece of work and ended after it; median 7 members; film cells lasted one or two days; 17 agents in more than one cell | TSS "Agile cells" |
 | 0:36 | About 250 role types; the top 10 hold 32%; 155 (62%) held by exactly one agent | TSS: "252 role types: the top 10 hold 32% of agents, and 155 role types (62%) are held by exactly one agent". The column heights are drawn to that shape, not read per type. |
