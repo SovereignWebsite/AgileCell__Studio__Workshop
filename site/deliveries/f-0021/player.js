@@ -2,14 +2,16 @@
 // The link carries #vault=<id>&key=<read key>&at=<folder in the vault>. The key never leaves the page:
 // a URL fragment is not sent to any server, nothing is logged, and only the vault server is contacted.
 // The folder holds deck.html, stills/ and media/ exactly as in the deck's zip, plus SHA256SUMS when present;
-// every file is checked against SHA256SUMS before it is shown. No cookies, no storage, no tracking.
+// every file is checked against SHA256SUMS before it is shown. A video may also be stored as parts under 4 MB
+// (media/<name>.part-000, -001, ...), read through the API's read route: the vault's S3 store only answers some
+// origins by CORS, so a site outside that list cannot fetch files over 4 MB the usual way. No cookies, no storage, no tracking.
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.hash.slice(1));
   const vaultId = params.get('vault'), readKey = params.get('key');
   const at = (params.get('at') || '').replace(/^\/+|\/+$/g, '');
-  const base = params.get('server') || 'https://vault.sgraph.ai';
+  const base = params.get('server') || undefined; // the reader's default API host (dev.send.sgraph.ai) unless the link names one
   if (!vaultId || !readKey) return; // no key: the cover and the record stay as they are
   const status = $('#status'), bar = $('#progress');
   const say = (t, bad) => { status.textContent = t; status.classList.toggle('bad', !!bad); };
@@ -34,8 +36,19 @@
         }
       }
       // Fetch one file, check it against SHA256SUMS when listed there, and return an object URL.
+      const partsOf = (rel) => files.map((f) => f.path).filter((p) => p.startsWith(pre + rel + '.part-')).sort();
+      const read = async (rel) => {
+        const parts = partsOf(rel); // parts first: they avoid the S3 CORS limit
+        if (!parts.length) return vault.bytes(pre + rel);
+        const chunks = [];
+        for (const p of parts) chunks.push(await vault.bytes(p));
+        const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+        let o = 0;
+        for (const c of chunks) { out.set(c, o); o += c.length; }
+        return out;
+      };
       const load = async (rel) => {
-        const bytes = await vault.bytes(pre + rel);
+        const bytes = await read(rel);
         const want = sums.get(rel) || sums.get(rel.split('/').pop());
         if (want) {
           const got = hex(await crypto.subtle.digest('SHA-256', bytes));
