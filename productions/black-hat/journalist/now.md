@@ -42,3 +42,4 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 12:37 delivery-manager: F-0012 to F-0016 making-of pushed (565e300); history items for its list; asked where F-0022 and F-0023 private drafts go.
 - 12:39 delivery-manager: F-0022 making-of as text, for the F-0024 vault (private, not in git).
 - 12:39 delivery-manager: F-0023 making-of as text, for the F-0024 vault (private, not in git); noted the club is already named in this repository's now.md and BRIEF.md.
+- 12:40 (received) delivery-manager: F-0022 and F-0023 drafts stored in F-0024 vault 1ad0bhjk, pages/F-00NN/making-of.md, with pages/SHA256SUMS.
