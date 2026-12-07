@@ -1,0 +1,35 @@
+# Factory
+SovereignWeb-Site/Site__Factory
+# Delivery repositories
+SovereignWeb-Site/Site__Delivery__F-0012__Bookvault
+SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius
+SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation
+SovereignWeb-Site/Site__Delivery__F-0015__SG-Send
+SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies
+SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation
+# Cell sites
+SovereignWebsite/AgileCell__Studio__Workshop
+SovereignWebsite/AgileCell__Studio__Production-Office
+# Agent sites pushed since F-0021 began (6 Dec 14:16 UTC), from list_repos at 12:23 UTC 7 Dec
+SovereignWebsite/Site__Agent__Conductor
+SovereignWebsite/Site__Agent__Maestro
+SovereignWebsite/Site__Agent__Agile-Cells
+SovereignWebsite/Site__Agent__Maestro__Claude__4
+SovereignWebsite/Site__Agent__Maestro__Claude__6
+SovereignWebsite/Site__Agent__Maestro__Claude__1
+SovereignWebsite/Site__Agent__ElevenLabs
+SovereignWebsite/Site__Agent__Higgsfield
+SovereignWebsite/Site__Agent__WebGL
+SovereignWebsite/Site__Agent__Social
+SovereignWebsite/Site__Agent__Suno
+SovereignWebsite/Site__Agent__Researcher
+SovereignWebsite/Site__Agent__Creative-Director
+SovereignWebsite/Site__Agent__Audience-Panel
+SovereignWebsite/Site__Agent__Journalist
+SovereignWebsite/Site__Agent__Editor
+SovereignWebsite/Site__Agent__Copywriter
+SovereignWebsite/Site__Agent__Studio
+SovereignWebsite/Site__Agent__JML
+SovereignWebsite/Site__Agent__Decisions
+SovereignWebsite/Site__Agent__ABP
+SovereignWebsite/Site__Agent__CRM
