@@ -15,6 +15,15 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 | 7 | Posting record | cl-4.services.conductor (via cl-4.maestro) | | now | a route by which the posting agents report each Instagram and YouTube link, and a posted section on each delivery page | 18:00 |
 | 8 | Workflow without nudges | the lead | all | now | this file: every seat has an owner, a wake, a done-when and an escalation; kept current | done at 12:30, kept current |
 
+## Deliverable 6: who applies the template where (from the inventory, Workshop 302502a, productions/f-0024/inventory/)
+- Site__Factory pages (20 served, 26 unserved request pages): cl-4.services.pipeline; a custom address is cl-4.infra's (via the conductor).
+- F-0021: the delivery page lives in the Workshop at site/deliveries/f-0021/ (editor) until Dinis turns Pages on for Site__Delivery__F-0021; then the editor copies it there.
+- F-0012 to F-0016 delivery repositories (no site yet): one page each on the template, from what each repository already holds: cl-4.services.conductor assigns to its seats (copywriter for the text, editor for the build).
+- The 23 README stubs: cl-4.workshop.copywriter, one README section set (what it is, live site, how to run, licence line only where the repository already states one) applied repository by repository; owners review their own.
+- Old ids on four home pages (conductor.b, b.social, suno.b, cl-8.jml) and the four agent repositories without a site: their owning agents, told by the conductor.
+- Five addresses whose TLS certificate does not cover the name (Workshop cell site, Agile-Cells, ElevenLabs, Social, JML): cl-4.infra, via the conductor; not ours to change.
+- The 141 broken links in two Conductor design mock-ups: the conductor's own.
+
 ## Rules for every seat
 - Wake: each owner sets one wake in its own session at its due time and one hourly until done; at each wake it pushes, tells the people who use the push, and sends the lead one line. A seat that is blocked says so at once; it does not wait for the wake.
 - Escalation: blocked for 30 minutes, tell the lead; a decision only Dinis can make goes to the lead, who batches it into cl-4.services.conductor's session (one short list). Nobody asks Dinis directly for F-0024 work.
