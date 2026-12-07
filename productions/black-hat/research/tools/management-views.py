@@ -11,7 +11,11 @@ Layers:
   comms     who messaged whom: cross-account maestro letters (outboxes), F-0021 feedback (Dinis to the owner), and
             phase moves (agent to the Factory board);
   decisions signed decision records in the window: requested_by, decided_by, recorded_by, checked_by, on Dinis's behalf;
-plus nodes (agents, repositories) and edges rolled up for a graph. No commit subjects and no file names: folders to
+plus signoff (time, by, source), board (the delivery's phase, state and feedback steps), commits with sig (a signature
+header is present; not verified here) and cross_account (a path under another cl-N account's site/factory/dinis-cruz/cl-N/; paths under the older
+account-a..f folders are listed in legacy_account_folders, not flagged, since their mapping to cl-N is not read here),
+nodes (agents, repositories) and edges rolled up for a graph. No commit subjects and no file names (the one exception: board and feedback
+events point to the request's status.json, a fixed name); folders to
 five levels only. Agent ids as in Agent: trailers; ids of owners other than Dinis are already masked by the extractor.
 """
 import json, sys, re, collections, datetime as D
@@ -27,8 +31,10 @@ def dirs(paths):
     out = set()
     for p in paths:
         parts = p.split("/")[:-1]
-        out.add("/".join(parts[:5]) if parts else "(root)")
+        out.add(mask_dir("/".join(parts[:5])) if parts else "(root)")
     return sorted(out)
+def mask_dir(d):
+    return re.sub(r"(^|/)people/[^/]+", r"\1people/(masked)", d)
 def who(x):
     """One name per maestro: 'account-b.maestro' and 'b-maestro' -> 'b.maestro'; 'cl-4-maestro' -> 'cl-4.maestro'."""
     if not x: return x
@@ -38,7 +44,11 @@ commits = []
 for e in ev:
     if e["kind"] != "commit" or not (e.get("from") or "").startswith(ACC): continue
     ps = e.get("paths") or []
-    commits.append({"t": e["t"], "agent": e["from"], "repo": e["repo"], "ref": e["ref"], "files_n": e.get("n_paths"),
+    acct = e["from"].split(".")[0]
+    xacc = sorted({m.group(1) for p in ps for m in [re.match(r"site/factory/dinis-cruz/(cl-\d+)/", p)] if m and m.group(1) != acct})
+    legacy = sorted({m.group(1) for p in ps for m in [re.match(r"site/factory/dinis-cruz/(account-[a-z])/", p)] if m})
+    commits.append({"t": e["t"], "agent": e["from"], "repo": e["repo"], "ref": e["ref"], "sig": bool(e.get("sig_header")),
+                    "files_n": e.get("n_paths"), "cross_account": bool(xacc), "other_accounts": xacc, "legacy_account_folders": legacy,
                     "dirs": dirs(ps), "delivery": bool(re.search(r"black-hat|F-0021|f-0021", " ".join(ps) + e["repo"]))
                     if DELIV == "F-0021" else None, "session": e.get("session")})
 by_dir = collections.defaultdict(list)                      # (repo, dir) -> [(time, agent)]
@@ -51,6 +61,7 @@ for c in commits:
         for (tt, ag) in by_dir[(c["repo"], d)]:
             if ag != c["agent"] and t - D.timedelta(hours=24) <= tt < t: others.add(ag)
     blast.append({"ref": c["ref"], "t": c["t"], "agent": c["agent"], "repo": c["repo"], "files_n": c["files_n"],
+                  "cross_account": c["cross_account"], "other_accounts": c["other_accounts"],
                   "dirs": c["dirs"], "agents_also_in_dirs_24h": sorted(others)})
 comms = []
 for e in ev:
@@ -64,6 +75,13 @@ for e in ev:
 decisions = [{"t": e["t"], "requested_by": e.get("from"), "decided_by": e.get("decided_by"), "recorded_by": e.get("to"),
               "checked_by": e.get("checked_by"), "on_dinis_behalf": e.get("on_dinis_behalf"), "kind": e.get("decision_kind"),
               "status": e.get("status"), "repo": e["repo"], "ref": e.get("ref")} for e in ev if e["kind"] == "decision"]
+board = [{"t": e["t"], "kind": {"request-state": "state"}.get(e["kind"], e["kind"]), "phase": e.get("phase"),
+          "state": e.get("state"), "by": e.get("from"), "repo": e["repo"], "ref": e.get("ref")}
+         for e in ev if e["kind"] in ("phase", "request-state", "feedback") and e.get("request") == DELIV]
+SIGNOFF = {"F-0021": {"t": "2026-12-07T12:26:59Z", "t_note": "before 12:26:59 UTC by the server clock (~12:26)",
+                      "by": "Dinis Cruz", "what": "named RC4 as the signed version, typed in the editor's session",
+                      "recorded_by": "cl-4.services.conductor@dinis", "repo": "SovereignWebsite/Site__Agent__Conductor", "ref": "ced3acf",
+                      "board": "Site__Factory status.json phase 6 not yet recorded at the time of this file (pipeline records it after the pinned RC4 hashes)"}}
 ag = collections.OrderedDict()
 for c in commits:
     g = ag.setdefault(c["agent"], {"id": c["agent"], "account": c["agent"].split(".")[0], "seat": c["agent"].split("@")[0].split(".", 1)[-1],
@@ -84,8 +102,9 @@ res = {"delivery": DELIV, "window": {"from": T0, "to": ev[-1]["t"] if ev else No
        "made_by": "cl-4.workshop.researcher@dinis, productions/black-hat/research/tools/management-views.py",
        "from_timeline": r.get("generated_at"), "sources": r.get("sources"),
        "counts": {"commits": len(commits), "delivery_commits": sum(bool(c["delivery"]) for c in commits), "agents": len(ag),
-                  "repos": len(rp), "comms": len(comms), "decisions": len(decisions), "edges": len(edges)},
+                  "repos": len(rp), "cross_account_commits": sum(c["cross_account"] for c in commits), "comms": len(comms), "decisions": len(decisions), "edges": len(edges)},
        "nodes": {"agents": list(ag.values()), "repos": [{"id": k, "commits": v["commits"], "agents": sorted(v["agents"])} for k, v in sorted(rp.items())]},
+       "signoff": SIGNOFF.get(DELIV), "board": board,
        "commits": commits, "blast": blast, "comms": comms, "decisions": decisions,
        "edges": [{"from": f, "to": t, "kind": k, "weight": w} for (f, t, k), w in edges.most_common()]}
 json.dump(res, open(out, "w"), indent=0, ensure_ascii=False)
