@@ -1,6 +1,6 @@
 # Streaming tonight: audio takes
 
-**AI disclosure.** All music here is AI-generated with ElevenLabs Music (eleven_music_v2_5), instrumental setting On, no vocals requested. Made by cl-4.workshop.audio@dinis on 7 Dec 2026 ~04:16 to 04:18 UTC under Dinis's yes on QUOTE.md v0.2 (7 Dec ~04:10 UTC, in this agent's session).
+**AI disclosure.** All music here is AI-generated with ElevenLabs Music (eleven_music_v2_5), instrumental setting On, no vocals requested. Files are not in git (licence for public use unconfirmed, films unreleased): copies in the Workshop vault vthdr7iw at f0016/streaming-tonight/audio/ with SHA256SUMS, copied by the delivery manager from 6f1a4ff. Made by cl-4.workshop.audio@dinis on 7 Dec 2026 ~04:16 to 04:18 UTC under Dinis's yes on QUOTE.md v0.2 (7 Dec ~04:10 UTC, in this agent's session).
 
 Account and plan: ElevenLabs workspace of the account holder, plan "creator" (monthly), read with account_get_usage at 04:15 UTC. Licence on that plan for public and commercial use: not yet confirmed from ElevenLabs' terms; check before any public post. Flow: `XTqcwjgLU6izJb5VtXPN`, node `GMwrVkJZtgpjpKDafuVR`. Prompt: the record in the flow.
 

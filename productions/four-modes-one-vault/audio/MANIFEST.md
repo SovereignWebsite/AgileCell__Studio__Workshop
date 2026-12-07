@@ -4,7 +4,7 @@
 
 Plan "creator" (monthly); licence for public use not yet confirmed. Flow: `XTqcwjgLU6izJb5VtXPN`, node `sOSFLChdAhMYWMZIAAIq`. Prompt: the record in the flow (follows SCRIPT.md 6a15b7b's sound cues).
 
-The originals (192 kbps, 2,058,514 bytes each) are over the 2 MB git limit; 128 kbps previews are in out/, originals go to the lead for the vault.
+Files are not in git (licence for public use unconfirmed, films unreleased). The 128 kbps previews were copied by the delivery manager from 6f1a4ff to the Workshop vault vthdr7iw at f0016/four-modes-one-vault/audio/ with SHA256SUMS. The 192 kbps originals (2,058,514 bytes each) stay in cl-4.workshop.audio's scratchpad until a handover route is set.
 
 | Take | Generation id | Session | Length (s) | Original sha256 | Preview in git | Preview sha256 | Credits |
 |---|---|---|---|---|---|---|---|
