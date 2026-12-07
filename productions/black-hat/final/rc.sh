@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build a release candidate of the F-0021 package from one commit of the maker's film sources, outside git.
+# Usage, from anywhere in this repository:  bash productions/black-hat/final/rc.sh <commit> <work dir outside git> [--skip-render]
+# 1. Exports productions/black-hat/film and elevenlabs/out at <commit> into <work>/src-<commit>.
+# 2. Renders each clip with the maker's own recipe: node export.cjs <id> (silent), then mux.sh --voice narr-<id>.mp3
+#    (narrated, voice at 0.6 s, no music), as the maker set it (message to the editor, 7 Dec ~04:13Z).
+# 3. Runs build.py with --inline --pdf --zip --manifest on the results; prints sha256 of every output.
+# The factory visualisation MP4, if delivered, goes in <work>/media/ by hand (viz-factory.mp4) before step 3.
+set -euo pipefail
+C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
+ROOT="$(git rev-parse --show-toplevel)"; FINAL="$ROOT/productions/black-hat/final"
+case "$W/" in "$ROOT"/*) echo "rc.sh: work dir must be outside the repository" >&2; exit 1;; esac
+C=$(git -C "$ROOT" rev-parse --short "$C"); SRC="$W/src-$C"; MEDIA="$W/media"; mkdir -p "$SRC" "$MEDIA"
+git -C "$ROOT" archive "$C" productions/black-hat/film productions/black-hat/elevenlabs/out | tar -x -C "$SRC"
+FILM="$SRC/productions/black-hat/film"; NARR="$SRC/productions/black-hat/elevenlabs/out"
+if [ "$SKIP" != --skip-render ]; then
+  for pair in now:1a-now governing:1b-governing incidents:3-incidents superpower:2-superpower; do
+    id=${pair%%:*}; f=${pair##*:}
+    echo "$(date -u +%T) render $id at $C"
+    (cd "$FILM" && node export.cjs "$id" "$MEDIA/$f.mp4" --jobs 4 > "$W/$id.log" 2>&1) || { echo "render $id failed: $W/$id.log" >&2; exit 1; }
+    bash "$FILM/mux.sh" "$MEDIA/$f.mp4" "$MEDIA/$f-narrated.mp4" --voice "$NARR/narr-$id.mp3"
+  done
+fi
+for f in "$MEDIA"/*.mp4; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done > "$W/media.sha256"
+cat "$W/media.sha256"
+OUT="$W/F-0021-deck-$C"; rm -rf "$OUT" "$OUT.zip"
+python3 "$FINAL/build.py" --media "$MEDIA" --out "$OUT" --inline --pdf --zip --manifest
+for f in "$OUT/deck.html" "$OUT/deck-single.html" "$OUT/deck.pdf" "$OUT.zip"; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done | tee "$W/package.sha256"
+echo "RC from film commit $C built in $OUT"
