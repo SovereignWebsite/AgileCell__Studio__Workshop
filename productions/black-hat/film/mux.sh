@@ -15,7 +15,7 @@ args=(-y -hide_banner -loglevel error -i "$IN"); n=1; vi=""; mi=""
 [ -n "$MUSIC" ] && { args+=(-i "$MUSIC"); mi=$n; n=$((n+1)); }
 ms=$(python3 -c "print(int($AT*1000))")
 if [ -n "$vi" ] && [ -n "$mi" ]; then
-  F="[${vi}:a]adelay=${ms}|${ms},aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v1][vk];[${mi}:a]aresample=48000,volume=${MDB}dB,afade=t=in:d=1,afade=t=out:st=${FO}:d=2.5[m];[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];[v1][md]amix=inputs=2:duration=longest:normalize=0,atrim=0:${DUR}[a]"
+  F="[${vi}:a]adelay=${ms}|${ms},aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,apad,asplit=2[v1][vk];[${mi}:a]aresample=48000,volume=${MDB}dB,afade=t=in:d=1,afade=t=out:st=${FO}:d=2.5[m];[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];[v1][md]amix=inputs=2:duration=longest:normalize=0,atrim=0:${DUR}[a]"
 elif [ -n "$vi" ]; then
   F="[${vi}:a]adelay=${ms}|${ms},aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${DUR}[a]"
 else
