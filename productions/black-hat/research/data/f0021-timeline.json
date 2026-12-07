@@ -1,14 +1,14 @@
 {
 "made_by": "cl-4.workshop.researcher@dinis, productions/black-hat/research/tools/f0021-timeline.py",
-"from_timeline": "2026-12-07T12:28:55Z",
+"from_timeline": "2026-12-07T12:31:24Z",
 "window": {
 "from": "2026-12-06T14:16:00Z",
-"to": "2026-12-07T12:28:28Z"
+"to": "2026-12-07T12:31:08Z"
 },
 "counts": {
-"events": 556,
-"cl4_commits": 517,
-"f0021_commits": 206,
+"events": 607,
+"cl4_commits": 537,
+"f0021_commits": 212,
 "agents": 25,
 "f0021_agents": 20,
 "repos": 18
@@ -245,19 +245,20 @@
 "cl-4.workshop.blackhat-2@dinis": 1
 },
 "2026-12-07T12:00Z": {
-"cl-4.workshop.editor@dinis": 2,
+"cl-4.workshop.editor@dinis": 3,
 "cl-4.services.conductor@dinis": 6,
-"cl-4.workshop.delivery-manager@dinis": 4,
+"cl-4.workshop.delivery-manager@dinis": 6,
 "cl-4.production-office.audience-panel": 1,
 "cl-4.services.pipeline@dinis": 5,
-"cl-4.production-office.creative-director@dinis": 2,
-"cl-4.services.critic@dinis": 1,
-"cl-4.workshop.journalist@dinis": 4,
-"cl-4.workshop.copywriter@dinis": 4,
-"cl-4.workshop.storyteller@dinis": 4,
-"cl-4.workshop.factory-viz@dinis": 2,
-"cl-4.workshop.researcher@dinis": 1,
-"cl-4.webgl@dinis": 1
+"cl-4.production-office.creative-director@dinis": 3,
+"cl-4.services.critic@dinis": 3,
+"cl-4.workshop.journalist@dinis": 6,
+"cl-4.workshop.copywriter@dinis": 5,
+"cl-4.workshop.storyteller@dinis": 7,
+"cl-4.workshop.factory-viz@dinis": 4,
+"cl-4.workshop.researcher@dinis": 4,
+"cl-4.webgl@dinis": 2,
+"cl-4.workshop.designer@dinis": 2
 }
 },
 "events": [
@@ -596,6 +597,14 @@
 "session": "session_015gaHda263mN2dj6rQeeZEn"
 },
 {
+"t": "2026-12-06T14:22:53Z",
+"kind": "seat-start",
+"agent": "cl-4.services.pipeline",
+"repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
+"ref": "26046ba",
+"first_key": true
+},
+{
 "t": "2026-12-06T14:23:01Z",
 "kind": "commit",
 "agent": "cl-4.services.conductor@dinis",
@@ -728,6 +737,14 @@
 "session": "session_015gaHda263mN2dj6rQeeZEn"
 },
 {
+"t": "2026-12-06T14:24:51Z",
+"kind": "seat-start",
+"agent": "cl-4.services.pipeline",
+"repo": "SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation",
+"ref": "5566808",
+"first_key": false
+},
+{
 "t": "2026-12-06T14:24:56Z",
 "kind": "commit",
 "agent": "cl-4.services.conductor@dinis",
@@ -816,6 +833,14 @@
 "session": "session_015gaHda263mN2dj6rQeeZEn"
 },
 {
+"t": "2026-12-06T14:27:23Z",
+"kind": "seat-start",
+"agent": "cl-4.services.pipeline",
+"repo": "SovereignWeb-Site/Site__Delivery__F-0015__SG-Send",
+"ref": "d767bfc",
+"first_key": false
+},
+{
 "t": "2026-12-06T14:27:41Z",
 "kind": "commit",
 "agent": "cl-4.services.pipeline@dinis",
@@ -902,6 +927,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHda263mN2dj6rQeeZEn"
+},
+{
+"t": "2026-12-06T14:29:29Z",
+"kind": "seat-start",
+"agent": "cl-4.services.pipeline",
+"repo": "SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius",
+"ref": "2b1eff7",
+"first_key": false
 },
 {
 "t": "2026-12-06T14:29:52Z",
@@ -1894,6 +1927,14 @@
 "session": "session_015gaHdbnWYCNtjPSJZ4zp6u"
 },
 {
+"t": "2026-12-07T03:21:47Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.blackhat",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "8df24cc",
+"first_key": true
+},
+{
 "t": "2026-12-07T03:22:14Z",
 "kind": "commit",
 "agent": "cl-4.workshop.padel@dinis",
@@ -1903,6 +1944,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdcHPcP1GgEx6XSkTBx"
+},
+{
+"t": "2026-12-07T03:22:14Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.padel",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "fe81104",
+"first_key": true
 },
 {
 "t": "2026-12-07T03:22:17Z",
@@ -1959,6 +2008,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdbfFEWQj7pmNmXY6z4"
+},
+{
+"t": "2026-12-07T03:22:21Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.composer",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "ede46f0",
+"first_key": true
 },
 {
 "t": "2026-12-07T03:22:24Z",
@@ -2352,6 +2409,14 @@
 "session": "session_015gaHdcchDEC8Fhs3NHu2yy"
 },
 {
+"t": "2026-12-07T03:58:04Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.designer",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "b3b3c86",
+"first_key": true
+},
+{
 "t": "2026-12-07T03:58:16Z",
 "kind": "commit",
 "agent": "cl-4.maestro@dinis",
@@ -2394,6 +2459,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdcH8ybwswW8CmbDSaH"
+},
+{
+"t": "2026-12-07T03:58:33Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.storyteller",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "4605c5e",
+"first_key": true
 },
 {
 "t": "2026-12-07T03:58:44Z",
@@ -2780,6 +2853,14 @@
 "session": "session_015gaHddK7aJidQ5ihX7JLTD"
 },
 {
+"t": "2026-12-07T04:07:12Z",
+"kind": "seat-start",
+"agent": "cl-4.production-office.creative-director",
+"repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+"ref": "0299b36",
+"first_key": true
+},
+{
 "t": "2026-12-07T04:07:29Z",
 "kind": "commit",
 "agent": "cl-4.workshop.researcher@dinis",
@@ -2789,6 +2870,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHddHAzwmCYBoWpSZvGA"
+},
+{
+"t": "2026-12-07T04:07:29Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.researcher",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "37a1365",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:07:34Z",
@@ -2813,6 +2902,22 @@
 "session": "session_015gaHdcxpgZJZoGz5RfhpX5"
 },
 {
+"t": "2026-12-07T04:07:34Z",
+"kind": "seat-start",
+"agent": "cl-4.production-office.audience-panel",
+"repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+"ref": "ea801e7",
+"first_key": true
+},
+{
+"t": "2026-12-07T04:07:34Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.editor",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "67055a6",
+"first_key": true
+},
+{
 "t": "2026-12-07T04:07:37Z",
 "kind": "commit",
 "agent": "cl-4.workshop.designer@dinis",
@@ -2833,6 +2938,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdcn3Hm6AwJkywJr5xH"
+},
+{
+"t": "2026-12-07T04:07:41Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.journalist",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "37a12ce",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:07:44Z",
@@ -2857,6 +2970,14 @@
 "session": "session_015gaHda8M6X5JB8vBFNKUmw"
 },
 {
+"t": "2026-12-07T04:07:50Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.copywriter",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "2171825",
+"first_key": true
+},
+{
 "t": "2026-12-07T04:07:57Z",
 "kind": "commit",
 "agent": "cl-4.workshop.factory-viz@dinis",
@@ -2866,6 +2987,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdepqmjWDAajN32SMoU"
+},
+{
+"t": "2026-12-07T04:07:57Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.factory-viz",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "45f5934",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:08:06Z",
@@ -2921,6 +3050,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHddRwLkchJqti4gdF29"
+},
+{
+"t": "2026-12-07T04:08:48Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.blackhat-2",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "615914c",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:08:49Z",
@@ -3056,6 +3193,14 @@
 "session": "session_015gaHdbFNHgfvXnFWGby3Fm"
 },
 {
+"t": "2026-12-07T04:09:52Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.suno",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "2e4f983",
+"first_key": true
+},
+{
 "t": "2026-12-07T04:09:56Z",
 "kind": "commit",
 "agent": "cl-4.workshop.higgsfield@dinis",
@@ -3065,6 +3210,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdauhc7KS23ph83mycQ"
+},
+{
+"t": "2026-12-07T04:09:56Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.higgsfield",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "7ed9b43",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:10:00Z",
@@ -3177,6 +3330,14 @@
 "session": "session_015gaHddK7aJidQ5ihX7JLTD"
 },
 {
+"t": "2026-12-07T04:10:30Z",
+"kind": "seat-start",
+"agent": "cl-4.production-office.creative-director",
+"repo": "SovereignWebsite/Site__Agent__Creative-Director",
+"ref": "7df00f3",
+"first_key": false
+},
+{
 "t": "2026-12-07T04:10:32Z",
 "kind": "commit",
 "agent": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis",
@@ -3186,6 +3347,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdaU8ToayaQgzy7RGGZ"
+},
+{
+"t": "2026-12-07T04:10:32Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.elevenlabs",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "acb1143",
+"first_key": true
 },
 {
 "t": "2026-12-07T04:10:46Z",
@@ -3474,6 +3643,14 @@
 "session": "session_015gaHddhGL7qv4Tav26jksy"
 },
 {
+"t": "2026-12-07T04:12:57Z",
+"kind": "seat-start",
+"agent": "cl-4.webgl",
+"repo": "SovereignWebsite/Site__Agent__WebGL",
+"ref": "de1e73f",
+"first_key": true
+},
+{
 "t": "2026-12-07T04:13:00Z",
 "kind": "commit",
 "agent": "cl-4.workshop.blackhat-2@dinis",
@@ -3758,6 +3935,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdcxpgZJZoGz5RfhpX5"
+},
+{
+"t": "2026-12-07T04:15:29Z",
+"kind": "seat-start",
+"agent": "cl-4.production-office.audience-panel",
+"repo": "SovereignWebsite/Site__Agent__Audience-Panel",
+"ref": "65eaa97",
+"first_key": false
 },
 {
 "t": "2026-12-07T04:15:30Z",
@@ -4574,6 +4759,14 @@
 "session": "session_015gaHddHAzwmCYBoWpSZvGA"
 },
 {
+"t": "2026-12-07T04:23:26Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.researcher",
+"repo": "SovereignWebsite/Site__Agent__Researcher",
+"ref": "54426e8",
+"first_key": false
+},
+{
 "t": "2026-12-07T04:23:57Z",
 "kind": "commit",
 "agent": "cl-4.workshop.editor@dinis",
@@ -5080,6 +5273,14 @@
 "session": "session_015gaHdaU8ToayaQgzy7RGGZ"
 },
 {
+"t": "2026-12-07T05:51:01Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.elevenlabs",
+"repo": "SovereignWebsite/Site__Agent__ElevenLabs",
+"ref": "a653437",
+"first_key": false
+},
+{
 "t": "2026-12-07T05:51:02Z",
 "kind": "commit",
 "agent": "cl-4.services.conductor@dinis",
@@ -5100,6 +5301,14 @@
 "area": "key",
 "n_files": 1,
 "session": "session_015gaHdauhc7KS23ph83mycQ"
+},
+{
+"t": "2026-12-07T05:51:11Z",
+"kind": "seat-start",
+"agent": "cl-4.workshop.higgsfield",
+"repo": "SovereignWebsite/Site__Agent__Higgsfield",
+"ref": "68404f8",
+"first_key": false
 },
 {
 "t": "2026-12-07T05:51:28Z",
@@ -5367,6 +5576,15 @@
 "session": "session_015gaHdc3TU7zLvrHmj5R1Dw"
 },
 {
+"t": "2026-12-07T06:15:00Z",
+"t_precision": "minute, approximate (~)",
+"kind": "vault-record",
+"note": "the conductor's line names this vault path (a store, or a check of a stored copy)",
+"vault": "vthdr7iw",
+"path": "editor/rc/",
+"source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"
+},
+{
 "t": "2026-12-07T06:15:18Z",
 "kind": "commit",
 "agent": "cl-4.services.conductor@dinis",
@@ -5493,6 +5711,15 @@
 "area": "factory-request",
 "n_files": 13,
 "session": "session_015gaHda263mN2dj6rQeeZEn"
+},
+{
+"t": "2026-12-07T06:22:00Z",
+"t_precision": "minute, approximate (~)",
+"kind": "vault-record",
+"note": "the conductor's line names this vault path (a store, or a check of a stored copy)",
+"vault": "vthdr7iw",
+"path": "editor/rc1-e0d3442/",
+"source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"
 },
 {
 "t": "2026-12-07T06:31:15Z",
@@ -5669,6 +5896,15 @@
 "session": "session_015gaHddRwLkchJqti4gdF29"
 },
 {
+"t": "2026-12-07T06:37:00Z",
+"t_precision": "minute, approximate (~)",
+"kind": "vault-record",
+"note": "the conductor's line names this vault path (a store, or a check of a stored copy)",
+"vault": "vthdr7iw",
+"path": "editor/rc2-e0d3442/",
+"source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"
+},
+{
 "t": "2026-12-07T06:45:31Z",
 "kind": "commit",
 "agent": "cl-4.workshop.blackhat-2@dinis",
@@ -5733,6 +5969,15 @@
 "area": "now",
 "n_files": 1,
 "session": "session_015gaHdczepGJFwexzAi2Mkv"
+},
+{
+"t": "2026-12-07T06:58:00Z",
+"t_precision": "minute, approximate (~)",
+"kind": "vault-record",
+"note": "the conductor's line names this vault path (a store, or a check of a stored copy)",
+"vault": "vthdr7iw",
+"path": "editor/rc3-8969be9/",
+"source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"
 },
 {
 "t": "2026-12-07T07:00:23Z",
@@ -5863,6 +6108,15 @@
 "area": "now",
 "n_files": 1,
 "session": "session_015gaHdczepGJFwexzAi2Mkv"
+},
+{
+"t": "2026-12-07T07:59:00Z",
+"t_precision": "minute, approximate (~)",
+"kind": "vault-record",
+"note": "the conductor's line names this vault path (a store, or a check of a stored copy)",
+"vault": "vthdr7iw",
+"path": "editor/rc3-8969be9/",
+"source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"
 },
 {
 "t": "2026-12-07T08:00:51Z",
@@ -6424,6 +6678,226 @@
 "area": null,
 "n_files": 15,
 "session": "session_015gaHddhGL7qv4Tav26jksy"
+},
+{
+"t": "2026-12-07T12:28:33Z",
+"kind": "commit",
+"agent": "cl-4.workshop.designer@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "5b4f612",
+"f0021": true,
+"area": "now",
+"n_files": 16,
+"session": "session_015gaHdcchDEC8Fhs3NHu2yy"
+},
+{
+"t": "2026-12-07T12:28:44Z",
+"kind": "commit",
+"agent": "cl-4.workshop.delivery-manager@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "4eb4514",
+"f0021": false,
+"area": null,
+"n_files": 1,
+"session": "session_015gaHdb5H4g8pa5QywZ5Wrd"
+},
+{
+"t": "2026-12-07T12:28:49Z",
+"kind": "commit",
+"agent": "cl-4.workshop.editor@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "0b2cba9",
+"f0021": true,
+"area": null,
+"n_files": 2,
+"session": "session_015gaHdaAhE2jDMjQbt41Hid"
+},
+{
+"t": "2026-12-07T12:28:57Z",
+"kind": "commit",
+"agent": "cl-4.workshop.designer@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "437ea07",
+"f0021": false,
+"area": "now",
+"n_files": 1,
+"session": "session_015gaHdcchDEC8Fhs3NHu2yy"
+},
+{
+"t": "2026-12-07T12:29:07Z",
+"kind": "commit",
+"agent": "cl-4.workshop.storyteller@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "a17cf57",
+"f0021": false,
+"area": null,
+"n_files": 2,
+"session": "session_015gaHdcH8ybwswW8CmbDSaH"
+},
+{
+"t": "2026-12-07T12:29:14Z",
+"kind": "commit",
+"agent": "cl-4.webgl@dinis",
+"repo": "SovereignWebsite/Site__Agent__WebGL",
+"ref": "280edd2",
+"f0021": false,
+"area": "now",
+"n_files": 4,
+"session": "session_015gaHddhGL7qv4Tav26jksy"
+},
+{
+"t": "2026-12-07T12:29:15Z",
+"kind": "commit",
+"agent": "cl-4.workshop.researcher@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "ff025da",
+"f0021": true,
+"area": "research",
+"n_files": 2,
+"session": "session_015gaHddHAzwmCYBoWpSZvGA"
+},
+{
+"t": "2026-12-07T12:29:32Z",
+"kind": "commit",
+"agent": "cl-4.workshop.storyteller@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "63c60dd",
+"f0021": false,
+"area": null,
+"n_files": 2,
+"session": "session_015gaHdcH8ybwswW8CmbDSaH"
+},
+{
+"t": "2026-12-07T12:29:46Z",
+"kind": "commit",
+"agent": "cl-4.workshop.factory-viz@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "47a3671",
+"f0021": true,
+"area": "factory-viz",
+"n_files": 4,
+"session": "session_015gaHdepqmjWDAajN32SMoU"
+},
+{
+"t": "2026-12-07T12:29:52Z",
+"kind": "commit",
+"agent": "cl-4.workshop.researcher@dinis",
+"repo": "SovereignWebsite/Site__Agent__Researcher",
+"ref": "135bbab",
+"f0021": false,
+"area": null,
+"n_files": 1,
+"session": "session_015gaHddHAzwmCYBoWpSZvGA"
+},
+{
+"t": "2026-12-07T12:29:55Z",
+"kind": "commit",
+"agent": "cl-4.services.critic@dinis",
+"repo": "SovereignWeb-Site/Site__Factory",
+"ref": "8bcdf89",
+"f0021": false,
+"area": "now",
+"n_files": 1,
+"session": "session_015gaHdc3TU7zLvrHmj5R1Dw"
+},
+{
+"t": "2026-12-07T12:30:01Z",
+"kind": "commit",
+"agent": "cl-4.workshop.researcher@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "8183006",
+"f0021": false,
+"area": "now",
+"n_files": 1,
+"session": "session_015gaHddHAzwmCYBoWpSZvGA"
+},
+{
+"t": "2026-12-07T12:30:08Z",
+"kind": "commit",
+"agent": "cl-4.workshop.journalist@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "bdeb6df",
+"f0021": false,
+"area": null,
+"n_files": 3,
+"session": "session_015gaHdcn3Hm6AwJkywJr5xH"
+},
+{
+"t": "2026-12-07T12:30:09Z",
+"kind": "commit",
+"agent": "cl-4.production-office.creative-director@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+"ref": "b6ccc25",
+"f0021": false,
+"area": "now",
+"n_files": 2,
+"session": "session_015gaHddK7aJidQ5ihX7JLTD"
+},
+{
+"t": "2026-12-07T12:30:29Z",
+"kind": "commit",
+"agent": "cl-4.workshop.factory-viz@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "c4bd418",
+"f0021": true,
+"area": "factory-viz",
+"n_files": 4,
+"session": "session_015gaHdepqmjWDAajN32SMoU"
+},
+{
+"t": "2026-12-07T12:30:42Z",
+"kind": "commit",
+"agent": "cl-4.workshop.copywriter@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "9ef3dc3",
+"f0021": false,
+"area": null,
+"n_files": 3,
+"session": "session_015gaHda8M6X5JB8vBFNKUmw"
+},
+{
+"t": "2026-12-07T12:30:42Z",
+"kind": "commit",
+"agent": "cl-4.services.critic@dinis",
+"repo": "SovereignWeb-Site/Site__Factory",
+"ref": "c76429a",
+"f0021": false,
+"area": "now",
+"n_files": 1,
+"session": "session_015gaHdc3TU7zLvrHmj5R1Dw"
+},
+{
+"t": "2026-12-07T12:30:48Z",
+"kind": "commit",
+"agent": "cl-4.workshop.storyteller@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "0ca52f8",
+"f0021": false,
+"area": null,
+"n_files": 2,
+"session": "session_015gaHdcH8ybwswW8CmbDSaH"
+},
+{
+"t": "2026-12-07T12:31:02Z",
+"kind": "commit",
+"agent": "cl-4.workshop.journalist@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "82d5f27",
+"f0021": true,
+"area": null,
+"n_files": 1,
+"session": "session_015gaHdcn3Hm6AwJkywJr5xH"
+},
+{
+"t": "2026-12-07T12:31:08Z",
+"kind": "commit",
+"agent": "cl-4.workshop.delivery-manager@dinis",
+"repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+"ref": "73e3820",
+"f0021": false,
+"area": null,
+"n_files": 1,
+"session": "session_015gaHdb5H4g8pa5QywZ5Wrd"
 }
 ]
 }

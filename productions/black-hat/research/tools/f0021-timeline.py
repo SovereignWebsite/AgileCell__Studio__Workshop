@@ -2,12 +2,16 @@
 """F-0021 end to end, for F-0024 deliverable 4 (factory-viz, journalist). cl-4.workshop.researcher@dinis.
 
 Usage: python3 -I f0021-timeline.py <timeline.json from extract-timeline.py --paths --since 2026-12-06> <out.json>
+         [--cache DIR (extract-timeline's clone cache, for seat starts)] [--conductor-now FILE (cl-4/services/now.md)]
 Keeps the window from Dinis's brief (6 Dec 14:16 UTC) to now, and:
   - every commit by a cl-4 agent id in that window, with f0021: true when it touches an F-0021 path
     (productions/black-hat/, requests/F-0021/, Site__Delivery__F-0021, f-0021 files) and an `area` read from the path
     (final, film, deck, review, research, audio, copy, factory-viz, journalist, ...); no subjects, no file names;
   - F-0021 phase, state and feedback events, decision records and cross-account letters in the window;
   - the largest quiet gaps in cl-4 commits (the usage-limit stall shows here);
+  - seat-start events: the commit that first added an agent's key file site/keys/<name>.json (any cached repository);
+  - vault-record events: lines of the conductor's now.md that name a path in vault vthdr7iw (time as written there,
+    "~HH:MM UTC, 7 Dec"; path only, no keys; lines that name a vault path without the vault id are not caught);
   - milestones, each with its source (status.json, a commit, or the conductor's now.md).
 """
 import json, sys, re, datetime as D, collections
@@ -39,6 +43,39 @@ for e in r["events"]:
         ev.append({kk: vv for kk, vv in e.items() if kk not in ("mentions",)})
     elif k in ("decision", "message"):
         ev.append({kk: vv for kk, vv in e.items() if kk not in ("mentions",)})
+import os, subprocess
+args = sys.argv[3:]
+cache = args[args.index("--cache") + 1] if "--cache" in args else None
+cnow = args[args.index("--conductor-now") + 1] if "--conductor-now" in args else None
+if cache:
+    seen = {}
+    for d in sorted(os.listdir(cache)):
+        g = os.path.join(cache, d)
+        if not d.endswith(".git"): continue
+        br = subprocess.run(["git", "-C", g, "symbolic-ref", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+        o = subprocess.run(["git", "-C", g, "log", br, "--since=2026-12-06T14:00Z", "--diff-filter=A", "--name-only",
+                            "--format=@%h %cI", "--", "site/keys/*.json"], capture_output=True, text=True).stdout
+        cur = None
+        for line in o.splitlines():
+            if line.startswith("@"): cur = line[1:].split(); continue
+            m = re.match(r"site/keys/(cl-4\.[^/]+)\.json$", line.strip())
+            if m and cur:
+                t = D.datetime.fromisoformat(cur[1]).astimezone(D.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                repo = d[:-4].replace("__", "/", 1)
+                e = {"t": t, "kind": "seat-start", "agent": m.group(1), "repo": repo, "ref": cur[0]}
+                seen.setdefault(m.group(1), []).append(e)
+    for a, es in seen.items():
+        es.sort(key=lambda x: x["t"]); first = es[0]; first["first_key"] = True; ev.append(first)
+        ev += [dict(x, first_key=False) for x in es[1:]]
+if cnow:
+    for line in open(cnow, encoding="utf-8"):
+        m = re.match(r"- \*\*~(\d\d):(\d\d) UTC, (\d+) Dec", line)
+        if not m: continue
+        for path in sorted(set(re.findall(r"vthdr7iw ([a-z0-9][\w./-]*/)", line))):
+            ev.append({"t": f"2026-12-{int(m.group(3)):02d}T{m.group(1)}:{m.group(2)}:00Z", "t_precision": "minute, approximate (~)",
+                       "kind": "vault-record", "note": "the conductor's line names this vault path (a store, or a check of a stored copy)", "vault": "vthdr7iw", "path": path,
+                       "source": "Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md"})
+ev = [e for e in ev if e["t"] >= START]
 ev.sort(key=lambda x: x["t"])
 cm = [e for e in ev if e["kind"] == "commit"]
 ts = [D.datetime.fromisoformat(e["t"].replace("Z", "+00:00")) for e in cm]
