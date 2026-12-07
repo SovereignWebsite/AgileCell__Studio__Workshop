@@ -53,6 +53,7 @@ def tb(s, x, y, w, h, text, size=18, bold=False, color=WHITE, align=PP_ALIGN.LEF
     for i, ln in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.alignment = align
+        if len(lines) > 1: p.space_after = Pt(10)
         r = p.add_run()
         r.text = ln.upper() if upper else ln
         f = r.font
@@ -123,7 +124,7 @@ def discuss(title, ours, theirs_prompt, note):
 # 1. Title
 s = slide('bg-title.jpg')
 placeholder(s, Inches(0.5), Inches(0.35), Inches(2.0), Inches(0.75), 'Black Hat Europe 2026 logo')
-tb(s, Inches(0.5), Inches(3.6), Inches(9), Inches(1.0), 'Governing Autonomous Agents', size=40, bold=True, upper=True)
+tb(s, Inches(0.5), Inches(3.6), Inches(12.3), Inches(1.0), 'Governing Autonomous Agents', size=40, bold=True, upper=True)
 rule(s, Inches(0.5), Inches(4.65), Inches(6.5), TEAL)
 tb(s, Inches(0.5), Inches(4.8), Inches(10), Inches(0.5), 'Who is responsible, how to audit at machine speed, and what keeps agents inside their mandate', size=16, color=TEALHI)
 tb(s, Inches(0.5), Inches(5.4), Inches(10), Inches(0.5), 'AI Security Summit · 8 December 2026, 14:30 · Victoria 4, Level 3', size=14, color=MUTE)
