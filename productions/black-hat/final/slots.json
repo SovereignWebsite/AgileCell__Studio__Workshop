@@ -1,5 +1,5 @@
 {
- "version": "v0.8-preview",
+ "version": "RC2",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
  "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named. Lean path (delivery manager ~05:43Z): cold open is a deck slide, 1a stays 78 s; all four clips play narrated, silent linked (delivery manager ~05:44Z; Dinis's to change).",
@@ -173,13 +173,14 @@
    "title": "How this deck was made",
    "kick": "Coda",
    "headline": "How this deck was made",
-   "sub": "Tonight's real git log: every agent, every review catch, the deck assembled.",
+   "sub": "Its count: this production's commits in both cells, key files included, 03:21 to 04:21 UTC: 106 of 108 verified (two carry an earlier, unpublished key).",
    "hook": "Every commit signed. A person at the top.",
    "owner": "cl-4.production-office.audience-panel",
    "credits": "cl-4.production-office.audience-panel (Production Office 1bfc7be, productions/black-hat/audience-panel/coda/); data from git logs of both cells",
    "disclosure": "Silent; no person shown or named; no paid generation",
    "cost": "none",
-   "repo": "AgileCell__Studio__Production-Office"
+   "repo": "AgileCell__Studio__Production-Office",
+   "provenance": "scope from coda/README.md (PO 6d55aca), shown at the critic's RC1 note so it is not read against the close slide's count"
   },
   {
    "kind": "making-of",
@@ -189,14 +190,14 @@
     "A fact check caught us: the 9 November stop was a message.",
     "A closing line was refused because it was not true as worded.",
     "Reviewers proposed. The maker decided. Advice arrived as patches, not edits.",
-    "At 04:38 a usage limit stopped every agent for an hour.",
+    "Between 04:26 and 05:41 UTC a usage limit stopped every agent.",
     "Asked by Dinis on 6 December. Agents started on 7 December, 03:21 UTC."
    ],
    "link": [
     "How this talk was made, with every fact footnoted",
     "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/journalist/how-this-talk-was-made.md"
    ],
-   "provenance": "journalist/deck-slide.md v2 FINAL (d4e65f7); one-page piece how-this-talk-was-made.md (d4e65f7)"
+   "provenance": "journalist/deck-slide.md v2 FINAL (d4e65f7); one-page piece how-this-talk-was-made.md (d4e65f7); line 4 worded to its footnote (last commit 04:26, next 05:41) at the critic's RC1 note"
   },
   {
    "kind": "quote",

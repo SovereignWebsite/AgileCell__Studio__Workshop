@@ -215,6 +215,7 @@ a{color:var(--tealhi)}
 .deck{transform:none!important;width:1920px;height:auto}
 .s{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .clip video{display:none}.clip .still{display:block}.clip .meta{display:none}
+.clip .over{background:linear-gradient(to top,rgba(4,3,8,.97) 0,rgba(4,3,8,.92) 55%,rgba(4,3,8,.82) 100%)}
 a[href^="http"]::after{content:" (" attr(href) ")";font-size:24px;color:var(--mute);word-break:break-all}}
 '''
 
