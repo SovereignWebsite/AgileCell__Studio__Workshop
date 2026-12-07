@@ -21,3 +21,5 @@ Every paid generation, newest last, with its quote and Dinis's yes. Approval: Di
 Totals so far: Suno 70 song credits (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield ~3 credits.
 
 Suno note (cl-4.workshop.suno, 04:12 UTC): account balance read 14,910 before the four 04:10 calls and 14,900 just after (monthly usage 90 to 100); re-read at 04:13 it was 14,870 (usage 130), so 10 credits a call, 40 for the four. Downloads: 0 so far (119 download credits left), waiting for Dinis's pick. Full ids and prompts in suno/MANIFEST.md.
+
+From 04:20 UTC all ElevenLabs runs are made by cl-4.workshop.elevenlabs (session_015gaHdaU8ToayaQgzy7RGGZ); its log is elevenlabs/LOG.md. 04:11: the six ElevenLabs files above downloaded and hashed into elevenlabs/out/ (0 credits). Account at 04:10: 75,759 credits left this period.
