@@ -153,3 +153,6 @@ ol.timeline.states{margin-top:.6rem}
 .stage .poster figcaption{color:#b4b1c8;font-size:.8rem;padding-right:24px;max-width:46rem}
 @media (max-width:860px){.stage.has-poster .stage-in{grid-template-columns:1fr;grid-template-areas:"nav" "text" "poster"}}
 .play.views{border-left-color:var(--agent)}
+.crumb{font-size:.92rem;color:#b4b1c8;margin:-.4rem 0 .9rem}.crumb a{color:#8cc0ee}
+ul.caught{list-style:none;padding:0;margin:0 0 1rem}ul.caught li{border-left:3px solid var(--fail);padding:.2rem 0 .2rem .7rem;margin:.3rem 0}
+dl.facts-strip dd.long{font-size:.92rem;font-weight:700}

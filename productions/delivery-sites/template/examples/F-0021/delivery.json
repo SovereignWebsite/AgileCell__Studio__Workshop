@@ -7,8 +7,8 @@
  "theme": {
   "accent": "#d81ebf"
  },
- "checks_short": "RC3 passed",
- "checks_note": "RC4 named by Dinis; critic's RC4 pass pending",
+ "checks_short": "1 passed, 2 fixed",
+ "checks_note": "RC3 passed; RC4 pass pending",
  "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
  "result_intro": "Four clips, each silent and narrated, two short films, and a 17-slide deck that plays all six, with a PDF fallback (release candidate 4, the version Dinis named; final/MANIFEST.md, Workshop 8f3603c). Music under clip 1b, Factory City and the coda. The files are in the delivery's vault, never in git: each is listed with its hash.",
  "result": [
@@ -133,6 +133,16 @@
    "what": "Every paid run, with its quote and Dinis's yes",
    "result": "Suno, ElevenLabs and Higgsfield, each run listed",
    "where": "[COSTS.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/COSTS.md)"
+  }
+ ],
+ "caught": [
+  {
+   "what": "count-ups that showed false numbers on a paused frame (honest counters)",
+   "commit": "84687cc"
+  },
+  {
+   "what": "the clips said a hundred agents were stopped on 9 November \"by one file\"; it was a message",
+   "commit": "a2142c5"
   }
  ]
 }

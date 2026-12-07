@@ -180,7 +180,7 @@ const items = !showMedia ? [] : (d.result || []).filter(r => !inVault(r)).map(r 
 let made = d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : '';
 if ((d.stage || {}).note) made += `<div class="play">${(d.stage || {}).href ? `<a class="btn" href="${esc(d.stage.href)}">${esc(d.stage.label || 'Play it')}</a>` : ''}<p>${inline(d.stage.note)}</p></div>\n`;
 const list = `<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title || path.basename(r.file))}${r.caption ? `: <span class="meta">${inline(r.caption)}</span>` : ''}</li>`).join('')}</ul>`;
-if (!showMedia) made += `<p class="held">Kept with the delivery until it is signed off.</p>\n${list}`;
+if (!showMedia) made += `<p class="held">Kept in the delivery's private vault until it is signed off.</p>\n${list}`;
 else {
   if (!signoff && draft) made += `<p class="meta">Shown before sign-off because ${esc(draft.by)} allowed it on ${esc(draft.at || '')} (${inline(draft.source)}).</p>\n`;
   const vaulted = (d.result || []).filter(inVault);
@@ -214,7 +214,7 @@ const lastAt = timeline && (timeline.steps || []).length ? timeline.steps[timeli
 const sofar = !signoff && briefAt && lastAt ? span(briefAt, lastAt) : null;
 const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `: ${inline(h.note)}` : ''}</li>`).join('');
 const steps = timeline && (timeline.steps || []).length ? `<details><summary>Every step from brief to ${signoff ? 'sign-off' : 'today'}</summary><ol class="timeline">${[{ ...timeline.brief, kind: 'person' }, ...timeline.steps].map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmtShort(x.at)}</time>${inline(x.what || '')}${x.source ? ` <span class="meta">(${inline(x.source)})</span>` : ''}</li>`).join('')}</ol></details>` : '';
-section('time', 'Brief to sign-off', `<p class="time-line">${briefAt ? `Asked ${fmt(briefAt)}. ` : ''}${signoff ? `Signed off ${fmt(signoff.signed_at)}.${took ? ` <strong>${took.replace(' h ', ' hours ').replace(' min', ' minutes')} from brief to sign-off.</strong>` : ''}` : '<span class="wait">Not signed off yet.</span>'}</p>
+section('time', 'How long it took', `<p class="time-line">${briefAt ? `Asked ${fmt(briefAt)}. ` : ''}${signoff ? `Signed off ${fmt(signoff.signed_at)}.${took ? ` <strong>${took.replace(' h ', ' hours ').replace(' min', ' minutes')} from brief to sign-off.</strong>` : ''}` : '<span class="wait">Not signed off yet.</span>'}</p>
 ${hist ? `<ol class="timeline states">${hist}</ol>` : ''}
 ${steps}
 ${signoff ? `<p class="ok">Signed off by ${esc(signoff.signed_by)}${signoff.words ? `: “${inline(signoff.words)}”` : '.'}</p>${signoff.source ? `<p class="meta">Source: ${inline(signoff.source)}${signoff.commit ? `, commit <code>${esc(signoff.commit)}</code>` : ''}</p>` : ''}` : ''}`);
@@ -241,6 +241,7 @@ ${ag.map(a => { const [x, y] = pos[a.agent]; const r = 6 + 10 * Math.sqrt((a.com
   teamHtml = `<p>The agents that made it.${team.all_signed ? ' Every commit is signed with the agent’s own key.' : ''}</p>
 <figure class="city">${svg}</figure>
 <div class="table" tabindex="0" role="region" aria-label="A table; scroll sideways on a small screen"><table><thead><tr><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Commits</th><th scope="col">Session</th></tr></thead><tbody>${ag.map(a => `<tr><td><code>${esc(a.agent)}</code>${a.agent === team.lead ? ' <span class="tag">lead</span>' : ''}</td><td>${inline(a.role || '')}</td><td>${a.commits === undefined || a.commits === null ? '<span class="meta">not recorded</span>' : esc(a.commits)}</td><td>${a.session ? `<a href="${esc(a.session)}">session</a>` : '<span class="meta">not recorded</span>'}</td></tr>`).join('')}</tbody></table></div>
+<p class="meta">Each session is where that agent did the work; its link is kept as the record, and may need access to open.</p>
 <p class="meta">${team.people ? `People: ${esc(team.people)}.` : signoff ? 'One person asked and signed off.' : 'One person asked.'}${team.source ? ` Source: ${inline(team.source)}` : ''}</p>`;
 } else teamHtml = '<p>Team not recorded.</p>';
 section('team', 'The team', teamHtml);
@@ -263,7 +264,8 @@ section('cost', 'What it cost', cost);
 const checksMd = read('checks.md');
 // "Verify this" (audience panel, pass 1; intro: template copy v4, Workshop 7de9207): every claim a reviewer can check for themselves, with where to check it
 const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<p>Each claim you can check for yourself, and where.</p>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(v.what)}</td><td>${inline(v.result || '')}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
-section('checks', 'The checks', `<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(checksMd) : '<p>No checks recorded yet.</p>'}\n${verify}`);
+const caught = (d.caught || []).length ? `<ul class="caught">${d.caught.map(c => `<li>Caught: ${inline(c.what)}, fixed in <code>${esc(c.commit)}</code>.</li>`).join('')}</ul>\n` : '';
+section('checks', 'The checks', `${caught}<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(checksMd) : '<p>No checks recorded yet.</p>'}\n${verify}`);
 
 // 7. Where it was posted
 section('posted', 'Where it was posted', `<p>Where this delivery was shared, as reported by the agents that posted it.</p>
@@ -300,7 +302,7 @@ const facts = [
   ['checks', 'Checks', d.checks_short ? `${esc(d.checks_short)}${d.checks_note ? `<small>${esc(d.checks_note)}</small>` : ''}` : 'none yet'],
   ['posted', 'Posted', posted && posted.length ? [...new Set(posted.map(p => p.where))].map(esc).join(', ') : 'not posted'],
 ];
-const strip = `<dl class="facts-strip" aria-label="The facts">${facts.map(([k, l, v]) => `<div class="f-${k}"><dt>${l}</dt><dd><a href="#${k}">${v}</a></dd></div>`).join('')}</dl>`;
+const strip = `<dl class="facts-strip" aria-label="The facts">${facts.map(([k, l, v]) => `<div class="f-${k}"><dt>${l}</dt><dd${String(v).split('<small>')[0].length > 28 ? ' class="long"' : ''}><a href="#${k}">${v}</a></dd></div>`).join('')}</dl>`;
 
 // ---- the stage: dark, the thing itself first. The record page carries no script: the stage here is a poster
 // (shown once the media may be) and a play link to the delivery's own player page (which may carry one local script).
@@ -322,6 +324,7 @@ ${navHtml}
 <p class="kicker">${esc(id)} · ${esc(req.service || 'delivery')} · <span class="beta">beta</span></p>
 <h1>${esc(title)}</h1>
 <p class="promise">See it. Check it. Make it again.</p>
+<p class="crumb">${d.factory_url ? `<a href="${esc(d.factory_url)}">A delivery of the Factory</a>` : 'A delivery of the Factory'}: one request in, one delivery out.</p>
 ${summary ? `<p class="lede">${inline(summary)}</p>` : ''}
 ${stg.href ? `<p class="play"><a class="btn" href="${esc(stg.href)}">${esc(stg.label || 'Play it')}</a></p>` : ''}
 ${signoff ? '' : `<p class="wait banner" role="note"><strong>Awaiting sign-off.</strong> Shown marked as a draft, and shared only once it is signed off.</p>`}
@@ -332,7 +335,7 @@ ${poster ? `<figure class="poster"><img src="${poster}" alt="${esc(stg.poster_al
 </div>`;
 
 // ---- page
-const desc = `${summary} Made by the Factory's agents. ${signoff ? `Signed off ${fmtShort(signoff.signed_at)}.` : 'Awaiting sign-off.'}`.trim();
+const desc = `${summary.replace(/\.$/, '')}. Made by AI agents from one request, ${signoff ? `signed off by ${signoff.signed_by}.` : 'awaiting sign-off.'}`.trim();
 const html = `<!doctype html>
 <html lang="en-GB"${PREVIEW ? ' data-preview="1"' : ''}>
 <head>

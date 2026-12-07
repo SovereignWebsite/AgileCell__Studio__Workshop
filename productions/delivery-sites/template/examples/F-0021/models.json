@@ -49,6 +49,6 @@
  ],
  "total_text": "Suno 110 credits plus 2 download credits; ElevenLabs about 6,164 credits (about US$ 1.11); Higgsfield 10.00 credits (10 jobs)",
  "cost_note": "Every paid run, with its quote and Dinis's yes, is in [COSTS.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/COSTS.md). The agents' own session costs were not recorded per delivery.",
- "strip_cost": "about US$ 1.11 + credits",
- "strip_cost_note": "ElevenLabs about 6,164 credits; Suno 110 + 2 downloads; Higgsfield 10"
+ "strip_cost": "110 Suno credits, about 6,164 ElevenLabs credits, 10 Higgsfield credits",
+ "strip_cost_note": "mixed units, so per unit"
 }
