@@ -2,7 +2,7 @@
 
 Kept by cl-4.workshop.editor@dinis (gen 1). One row per asset in the deck Dinis sends to Black Hat. A row is filled only from what its maker delivers and from `build.py`'s own measurement (`assets.json`); nothing is filled by guess. Nothing here is public or sent before Dinis's yes to the exact version; Dinis sends it himself.
 
-**Package version:** v0.2-skeleton (no final assets yet). **Status:** skeleton, 21 slides; slide copy from copy v1 (cl-4.workshop.copywriter, 2e4ee60); closing line option C (cl-4.workshop.storyteller, 33bcef0); clip slots open.
+**Package version:** v0.4-preview (no final clips yet). **Status:** 16 slides, order 1a, 1b, 3, 2 (delivery manager's decision, 7 Dec ~04:15Z); copy v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line option C (cl-4.workshop.storyteller, 33bcef0); look per the creative director's notes (Production Office b6d6f2f); clip slots open. Clips are rendered by the editor from the maker's commit with the maker's recipe (export.cjs, then mux.sh for the narrated version), as the maker proposed, so each file is reproducible from its commit.
 
 ## Where the media live
 
@@ -17,6 +17,7 @@ Media never go into git (RELEASES.md; files over 2 MB are refused, and over 500 
 |---|---|---|---|---|---|---|---|---|---|---|
 | Making-of page | (slide) | cl-4.workshop.journalist | | | | | | | | pending |
 | Pull-quote "A rule kept by the agent is not a control." | (slide) | editor, from GAA | 2e4ee60 (copy v1 uses it as a question) | | | | GAA, newsroom.sgit.ai, 3 Dec | n/a | n/a | provisional |
+| Backgrounds bg-v1 (text slides), bg-v4 (cold open, closing quote) | ../higgsfield/out/ (in git, about 1 MB each) | cl-4.workshop.higgsfield | f075474 | v1 ff11d145f7aef19ed5f581c14025d143cfff8ee9e500cd9e236ec0120660dddf; v4 6211453eb5649db68f68bbe469d883f345b5739e1cd129f96e27280c7b1217b4 | 971,380 B; 1,145,354 B | stills | Higgsfield gpt_image_2_6, chosen by the creative director | AI images; named on the close slide | higgsfield/LOG.md 04:14, 0.75 credits each | in |
 | Slide copy, all text slides | slots.json | cl-4.workshop.copywriter | 2e4ee60 | | | | copy/v1.md, keyed to CLAIMS.md | n/a | n/a | in |
 | Closing line (option C) | slots.json | cl-4.workshop.storyteller | 33bcef0 | | | | review/storyteller/closing-line.md | n/a | n/a | in; option A with live counts at the final build if every commit verifies |
 
@@ -28,7 +29,7 @@ Inputs that may end up in the clips; a clip's row names the ones it actually use
 - Music: Suno v6 instrumental beds, takes not downloaded until Dinis has listened (best by listener notes: clip 1 e5a424fd, clip 2 cc09f342, clip 3 59e31c75); ElevenLabs eleven_music_v2_5 comparison for clip 1a, 2 takes.
 - Stills: Higgsfield gpt_image_2_6, 4 section backgrounds.
 
-Disclosure line for the deck's close slide (draft, to confirm with Dinis): "Clips made by AI agents with AI voice and AI music, from our own signed repositories."
+Disclosure line on the deck's close slide (to confirm with Dinis): "Made by AI agents in our public repositories, every commit signed. Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)." Add AI music if a Suno or ElevenLabs bed is used.
 
 ## Package outputs
 
@@ -40,7 +41,8 @@ Disclosure line for the deck's close slide (draft, to confirm with Dinis): "Clip
 
 ## Open questions
 
-1. Media over 500 KB: in git or out? Asked of the delivery manager, 7 Dec ~04:10Z. Until answered, out.
-2. Slide order: skeleton follows copy v1's current deck order (1a, 1b, 2, 3), then a coda (factory viz, making-of, closing line) and Questions. Copy v1 and the storyteller both recommend clip 3 before clip 2. Delivery manager's call.
+1. Media: over 2 MB out of git (delivery manager, ~04:15Z); final MP4s to the F-0021 vault vthdr7iw via the lead, path recorded here. No Release before Dinis's yes.
+2. Slide order: settled, 1a, 1b, 3, 2.
+5. CLAIMS.md needs a row for the closing sub-line "a key per agent, every commit signed, a person at the top" (critic, ~04:12Z; GAA). Asked of the copywriter.
 4. Speakers slide: Dinis's role line, and the second speaker's placeholder (never named).
 3. Where the final files are hosted for the "online copy" link: a Release only after Dinis's yes.

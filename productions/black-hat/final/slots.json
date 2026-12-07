@@ -1,5 +1,5 @@
 {
- "version": "v0.3-preview",
+ "version": "v0.4-preview",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
  "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order 1a, 1b, 3, 2, as the maker set it (84687cc) on the storyteller's and copywriter's advice. Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
@@ -9,7 +9,8 @@
    "text": "2 November. “Never push to main.” It pushed.",
    "sub": "The barrier was an expectation.",
    "source": "Governing Autonomous Agents, newsroom.sgit.ai, 3 December 2026",
-   "provenance": "copy v1.2 (1dd83f0), cold open, GAA"
+   "provenance": "copy v1.2 (1dd83f0), cold open, GAA",
+   "bg": "spot"
   },
   {
    "kind": "title",
@@ -44,12 +45,6 @@
    ]
   },
   {
-   "kind": "section",
-   "kick": "Section 1",
-   "headline": "What we are doing right now",
-   "sub": "The scale of our agent teams, and licences to operate"
-  },
-  {
    "kind": "clip",
    "id": "1a",
    "file": "1a-now.mp4",
@@ -59,25 +54,21 @@
    "alt_file": "1a-now-narrated.mp4",
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
    "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-now.mp3. Music: none yet (Suno takes await Dinis's pick)",
-   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip"
+   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
+   "kick": "Section 1",
+   "headline": "What we are doing right now",
+   "sub": "The scale of our agent teams, and licences to operate"
   },
   {
    "kind": "text",
-   "kick": "Discussion",
-   "headline": "What we are doing right now",
+   "kick": "What we are doing right now",
+   "headline": "Could a published behaviour policy become something a buyer asks for?",
    "bullets": [
     "About 250 agents at our busiest, more than 60 at once.",
     "More roles, not fewer: each a narrow job, each with a person who should be on the other end.",
     "The seat lives in its repository; sessions are recycled.",
     "No licence, no work."
-   ],
-   "question": "Could a published behaviour policy become something a buyer asks for?"
-  },
-  {
-   "kind": "section",
-   "kick": "Section 2",
-   "headline": "How we govern them",
-   "sub": "Mandate, reach, and what holds the gap"
+   ]
   },
   {
    "kind": "clip",
@@ -89,25 +80,21 @@
    "alt_file": "1b-governing-narrated.mp4",
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
    "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-governing.mp3. Music: none yet (Suno takes await Dinis's pick)",
-   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip"
+   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
+   "kick": "Section 2",
+   "headline": "How we govern them",
+   "sub": "Mandate, reach, and what holds the gap"
   },
   {
    "kind": "text",
-   "kick": "Discussion",
-   "headline": "Who answers, and what holds?",
+   "kick": "Who answers, and what holds?",
+   "headline": "Who signs for your agents?",
    "bullets": [
     "A person or a company, always: a key per agent, every commit signed.",
     "Evidence is a by-product of the work. An agent's logs are a self-report.",
     "Boundaries above the agent. People keep the one-way doors.",
     "No deny button: accept, fund or fix. Silence escalates."
-   ],
-   "question": "Who signs for your agents?"
-  },
-  {
-   "kind": "section",
-   "kick": "Section 3",
-   "headline": "Classifying AI control incidents",
-   "sub": "OpenAI and MITRE's draft, tested on our own cases"
+   ]
   },
   {
    "kind": "clip",
@@ -119,24 +106,20 @@
    "alt_file": "3-incidents-narrated.mp4",
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
    "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-incidents.mp3. Music: none yet (Suno takes await Dinis's pick)",
-   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip"
+   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
+   "kick": "Section 3",
+   "headline": "Classifying AI control incidents",
+   "sub": "OpenAI and MITRE's draft, tested on our own cases"
   },
   {
    "kind": "text",
-   "kick": "Discussion",
-   "headline": "From post-mortem to forecast",
+   "kick": "From post-mortem to forecast",
+   "headline": "What does coordinated disclosure look like for an agent?",
    "bullets": [
     "Is a rule kept only by the agent a control?",
     "Write the scope before, not after.",
     "The real major incident is the one you did not see coming."
-   ],
-   "question": "What does coordinated disclosure look like for an agent?"
-  },
-  {
-   "kind": "section",
-   "kick": "Section 4",
-   "headline": "Regulation is Europe's superpower",
-   "sub": "And now it can scale"
+   ]
   },
   {
    "kind": "clip",
@@ -148,24 +131,20 @@
    "alt_file": "2-superpower-narrated.mp4",
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
    "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-superpower.mp3. Music: none yet (Suno takes await Dinis's pick)",
-   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip"
+   "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
+   "kick": "Section 4",
+   "headline": "Regulation is Europe's superpower",
+   "sub": "And now it can scale"
   },
   {
    "kind": "text",
-   "kick": "Discussion",
-   "headline": "Making regulation scale",
+   "kick": "Making regulation scale",
+   "headline": "Where should the graph live, and who signs it?",
    "bullets": [
     "An Agile Cell carries one requirement, and leaves evidence as it works.",
     "Hold the law as a graph, overlaps as edges.",
     "One control, three laws, one piece of evidence."
-   ],
-   "question": "Where should the graph live, and who signs it?"
-  },
-  {
-   "kind": "section",
-   "kick": "Coda",
-   "headline": "How this deck was made",
-   "sub": "The same rules, used on ourselves"
+   ]
   },
   {
    "kind": "clip",
@@ -176,7 +155,10 @@
    "owner": "cl-4.workshop.factory-viz",
    "live": "../factory-viz/index.html",
    "credits": "cl-4.workshop.factory-viz (b7179c2); data from 40 public repositories and Site__Factory; vt.js and recording method from F-0014",
-   "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)"
+   "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)",
+   "kick": "Coda",
+   "headline": "How this deck was made",
+   "sub": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight."
   },
   {
    "kind": "making-of",
@@ -200,7 +182,8 @@
    "text": "A rule kept by the agent is not a control.",
    "sub": "The same rules made this deck: a key per agent, every commit signed, a person at the top.",
    "source": "Governing Autonomous Agents, newsroom.sgit.ai, 3 December 2026",
-   "provenance": "headline GAA verbatim; sub-line storyteller option C (33bcef0), copy v1.2 (1dd83f0); option A with live counts if recount.sh verifies every commit"
+   "provenance": "headline GAA verbatim; sub-line storyteller option C (33bcef0), copy v1.2 (1dd83f0); option A with live counts if recount.sh verifies every commit",
+   "bg": "spot"
   },
   {
    "kind": "close",
@@ -219,10 +202,15 @@
      "https://abp.sgit.ai/"
     ]
    ],
-   "disclosure": "Clips made by AI agents, with AI voice and AI music where used, from our own signed repositories. Details in MANIFEST.md."
+   "disclosure": "Made by AI agents in our public repositories, every commit signed. Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)."
   }
  ],
  "links": {
   "release": ""
+ },
+ "backgrounds": {
+  "text": "../higgsfield/out/bg-v1.png",
+  "spot": "../higgsfield/out/bg-v4.png",
+  "provenance": "Higgsfield gpt_image_2_6, f075474, higgsfield/LOG.md; choice by the creative director"
  }
 }
