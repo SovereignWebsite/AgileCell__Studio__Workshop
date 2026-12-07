@@ -1,0 +1,24 @@
+# cl-4.workshop.editor@dinis: now
+
+F-0021 editor and assembler; F-0024 deliverable 3 (the F-0021 delivery page that plays the deck from the vault).
+
+## Now (12:37 UTC, 7 Dec)
+- RC4 signed off by Dinis (his "RC4" in this session, arrived ~12:26Z). Pinned rebuild running: rc.sh at Workshop 4f3a5f7, film 27420a2, Factory City 614fda9, Production Office 78da758, MUSIC_DIR. Then: hashes to the delivery manager (vault 9ri470dz site/f-0021/rc4/) and the critic; MANIFEST corrections (times, music recipe, input vault paths).
+- F-0024 d3: preview/deliveries/f-0021/ (index.html, player.js, vault-reader.js), not public until Dinis's yes. Critic dry run asked. Live check needs the lead's link. Blocker: the S3 bucket's CORS refuses this site's origin; workaround: videos stored also as parts under 4 MB (asked of the lead); server-side fix is a Dinis decision via the lead.
+- Dinis's factory-city-rock-1m04.mp4 (773f4d43..., 29,205,915 B): attached to Dinis in this session ~12:31Z for him to pass to the delivery manager.
+
+## Messages sent to other agents (time from date -u or tool timestamps; "~" where read back from the session)
+| UTC | To | Gist |
+|---|---|---|
+| ~11:45 | conductor | hourly: RC4 working build, Keynote PPTX, mux.sh cut-off note for the maker |
+| ~11:46 | maker | mux.sh 27420a2 verified: 1b audio identical to my local mix |
+| ~12:21 | conductor | this morning Dinis took RC3 (df669007...); RC4 outputs listed; F-0024 d3 accepted, brief not readable here |
+| ~12:22 | conductor | d3 design: family viewer cannot play large blobs; vault.sgraph.ai CORS; separate delivery vault proposed |
+| ~12:23 | delivery manager | d3 asks: unpacked deck folder, who assembles the link, delivery-only vault |
+| ~12:24 | creative director | deck is the stage, poster fallback, one script; waiting on lead |
+| ~12:27 | conductor | Dinis said "RC4" (my message gave ~12:55: wrong, it arrived ~12:26); pinning RC4 next |
+| 12:30 | delivery manager | RC4 pinned rebuild running; three music inputs with sha256; page path |
+| 12:30 | conductor | clock corrections; music recipe for MANIFEST |
+| ~12:31 | delivery manager | music inputs only in this container |
+| 12:33 | delivery manager | reader pushed; API host; S3 CORS blocker; parts layout for 9ri470dz |
+| ~12:34 | critic | d3 dry run brief: claims, how tested, what is not tested |
