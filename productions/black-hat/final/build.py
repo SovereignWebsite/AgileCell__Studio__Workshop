@@ -23,6 +23,7 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--inline', action='store_true')
 ap.add_argument('--pdf', action='store_true')
 ap.add_argument('--zip', action='store_true')
+ap.add_argument('--assets', default=None, help='folder outside git with the background images named in slots.json (from the vault)')
 ap.add_argument('--manifest', action='store_true', help='rewrite the clip table in MANIFEST.md from slots.json and what was measured')
 A = ap.parse_args()
 media, out = Path(A.media), Path(A.out)
@@ -88,11 +89,14 @@ def data_uri(p, mime):
 
 # Backgrounds (AI images, Higgsfield): scaled to 1920 wide JPEGs in stills/.
 BG = {}
-for key, rel in cfg.get('backgrounds', {}).items():
-    if key == 'provenance':
+for key, spec in cfg.get('backgrounds', {}).items():
+    if key == 'provenance' or not A.assets:
         continue
+    src = Path(A.assets) / spec['file']
+    if not src.is_file() or sha256(src) != spec['sha256']:
+        sys.exit(f"build.py: background {spec['file']} missing from --assets or its sha256 differs from slots.json")
     dst = out / 'stills' / f'bg-{key}.jpg'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str((HERE / rel).resolve()), '-vf', 'scale=1920:1080', '-q:v', '3', str(dst)], check=True)
+    shutil.copy2(src, dst)
     BG[key] = dst
 
 
@@ -139,7 +143,8 @@ def slide_html(s, inline):
 <ul class="links">{links}</ul><p class="small">{E(s['disclosure'])}</p></section>'''
     if k == 'quote':
         sub = f'<p class="sub">{E(s["sub"])}</p>' if s.get('sub') else ''
-        return f'''<section class="s quote"{bg}><blockquote>{E(s['text'])}</blockquote>{sub}<p class="src">{E(s['source'])}</p></section>'''
+        pre = f'<p class="pre">{E(s["pre"])}</p>' if s.get('pre') else ''
+        return f'''<section class="s quote"{bg}>{pre}<blockquote>{E(s['text'])}</blockquote>{sub}<p class="src">{E(s['source'])}</p></section>'''
     if k == 'making-of':
         t, u = s['link']
         return f'''<section class="s text"{bg}><div class="kick">Making of</div><h2>{E(s['title'])}</h2><div class="rule"></div>
@@ -184,7 +189,7 @@ h1{font-size:104px;line-height:1.08;margin:0 0 30px}h2{font-size:80px;line-heigh
 .close ul{list-style:none;padding:0;font-size:40px}.close li{margin-bottom:16px}.close .small{max-width:1500px;line-height:1.4;margin-top:40px}
 .quote{align-items:center;text-align:center}
 .quote blockquote{font-size:112px;line-height:1.12;margin:0 0 50px;max-width:1600px;font-weight:bold}
-.quote .sub{font-size:52px;color:var(--mute);margin:0 0 50px;max-width:1450px;line-height:1.3}.quote .src{font-size:30px}
+.quote .sub{font-size:52px;color:var(--mute);margin:0 0 50px;max-width:1450px;line-height:1.3}.quote .src{font-size:30px}.quote .pre{font-size:48px;color:var(--mute);margin:0 0 40px}
 .pending{border:3px dashed var(--teal);color:var(--mute);font-size:32px;padding:18px 28px;margin:16px 0;max-width:1300px;background:rgba(7,6,12,.6)}
 .clip{padding:0;justify-content:flex-end;background-color:#000}
 .clip video,.clip .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.clip .still{display:none}
@@ -197,7 +202,7 @@ a{color:var(--tealhi)}
 @media print{@page{size:1920px 1080px;margin:0}html,body{background:var(--bg)}#stage{position:static;display:block}#n{display:none}
 .deck{transform:none!important;width:1920px;height:auto}
 .s{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.clip video{display:none}.clip .still{display:block}
+.clip video{display:none}.clip .still{display:block}.clip .meta{display:none}
 a[href^="http"]::after{content:" (" attr(href) ")";font-size:24px;color:var(--mute);word-break:break-all}}
 '''
 

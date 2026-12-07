@@ -1,5 +1,5 @@
 {
- "version": "v0.5-preview",
+ "version": "v0.6-preview",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
  "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
@@ -90,11 +90,12 @@
    "kick": "What we are doing right now",
    "headline": "Could a published behaviour policy become something a buyer asks for?",
    "bullets": [
-    "About 250 agents at our busiest, more than 60 at once.",
-    "More roles, not fewer: each a narrow job, each with a person who should be on the other end.",
-    "The seat lives in its repository; sessions are recycled.",
-    "No licence, no work."
-   ]
+    "Six kinds of name: 690 agents, 83 conductors, 20 maestros, 14 sub-agents, 7 outside models, 5 panel members.",
+    "More roles, not fewer: one newsroom's policy file went from 19 kinds of agent to 49 in 17 days.",
+    "Count types, seats and sessions: about 250 role types, about 390 seats, 58 agile cells.",
+    "Our agents carry a written behaviour policy. Not every rule is a boundary yet."
+   ],
+   "provenance": "copy v1.4 (5bbf673): beats dropped from the 30 s clip 1a; TSS, MRN, GAA"
   },
   {
    "kind": "clip",
@@ -183,7 +184,8 @@
    "sub": "The same rules made this deck: a key per agent, every commit signed, a person at the top.",
    "source": "Governing Autonomous Agents, newsroom.sgit.ai, 3 December 2026",
    "provenance": "headline GAA verbatim; sub-line storyteller option C (33bcef0), copy v1.2 (1dd83f0); option A with live counts if recount.sh verifies every commit",
-   "bg": "spot"
+   "bg": "spot",
+   "pre": "We learned most of it from what went wrong."
   },
   {
    "kind": "close",
@@ -209,8 +211,14 @@
   "release": ""
  },
  "backgrounds": {
-  "text": "../higgsfield/out/bg-v1.png",
-  "spot": "../higgsfield/out/bg-v4.png",
-  "provenance": "Higgsfield gpt_image_2_6, f075474, higgsfield/LOG.md; choice by the creative director"
+  "text": {
+   "file": "bg-v1-1920.jpg",
+   "sha256": "13fb9d871bdca7139ebdb438674b6d35da5dff81c6452fca11de65458a48d918"
+  },
+  "spot": {
+   "file": "bg-v4-1920.jpg",
+   "sha256": "9191021e5f1c2c6958957cf19efc376b8c25f1ad6a8031d3a260f4ff1f40f38a"
+  },
+  "provenance": "Higgsfield gpt_image_2_6 + bytedance upscale, 85a0b77 (removed from the tree in 9a50533), higgsfield/LOG.md; vault vthdr7iw higgsfield/v1/; chosen by the creative director"
  }
 }
