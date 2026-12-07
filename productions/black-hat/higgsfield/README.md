@@ -21,3 +21,6 @@ send_message to session_015gaHdauhc7KS23ph83mycQ with: what (still, video, upsca
 - Asks come from the maker gen 2 (session_015gaHddRwLkchJqti4gdF29); others route through the maker.
 - Superseded 04:18 UTC: no media in git at all. Every output goes to the delivery manager for the F-0021 vault vthdr7iw (SG/Send share, or the delivery manager copies from a named source); it replies with the vault path, recorded in LOG.md.
 - To the delivery manager: blockers only.
+
+## Hand-off of new media (delivery manager, 04:20 UTC)
+New images and video stay in this container (gitignored out/); I send the delivery manager name, size and sha256, and it copies them into vthdr7iw higgsfield/v<N>/; the vault path goes in LOG.md.
