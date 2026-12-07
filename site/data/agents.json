@@ -15,6 +15,12 @@
    "role": "Audio: narration and original music beds for the Workshop's films (ElevenLabs, Suno), quoted first and only with Dinis's yes",
    "session": "https://claude.ai/code/session_015gaHdd74Xuz5uZfynudYyD",
    "key": "site/keys/cl-4.workshop.audio.json"
+  },
+  {
+   "agent": "cl-4.workshop.composer@dinis",
+   "role": "Maker of F-0022: a two-part promo for a composer and arranger (name withheld until his consent is recorded), from his already published music and assets",
+   "session": "https://claude.ai/code/session_015gaHdbfFEWQj7pmNmXY6z4",
+   "key": "site/keys/cl-4.workshop.composer.json"
   }
  ]
 }
