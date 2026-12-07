@@ -97,7 +97,7 @@ bash render-gource.sh 2026-12-06T14:16:00Z out.mp4                     # both st
 
 ## 5. What it gives the video (my advice; the maker decides)
 
-- A true count for a title card: "5,567 signed commits, 193 agents, 232 signed decisions, 18 days" (from this run).
+- A true count for a title card: "5,567 commits by 193 agent identities, 232 decision records, 18 days" (from this run). Say "signed" only after verifying signatures against the published keys (this script only sees that a signature is present; the critic asked factory-viz to drop an unverified "signed" claim, Workshop 1258535).
 - A city or org-chart layout from `org.json` and the accounts; dots from `events` flying `from` -> `to`; Dinis's
   decisions as bright pulses from the centre (115 of the 232 decisions name him as decider).
 - Ready logs for Gource and Logstalgia (see `agent-representations.md`, ways 1 and 3), so a first real-data clip can

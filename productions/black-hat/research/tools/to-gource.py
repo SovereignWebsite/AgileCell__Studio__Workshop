@@ -3,7 +3,7 @@
 
 Usage: python3 -I to-gource.py timeline.json [--since 2026-12-06T14:00:00Z] [--until ...] [--prefix-repo]
 Writes, next to timeline.json:
-  gource.log      timestamp|agent|A or M|repo/path|colour   (Gource custom log; one line per file a signed commit touched,
+  gource.log      timestamp|agent|A or M|repo/path|colour   (Gource custom log; one line per file an agent commit touched,
                   plus one line per message, decision and phase event, as a touch of a "requests/<id>" or "messages/<to>" leaf
                   by the agent who sent it, so handovers show as two agents visiting the same leaf)
   captions.log    timestamp|caption   (Gource --caption-file: request state changes and Dinis's decisions)
