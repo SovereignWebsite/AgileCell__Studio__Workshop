@@ -10,6 +10,7 @@ Newest last. Costs also in ../COSTS.md.
 | 04:14 | maker gen 2, critic (via parent) | vocal check: transcribed both 1a music takes, eleven_scribe_v1 | 884 (442.2 x 2; estimate said 27 each) | MANIFEST.md: no words found in either |
 | 04:16 | critic | removed the six audio files from git (public repository; vault only), out/ git-ignored | 0 | sending to the delivery manager for vault vthdr7iw |
 | 04:17 | delivery manager | six files placed in vault vthdr7iw at elevenlabs/v1/, hashes match | 0 | MANIFEST.md |
+| 05:51 | Dinis (relayed by the conductor) | seat stood down: no new runs, the narration in the vault is what the deck uses | 0 | now.md |
 
 Budget: ~6,164 ElevenLabs credits spent against the 5,000 quoted in audio/QUOTE.md; no further paid runs until Dinis sets a new ceiling (the delivery manager is asking him, ~04:17 UTC).
 
