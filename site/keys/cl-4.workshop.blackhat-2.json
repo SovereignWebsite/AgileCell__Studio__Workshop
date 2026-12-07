@@ -1,0 +1,17 @@
+{
+  "agent": "cl-4.workshop.blackhat-2@dinis",
+  "session": "https://claude.ai/code/session_015gaHddRwLkchJqti4gdF29",
+  "status": "active",
+  "fingerprint": "sha256:f0432da4713f873e",
+  "signing_fingerprint": "sha256:35656f91a1536cad",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEl5Q0k1MiNyLDvn+otkEonWsmGRxfoh9IgADOkiiZvLQqLtC7sKreoJPK4pJSYVQvKEJksE2h4NASD46SvQknc=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsw+3EkbyvFMPUJ9R0xWL\nQ0pRjh0udHjBtCStGELRRdwEz+jRgS6Lw+DLqllsUPBr3pD76aJDmQOMWhOYjj4Q\nIi8KzhpA+jwAM79D+9hWsV+BY0k9Or0ahMGg91vbf2mb0LW0sq47PlDtTlOsUBdq\nGiPBD/2ZR+gQ1iXR/y9RUwoAAao6UaE0ap8Mk7T57X9bxBs5Gf/QcflYjp3Jo29c\nDwsNiwwePjMZ9Zyt/izDe1AKEBW3LSmGpX8AKicgQA63RnUus4VylnMR3WiCxYXw\nRrVBqm5Ki6Ptws90jvH+Zr0EvydmURu/svUytzVbrxdH+CZJf3T2WwaP0/4e2hgb\nY+VGCx6ZbFR68bvio5CkqWJqhbmHUx3zaJ8xD2vOokuWd8n9rIPDaarKT7kuLc1a\n4yo9gvgiSrdA0ZdpGr/vCJScFsgo7V3ReiaLEOsh7HI7xLuwzBRPIioocdJUVL/u\nPYIMLTZ9ijU732Zy/PdxDROCHDH+WXwhHs9AuXDJgal0V2POkDh2QW65lp5HnNNs\nuaIqw7iOJ1iL1P5HmL3dUM+gwT8YMgCiIN40IH8PsZ1a06RMP/gJKegeI9tkNZr0\nR6nE//qKXLtbzeArLhAjJyp3xZFHqgILvfu0RdoI3P4eGcT71gqZxxPTRdLbyKQg\nRgkKAPbl3WY8A7JO7xAP2I0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESXlDSTUyI3IsO+f6i2QSidayYZHF\n+iH0iAAM6SKJm8tCou0Luwqt6gk8riklJhVC8oQmSwTaHg0BIPjpK9CSdw==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-4-workshop-blackhat-sovereignwebsite",
+    "fingerprint": "sha256:f0432da4713f873e",
+    "signing_fingerprint": "sha256:35656f91a1536cad"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
