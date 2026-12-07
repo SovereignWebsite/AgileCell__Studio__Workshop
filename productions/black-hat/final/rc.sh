@@ -6,6 +6,7 @@
 #    (narrated, voice at 0.6 s, no music), as the maker set it (message to the editor, 7 Dec ~04:13Z).
 # 3. Runs build.py with --inline --pdf --zip --manifest on the results; prints sha256 of every output.
 # Env: PO_DIR (a Production Office clone at the RC's commit, so the close slide counts both cells), NARR_DIR (narr-<id>.mp3) and ASSETS_DIR (bg-v1-1920.jpg, bg-v4-1920.jpg), both from the F-0021 vault, sha256 checked.
+# MUSIC_DIR (RC4): factory-city-rock-1m04.mp4 (Dinis's upload), suno-85e1258b.mp3, suno-87e6bca5.mp3, sha256 checked; see the music block.
 # Factory City renders from FV_COMMIT (Workshop, default HEAD); my render of 6434298 matched factory-viz's sha256.
 set -euo pipefail
 C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
@@ -58,6 +59,23 @@ if [ "$SKIP" != --skip-render ]; then
     (cd "$CODA/productions/black-hat/audience-panel/coda" && node render.cjs "file://$PWD/index.html" "$MEDIA/coda-how-this-deck-was-made.mp4" 30 > "$W/coda.log" 2>&1)
   fi
   fi
+fi
+# RC4 music (Dinis, 7 Dec ~11:07 to ~11:20Z), when MUSIC_DIR is set, every input sha256 checked (MANIFEST.md, RC4):
+# his Suno song under Factory City (audio of his upload, 64 s, fade from 61.5 s); Suno 85e1258b under narrated 1b
+# (mux.sh --voice --music, the maker's 27420a2 fix keeps the bed to the end); Suno 87e6bca5 under the coda (-8 dB).
+if [ -n "${MUSIC_DIR:-}" ]; then
+  chk() { [ "$(sha256sum "$1" | cut -c1-64)" = "$2" ] || { echo "$1 sha256 differs from MANIFEST.md" >&2; exit 1; }; }
+  SONG="$MUSIC_DIR/factory-city-rock-1m04.mp4"; S1B="$MUSIC_DIR/suno-85e1258b.mp3"; SCODA="$MUSIC_DIR/suno-87e6bca5.mp3"
+  chk "$SONG" 773f4d4360f8409ae0b3cb5f50e7f49959b12a1bf3cb07c22d99afa8086ba969
+  chk "$S1B" d80dc2def33610bedf5ddd2a3ed7bcc220d7551ca279bec2ea6e05e1c19c438b
+  chk "$SCODA" 76c1de4d2e5aa992440bc901e757bd13125c78d2922a8cbdcd2cc107c25dba97
+  bash "$FILM/mux.sh" "$MEDIA/1b-governing.mp4" "$MEDIA/1b-governing-narrated.mp4" --voice "$NARR/narr-governing.mp3" --music "$S1B"
+  mv "$MEDIA/viz-factory.mp4" "$W/viz-factory-silent.mp4"
+  ffmpeg -v error -y -i "$W/viz-factory-silent.mp4" -i "$SONG" -map 0:v -map 1:a -c:v copy -af "atrim=0:64,afade=t=out:st=61.5:d=2.5" \
+    -c:a aac -b:a 192k -shortest -movflags +faststart "$MEDIA/viz-factory.mp4"
+  mv "$MEDIA/coda-how-this-deck-was-made.mp4" "$W/coda-silent.mp4"
+  bash "$FILM/mux.sh" "$W/coda-silent.mp4" "$MEDIA/coda-how-this-deck-was-made.mp4" --music "$SCODA" --music-db -8
+  echo "music laid: Factory City, 1b narrated, coda"
 fi
 for f in "$MEDIA"/*.mp4; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done > "$W/media.sha256"
 cat "$W/media.sha256"
