@@ -261,8 +261,8 @@ section('cost', 'What it cost', cost);
 
 // 6. The checks
 const checksMd = read('checks.md');
-// "Verify this" (audience panel, pass 1): every claim a reviewer can check for themselves, with where to check it
-const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(v.what)}</td><td>${inline(v.result || '')}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
+// "Verify this" (audience panel, pass 1; intro: template copy v4, Workshop 7de9207): every claim a reviewer can check for themselves, with where to check it
+const verify = (d.verify || []).length ? `<h3>Verify this</h3>\n<p>Each claim you can check for yourself, and where.</p>\n<div class="table" tabindex="0" role="region" aria-label="Verify this"><table><thead><tr><th scope="col">Claim</th><th scope="col">Result</th><th scope="col">Check it here</th></tr></thead><tbody>${d.verify.map(v => `<tr><td>${inline(v.what)}</td><td>${inline(v.result || '')}</td><td>${inline(v.where || '')}</td></tr>`).join('')}</tbody></table></div>` : '';
 section('checks', 'The checks', `<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(checksMd) : '<p>No checks recorded yet.</p>'}\n${verify}`);
 
 // 7. Where it was posted
