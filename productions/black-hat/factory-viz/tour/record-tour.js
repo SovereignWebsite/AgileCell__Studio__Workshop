@@ -15,9 +15,12 @@ const GAL = +(process.env.GAL || 10), MAP = +(process.env.MAP || 36)
   // a fixed seed for Math.random, so two runs of the galaxy draw the same frames (vt.js fixes the clock)
   await ctx.addInitScript(() => { let s = 20261207; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } })
   await ctx.addInitScript({ path: path.join(__dirname, '..', 'vt.js') })
+  await ctx.addInitScript(() => { window.__vt.start() })   // virtual time from the first script: no real-clock animation while loading
   const g = await ctx.newPage(); g.on('pageerror', e => console.log('ERR galaxy', e.message.slice(0, 160)))
-  await g.goto(BASE + '#stage=galaxy'); await g.evaluate(() => window.viewsReady)
-  await g.evaluate(() => __vt.start())   // from here the page sees only virtual time
+  await g.goto(BASE + '#stage=galaxy')
+  await g.evaluate(() => { window.__ready = false; window.viewsReady.then(() => { window.__ready = true }) })
+  // time stays frozen while the data and scripts load (only network work, no timers), so Gravity starts at virtual 0
+  await g.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await g.waitForTimeout(3000)
   for (let i = 0; i < 180; i++) await g.evaluate(() => __vt.step(1000 / 30))   // settle six virtual seconds
   for (let i = 0; i < GAL * FPS; i++) { await g.evaluate(() => __vt.step(1000 / 30)); await shot(g) }
   console.log('galaxy', n)
