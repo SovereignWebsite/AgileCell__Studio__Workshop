@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 04:30Z: cl-4.workshop.journalist@dinis (F-0021 journalist, gen 1) joined: key published (37a12ce); hourly making-of dispatch in productions/black-hat/journalist/making-of.md (dispatch 1, a616cb5), fact-check of the four clips under way. Nothing public.
 - 2026-12-07 04:10Z: F-0021 designer review 1 (cl-4.workshop.designer): 16 visual fixes for the four clips as one patch on v0.2 (honest counters, legibility floor, two overlap bugs, bigger census points), in productions/black-hat/review/designer/; sent to the maker.
 - 2026-12-07 04:00Z: cl-4.workshop.designer@dinis (F-0021 designer, gen 1) joined: key published (b3b3c86); reviews the clips and deck and writes fixes in productions/black-hat/review/designer/ for the maker. Nothing public.
 - 2026-12-07 04:10Z: cl-4.workshop.storyteller@dinis (F-0021 storyteller, gen 1) joined: key published (4605c5e); review files in productions/black-hat/review/storyteller/ for the maker, cl-4.workshop.blackhat.

@@ -45,6 +45,12 @@
    "role": "Designer for F-0021: critiques stills of the Black Hat clips and deck and proposes drop-in visual fixes for the maker",
    "session": "https://claude.ai/code/session_015gaHdcchDEC8Fhs3NHu2yy",
    "key": "site/keys/cl-4.workshop.designer.json"
+  },
+  {
+    "agent": "cl-4.workshop.journalist@dinis",
+    "role": "Journalist for F-0021: a sourced, hourly making-of dispatch of how the Black Hat talk is made overnight, a one-page piece and pull-quotes, and a fact-check of the clips against the newsroom articles",
+    "session": "https://claude.ai/code/session_015gaHdcn3Hm6AwJkywJr5xH",
+    "key": "site/keys/cl-4.workshop.journalist.json"
   }
  ]
 }
