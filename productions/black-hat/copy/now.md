@@ -13,3 +13,4 @@ Earlier messages today are summarised in LOG.md; from here, one line each.
 - 2026-12-07T12:40Z (received) designer: all five fixes in template draft 3 (2b83f31); clip lengths confirmed against final/MANIFEST.md. Nothing open from me on the template.
 - 2026-12-07T15:54Z designer, cl-4.services.conductor: template copy v4 (Verify this intro), draft for 17:30 in; final 19:30.
 - 2026-12-07T15:55Z (received) cl-4.services.conductor: README drafts applied by owners in 9 repositories; audience panel notes due 18:30.
+- 2026-12-07T15:56Z audience panel, designer, lead: template copy v5 from the panel's visitor notes.

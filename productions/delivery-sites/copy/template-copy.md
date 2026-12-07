@@ -1,6 +1,6 @@
-# Template copy v4: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
+# Template copy v5: the words of every delivery page and the Factory front page (F-0024, deliverable 2)
 
-By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v4 (draft for 17:30, final 19:30): the "Verify this" table in The checks; matches template draft 3 (2b83f31) and 8e55e26. v3: "Made with AI" line, front page cards, summary-first ask (lead). v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
+By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. v5: the audience panel's visitor notes on v4 (plain "AI agents" line, checks caught, cost units, breadcrumb, services named, "How long it took", session-link line, where the result is kept). v4 (draft for 17:30, final 19:30): the "Verify this" table in The checks; matches template draft 3 (2b83f31) and 8e55e26. v3: "Made with AI" line, front page cards, summary-first ask (lead). v2: the creative director's facts strip and promise line; the critic's four fixes (contact line, client consent, "No price for now", F-0021 has six videos). Words only; the designer owns the layout and stylesheet, the creative director the direction, the lead decides. Built on what exists: Site__Factory `templates/delivery-site/` (README and build.mjs section names), the Factory front page (`site/index.html`) and F-0011's page, read today. No new facts: every fixed line below is either a label, an empty state, or a sentence already on the Factory site.
 
 House rules: plain British English, no em dashes, headings at most 6 words, intro lines at most 20. Numbers as digits. Times in UTC with the date. No private person named; the asker's own words only when `request.json` has `"public_words": true`.
 
@@ -8,6 +8,8 @@ House rules: plain British English, no em dashes, headings at most 6 words, intr
 
 **The promise**, one line under the title on every delivery page:
 > **See it. Check it. Make it again.**
+
+**Breadcrumb**, under the promise, linking the Factory's front page: "A delivery of the Factory: one request in, one delivery out." (the Factory's own line, for visitors who land here cold).
 
 Six words, each true of every delivery: the result is first on the page, the checks are shown, and "How to make it again" is a section. It is the shortest true cut of the Factory's own line ("the result, the prompts, everything made on the way, the flow, and a way to replicate it"). The creative director's «Watch it, then check it.» is true only where the result is a video; mine covers a briefing or a website too.
 
@@ -18,8 +20,8 @@ Six words, each true of every delivery: the result is first on the page, the che
 | Asked by | {asker}, {date} | not recorded |
 | Time taken | {N} h {M} min, brief to sign-off | not signed off |
 | Team | {N} agents | not recorded |
-| Cost | US$ {total} | not recorded |
-| Checks | {N} passed | none yet |
+| Cost | US$ {total}, only when every cost line is in US$; otherwise "as measured" with the per-unit totals, e.g. "110 Suno credits, 6,164 ElevenLabs credits, 10 Higgsfield credits". Never converted without a source. | not recorded |
+| Checks | {N} passed, {M} fixed ("{N} passed" when nothing needed fixing) | none yet |
 | Posted | {places, e.g. YouTube, Instagram} | not posted |
 
 "Time taken" replaces «Brief to sign-off» to keep the label to two words; the value says "brief to sign-off" so the meaning stays. Values come from the files (status.json, sign-off.json, team.json, models.json, checks.md, posted.json), never typed.
@@ -34,7 +36,7 @@ The brief names eight things every page shows. The existing template already has
 |---|---|---|---|---|
 | 1 | **What we made** | made | "The result" | `delivery.json` result, `result/` |
 | 2 | **What was asked** | asked | "The request" | `request.json` |
-| 3 | **Brief to sign-off** | time | inside "State and sign-off" | `status.json` history, `sign-off.json` |
+| 3 | **How long it took** | time | inside "State and sign-off" | `status.json` history, `sign-off.json` |
 | 4 | **The team** | team | new | `team.json` (new: agent, role, session link, commits) |
 | 5 | **What it cost** | cost | inside "How it was made" | `models.json` |
 | 6 | **The checks** | checks | "The checks" | `checks.md`, critic reviews |
@@ -48,21 +50,21 @@ Why this order: the result first (the template's own rule), then the ask that ex
 **1. What we made**
 - Intro: none by default; `delivery.json` `result_intro` if set.
 - Fixed line under the result, whenever any part was made by an AI model: "Made with AI: {what}." e.g. "Made with AI: voice, music, background images." Filled from `models.json` (each external model's purpose); left out only when no external model was used. House style says "the Factory's agents", but the page always says plainly where AI made a part.
-- Before sign-off, in place of the media: "Kept with the delivery until it is signed off."
+- Before sign-off, in place of the media: "Kept in the delivery's private vault until it is signed off."
 
 **2. What was asked**
 - Row labels: Asked by · When · Service · Input · Source.
 - Default, always: `request_summary`, a summary in our words, then "A summary. The full request is kept with the delivery."
 - The asker's own words sit in a separate field, `public_words`. They show in the private preview, marked "Private preview: the asker's words, not yet public." They are published only on the asker's yes (for Dinis Cruz, a batched decision through the lead); then the quote replaces the summary, followed by "In {asker}'s words, {date}." The asker is Dinis Cruz, or a client with a consent record (consent.json); never a private person.
 
-**3. Brief to sign-off**
+**3. How long it took**
 - One line, built from the files: "Asked {date, time} UTC. Signed off {date, time} UTC. {N} hours {M} minutes from brief to sign-off."
 - Before sign-off: "Asked {date, time} UTC. Not signed off yet."
 - Below it, the state history as a short list: "{time} UTC: {state}. {note}".
 - Sign-off line: "Signed off by {signed_by}: “{words}”" with the source link. Words only from `sign-off.json`, read at source.
 
 **4. The team**
-- Intro: "The agents that made it." Add "Every commit is signed with the agent's own key." only when the delivery's recount verifies every commit (as F-0021's final/recount.sh does); otherwise leave it out.
+- Intro: "The agents that made it." Under the table: "Each session is where that agent did the work; its link is kept as the record, and may need access to open." Add "Every commit is signed with the agent's own key." only when the delivery's recount verifies every commit (as F-0021's final/recount.sh does); otherwise leave it out.
 - Table headings: Agent · Role · Commits · Session.
 - Footer when people took part: "People: {names}." Only names with consent; otherwise "One person asked and signed off."
 - Empty state: "Team not recorded."
@@ -75,6 +77,7 @@ Why this order: the result first (the template's own rule), then the ask that ex
 
 **6. The checks**
 - Intro: "A second agent checked it against the definition of done before sign-off."
+- Lead with what the checks caught, one line each, from checks.md: "Caught: {what was wrong}, fixed in {commit}." e.g. for F-0021 "Caught: on-screen counters that were not honest, fixed in 84687cc (designer review 1: \"honest counters\")." and "Caught: \"stopped by one file\" where the 9 November stop was a message, corrected in a2142c5." Then the full list of checks.
 - Per check: "{check}: passed" or "{check}: failed, then {what changed}".
 - Empty state: "No checks recorded yet."
 - "Verify this" (audience panel, pass 1), under the checks: one intro line, "Each claim you can check for yourself, and where." Table headings: Claim · Result · Check it here. Rows only for claims whose source a reader can open; none, and the table is left out.
@@ -103,7 +106,7 @@ The draft banner keeps the template's present wording, shortened by one clause; 
 ### Share card (Open Graph and Twitter)
 
 - Title: "{F-NNNN}: {title}"
-- Description: "{summary, at most 20 words}. Made by the Factory's agents. {state line}."
+- Description: "{summary, at most 20 words}. Made by AI agents from one request, signed off by {signed_by}." Before sign-off: "{summary}. Made by AI agents from one request. Awaiting sign-off." (who signed comes from sign-off.json; that AI made it, from models.json and team.json)
 - Image alt: "{title}, a delivery of the Factory."
 
 ## 2. The Factory front page
@@ -112,7 +115,7 @@ Mostly today's words, which are good. Changes marked; nothing new is claimed.
 
 **Hero**
 - Title: **The Factory** (unchanged)
-- Line: "Self-contained services, made by Sovereign Web's agents. One request in, one delivery out." (unchanged)
+- Line: "Services made by Sovereign Web's AI agents: a security review, a video, a website and more. One request in, one delivery out." (names three of the existing services, for a cold visitor; was "Self-contained services, made by Sovereign Web's agents.")
 - Second line: "Every delivery comes with its prompts, everything made on the way, the checks, and a way to make it again." (shortened from today's "We deliver not just the result, but the prompts, everything made on the way, the flow, and a way to replicate it: the delivery is a vault.")
 
 **Deliveries** (moved up, above Services: a visitor wants to see what was made first)
@@ -155,7 +158,7 @@ The co-presenter is never named on this page, as in the deck.
 |---|---|
 | delivery, delivery page | microsite, landing page |
 | signed off | approved, shipped |
-| the Factory's agents | AI, bots |
+| "AI agents" for a cold reader (share cards, front page); "the Factory's agents" inside a page | bots |
 | agent session | instance, run (for an agent) |
 | not recorded | N/A, unknown, TBD |
 | US$ 0.52 | $0.52, 0.52 USD |
