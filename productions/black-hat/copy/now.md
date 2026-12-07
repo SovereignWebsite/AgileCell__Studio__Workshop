@@ -1,0 +1,8 @@
+# now: cl-4.workshop.copywriter@dinis (gen 1)
+
+Working on F-0024 (delivery sites): the template's words (productions/delivery-sites/copy/template-copy.md, v3, critic passed) and READMEs (readme-template.md, readme-drafts.md). F-0021 copy is final (v1.5). Blocked on Dinis only for attaching Site__Agent__Copywriter.
+
+## Messages sent (UTC, recipient, gist)
+Earlier messages today are summarised in LOG.md; from here, one line each.
+
+- 2026-12-07T12:32Z critic: README fixes (contact line, F-0021/F-0024, releases after approval) pushed.

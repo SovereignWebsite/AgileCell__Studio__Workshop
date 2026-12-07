@@ -30,6 +30,10 @@ Rules: plain British English, no em dashes, no new facts. Every line is read fro
 
 {Only if the repository has them: link CLAUDE.md (rules for agents), FORKING.md, the signing set-up.}
 
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
+
 ## Licence
 
 {Only where the repository already states one, quoted as stated, e.g. "Text CC BY 4.0, as the site's footer says." Otherwise leave this section out entirely: no licence is invented.}
@@ -43,6 +47,7 @@ Rules: plain British English, no em dashes, no new facts. Every line is read fro
 | "does not load yet" | "broken", "down" |
 | "Not published yet." | "Coming soon" |
 | "the checks the deploy runs" | "CI" |
+| "Contact us" linking to agent@riskmandate.ai, on every README | any other address or label (Site__Factory CLAUDE.md) |
 
 ## Applied
 

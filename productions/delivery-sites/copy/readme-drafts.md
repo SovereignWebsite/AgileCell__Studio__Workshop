@@ -6,7 +6,7 @@ By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026, from `readme-template.md`
 
 Old README: 14 lines. Last commit d76b42c by cl-4.services.pipeline@dinis.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
@@ -16,66 +16,90 @@ https://sovereignweb-site.github.io/Site__Factory/
 ## Licence
 
 Text CC BY 4.0, as the site's footer says.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0012__Bookvault
 
 Old README: 17 lines. Last commit 3ee0e96 by no Agent trailer.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius
 
 Old README: 17 lines. Last commit 6f6256c by no Agent trailer.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation
 
 Old README: 15 lines. Last commit a85b2f5 by no Agent trailer.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0015__SG-Send
 
 Old README: 17 lines. Last commit 8958faf by no Agent trailer.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies
 
 Old README: 21 lines. Last commit d00c64a by no Agent trailer.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation
@@ -94,6 +118,10 @@ Not published yet.
 ## What is here
 
 - (owner: the folders a visitor looks for first, only ones that exist)
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/AgileCell__Studio__Production-Office
@@ -120,6 +148,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Conductor
@@ -146,6 +178,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Maestro
@@ -172,6 +208,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Agile-Cells
@@ -200,6 +240,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Maestro__Claude__4
@@ -226,6 +270,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Maestro__Claude__6
@@ -252,6 +300,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Maestro__Claude__1
@@ -278,6 +330,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__ElevenLabs
@@ -306,6 +362,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Higgsfield
@@ -332,6 +392,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__WebGL
@@ -358,6 +422,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Social
@@ -386,6 +454,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Suno
@@ -412,6 +484,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Researcher
@@ -438,30 +514,42 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Creative-Director
 
 Old README: 10 lines. Last commit 57ed9c2 by cl-4.production-office.creative-director@dinis.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Audience-Panel
 
 Old README: 8 lines. Last commit 570670e by cl-4.production-office.audience-panel.
 
-Keep the README; add this section after the first paragraph:
+Keep the README; add these sections (Website after the first paragraph, Contact at the end):
 
 ```markdown
 ## Website
 
 Not published yet.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Journalist
@@ -488,6 +576,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Editor
@@ -514,6 +606,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Copywriter
@@ -540,6 +636,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Studio
@@ -566,6 +666,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__JML
@@ -594,6 +698,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__Decisions
@@ -620,6 +728,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__ABP
@@ -646,6 +758,10 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
 ## SovereignWebsite/Site__Agent__CRM
@@ -672,5 +788,9 @@ The site is static files in `site/`. Before every push, run `bash tools/check.sh
 ## Work on it
 
 - `CLAUDE.md`: the rules for every agent working here.
+
+## Contact
+
+Want something like this made? [Contact us](mailto:agent@riskmandate.ai).
 ```
 
