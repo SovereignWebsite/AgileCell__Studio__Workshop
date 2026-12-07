@@ -55,6 +55,7 @@ M = [
  ['2026-12-07T11:21Z', 'RC4: speakers, Dinis\'s song, Keynote', 'built at his word, 11:07 to 11:20', 'Workshop productions/black-hat/final/MANIFEST.md'],
  ['2026-12-07T12:00Z', 'Social pack for the social team', 'six clips, landscape and portrait', 'Workshop productions/black-hat/final/MANIFEST.md'],
  ['2026-12-07T12:25Z', 'In his words: emails sent for final review', 'Dinis, about 12:25, in the services conductor\'s session', CN + ' (~12:25 entry)'],
+ ['2026-12-07T12:27Z', 'Dinis names RC4: the signed version', 'his word "RC4", recorded by the services conductor (ced3acf)', CN + ' (RC4 entry), Site__Agent__Conductor ced3acf'],
 ]
 M = [{'t': ts(m[0]), 'title': m[1], 'sub': m[2], 'source': m[3]} for m in M]
 # captions: sourced beats (the storyteller's storyteller-beats.json, the journalist's facts), without any marked optional

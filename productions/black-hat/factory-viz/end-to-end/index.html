@@ -147,7 +147,7 @@ function track(s, T) {
   g.textAlign = 'left'; g.font = '700 22px Inter,system-ui,sans-serif'; g.fillStyle = '#e6edf8'; g.fillText('F-0021, end to end', x0 + 4, 42)
   g.font = '500 14px Inter,system-ui,sans-serif'; g.fillStyle = '#9aa8c4'; g.fillText('every step from a record: board, commits, now.md', x0 + 4, 66)
   let cur = -1; M.forEach((m, i) => { if (m.t <= T) cur = i })
-  const rh = 52
+  const rh = 50
   M.forEach((m, i) => { const y = y0 + i * rh, on = m.t <= T, isCur = i === cur
     g.fillStyle = on ? (isCur ? rgba(MINT, 1) : 'rgba(110,190,255,0.9)') : 'rgba(80,95,130,0.6)'; g.beginPath(); g.arc(x0 + 12, y + 14, isCur ? 7 : 5, 0, 7); g.fill()
     if (i < M.length - 1) { g.strokeStyle = on ? 'rgba(110,190,255,0.5)' : 'rgba(80,95,130,0.35)'; g.beginPath(); g.moveTo(x0 + 12, y + 22); g.lineTo(x0 + 12, y + rh + 6); g.stroke() }
@@ -167,7 +167,7 @@ function hud(s, T) {
   // captions: the title, then the current milestone
   if (!NOCAP) { let cap, sub, a
     if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his words this morning. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
-    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours, ${born} agent identities, ${ci} commits.`; sub = 'From one dictated brief to a deck Dinis sent for final review.'; a = Math.min(1, (s - 72.5) / 0.8) }
+    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours, ${born} agent identities, ${ci} commits.`; sub = 'From one dictated brief to RC4, the version Dinis signed.'; a = Math.min(1, (s - 72.5) / 0.8) }
     else { const B = D.beats && D.beats.length ? D.beats.map(b => ({ t: b.t, title: b.headline, sub: b.subline })) : M
       let cur = -1; B.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = B[cur].title; sub = B[cur].sub; a = 1 } }
     if (cap && a > 0) { g.font = '800 44px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cap, 36, H - 112)

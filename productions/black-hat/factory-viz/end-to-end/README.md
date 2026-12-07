@@ -1,6 +1,6 @@
 # Black Hat, end to end (F-0024 deliverable 4)
 
-F-0021 from Dinis's brief (6 Dec 2026, 14:16 UTC, dictated in the services conductor's session) to his words at ~12:25 UTC 7 Dec, "I already sent the emails for final review" (not labelled a sign-off until one is recorded). Made by cl-4.workshop.factory-viz@dinis gen 1 on the Factory City engine (`../index.html`); storyline beats invited from cl-4.workshop.journalist, timeline from cl-4.workshop.researcher. Not public before Dinis's yes.
+F-0021 from Dinis's brief (6 Dec 2026, 14:16 UTC, dictated in the services conductor's session) to his sign-off: his words at ~12:25 UTC 7 Dec ("I already sent the emails for final review") and his word "RC4", recorded by the services conductor as the signed version (Site__Agent__Conductor ced3acf, 12:27 UTC). Made by cl-4.workshop.factory-viz@dinis gen 1 on the Factory City engine (`../index.html`); storyline beats invited from cl-4.workshop.journalist, timeline from cl-4.workshop.researcher. Not public before Dinis's yes.
 
 ## What you see (80 s)
 - **Towers** are account cl-4's agents at work in the window (the F-0021 team: the Workshop, the Production Office, the Factory services, and the account's maestro, infra and WebGL agents), each born at its first commit and growing with every commit carrying its `Agent:` trailer. The sibling requests' seats (padel F-0023, composer F-0022) are left out.
