@@ -13,6 +13,6 @@ Flow: `HmR7H7vhJxUZcG9GWTzh` (ElevenLabs workspace of the account holder). Made 
 | out/music-1a-take1.mp3 | 1a music comparison | eleven_music_v2_5 | n/a | cKXDIwCasVoYfR0rkMI3 / Es3Jrkc08OmNEZiwlwpm | 80.04 | 1,938,706 | f9665820b59e400c9603d3df13b2f3a02265bdc4f94508cd5c6bbb3831627d83 |
 | out/music-1a-take2.mp3 | 1a music comparison | eleven_music_v2_5 | n/a | sImF7UAx786gPPw5VnQl / LKx1Puoxw1KmesyY71On | 80.04 | 1,938,706 | 68ac703133954e90ecad696c587b29fb3b1c4b4db154ee2d1a576ff2be01438c |
 
-Note on the music takes: the flow records them with "Instrumental: Off" although the prompt says "No vocals". Listen for vocals before use.
+Vocal check on the music takes (04:15 UTC): the flow records them with "Instrumental: Off" although the prompt says "No vocals". Both were transcribed with eleven_scribe_v1 (generations xLURqJpKLj4eMLyc6R2Z, J82hgC0MtaYdQi7wwzfB): both transcripts are empty (no words found, language confidence 0.12). So no sung lyrics were detected; wordless vocal textures (oohs, choirs) cannot be ruled out by a transcript, so a person should still listen once before use.
 
 Vault: not yet sent (vault name awaited from the delivery manager). Vault paths will be added here.

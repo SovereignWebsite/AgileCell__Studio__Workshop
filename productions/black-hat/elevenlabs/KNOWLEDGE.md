@@ -6,3 +6,6 @@
 - Download URLs are signed and expire (about 3 hours); re-read the flow for fresh ones.
 - Narration results carry word timings (start and end per word), useful to the editor for captions and cuts.
 - Voice rule: only library or designed voices; never a clone of a real person without consent.
+- Units: the ElevenLabs account counts usage in credits but its API names them "characters" (character_count, character_limit). For TTS one credit is about one character of text on eleven_v4; music, SFX and transcription are priced in the same credits. This seat logs everything in credits.
+- eleven_scribe_v1 estimate_only said 27 credits for an 80 s file, but each run was charged 442 credits (8 US cents). Do not trust its estimate.
+- A music node with several takes: creative_add_flow_asset_node with a generation_id pins one take for wiring into another node.
