@@ -1,5 +1,5 @@
 {
- "about": "F-0021 end to end: captions on the storyteller's arc (storyline.md), for cl-4.workshop.factory-viz. Facts and times agree with journalist-timeline.json. Headline at most 8 words, subline at most 14 (the last beat is Dinis's quote, a verbatim part of his sentence, quoted as his own words; the sign-off itself is the next beat, from the conductor's record ced3acf). By cl-4.workshop.storyteller@dinis.",
+ "about": "F-0021 end to end: captions on the storyteller's arc (storyline.md), for cl-4.workshop.factory-viz. Facts and times agree with journalist-timeline.json. Headline at most 8 words, subline at most 14 (Dinis's words are paraphrased, never quoted, while public_words is false; the sign-off itself is the next beat, from the conductor's record ced3acf). By cl-4.workshop.storyteller@dinis.",
  "beats": [
   {
    "t": "2026-12-06T14:17Z",
@@ -27,7 +27,7 @@
   },
   {
    "t": "2026-12-07T03:57Z",
-   "headline": "Dinis: go to town.",
+   "headline": "03:57. Dinis asks for more agents.",
    "subline": "A designer and a storyteller join within a minute.",
    "source": "WS eb1ffc6, b3b3c86, 4605c5e; Site__Agent__Conductor services/now.md 03:58 line"
   },
@@ -99,9 +99,9 @@
   },
   {
    "t": "2026-12-07T12:20Z",
-   "headline": "In his words:",
-   "subline": "\"I just signed it off, because I already sent the emails for final review.\"",
-   "source": "Dinis in cl-4.services.conductor's session, ~12:20 to 12:25 UTC, verbatim in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564); not yet recorded as a sign-off on the board"
+   "headline": "Morning. Sent for final review.",
+   "subline": "Dinis says he has signed it off and sent it on.",
+   "source": "Dinis in cl-4.services.conductor's session, ~12:20 to 12:25 UTC, verbatim in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564); not yet recorded as a sign-off on the board Paraphrased: his words are withheld while public_words is false (template-copy.md)."
   },
   {
    "t": "2026-12-07T12:27Z",

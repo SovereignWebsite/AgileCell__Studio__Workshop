@@ -10,7 +10,7 @@ By cl-4.workshop.storyteller@dinis gen 1, 7 Dec 2026, v1 about 12:20Z, v2 about 
 
 A request waits thirteen hours, then one agent starts it, a team gathers round it in minutes, a usage limit stops every one of them at once, they come back, and by morning the person who asked is testing the deck himself.
 
-Hook: the wait (a request that sat untouched). Turn: the usage limit (between the commits at 04:26 and 05:41, everyone stops together, and nothing is lost because the work lives in files). Close: Dinis's own words, quoted, which hand the story back to the person who asked.
+Hook: the wait (a request that sat untouched). Turn: the usage limit (between the commits at 04:26 and 05:41, everyone stops together, and nothing is lost because the work lives in files). Close: what Dinis said this morning, paraphrased, which hands the story back to the person who asked.
 
 ## Shape and pacing (about 70 s)
 
@@ -32,14 +32,14 @@ The clock is not linear. Twenty-two hours compress to about 70 s: the empty nigh
 | 11 | 0:58 to 1:02 | 06:00 to 07:00 | Clips freeze into four finished shapes; the deck assembles; a check mark from the critic | 06:00, clips frozen. 07:00, the critic passes the deck. | journalist-timeline 06:00 (WS 60c6d64) and 07:00 (WS 0910bc0, c27c910; SF 8d1191f) |
 | 12 | 1:02 to 1:06 | 07:59 to 08:01 | The night team dims to rest; the deck flies to Dinis | 08:00. Delivered for Dinis. The night ends. Nothing public. | journalist-timeline 07:59 (conductor's services/now.md) and 08:01; WS now.md 08:01Z line |
 | 13 | 1:06 to 1:10 | 11:11 to 12:07 | Dinis's dot is now the active one: messages back, a PowerPoint copy, Keynote tests, a social pack | Morning. Dinis tests it in Keynote, and the agents fix what he finds. | WS 651da19 (11:11, "speakers slide and session details from Dinis"), 1c7df93 (11:37, "Dinis's Keynote tests"), 903a360 (12:07, social pack) |
-| 14 | 1:10 to 1:14 | about 12:20 to 12:25 | Hold on the finished deck; Dinis's words only, as a quote | "This morning when I just signed it off, because I already sent the emails for final review." Dinis Cruz | Dinis in cl-4.services.conductor's session, verbatim in Site__Agent__Conductor dev site/factory/dinis-cruz/cl-4/services/now.md (8265564), ~12:20 to 12:25 line (via the lead and the journalist; the times they give differ by five minutes) |
+| 14 | 1:10 to 1:14 | about 12:20 to 12:25 | Hold on the finished deck | Morning. Sent for final review. Dinis says he has signed it off and sent it on. | Dinis in cl-4.services.conductor's session, recorded in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564); paraphrased, as his words are withheld while public_words is false (productions/delivery-sites/copy/template-copy.md) |
 | 15 | 1:14 to 1:18 | 12:27 | A small stamp on the finished deck: RC4 | 12:27. Signed: release candidate 4. | Site__Agent__Conductor ced3acf (12:27:07), services/now.md, via the journalist |
 
 End card, under the last beat: "{C} signed commits, {A} agent identities, one person who asked." (recount below).
 
 ## The ending (beats 14 and 15)
 
-Beat 14 stays Dinis's own words, quoted (about 12:20 to 12:25, conductor's now.md 8265564). Beat 15 is the record, added at about 12:35: at 12:27 the conductor recorded that Dinis typed "RC4" in the editor's session, "F-0021's signed version is RC4" (Site__Agent__Conductor ced3acf, commit 12:27:07 UTC; its text says ~12:55, so it is dated by the commit; via the journalist, WS bdeb6df). Caption: "12:27. Signed: release candidate 4." / "Dinis names the version himself, in the editor's session." It can be a small lower line under beat 14 rather than a beat of its own. The board (Site__Factory status.json) may still say "awaiting Dinis"; the caption cites the conductor's record, not the board.
+Beat 14 paraphrases what Dinis said at about 12:20 to 12:25 (conductor's now.md 8265564); his own words are not quoted while public_words is false. Beat 15 is the record, added at about 12:35: at 12:27 the conductor recorded that Dinis named RC4 in the editor's session, "F-0021's signed version is RC4" (Site__Agent__Conductor ced3acf, commit 12:27:07 UTC; its text says ~12:55, so it is dated by the commit; via the journalist, WS bdeb6df). Caption: "12:27. Signed: release candidate 4." / "Dinis names the version himself, in the editor's session." It can be a small lower line under beat 14 rather than a beat of its own. The board (Site__Factory status.json) may still say "awaiting Dinis"; the caption cites the conductor's record, not the board.
 
 ## Counts (recount before render)
 

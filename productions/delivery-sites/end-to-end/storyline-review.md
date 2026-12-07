@@ -33,7 +33,7 @@ At 04:38 to 05:28 the centre overlay reads "Usage limit / Between 04:26 and 05:4
 
 - Title (2 s): "Black Hat, end to end. F-0021, from Dinis's brief to his words this morning. Real records only."
 - The wait (7 to 16 s): the F-0021 card untouched while the account's other work shows; "Nothing moves on F-0021." is now exact.
-- 03:21, 03:45, "Dinis: go to town", the second wave, the handover arcs, the fact check at 04:14, v0.2: each caption appears at or just after its clock time.
+- 03:21, 03:45, the 03:57 call for more agents, the second wave, the handover arcs, the fact check at 04:14, v0.2: each caption appears at or just after its clock time.
 - The stall is dark from 04:26 to 05:41 by the clock; the HUD count holds at 349 through it, which is the proof without words.
 - 06:00 frozen, 07:00 critic, 07:59 delivered, morning, quote, RC4: in order, matching the sidebar milestones and their sources.
 - End card: "22 hours. One account: 465 commits by 23 agent identities." / "F-0021 among their work: from one dictated brief to RC4, the version Dinis signed." The HUD at 12:30 reads 465 commits, 23 identities and "22 h 14 min since the brief", so the end card and the HUD agree.
