@@ -73,64 +73,10 @@ index fe2ba29..a118160 100644
            text('Agent Behaviour Policy', 1250, 542, { size: 32, weight: 800, face: 'd', alpha: ba * pk });
            const rows = ['the task', 'what its grants reach', 'what holds each row of the gap', 'the safeguards in force'];
 diff --git a/productions/black-hat/film/clips/now.js b/productions/black-hat/film/clips/now.js
-index f061493..05a57b8 100644
+index ba952b9..1ec8181 100644
 --- a/productions/black-hat/film/clips/now.js
 +++ b/productions/black-hat/film/clips/now.js
-@@ -12,12 +12,12 @@ CLIP('now', {
-     const { clamp, lerp, ease, smooth, seg, rng } = H;
-     // kinds, in census order: [count, colour, size]
-     const KINDS = [
--      ['agents', 690, [0.50, 0.70, 0.88], 7],
--      ['conductors', 83, [0.85, 0.12, 0.75], 10],
--      ['maestros', 20, [1.0, 1.0, 1.0], 13],
--      ['sub-agents', 14, [0.37, 0.94, 0.77], 8],
--      ['outside models', 7, [0.77, 0.55, 1.0], 9],
--      ['panel members', 5, [1.0, 0.75, 0.28], 11],
-+      ['agents', 690, [0.50, 0.70, 0.88], 11],
-+      ['conductors', 83, [0.85, 0.12, 0.75], 16],
-+      ['maestros', 20, [1.0, 1.0, 1.0], 20],
-+      ['sub-agents', 14, [0.37, 0.94, 0.77], 13],
-+      ['outside models', 7, [0.77, 0.55, 1.0], 14],
-+      ['panel members', 5, [1.0, 0.75, 0.28], 18],
-     ];
-     const N = KINDS.reduce((n, k) => n + k[1], 0) + 1; // + the person
-     const kind = new Int16Array(N), r = rng(1234);
-@@ -90,6 +90,7 @@ CLIP('now', {
-     conds.forEach((c, j) => linkPairs.push([maes[j % maes.length], c]));
-     const orgLinks = linkPairs.length;
-     for (let s = 0; s < 17; s++) { const a = 15 + Math.floor(r() * 43), b = 15 + Math.floor(r() * 43); const ka = pool.findIndex((k) => inCell[k] === a), kb = pool.findIndex((k) => inCell[k] === b); if (ka >= 0 && kb >= 0 && a !== b) linkPairs.push([pool[ka], pool[kb]]); }
-+    const shared = new Set(); for (let L = orgLinks; L < linkPairs.length; L++) { shared.add(linkPairs[L][0]); shared.add(linkPairs[L][1]); }
-     const lpos = new Float32Array(linkPairs.length * 6), lgeo = new THREE.BufferGeometry();
-     lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3));
-     const lmat = new THREE.LineBasicMaterial({ color: 0xd81ebf, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-@@ -110,7 +111,7 @@ CLIP('now', {
-           if (ra) a = rot(a[0], a[1], a[2], angle, tilt);
-           if (rb) b = rot(b[0], b[1], b[2], angle, tilt);
-           pos[k * 3] = lerp(a[0], b[0], e); pos[k * 3 + 1] = lerp(a[1], b[1], e); pos[k * 3 + 2] = lerp(a[2], b[2], e);
--          const kd = kind[k], c = kd < 0 ? [1, .85, .55] : KINDS[kd][2];
-+          const kd = kind[k], c = kd < 0 ? [1, .85, .55] : (shared.has(k) && t > 27.5 && t < 34.5) ? [1, .75, .28] : KINDS[kd][2];
-           col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
-           const appear = smooth((t - born[k]) / .8);
-           let al = appear;
-@@ -119,7 +120,7 @@ CLIP('now', {
-           al *= far;
-           if (t > 64) al *= lerp(1, .45, smooth((t - 64) / 2));
-           alpha[k] = al;
--          size[k] = (kd < 0 ? 26 : KINDS[kd][3]) * (kd < 0 ? 1 + .15 * Math.sin(t * 2) : 1);
-+          size[k] = (kd < 0 ? 34 : KINDS[kd][3]) * (shared.has(k) && t > 27.5 && t < 34.5 ? 1 + .9 * smooth((t - 27.5) / 1.2) : 1) * (kd < 0 ? 1 + .15 * Math.sin(t * 2) : 1);
-         }
-         geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.attributes.size.needsUpdate = true; geo.attributes.alpha.needsUpdate = true;
-         for (let L = 0; L < linkPairs.length; L++) { const [a, b] = linkPairs[L]; for (let d = 0; d < 3; d++) { lpos[L * 6 + d] = pos[a * 3 + d]; lpos[L * 6 + 3 + d] = pos[b * 3 + d]; } }
-@@ -127,7 +128,7 @@ CLIP('now', {
-         // org links in the galaxy, cell links among the cells (by draw range)
-         const orgA = smooth((t - 5) / 2) * (1 - smooth((t - 12.5) / 1.5)), cellA = smooth((t - 28) / 1.5) * (1 - smooth((t - 33.5) / 1));
-         if (orgA > cellA) { lgeo.setDrawRange(0, orgLinks * 2); lmat.opacity = .28 * orgA; lmat.color.setRGB(.85, .12, .75); }
--        else { lgeo.setDrawRange(orgLinks * 2, (linkPairs.length - orgLinks) * 2); lmat.opacity = .7 * cellA; lmat.color.setRGB(1, .75, .28); }
-+        else { lgeo.setDrawRange(orgLinks * 2, (linkPairs.length - orgLinks) * 2); lmat.opacity = .18 * cellA; lmat.color.setRGB(1, .75, .28); }
-         // camera: a slow push in, then frontal for the flat charts
-         camera.position.z = 2015 + (1 - smooth(t / 14)) * 500;
-         camera.lookAt(0, 0, 0);
-@@ -144,14 +145,13 @@ CLIP('now', {
+@@ -281,8 +281,7 @@ CLIP('now', {
        const a = win(t, .2, 13.8);
        text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
        text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
@@ -140,27 +86,7 @@ index f061493..05a57b8 100644
        text('names in our public repositories', 1800, 920, { size: 30, weight: 600, align: 'right', alpha: win(t, 3.6, 13.8) });
        const legend = [['690 agents', C.tealhi], ['83 conductors', C.magenta], ['20 maestros', '#ffffff'], ['14 sub-agents', C.mint], ['7 outside models', C.lilac], ['5 panel members', C.amber]];
        legend.forEach(([s, c], i) => {
-         const la = Math.min(a, win(t, 6 + i * .5, 13.8));
--        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 820 + i * 38, 9, 0, 7); g.fill(); g.restore();
--        text(s, 156, 829 + i * 38, { size: 26, weight: 600, alpha: la });
-+        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 760 + i * 40, 10, 0, 7); g.fill(); g.restore();
-+        text(s, 156, 769 + i * 40, { size: 26, weight: 600, alpha: la });
-       });
-     }
-     // B: the census (13.5 - 24.5)
-@@ -168,9 +168,9 @@ CLIP('now', {
-         });
-         const stats = [['124', 'public repositories read'], ['798', 'agent entries'], ['~390', 'seats'], ['~250', 'role types']];
-         stats.forEach(([n, s], i) => {
--          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1240 + (i % 2) * 300, y = 380 + Math.floor(i / 2) * 150;
-+          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1200 + (i % 2) * 340, y = 380 + Math.floor(i / 2) * 150;
-           text(n, x, y, { size: 64, weight: 800, face: 'd', color: C.text, alpha: sa });
--          text(s, x, y + 40, { size: 22, weight: 600, color: C.mute, alpha: sa });
-+          text(s, x, y + 42, { size: 24, weight: 600, color: C.mute, alpha: sa });
-         });
-       }
-     }
-@@ -178,8 +178,8 @@ CLIP('now', {
+@@ -317,8 +316,8 @@ CLIP('now', {
      {
        const T0 = 25.5, T1 = 34.5, a = win(t, T0, T1);
        if (a > 0) {
@@ -169,21 +95,18 @@ index f061493..05a57b8 100644
 +        text('*58* agile cells', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
 +        text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
          const fa = win(t, T0 + 2.5, T1);
-         text('median *7* members', 120, 930, { size: 34, weight: 700, acc: C.amber, alpha: fa });
-         text('film cells lasted *one or two days*', 560, 930, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
-@@ -193,9 +193,9 @@ CLIP('now', {
-         text('About *250* role types', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.tealhi, alpha: win(t, T0, T1), rise: 20 });
-         text('More roles, not fewer: each a narrow job one agent does well.', 120, 226, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
-         const ba = win(t, T0 + 2.2, T1);
--        text('the top 10 hold *32%*', X(-700), Y(330), { size: 32, weight: 700, acc: C.magenta, alpha: ba });
-+        text('the top 10 hold *32%*', X(-560), Y(250), { size: 32, weight: 700, acc: C.magenta, alpha: ba });
-         text('*155* role types (62%) are held by exactly one agent', X(-60), Y(-10), { size: 32, weight: 700, acc: C.magenta, alpha: win(t, T0 + 3, T1), maxW: 760 });
+         text('median *7* members', 120, 950, { size: 34, weight: 700, acc: C.amber, alpha: fa });
+         text('film cells lasted *one or two days*', 560, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
+@@ -345,7 +344,7 @@ CLIP('now', {
+         line(colX(97) - 3, 912, colX(97) - 3, 924, { color: C.magenta, lw: 3, alpha: sa });
+         line(colX(251) + 3, 912, colX(251) + 3, 924, { color: C.magenta, lw: 3, alpha: sa });
+         text('*155* role types (62%) are held by exactly one agent', colX(97), 890, { size: 32, weight: 700, acc: C.magenta, alpha: sa });
 -        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
 +        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
          const pa = win(t, T0 + 4.2, T1);
          card(1240, 300, 560, 150, { alpha: pa, bar: C.amber });
          text('PrompTugal.news, 17 days', 1280, 350, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: pa });
-@@ -213,7 +213,7 @@ CLIP('now', {
+@@ -363,7 +362,7 @@ CLIP('now', {
            card(120, y, 780, 100, { alpha: ra, bar: C.mint });
            text(k, 160, y + 60, { size: 24, face: 'm', weight: 600, color: C.mint, alpha: ra });
            text(v, 330, y + 48, { size: 34, face: 'm', weight: 600, alpha: ra });
@@ -192,7 +115,7 @@ index f061493..05a57b8 100644
          });
          // one seat, eleven sessions
          const sa = win(t, T0 + 2.4, T1);
-@@ -224,7 +224,7 @@ CLIP('now', {
+@@ -375,7 +374,7 @@ CLIP('now', {
            g.beginPath(); g.arc(cx, cy, 40 + s * 18, 0, 7); g.stroke(); g.restore();
          }
          text('one seat, *11* sessions', cx, cy + 290, { size: 34, weight: 800, face: 'd', align: 'center', acc: C.mint, alpha: sa });
@@ -201,7 +124,7 @@ index f061493..05a57b8 100644
          const ra2 = win(t, T0 + 5, T1);
          text('Recycled before *300,000* tokens: the seat lives in its repository, not in a conversation.', 120, 700, { size: 30, weight: 600, acc: C.mint, maxW: 820, alpha: ra2 });
          text('193 sessions on one account (30 Nov): 116 past 300k, 39 past 600k', 120, 820, { size: 24, face: 'm', weight: 500, color: C.mute, maxW: 840, alpha: win(t, T0 + 6, T1) });
-@@ -246,17 +246,17 @@ CLIP('now', {
+@@ -396,17 +395,17 @@ CLIP('now', {
            line(cx, cy, x, y, { color: signed ? c : 'rgba(255,255,255,.15)', lw: signed ? 3 : 2, alpha: ra });
            g.save(); g.globalAlpha = ra; g.fillStyle = c; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.restore();
            if (signed) glow(x, y, 60, 'rgba(255,255,255,.5)', ra * (1 - seg(t, T0 + 1.8 + i * .9, T0 + 2.6 + i * .9)));
