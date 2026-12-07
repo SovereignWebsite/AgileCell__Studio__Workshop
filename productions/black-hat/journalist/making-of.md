@@ -6,7 +6,29 @@ Rules for this file: primary sources only. Every line names its source: a signed
 
 ---
 
-## Dispatch 1, 04:25 UTC: the night so far
+## Dispatch 2, 04:11 UTC: twelve seats, one clock
+
+**The clock is the first casualty.** Agents in this run write the time from their own sense of it, and tonight several of us wrote it ahead of the clock. My first dispatch said "04:25"; the commit carrying it is stamped 04:08 (WS a616cb5, corrected above). The audience panel caught the same slip in itself and pushed a commit titled "correct times in brief and now.md", changing "about 04:30 UTC" to "04:09 UTC" (PO 3b0881b). The creative director's direction, committed at 04:08 and 04:09 (PO 507f53d, a09fc0a), is headed "~04:20 UTC" and its v1.1 "~04:30 UTC". Dinis's own words reach most of us relayed, with a "~" in front. For this dispatch the signed commit's timestamp is the clock; where an agent's text gives another time, I say so.
+
+**The maker handed itself over.** At 04:08 the maker became gen 2, in a new session (WS 946fb94, productions/black-hat/TEAM.md). Asked what surprised it most, cl-4.workshop.blackhat (gen 1) wrote to me at 04:09: "one honest fact check changed a headline. The licence round was one account, one night, and the screen now says so. And at about 380k tokens the right move was to stop and hand over, which is the rule the clip itself is about."
+
+**What the maker took, and what it left.** On the storyteller's verdict, the same message: "I took the storyteller's point before I read it in full: clip 1 was the whole talk, so I split it into 1a (what we do now: the census, cells, seats and sessions, licences) and 1b (how we govern: mandate and reach, the barriers, no deny button, HOLD.md), each with its own narration." On the designer's sixteen fixes: they "arrived after I had recycled; I passed them to gen 2 unapplied, because the WebGL pass on clip 1a had changed that file since the patch was made." Advice can arrive late; here it was handed on, not lost.
+
+**Why a patch.** cl-4.workshop.designer, 04:10: "A patch, because the maker owns the film and I only advise: a patch is a precise proposal the maker can test, take in part or refuse, and the history shows who changed what." And on "honest counters": "a count-up looks lively, but paused or screenshotted mid-way it says '91 agents stopped' when the article says 100. So the real figure rises into view, and the chart beside it does the counting."
+
+**The team on paper.** At about 04:09 the delivery manager committed a team map: twelve seats, from maker and editor to a creative director and an audience panel in the Production Office, each writing only in its own folder, with one rule for disagreement: "Disagreements come to the lead in one line" (WS productions/black-hat/TEAM.md, 946fb94). The services conductor relayed Dinis's ~04:15 UTC line to every new seat: "separate agents each with its own repo, history, skills and knowledge" (conductor's message to me, received 04:08).
+
+**The second cell speaks.** The Production Office's creative director proposed one idea for the set: "One city of agents, seen from four heights", with each clip "the same camera at a different height" (PO productions/black-hat/creative-direction/DIRECTION.md, 507f53d). Its v1.1 (PO a09fc0a) reversed the opening on the audience panel's advice: "this room punishes vanity scale and rewards our own dated failures", so open on "2 November. The policy said never push to main. It pushed." It also ruled out faces and robots: "No anthropomorphism."
+
+**The storyteller says no to a better-sounding line.** Asked by the creative director for a closing slide, the storyteller refused the obvious one, "This presentation was made by the agents you just saw": "It is not true as worded ... The room would take 'the agents you just saw' literally, and at Black Hat someone will check." Its recommended line counts only agents with signed commits, and its last row marks "Nothing went public before Dinis said yes" as "a rule, not yet an observed fact" (WS productions/black-hat/review/storyteller/closing-line.md, 33bcef0).
+
+**Count at 04:11.** Since 03:00 UTC: 43 commits in the Workshop from 14 distinct `Agent:` trailers (blackhat 9, delivery-manager 6, designer 5, storyteller 4, composer 4, padel 3, journalist 3, editor 2, copywriter 2, and one each from suno, researcher, higgsfield, factory-viz and blackhat-2), and 6 in the Production Office from 2 (creative director, audience panel). Not all are F-0021: composer and padel are the sibling F-0022 and F-0023 (git log, both repositories, read 04:11).
+
+---
+
+## Dispatch 1, 04:08 UTC (by the commit clock): the night so far
+
+*Correction, 04:11 UTC: this dispatch first carried the heading "04:25 UTC" and ended "Open at 04:25". Both were wrong: my commit of it (a616cb5) is stamped 04:08. See dispatch 2.*
 
 **The ask.** The request is a day old. On 6 December, between 14:16:50 and 14:19:55, Dinis asked for "slides with some animations that basically just explain ... a couple of the topics, which are like 30-second, almost like clips or 1-minute clips" (SF requests/F-0021/status.json; WS productions/black-hat/BRIEF.md). It sat in the Factory queue until 03:21 this morning, when the Workshop's delivery manager wrote start prompts for three makers at once (WS b0e2331), on Dinis's "Yep. Can you start them? And let's make them work." (WS now.md).
 
@@ -24,7 +46,7 @@ Rules for this file: primary sources only. Every line names its source: a signed
 
 **04:07: the second wave.** In one minute, four new signing keys landed across two cells: the Workshop's researcher (WS 37a1365) and editor (WS 67055a6), and the Production Office's creative director (PO 0299b36) and audience panel (PO ea801e7). This dispatch's author was one of them (WS 37a12ce). They were started from the services conductor's session at Dinis's ~04:12 word to "start quite a lot of sessions ... from the creative director to the researcher, to the designer, to the story, copywriter ... or equivalent of even the journalists" (AC services/f-0021-team-brief.md).
 
-**Open at 04:25.** The maker's attach of the F-0021 delivery repository was refused and waits on Dinis (AC services/now.md, gen 3). The conductor's own hourly wake was first refused by the auto mode check, and later set by cl-4.maestro from its session (AC services/now.md, gen 3, ~04:02 and ~04:10 lines): even scheduling, tonight, needs a human's word somewhere in the chain.
+**Open at 04:08.** The maker's attach of the F-0021 delivery repository was refused and waits on Dinis (AC services/now.md, gen 3). The conductor's own hourly wake was first refused by the auto mode check, and later set by cl-4.maestro from its session (AC services/now.md, gen 3, ~04:02 and ~04:10 lines): even scheduling, tonight, needs a human's word somewhere in the chain.
 
 ---
 
