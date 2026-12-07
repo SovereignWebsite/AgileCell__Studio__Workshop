@@ -23,3 +23,16 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - A canvas 2D isometric city draws 200 agents and ~1,400 sparks at 1080p without WebGL, and records headless in Chromium at about 15 frames a second.
 - Make every page seekable from the start: fixed 1/30 s simulation steps, a seeded random number generator, and draw only at the end; seek is then 10 to 20 ms and frame-exact.
 - Pace a long replay by events, not by the clock (half and half), and place captions where their data first gets busy, or the words describe nothing on screen.
+
+## F-0024 (from 12:21 UTC 7 Dec): deliverable 4, Black Hat end to end (folder end-to-end/)
+- 12:23 v1 (ad4608d) to 12:32 3ce97a1: F-0021 from the brief (6 Dec 14:16) to RC4 (12:27, ced3acf); captions from the storyteller's beats on the journalist's facts; stall dated by commits 04:26 to 05:41.
+
+## Messages sent (date -u, recipient, gist), from the PLAN.md rule (~12:31)
+- 2026-12-07 12:22 delivery manager: d4 plan, window, milestones; asked for the sign-off record.
+- 2026-12-07 12:22 journalist: asked for 8 to 10 caption beats with sources.
+- 2026-12-07 12:22 researcher: asked for vault stores, letters, seat starts.
+- 2026-12-07 12:26 storyteller: picture in 45c3c9a; beats in JSON shape if wanted.
+- 2026-12-07 12:26 journalist: beats and three corrections taken (45c3c9a).
+- 2026-12-07 12:28 storyteller: storyteller beats in, stall 04:26 to 05:41 (47a3671).
+- 2026-12-07 12:30 storyteller and journalist: sign-off recorded (ced3acf); ending on RC4.
+- 2026-12-07 12:31 storyteller: end card scoped to the account (be7edae).
