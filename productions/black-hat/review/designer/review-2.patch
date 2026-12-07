@@ -1,0 +1,60 @@
+diff --git a/productions/black-hat/film/clips/incidents.js b/productions/black-hat/film/clips/incidents.js
+index bf9286c..c893626 100644
+--- a/productions/black-hat/film/clips/incidents.js
++++ b/productions/black-hat/film/clips/incidents.js
+@@ -228,7 +228,7 @@ CLIP('incidents', {
+           card(x, 360, 270, 150, { alpha: wa, fill: 'rgba(0,0,0,.4)', stroke: col, lw: 3 });
+           icon('warn', x + 50, 410, 44, col, wa);
+           text(n, x + 90, 422, { size: 34, weight: 800, face: 'd', color: col, alpha: wa });
+-          text(s2, x + 30, 475, { size: 22, weight: 500, maxW: 220, alpha: wa });
++          text(s2, x + 30, 472, { size: 25, weight: 600, maxW: 230, lh: 1.1, alpha: wa });
+         });
+         text('Met Office impact-based warnings, since 2011', 160, 560, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 1.8, T1) });
+         const pa = win(t, T0 + 2.4, T1);
+diff --git a/productions/black-hat/film/clips/now.js b/productions/black-hat/film/clips/now.js
+index 1168ecf..d44ff94 100644
+--- a/productions/black-hat/film/clips/now.js
++++ b/productions/black-hat/film/clips/now.js
+@@ -279,6 +279,7 @@ CLIP('now', {
+     // A: one person, many accounts, a galaxy (0 - 13.5)
+     {
+       const a = win(t, .2, 13.8);
++      H.scrim(90, 120, 960, 180, a); H.scrim(100, 720, 420, 300, win(t, 6, 13.8)); H.scrim(1120, 720, 720, 230, win(t, 3.2, 13.8));
+       text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
+       text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
+       H.odo('819', 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) }, seg(t, 3.2, 4.2));
+@@ -405,6 +406,7 @@ CLIP('now', {
+         text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 300, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
+         // the numbers
+         const na = win(t, T0 + 6.4, T1), k = ease(seg(t, T0 + 6.4, T0 + 8));
++        H.scrim(1150, 380, 700, 230, na);
+         H.odo('9', 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na }, k);
+         text('licences to six agents, in the first 12.5 hours', 1330, 470, { size: 30, weight: 600, maxW: 480, alpha: na });
+         text('every one with conditions · one withheld', 1330, 540, { size: 26, weight: 500, color: C.mute, maxW: 480, alpha: na });
+diff --git a/productions/black-hat/film/engine.js b/productions/black-hat/film/engine.js
+index 09206ba..04ce0ca 100644
+--- a/productions/black-hat/film/engine.js
++++ b/productions/black-hat/film/engine.js
+@@ -72,6 +72,13 @@
+     g.restore();
+   }
+ 
++  // Scrim (designer review 2): a soft, feathered dark patch under a text block that sits on moving points.
++  function scrim(x, y, w, h, a = 1, strength = .92) {
++    if (a <= 0.001) return;
++    g.save(); g.globalAlpha = a * strength; g.filter = 'blur(18px)'; g.fillStyle = '#000';
++    g.fillRect(x, y, w, h); g.fillRect(x + 20, y + 20, w - 40, h - 40); g.restore();
++  }
++
+   // ---------- shapes ----------
+   function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+   function card(x, y, w, h, o = {}) {
+@@ -173,7 +180,7 @@
+   // ---------- player ----------
+   const CLIPS = {};
+   window.CLIP = (id, def) => { CLIPS[id] = def; };
+-  const H = { odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
++  const H = { scrim, odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
+   window.H = H;
+ 
+   let clip = null, cur = 0;

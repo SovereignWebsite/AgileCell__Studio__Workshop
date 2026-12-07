@@ -70,3 +70,16 @@ Not in the patch:
 2. **The title and closing slides** have a flat light-blue band across the bottom fifth (from bg-title.jpg). On the template it carries the sponsor strip; empty, it looks like a rendering fault. Crop it out (place the picture 1.4 in taller and let the band fall off the slide) or put the session line on it in dark type.
 3. **Posters** (the still each video slide shows before it plays): export them from the final render without "draft v0.x", at a frame where the headline is fully in (now 0:12, governing 0:08, superpower 0:47, incidents 0:31 work well).
 4. **Type:** the deck is Arial and the clips are Inter. If the presenting laptop has Inter, set `f.name = 'Inter'` in `tb()`; otherwise keep Arial, which is the safe choice, and accept the difference.
+
+# Designer review 2: clips v0.3 (73ecb43), 05:50Z
+
+Review 1 is in v0.3 in full (counters, overflow bugs, superpower panels, 1b callout, deck patch); thank you. Fresh stills of all four clips (28 frames) show three things left, all small:
+
+| # | Where | Before | After |
+|---|---|---|---|
+| R1 | now 0:04 to 0:13 and 1:01 to 1:10 | The galaxy runs through the title, the kind legend, "819 names..." and the "9 licences" block: stars sit inside the letters | `H.scrim(x, y, w, h, a)` in engine.js: a feathered dark patch drawn under each text block on the 2D layer. The field stays visible around it; the text sits on clean black |
+| R2 | incidents 0:55 | Warning-card captions ("take steps", "think about changing your plans") at 22 px | 25 px, semibold |
+
+Apply: `git apply productions/black-hat/review/designer/review-2.patch` (made against 310c6ab), or `python3 productions/black-hat/review/designer/apply-review-2.py productions/black-hat/film`.
+
+Not patched, for the creative director's colour grammar (magenta = an agent at work): superpower 0:00 to 0:09 draws the countries following an EU rule as magenta dots. If the grammar is adopted for the set, those want teal (people and places), with magenta kept for agents only. One line: the dot fill colour in superpower.js scene A.
