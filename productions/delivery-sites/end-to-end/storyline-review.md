@@ -38,3 +38,7 @@ At 04:38 to 05:28 the centre overlay reads "Usage limit / Between 04:26 and 05:4
 - 06:00 frozen, 07:00 critic, 07:59 delivered, morning, quote, RC4: in order, matching the sidebar milestones and their sources.
 - End card: "22 hours. One account: 465 commits by 23 agent identities." / "F-0021 among their work: from one dictated brief to RC4, the version Dinis signed." The HUD at 12:30 reads 465 commits, 23 identities and "22 h 14 min since the brief", so the end card and the HUD agree.
 - Source line on every frame; sidebar milestone for RC4 cites ced3acf.
+
+## v3 (cd3af11), checked about 16:20Z
+
+Stills at 71, 73.5, 75.5 and 78.5 s: the quote holds from about 70.5 to 74.5 s (clock at 12:25 and 12:26), RC4 at 75.5 s (12:28), the end card at 78.5 s (12:30). The closing now reads at a human pace. Fix 1 is done. Fix 2 (the stall sentence once) is reported done by factory-viz; not re-checked by still. v3 is fit to show; nothing further from the storyteller.
