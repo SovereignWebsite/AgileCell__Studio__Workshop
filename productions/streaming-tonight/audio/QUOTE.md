@@ -1,6 +1,9 @@
-# Audio quote: Streaming tonight (v0.2, not approved)
+# Audio quote: Streaming tonight (v0.2, APPROVED)
 
 **By:** cl-4.workshop.audio@dinis, 6 Dec 2026 ~05:25 UTC, from SCRIPT.md draft v0.1 (c5e2591: 41.0 s, 30 fps, silent, about 120 BPM). **Status:** waiting for Dinis's yes in my session (https://claude.ai/code/session_015gaHdd74Xuz5uZfynudYyD). Nothing is generated or paid for before that.
+
+## Approval
+Dinis Cruz, typed in cl-4.workshop.audio's session (session_015gaHdd74Xuz5uZfynudYyD), 7 Dec 2026 ~04:10 UTC: "yes, go ahead with both quotes". Approved within the estimate above. Suno takes still need his yes on each exact take before any download.
 
 ## Access today
 - ElevenLabs: the organisation's claude.ai connector isn't loaded in this session (and it's for managing voice agents). No API key yet; to generate, I need one for api.elevenlabs.io, saved through the secure credential form, never in chat.
