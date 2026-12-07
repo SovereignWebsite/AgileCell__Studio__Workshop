@@ -28,7 +28,7 @@ ap.add_argument('--posters', required=True, help='folder with slideN.png, N the 
 ap.add_argument('--out', required=True)
 ap.add_argument('--swap', action='append', default=[], help='clip id=video file')
 ap.add_argument('--stills', action='store_true', help='posters only, no videos: a small file for checking an app opens the deck')
-ap.add_argument('--no-notes', action='store_true', help='leave out the speaker notes')
+ap.add_argument('--notes', action='store_true', help='add speaker notes (credits, provenance); off by default because Keynote will not open python-pptx notes')
 ap.add_argument('--no-spacing', action='store_true', help='leave out the letter spacing on the small headings')
 ap.add_argument('--music', default='', help='disclosure for a swapped-in video with music, added to the close slide')
 A = ap.parse_args()
@@ -133,7 +133,7 @@ def lines(text, size, width, bold=False):  # a rough wrap estimate for Arial
 
 
 def notes(s, *parts):
-    if A.no_notes:
+    if not A.notes:
         return
     s.notes_slide.notes_text_frame.text = '\n'.join(p for p in parts if p)
 

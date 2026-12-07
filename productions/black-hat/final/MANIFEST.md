@@ -53,7 +53,7 @@ Dinis, in the editor's session ~11:07 to ~11:20 UTC: speakers and session detail
 | Output or input | SHA-256 | Size | Notes |
 |---|---|---|---|
 | F-0021-deck-RC4.zip (deck.html, media/, stills/, deck.pdf; no deck-single.html) | `18e794bb831cd3436c288c63d310a7bcf99b046f7854e9ac54e8803e11ff01aa` | 144,589,248 B | not yet in the vault |
-| F-0021-deck-RC4.pptx (17 slides, six videos embedded, byte-identical to the media below) | `ab69fa92ad865b4a60f2b28af7582614be3d3e38d749067e05a8cf705315d515` | 100,198,811 B | not yet in the vault |
+| F-0021-deck-RC4-keynote.pptx (17 slides, six videos embedded, byte-identical to the media below; links on shapes, no speaker notes: Keynote would not open the first copy, ab69fa92..., and Dinis's tests ~11:45 UTC showed the notes were why) | `157a22be07738a04d87ddb8b2ee0de57dae17986677d7aa2edc777a1fb8959b0` | 100,184,306 B | not yet in the vault |
 | deck.html | `502c92efbfb08095d084690b7989c20bfbb16dc7dceb907ead14469b3b0b1d47` | 14,276 B | in the zip |
 | deck.pdf | `6cbbcd5dabeb6ae673ad661b08bab9acac83240c170831fb863ec58c99276ae8` | 1,112,210 B | in the zip |
 | viz-factory.mp4 (614fda9 picture, Dinis's song, 64 s, 2.5 s fade) | `1f4e39c6b1ecc729629cc73af317280b5213506c386f6d6591da1e9f3481946b` | 31,834,585 B | picture 6a578ed2..., audio from his upload |
