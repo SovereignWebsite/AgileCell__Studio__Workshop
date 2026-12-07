@@ -40,3 +40,4 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 15:54 | conductor | d3 status after the pause; two PLAN.md lines to correct (vault and link holder; preview/ path) |
 | 16:41 | conductor | hourly: no change; RC4 check waits on Dinis's song |
 | 17:41 | conductor | hourly: no change; d6 rule from ffcf860 read |
+| 17:43 | conductor | my error: 30f6206 carries the conductor's Claude-Session; signers refuse it; owner override needed from Dinis |
