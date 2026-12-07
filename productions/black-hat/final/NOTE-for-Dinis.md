@@ -6,12 +6,12 @@
 
 | Video | Version | Length | sha256 (first 16), narrated / silent | Vault vthdr7iw (private; no share links, as vault links carry a key) |
 |---|---|---|---|---|
-| 1b How we govern them | maker final, e0d3442 | 62 s | cf94bd5a656d8ad4 / e76e4db622732b87 | editor/rc/ (delivery manager) |
-| 1a What we are doing right now | maker final, e0d3442 | 78 s | a6ea5e63a110f73a / 76bd9dfb0adaaf81 | editor/rc/ |
-| 3 Classifying AI control incidents | maker final, e0d3442 | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | editor/rc/ |
-| 2 Regulation is Europe's superpower | maker final, e0d3442 | 66 s | 4748aced44b65718 / 718ccb529e41d8b7 | editor/rc/ |
+| 1b How we govern them | maker final, e0d3442 | 62 s | cf94bd5a656d8ad4 / e76e4db622732b87 | editor/rc1-e0d3442/media/ |
+| 1a What we are doing right now | maker final, e0d3442 | 78 s | a6ea5e63a110f73a / 76bd9dfb0adaaf81 | editor/rc1-e0d3442/media/ |
+| 3 Classifying AI control incidents | maker final, e0d3442 | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | editor/rc1-e0d3442/media/ |
+| 2 Regulation is Europe's superpower | maker final, e0d3442 | 66 s | 4748aced44b65718 / 718ccb529e41d8b7 | editor/rc1-e0d3442/media/ |
 | Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 (silent) | factory-viz/final/factory-city-614fda9.mp4 |
-| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc/ |
+| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc1-e0d3442/media/ |
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
 
@@ -20,7 +20,7 @@ Each file was rendered by the editor from its maker's commit and matches the sha
 - Workshop commit: `a85fa22` (deck source, productions/black-hat/final/)
 - Maker's film commit: `e0d3442`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
 - Package: `F-0021-deck-e0d3442.zip` (267 MB), sha256 `9d3a1280b07a9cae173aa98181056f5cce6781959028ce23bdbcb4431ba588f7`; inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
-- Rebuilds byte for byte from those commits (final/rc.sh); the delivery manager re-runs it and checks the sha256s before the vault (vthdr7iw, editor/rc/).
+- Rebuilt independently by the delivery manager from the same commits: byte-identical. Stored in vault vthdr7iw at editor/rc1-e0d3442/ (package, deck files, the ten videos, SHA256SUMS).
 
 ## What is in it (17 slides)
 

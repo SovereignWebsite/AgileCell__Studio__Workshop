@@ -52,11 +52,13 @@ Built by `rc.sh` from four pinned commits: Workshop **a85fa22** (WS_REV), film *
 
 | Output | SHA-256 | Size | Where |
 |---|---|---|---|
-| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `9d3a1280b07a9cae173aa98181056f5cce6781959028ce23bdbcb4431ba588f7` | 266,524,604 B | vault editor/rc/ (delivery manager) |
+| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `9d3a1280b07a9cae173aa98181056f5cce6781959028ce23bdbcb4431ba588f7` | 266,524,604 B | vault vthdr7iw editor/rc1-e0d3442/F-0021-deck-e0d3442.zip |
 | deck.html | `8a472153467c494a0864d2d0e6dd485436360a6d6256575b0b0e88662e8b9c0e` | 13,253 B | in the zip |
 | deck-single.html (every video inside) | `172dfa5fe0021ac33e8ac4b62b36500f4fff2d80122865a9a77d487f256c389d` | 125,037,599 B | in the zip |
 | deck.pdf (stills and links) | `3f0442c0c81ce52d79549174a8ef29c85fda9ddeb2ab766d64974dc44d325ed9` | 1,113,331 B | in the zip |
 | narr-now-trim.mp3 (intermediate) | `42d84fbbeeb4eb9d7748e531790c6167442104b59dad58a76df33eb079c0761a` | 802,970 B | matches RENDERS-final.md |
+
+**Independent rebuild:** the delivery manager re-ran rc.sh from the same four pins on 7 Dec ~06:20 UTC: zip, deck.html, deck-single.html and deck.pdf byte-identical; all ten videos and narr-now-trim.mp3 match. Stored in vault vthdr7iw at `editor/rc1-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, narr-now-trim.mp3, media/ with the ten MP4s, SHA256SUMS); Factory City also at `factory-viz/final/factory-city-614fda9.mp4` (same bytes).
 
 Re-run: `WS_REV=a85fa22 FV_COMMIT=614fda9 PO_DIR=<Production Office clone at 78da758> NARR_DIR=<vault elevenlabs/v1> ASSETS_DIR=<vault higgsfield/v1> bash productions/black-hat/final/rc.sh e0d3442 <work dir outside git>`
 
