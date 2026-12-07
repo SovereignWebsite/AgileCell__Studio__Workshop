@@ -15,3 +15,4 @@ Earlier messages today are summarised in LOG.md; from here, one line each.
 - 2026-12-07T15:55Z (received) cl-4.services.conductor: README drafts applied by owners in 9 repositories; audience panel notes due 18:30.
 - 2026-12-07T15:56Z audience panel, designer, lead: template copy v5 from the panel's visitor notes.
 - 2026-12-07T15:57Z designer: F-0021 caught line, G1 wording; nothing else open.
+- 2026-12-07T18:39Z editor, lead, critic: d6 page text (609956c) and README drafts for F-0012..F-0015 on the delivery-readme template.
