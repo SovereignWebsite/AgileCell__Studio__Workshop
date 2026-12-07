@@ -66,6 +66,7 @@ timestamped and most of them tied to a named agent:
 cd productions/black-hat/research/tools
 python3 -I extract-timeline.py --out /tmp/timeline.json --paths      # about 1 minute, 14 repositories, no keys
 python3 -I to-gource.py /tmp/timeline.json --since 2026-12-06T14:16:00Z   # writes gource.log, captions.log, logstalgia.log
+bash render-gource.sh 2026-12-06T14:16:00Z out.mp4                     # both steps plus a 1080p Gource render (needs gource, xvfb-run, ffmpeg)
 ```
 
 - `--repos file` takes any list of `owner/name` (the account can see more than 200 public repositories across

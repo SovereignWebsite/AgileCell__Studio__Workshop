@@ -15,6 +15,9 @@ could not be checked, it says so. Software licences do not cover artwork: check 
 1. **Gource on our real commits** (way 1) is the fastest honest "agents flying around": `tools/to-gource.py` already
    writes `gource.log` and `captions.log` from our timeline. A 30 to 40 second shot of 6 to 7 Dec takes minutes once
    Gource is installed (`apt-get install gource`). GPL-3.0 applies to the tool, not to the video we render with it.
+   **Tested 04:18 UTC 7 Dec**: `bash tools/render-gource.sh 2026-12-06T14:16:00Z out.mp4` rendered a 21.6 s 1080p
+   clip of the F-0021 window (1,560 log lines, 40 agents, colour by team) in about two minutes; a frame is in
+   `stills/gource-f0021-window-0416.jpg`. The clip itself is outside git (9 MB).
 2. **Requests as balls flying to role paddles** (way 3, Logstalgia; or our own canvas take on code_swarm, way 2):
    `tools/to-gource.py` writes `logstalgia.log` from messages, decisions, phase moves and feedback.
 3. **A closing still**: the aggregated handover graph (way 10's idea) or one real request as a sequence diagram

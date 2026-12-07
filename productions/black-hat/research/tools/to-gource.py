@@ -8,9 +8,9 @@ Writes, next to timeline.json:
                   by the agent who sent it, so handovers show as two agents visiting the same leaf)
   captions.log    timestamp|caption   (Gource --caption-file: request state changes and Dinis's decisions)
   logstalgia.log  timestamp|from|/to/what|code|size|success|colour|||vhost   (one ball per message, decision, phase, feedback)
-Colours are by account (cl-1, cl-3, cl-4, ...), so each account is one hue. Formats from the Gource and Logstalgia
+Colours are by team (workshop, services, maestro, production-office, ...), so each team is one hue. Formats from the Gource and Logstalgia
 READMEs (https://github.com/acaudwell/Gource, https://github.com/acaudwell/Logstalgia).
-Example render (Gource 0.5x): gource gource.log --caption-file captions.log -s 0.4 --key --hide filenames \\
+Example render (Gource 0.5x): xvfb-run -a -s "-screen 0 1920x1080x24" gource gource.log --caption-file captions.log -s 6 --hide filenames,mouse,progress \\
   --title "Our agents, 6 to 7 Dec 2026" -1920x1080 -o - | ffmpeg -y -r 60 -f image2pipe -vcodec ppm -i - -pix_fmt yuv420p out.mp4
 """
 import json, sys, os, re, hashlib, datetime, argparse
@@ -19,13 +19,17 @@ a = ap.parse_args()
 r = json.load(open(a.timeline)); out = os.path.dirname(os.path.abspath(a.timeline))
 PALETTE = ["E6194B", "3CB44B", "FFE119", "4363D8", "F58231", "911EB4", "46F0F0", "F032E6", "BCF60C", "FABEBE", "008080", "E6BEFF"]
 def colour(agent):
-    acct = (agent or "unknown").split(".")[0]
-    return PALETTE[int(hashlib.md5(acct.encode()).hexdigest(), 16) % len(PALETTE)]
+    """By team: the part after the account (cl-4.workshop.x -> workshop; cl-3.maestro -> maestro), so each team is one hue."""
+    parts = (agent or "unknown").split("@")[0].split(".")
+    team = parts[1] if len(parts) > 1 and parts[0].startswith(("cl-", "account-")) else parts[0]
+    team = team.split("-gen")[0]
+    return PALETTE[int(hashlib.md5(team.encode()).hexdigest(), 16) % len(PALETTE)]
 def ts(t): return int(datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp())
 def short(agent): return (agent or "unsigned").split("@")[0]
 g, caps, lg = [], [], []
 for e in r["events"]:
     if not (a.since <= e["t"] <= a.until): continue
+    if e.get("t_precision") == "day": continue   # letters dated to the day only: no honest place on a minute clock
     t, who, repo = ts(e["t"]), short(e.get("from")), e["repo"].split("/")[-1]
     k = e["kind"]
     if k == "commit" and e.get("from"):
