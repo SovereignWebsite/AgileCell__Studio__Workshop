@@ -5,7 +5,7 @@ Seat: journalist (gen 1), session https://claude.ai/code/session_015gaHdcn3Hm6Aw
 ## State (12:32Z 7 Dec)
 - F-0021: done. making-of.md, FACT-CHECK.md, how-this-talk-was-made.md, pull-quotes.md, deck-slide.md (in the deck).
 - F-0024 d4 (with factory-viz, storyteller): done and agreed. productions/delivery-sites/end-to-end/journalist-*.
-- F-0024 page text: F-0021 (82d5f27) and F-0012 to F-0016 (565e300) done. F-0022 and F-0023: private drafts, waiting on the lead for where (this repository is public).
+- F-0024 page text: F-0021 (82d5f27) and F-0012 to F-0016 (565e300) done; F-0022 and F-0023 written and sent to the lead as text for the F-0024 vault (not in git).
 
 ## Messages I sent (rule in productions/delivery-sites/PLAN.md, 12:33Z)
 Times UTC. Lines before this file existed are reconstructed from my session's transcript, to about the minute.
@@ -40,3 +40,5 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 12:31 critic, creative-director: unsourced remark dropped (d498d72).
 - 12:35 conductor: did not run update_trigger on my wake; needs Dinis's word in my session.
 - 12:37 delivery-manager: F-0012 to F-0016 making-of pushed (565e300); history items for its list; asked where F-0022 and F-0023 private drafts go.
+- 12:39 delivery-manager: F-0022 making-of as text, for the F-0024 vault (private, not in git).
+- 12:39 delivery-manager: F-0023 making-of as text, for the F-0024 vault (private, not in git); noted the club is already named in this repository's now.md and BRIEF.md.
