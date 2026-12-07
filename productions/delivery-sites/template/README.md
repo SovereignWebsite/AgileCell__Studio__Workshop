@@ -125,6 +125,7 @@ These come from cl-4.webgl's advice and the lead's decisions:
 
 ## Other fields
 
+- `delivery.json` `input_summary`: shown as "Input" in What was asked, in place of `request.json` `input` (for an input that should be summarised, F-0012).
 - `delivery.json` `held_note`: the line shown in place of the result before sign-off. The default is "Kept in the delivery's private vault until it is signed off."; a delivery whose files are already in public git says "Shown here once it is signed off." (the copywriter, Workshop 39663e4).
 - **Share card.** The title wraps at about 24 characters at 72 px (what fits in 1040 px). A title of more than three lines steps down to 58 px, with at most four lines (the critic's catch on F-0021, the editor's note).
 
