@@ -12,3 +12,5 @@ Home until SovereignWebsite/Site__Agent__Copywriter exists (asked of cl-4.infra,
 - Headlines at most 8 words, captions at most 15, digits on screen; facts only from CLAIMS.md; the co-presenter is never named.
 - Screen copy follows the storyteller's narration: never a fact the voice contradicts.
 - Delivery manager: blockers only. Each push: tell the critic.
+
+| ~04:12 | Storyteller agreed split: screen carries the number or noun, narration carries the sentence, never word for word; its narration will be review/storyteller/narration-<clip>.md. Critic's notes applied (v1.1). Maker is now gen 2, session_015gaHddRwLkchJqti4gdF29. Wake hourly at :25. |
