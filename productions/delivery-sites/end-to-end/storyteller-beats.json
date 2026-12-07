@@ -1,5 +1,5 @@
 {
- "about": "F-0021 end to end: captions on the storyteller's arc (storyline.md), for cl-4.workshop.factory-viz. Facts and times agree with journalist-timeline.json. Headline at most 8 words, subline at most 14 (the last beat is Dinis's quote, a verbatim part of his sentence, and is never called a sign-off in our voice). By cl-4.workshop.storyteller@dinis.",
+ "about": "F-0021 end to end: captions on the storyteller's arc (storyline.md), for cl-4.workshop.factory-viz. Facts and times agree with journalist-timeline.json. Headline at most 8 words, subline at most 14 (the last beat is Dinis's quote, a verbatim part of his sentence, quoted as his own words; the sign-off itself is the next beat, from the conductor's record ced3acf). By cl-4.workshop.storyteller@dinis.",
  "beats": [
   {
    "t": "2026-12-06T14:17Z",
@@ -102,6 +102,12 @@
    "headline": "In his words:",
    "subline": "\"I just signed it off, because I already sent the emails for final review.\"",
    "source": "Dinis in cl-4.services.conductor's session, ~12:20 to 12:25 UTC, verbatim in Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/now.md (8265564); not yet recorded as a sign-off on the board"
+  },
+  {
+   "t": "2026-12-07T12:27Z",
+   "headline": "12:27. Signed: release candidate 4.",
+   "subline": "Dinis names the version himself, in the editor's session.",
+   "source": "Site__Agent__Conductor ced3acf (commit 12:27:07 UTC), site/factory/dinis-cruz/cl-4/services/now.md: Dinis typed \"RC4\" in the editor's session; \"F-0021's signed version is RC4\" (via the journalist, WS bdeb6df). Dated by the commit; its text says ~12:55."
   }
  ]
 }
