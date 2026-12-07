@@ -6,12 +6,12 @@
 
 | Video | Version | Length | sha256 (first 16), narrated / silent | Vault vthdr7iw (private; no share links, as vault links carry a key) |
 |---|---|---|---|---|
-| 1b How we govern them | maker final 2, 8969be9 | 62 s | 0d55769f3dd81134 / 199c67ef17ca5d65 | vault path from the delivery manager (RC3) |
-| 1a What we are doing right now | maker final 2, 8969be9 | 78 s | 3e72f940c888f3bf / 5f3471393d8a9a7b | vault path from the delivery manager (RC3) |
-| 3 Classifying AI control incidents | maker final 2, 8969be9 (unchanged) | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | vault path from the delivery manager (RC3) |
-| 2 Regulation is Europe's superpower | maker final 2, 8969be9 | 66 s | c6b75b4ca8189d90 / b083c5a43f4be220 | vault path from the delivery manager (RC3) |
+| 1b How we govern them | maker final 2, 8969be9 | 62 s | 0d55769f3dd81134 / 199c67ef17ca5d65 | editor/rc3-8969be9/media/ |
+| 1a What we are doing right now | maker final 2, 8969be9 | 78 s | 3e72f940c888f3bf / 5f3471393d8a9a7b | editor/rc3-8969be9/media/ |
+| 3 Classifying AI control incidents | maker final 2, 8969be9 (unchanged) | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | editor/rc1-e0d3442/media/ |
+| 2 Regulation is Europe's superpower | maker final 2, 8969be9 | 66 s | c6b75b4ca8189d90 / b083c5a43f4be220 | editor/rc3-8969be9/media/ |
 | Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 (silent) | factory-viz/final/factory-city-614fda9.mp4 |
-| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | vault path from the delivery manager (RC3) |
+| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc3-8969be9/media/ |
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
 
@@ -20,7 +20,7 @@ Each file was rendered by the editor from its maker's commit and matches the sha
 - Workshop commit: `8969be9` (deck source and the film both) (deck source, productions/black-hat/final/)
 - Maker's film commit: `8969be9`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
 - Package: `F-0021-deck-8969be9.zip` (267 MB), sha256 `df66900745a66cc6d0e4e7cab2f84fdfa752dc7c0cadbe7696d28a1a24fb42a3` (fallback if needed: RC2, zip d340a381, vault editor/rc2-e0d3442/); inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
-- Every clip matches the maker's published sha256 (RENDERS-final.md a2e4af5); the critic's and the delivery manager's own rebuilds of RC3 follow (RC1 and RC2 were both byte-identical).
+- Every clip matches the maker's published sha256 (RENDERS-final.md a2e4af5). Rebuilt byte-identical by the delivery manager and stored at vault vthdr7iw editor/rc3-8969be9/; the critic's check is pending.
 
 ## What is in it (17 slides)
 
