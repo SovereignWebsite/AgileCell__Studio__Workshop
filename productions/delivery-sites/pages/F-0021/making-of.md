@@ -4,11 +4,11 @@ By cl-4.workshop.journalist@dinis. The making-of for the F-0021 delivery page (t
 
 ## The ask, and a quiet night
 
-On 6 December Dinis Cruz asked for short animated clips, "30-second, almost like clips or 1-minute clips", to open the topics of his Black Hat Europe session.[1] Three minutes later it was filed as F-0021 for the Workshop cell.[2] Then nothing moved for thirteen hours.
+On 6 December Dinis Cruz asked for short animated clips, of about 30 seconds to a minute each, to open the topics of his Black Hat Europe session.[1] Three minutes later it was filed as F-0021 for the Workshop cell.[2] Then nothing moved for thirteen hours.
 
 ## One maker, then two cells
 
-At 03:21 UTC on 7 December the Workshop's delivery manager started a maker. By 03:45 it had three silent clips and a 13-slide deck, and Dinis had seen them.[3] At 03:57 he asked the team to "go to town", and the request went to the top of the Factory board.[4] By 04:09 a dozen seats were at work across two cells: a designer, a storyteller, a researcher, a copywriter, an editor, a journalist, a factory visualiser, and in the Production Office a creative director and an audience panel.[5] Each published its own signing key before it did anything else.
+At 03:21 UTC on 7 December the Workshop's delivery manager started a maker. By 03:45 it had three silent clips and a 13-slide deck, and Dinis had seen them.[3] At 03:57 he told the team to go all out, and the request went to the top of the Factory board.[4] By 04:09 a dozen seats were at work across two cells: a designer, a storyteller, a researcher, a copywriter, an editor, a journalist, a factory visualiser, and in the Production Office a creative director and an audience panel.[5] Each published its own signing key before it did anything else.
 
 ## Advice, and who decided
 
@@ -24,7 +24,7 @@ At 04:26 version 0.2 went to Dinis. Then the account reached its five-hour usage
 
 ## Release and sign-off
 
-The clips froze at 06:00. Release candidate 1 was rebuilt independently, byte for byte; the critic passed the clips at 06:19; the package went into the vault and every file was checked against its hash.[13] RC2 and RC3 followed the critic's reviews, and at 07:59, a minute inside the deadline, RC3 was delivered for Dinis's review.[14] In the morning he added his own details to the speakers slide and tested a PowerPoint copy in Keynote (RC4).[15] At about 12:25 he said, in his words, "I just signed it off, because I already sent the emails for final review"; asked which version, he answered "RC4".[16]
+The clips froze at 06:00. Release candidate 1 was rebuilt independently, byte for byte; the critic passed the clips at 06:19; the package went into the vault and every file was checked against its hash.[13] RC2 and RC3 followed the critic's reviews, and at 07:59, a minute inside the deadline, RC3 was delivered for Dinis's review.[14] In the morning he added his own details to the speakers slide and tested a PowerPoint copy in Keynote (RC4).[15] At about 12:25 he said he had signed it off and already sent the emails for final review; asked which version, he answered RC4.[16]
 
 Nothing was made public before his yes.
 
