@@ -12,8 +12,12 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 04:25 937a993: decisions (232, 115 in Dinis's word) as white beams, from the researcher's flows.json; film paced by activity.
 - Blocked: add_repo Site__Agent__WebGL refused by the auto-mode classifier ("Unauthorized Access"); told the conductor; knowledge stays here.
 
+- 04:38 to 05:40 account usage limit; turns failed; resumed 05:42.
+- 05:43 d06ffaa label pills, legend line for white rings; data refreshed (bare clones had no fetch refspec: fixed).
+- 05:55 FINAL 614fda9: data to 05:43Z, 7,382 commits, 204 agent ids, 232 decisions, 68 notes; viz-factory.mp4 64 s, 30,234,095 bytes, sha256 6a578ed2254cf4c66d179da620321c8c30bdc151f4c5085d452599190c4eca2e; to Dinis (SendUserFile), lead (vault factory-viz/final/), editor, maker, critic.
+
 ## Next
-- ~06:50 final cut: re-fetch, re-extract (tonight's F-0021 work in the cl-4 zoom), render, hashes to the lead, editor, maker and critic, by 07:30.
+- Done unless the lead asks for a later refresh or fixes.
 
 ## What I learnt (for the WebGL library)
 - A canvas 2D isometric city draws 200 agents and ~1,400 sparks at 1080p without WebGL, and records headless in Chromium at about 15 frames a second.
