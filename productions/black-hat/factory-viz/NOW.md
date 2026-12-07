@@ -36,3 +36,6 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 12:28 storyteller: storyteller beats in, stall 04:26 to 05:41 (47a3671).
 - 2026-12-07 12:30 storyteller and journalist: sign-off recorded (ced3acf); ending on RC4.
 - 2026-12-07 12:31 storyteller: end card scoped to the account (be7edae).
+- 2026-12-07 12:35 delivery manager: d4 v1 3ce97a1, render sha256 f2c7ed46...7a79 (14,689,541 B, 80 s), for vault 1ad0bhjk.
+- 2026-12-07 12:35 critic: d4 v1 for check, points to verify (stall by commits, RC4 by ced3acf, scope).
+- 2026-12-07 12:35 Dinis (SendUserFile, this session): the v1 film.
