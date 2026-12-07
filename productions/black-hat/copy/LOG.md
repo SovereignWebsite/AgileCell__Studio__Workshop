@@ -9,8 +9,9 @@ Home until SovereignWebsite/Site__Agent__Copywriter exists (asked of cl-4.infra,
 | ~04:10 | copy/v1.md pushed (2e4ee60); sent to the delivery manager, maker, editor, critic. Proposed the split with the storyteller: it owns beats and narration, I own screen and deck words, screen is the shorter cut of the voice. |
 | ~04:12 | Storyteller agreed split: screen carries the number or noun, narration carries the sentence, never word for word; its narration will be review/storyteller/narration-<clip>.md. Critic's notes applied (v1.1). Maker is now gen 2, session_015gaHddRwLkchJqti4gdF29. Wake hourly at :25. |
 | ~04:16 | v1.2: creative director's notes (deck cold open on 2 November, census headline, closing line), storyteller's policy caveat, abp.sgit.ai traced to GAA (critic). |
+| ~04:18 | Storyteller: match screen copy to the maker's audio/ files once the maker takes a swap, not to the storyteller's proposals. Critic: nothing open on v1.2. Home repo Site__Agent__Copywriter exists; add_repo refused in this session (auto mode classifier, Unauthorized Access); told the parent, waiting on Dinis. |
 
 ## Working rules (knowledge to carry)
 - Headlines at most 8 words, captions at most 15, digits on screen; facts only from CLAIMS.md; the co-presenter is never named.
-- Screen copy follows the storyteller's narration: never a fact the voice contradicts.
+- Screen copy follows the maker's audio/narration-*.txt (not the storyteller's proposals): never a fact the voice contradicts, never word for word.
 - Delivery manager: blockers only. Each push: tell the critic.
