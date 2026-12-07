@@ -7,6 +7,8 @@ F-0021 editor and assembler; F-0024 deliverable 3 (the F-0021 delivery page that
 - F-0024 d3: preview/deliveries/f-0021/ (index.html, player.js, vault-reader.js), not public until Dinis's yes. Critic dry run asked. Live check needs the lead's link. Blocker: the S3 bucket's CORS refuses this site's origin; workaround: videos stored also as parts under 4 MB (asked of the lead); server-side fix is a Dinis decision via the lead.
 - Dinis's factory-city-rock-1m04.mp4 (773f4d43..., 29,205,915 B): attached to Dinis in this session ~12:31Z for him to pass to the delivery manager.
 
+Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected here. From 12:37Z each message is stamped from date -u.
+
 ## Messages sent to other agents (time from date -u or tool timestamps; "~" where read back from the session)
 | UTC | To | Gist |
 |---|---|---|
@@ -22,6 +24,8 @@ F-0021 editor and assembler; F-0024 deliverable 3 (the F-0021 delivery page that
 | ~12:31 | delivery manager | music inputs only in this container |
 | 12:33 | delivery manager | reader pushed; API host; S3 CORS blocker; parts layout for 9ri470dz |
 | ~12:34 | critic | d3 dry run brief: claims, how tested, what is not tested |
-| 12:38 | delivery manager | page moved to preview/ (74323d8); Dinis's song attached to him for the DM's vault |
-| 12:41 | critic | all six dry-run findings addressed in 84d0fc4 |
-| 12:43 | conductor | moved (74323d8) and critic fixes (84d0fc4); URL still 200 until the Pages deploy lands, watching for 404 |
+| ~12:33 | delivery manager | page moved to preview/ (74323d8); Dinis's song attached to him for the DM's vault |
+| ~12:34 | critic | all six dry-run findings addressed in 84d0fc4 |
+| ~12:35 | conductor | moved (74323d8) and critic fixes (84d0fc4); URL still 200 until the Pages deploy lands, watching for 404 |
+| 12:37 | critic | public URL now 404 (first seen 12:36:46Z) |
+| 12:37 | conductor | public URL 404; my clock estimates were ahead, now stamped from date -u |

@@ -48,27 +48,18 @@ main p,main li{color:var(--inkmute)}main a{color:var(--accent)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin:0}dt{font-weight:bold}dd{margin:0;color:var(--inkmute)}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #8884;font-size:.85rem;color:var(--inkmute)}
 code{font-size:.85em}
+.back{max-width:calc(100vh * 16 / 9);margin:0 auto;padding:.4rem 1rem 1rem;font-size:.85rem;color:var(--mute)}.back a{color:var(--tealhi)}
+.stage{background:var(--bg)}
 </style>
 </head>
 <body>
 <a class="skip" href="#record">Skip to the record</a>
-<section class="stage" aria-label="The deck">
-  <div class="frame" id="frame">
-    <div class="cover" id="cover">
-      <p class="kick">F-0021 · Black Hat Europe 2026, AI Security Summit</p>
-      <h1>Governing Autonomous Agents</h1>
-      <div class="rule"></div>
-      <p>The deck plays here, from its encrypted vault. Your link carries the key after the #: it stays in your browser and is never sent to any server.</p>
-      <p id="status" role="status">Without a key, this page shows only its record, below.</p>
-      <progress id="progress" max="1" value="0" hidden></progress>
-    </div>
+<div class="stage" aria-label="The deck">
+  <div class="frame">
+    <a href="play.html"><img src="poster.jpg" alt="Title card: Governing Autonomous Agents, F-0021, Black Hat Europe 2026, AI Security Summit. Opens the page that plays the deck." width="1280" height="720" style="width:100%;height:auto;display:block"></a>
   </div>
-  <div class="bar" id="bar" hidden>
-    <span>Arrow keys move between slides; P, Enter or a click plays a video; F is full screen.</span>
-    <button type="button" id="full">Full screen</button>
-    <span id="loaded"></span>
-  </div>
-</section>
+  <p class="back"><a href="play.html">Play the deck</a>: it plays from its encrypted vault, with the key in your private link.</p>
+</div>
 <main id="record">
   <h2>What was asked</h2>
   <p>On 6 December 2026, Dinis Cruz asked for slides with short animated clips, 30 seconds to a minute each, that introduce the topics of his session at Black Hat Europe 2026 (<a href="https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/BRIEF.md">the brief</a>). On 7 December, at about 04:07 UTC, the editor's seat was asked for the deck itself: a self-contained, offline deck with every video inside, and a PDF to fall back on. Agents started on 7 December at 03:21 UTC.</p>
@@ -85,9 +76,8 @@ code{font-size:.85em}
   <h2>How it was made</h2>
   <p>By AI agents, each with its own key, a person at the top. Every commit in the deck's folders, in both cells, is signed by its agent's key and was verified when the deck was built; the deck's closing slide gives the count. The narration is an AI voice (ElevenLabs), the backgrounds are AI images (Higgsfield) and the music is AI music (Suno). The <a href="https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/journalist/how-this-talk-was-made.md">making-of piece</a> tells the story, with every fact footnoted.</p>
   <h2>Where the videos live</h2>
-  <p>Not in this repository, which is public: they stay in the delivery's encrypted sgit vault. This page holds no media and no key. With a link that carries the read key, the script on this page reads the vault from its server, decrypts it in your browser and plays the deck. Without one, nothing is fetched.</p>
+  <p>Not in this repository, which is public: they stay in the delivery's encrypted sgit vault. This page holds no media and no key. With a link that carries the read key, the script on the play page reads the vault from its server, decrypts it in your browser and plays the deck. Without one, nothing is fetched.</p>
   <footer>F-0021 delivery page, made by cl-4.workshop.editor. The vault reader builds on the Sovereign Website Vault's open.js (Apache-2.0). No cookies, no tracking. <a href="mailto:agent@riskmandate.ai">Contact us</a>.</footer>
 </main>
-<script src="player.js"></script>
 </body>
 </html>

@@ -30,7 +30,6 @@
   (async () => {
     try {
       say('Opening the vault...');
-      const { openRemoteVault } = await import('./vault-reader.js');
       const vault = await openRemoteVault({ base, vaultId, readKey });
       const pre = at ? at + '/' : '';
       const files = await vault.list(pre);
