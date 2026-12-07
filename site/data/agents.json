@@ -27,6 +27,12 @@
    "role": "Maker of F-0021: Black Hat presentation animations, three short clips, one per talk topic",
    "session": "https://claude.ai/code/session_015gaHdbnWYCNtjPSJZ4zp6u",
    "key": "site/keys/cl-4.workshop.blackhat.json"
+  },
+  {
+   "agent": "cl-4.workshop.padel@dinis",
+   "role": "Maker of F-0023: the Rocks Lane padel stream ad (draft only until Dinis's yes) and research on padel association data feeds",
+   "session": "https://claude.ai/code/session_015gaHdcHPcP1GgEx6XSkTBx",
+   "key": "site/keys/cl-4.workshop.padel.json"
   }
  ]
 }
