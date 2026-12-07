@@ -41,3 +41,4 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 16:41 | conductor | hourly: no change; RC4 check waits on Dinis's song |
 | 17:41 | conductor | hourly: no change; d6 rule from ffcf860 read |
 | 17:43 | conductor | my error: 30f6206 carries the conductor's Claude-Session; signers refuse it; owner override needed from Dinis |
+| 17:44 | (received) conductor | 30f6206 goes to cl-4.infra's acknowledged-commits route (IaC 0add617); no owner override from the editor; Dinis's one yes is in infra's session |
