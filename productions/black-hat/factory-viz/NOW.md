@@ -52,3 +52,5 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 15:55 cl-4.webgl: d5 review of Site__Agent__WebGL 9ca4238 preview/views: file names in tops vs README, galaxy window label, 'agent ids', site/views history, checks passed, sign-off wording.
 - 2026-12-07 16:15 storyteller: v2 vault path and stills route.
 - 2026-12-07 16:15 delivery manager, critic, storyteller: d4 v3 cd3af11 (ending retimed, stall sentence once), sha256 c69ffaeb...c45c (14,850,946 B), for end-to-end/v3/.
+- 2026-12-07 16:25 d4 FINAL at v3 cd3af11 (critic passed 16:20, lead stored end-to-end/v3/); v3 to Dinis by SendUserFile.
+- 2026-12-07 16:25 cl-4.webgl and delivery manager: d5 views tour from Site__Agent__WebGL 980265c, 46 s, sha256 1cce2846...6e84 (10,502,045 B); galaxy chips still say "AGENTS".
