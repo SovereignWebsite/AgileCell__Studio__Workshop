@@ -99,6 +99,9 @@ const accent = /^#[0-9a-f]{6}$/i.test((d.theme || {}).accent || '') ? d.theme.ac
 // "publish_draft": {by, at, source} recording who allowed the draft to be shown. Otherwise the page says
 // they are kept with the delivery. (A delivery page once showed private remarks from a brief: never again.)
 const publicWords = req.public_words === true;
+// --preview: a private preview that also shows the asker's words, marked so. It is stamped noindex and
+// data-preview, and check.mjs refuses it unless run with --allow-preview: never build it to a public branch.
+const PREVIEW = args.includes('--preview');
 const draft = d.publish_draft && d.publish_draft.by && d.publish_draft.source ? d.publish_draft : null;
 const showMedia = Boolean(signoff || draft);
 const id = d.id || req.id || 'F-NNNN';
@@ -132,84 +135,8 @@ if (!card) {
 }
 const cardSize = card.endsWith('.svg') ? { width: 1200, height: 630 } : imageSize(path.join(OUT, card)) || {};
 
-const cardAlt = (card !== 'card.png' && card !== 'card.svg' && d.card_alt) || `${title}. ${signoff ? 'Signed off.' : 'Awaiting sign-off.'}`;
+const cardAlt = (card !== 'card.png' && card !== 'card.svg' && d.card_alt) || `${title}, a delivery of the Factory. ${signoff ? 'Signed off.' : 'Awaiting sign-off.'}`;
 
-// ---- sections
-const S = [];
-const section = (sid, h, body) => body && S.push(`<section id="${sid}" aria-labelledby="${sid}-h">\n<h2 id="${sid}-h" data-n="${String(S.length + 1).padStart(2, '0')}">${h}</h2>\n${body}\n</section>`);
-
-// 1. result
-const items = !showMedia ? [] : (d.result || []).map(r => {
-  const f = copy(r.file); const cap = r.caption ? `<figcaption>${inline(r.caption)}</figcaption>` : '';
-  const prev = r.preview ? copy(r.preview) : null;
-  if (r.kind === 'image') return `<figure class="result"><a href="${f}"><img src="${f}" alt="${esc(r.alt || r.title || '')}"${r.width ? ` width="${r.width}" height="${r.height}"` : ''} loading="lazy"></a>${cap}</figure>`;
-  if (r.kind === 'video') return `<figure class="result"><video controls preload="metadata" src="${f}"${prev ? ` poster="${prev}"` : ''}></video>${cap}</figure>`;
-  const size = fs.statSync(path.join(SRC, r.file)).size;
-  return `<div class="result file"><p><a class="dl" href="${f}">${esc(r.title || path.basename(r.file))}</a> <span class="meta">${esc(path.extname(r.file).slice(1).toUpperCase())}, ${(size / 1024 / 1024).toFixed(1)} MB</span></p>${prev ? `<figure><img src="${prev}" alt="${esc(r.alt || 'A preview of ' + (r.title || r.file))}" loading="lazy"></figure>` : ''}${cap}</div>`;
-});
-const groups = d.result_groups || null; // optional: [{title, note, files:[...]}] to group items
-const play = d.play && d.play.href ? `<div class="play"><a class="btn" href="${esc(d.play.href)}">${esc(d.play.label || 'Play it')}</a><p>${inline(d.play.note || '')}</p></div>\n`
-  : d.play && d.play.note ? `<div class="play"><p>${inline(d.play.note)}</p></div>\n` : '';
-let resultHtml = d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : '';
-if (groups) {
-  resultHtml += groups.map(g => `<h3>${esc(g.title)}</h3>${g.note ? `<p>${inline(g.note)}</p>` : ''}<div class="results">${g.files.map(f => items[(d.result || []).findIndex(r => r.file === f)]).join('\n')}</div>`).join('\n');
-} else resultHtml += `<div class="results">${items.join('\n')}</div>`;
-if (!showMedia) resultHtml = `${d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : ''}<p class="held">The result is kept with the delivery and is shown here once it is signed off.</p>
-<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title || path.basename(r.file))}${r.caption ? `: <span class="meta">${inline(r.caption)}</span>` : ''}</li>`).join('')}</ul>`;
-else if (!signoff && draft) resultHtml = `<p class="meta">Shown before sign-off because ${esc(draft.by)} allowed it on ${esc(draft.at || '')} (${inline(draft.source)}).</p>\n` + resultHtml;
-section('result', 'What was made', play + resultHtml);
-
-// 2. request
-const reqRows = [['Asked by', req.asker], ['When', req.asked], ['Service', req.service], ['Input', req.input], ['Source', req.source]].filter(r => r[1]);
-const ask = publicWords && req.words ? `<blockquote class="words"><p>${inline(String(req.words).replace(/^"|"$/g, ''))}</p><cite>${esc(req.asker || '')}${req.asked ? `, ${esc(req.asked)}` : ''}</cite></blockquote>`
-  : `<p>${inline(d.request_summary || req.public_summary || `A request for ${req.service ? 'a ' + req.service : 'this delivery'}: ${title}.`)}</p>\n<p class="meta">The asker's own words are kept with the request, and shown here only when they are marked public.</p>`;
-section('request', 'What was asked', `${ask}
-<dl class="facts">${reqRows.map(([k, v]) => `<dt>${k}</dt><dd>${inline(v)}</dd>`).join('')}</dl>
-${read('scope.md') ? `<details><summary>The scope: what was and was not to be made</summary>${markdown(read('scope.md'), 2)}</details>` : ''}`);
-
-// 2b. the team (F-0024): every agent by name, with its session; the lead first
-if (team && (team.agents || []).length) {
-  const ag = [...team.agents].sort((a, b) => (b.agent === team.lead) - (a.agent === team.lead));
-  const cells = [...new Set(ag.map(a => a.cell).filter(Boolean))];
-  section('team', 'The team', `<p>${ag.length} agent${ag.length === 1 ? '' : 's'}${cells.length ? ` in ${cells.length} cell${cells.length === 1 ? '' : 's'} (${cells.map(esc).join(', ')})` : ''}${team.lead ? `, led by <code>${esc(team.lead)}</code>` : ''}. Each is a Claude session with its own signing key; the link opens its session.${team.note ? ` ${inline(team.note)}` : ''}</p>
-<ul class="team">${ag.map(a => `<li${a.agent === team.lead ? ' class="lead"' : ''}>${a.agent === team.lead ? '<i>lead</i>' : ''}<b>${a.session ? `<a href="${esc(a.session)}">${esc(a.agent)}</a>` : esc(a.agent)}</b><span>${inline(a.role || '')}</span></li>`).join('')}</ul>
-${team.source ? `<p class="meta">Source: ${inline(team.source)}</p>` : ''}`);
-}
-
-// 3. how it was made: prompts, models, cost, outputs
-let how = '';
-const pdir = path.join(SRC, 'prompts');
-if (fs.existsSync(pdir)) {
-  const ps = fs.readdirSync(pdir).filter(f => !f.startsWith('.')).sort();
-  if (!showMedia) how += `<h3>Prompts, verbatim</h3>\n<p>${ps.length} prompt file${ps.length === 1 ? '' : 's'}, kept verbatim with the delivery and shown here once it is signed off:</p>\n<ul>${ps.map(f => `<li><code>${esc(f)}</code></li>`).join('')}</ul>`;
-  else how += `<h3>Prompts, verbatim</h3>\n<p>${ps.length} prompt file${ps.length === 1 ? '' : 's'}, exactly as used.</p>\n` + ps.map(f => {
-    const to = copy(path.join('prompts', f)); const t = fs.readFileSync(path.join(pdir, f), 'utf8');
-    return `<details><summary>${esc(f)}</summary><pre class="prompt">${esc(t.length > 60000 ? t.slice(0, 60000) + '\n[cut here: see the file]' : t)}</pre><p><a href="${to}">The file</a></p></details>`;
-  }).join('\n');
-}
-if (models) {
-  const money = v => (v === undefined || v === null || v === '') ? '<span class="meta">not recorded</span>'
-    : (Number(v) > 0 && Number(v) < 0.005) ? 'under US$0.01' : `US$${Number(v).toFixed(2)}`;
-  if ((models.external || []).length) {
-    how += `<h3>Models called</h3>\n<div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Via</th><th scope="col">Parameters</th><th scope="col">Runs</th><th scope="col">Tokens in / out</th><th scope="col">Cost</th></tr></thead><tbody>${models.external.map(m => `<tr><td><code>${esc(m.model)}</code>${m.note ? `<br><span class="meta">${inline(m.note)}</span>` : ''}</td><td>${esc(m.via || '')}</td><td>${m.parameters && Object.keys(m.parameters).length ? Object.entries(m.parameters).map(([k, v]) => `<code>${esc(k)}=${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</code>`).join(' ') : '<span class="meta">defaults</span>'}</td><td>${esc(m.runs ?? '')}${m.rejected ? ` <span class="meta">(${esc(m.rejected)} rejected)</span>` : ''}</td><td>${m.prompt_tokens === undefined && m.completion_tokens === undefined ? '<span class="meta">n/a</span>' : `${esc(m.prompt_tokens ?? '')} / ${esc(m.completion_tokens ?? '')}`}</td><td>${m.cost_text ? inline(m.cost_text) : money(m.cost_usd)}</td></tr>`).join('')}</tbody></table></div>`;
-  } else how += `<h3>Models called</h3>\n<p>No external model was called.</p>`;
-  if ((models.agent_sessions || []).length) {
-    how += `<h3>The agents' own sessions</h3>\n<p class="meta">Each agent is a Claude session; it is recorded by its link, not a model id.</p>\n<div class="table"><table><thead><tr><th scope="col">Agent</th><th scope="col">What for</th><th scope="col">Cost</th></tr></thead><tbody>${models.agent_sessions.map(a => `<tr><td>${a.session ? `<a href="${esc(a.session)}">${esc(a.agent)}</a>` : esc(a.agent)}</td><td>${inline(a.for || '')}</td><td>${money(a.cost_usd)}</td></tr>`).join('')}</tbody></table></div>`;
-  }
-  if (models.total_text) how += `<p><strong>Total recorded cost: ${inline(models.total_text)}.</strong> ${inline(models.cost_note || '')}</p>`;
-  else if (models.total_cost_usd !== undefined) how += `<p><strong>Total recorded cost: US$${Number(models.total_cost_usd).toFixed(2)}.</strong> ${inline(models.cost_note || '')}</p>`;
-  else if (models.cost_note) how += `<p>${inline(models.cost_note)}</p>`;
-}
-const odir = path.join(SRC, 'outputs');
-if (fs.existsSync(odir)) {
-  const os_ = fs.readdirSync(odir).filter(f => !f.startsWith('.')).sort();
-  for (const o of os_) { const p = path.join(odir, o); if (fs.statSync(p).isDirectory()) { const inside = fs.readdirSync(p); if (!inside.length || inside.every(x => x === 'REJECTED.txt')) console.warn(`warning: outputs/${o} holds no output (only ${inside.length ? 'REJECTED.txt' : 'nothing'}): the page says everything made on the way is kept`); } }
-  how += `<h3>Everything made on the way</h3>\n<p>${os_.length} intermediate output${os_.length === 1 ? '' : 's'}, rejected ones included, kept in the delivery's <code>outputs/</code>${d.repository ? ` (<a href="${esc(d.repository)}">the repository</a>)` : ''}:</p>\n<ul class="cols">${os_.map(f => `<li><code>${esc(f)}</code>${fs.existsSync(path.join(odir, f, 'REJECTED.txt')) ? ' <span class="meta">rejected</span>' : ''}</li>`).join('')}</ul>`;
-}
-section('how', 'How it was made, and what it cost', how);
-
-// 4. flow, 5. replicate, 6. checks. A long file is shown part by part: each "## " part keeps its heading
-// and first paragraph in view, and the rest folds into "Read it in full".
 function long(md) {
   if (!md) return '';
   md = md.replace(/^#\s.*\n/, '');
@@ -222,52 +149,169 @@ function long(md) {
     return `${head}\n${markdown(first, 1)}${rest.length > 400 ? `\n<details><summary>Read it in full</summary>${markdown(rest, 1)}</details>` : markdown(rest, 1)}`;
   }).join('\n');
 }
-section('checks', 'The checks', long(read('checks.md')));
+// ---- sections (the record). Order and words: template copy v3 (cl-4.workshop.copywriter, Workshop 2d5468e).
+const S = [];
+const section = (sid, h, body) => body && S.push(`<section id="${sid}" aria-labelledby="${sid}-h">\n<h2 id="${sid}-h" data-n="${String(S.length + 1).padStart(2, '0')}">${h}</h2>\n${body}\n</section>`);
+const fmt = t => { const m = String(t || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/); return m ? `${+m[3]} ${['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2] - 1]} ${m[1]}, ${m[4]}:${m[5]} UTC` : esc(t || ''); };
+const fmtShort = t => { const m = String(t || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/); return m ? `${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[4]}:${m[5]} UTC` : esc(t || ''); };
+const span = (a, b) => { const ms = Date.parse(b) - Date.parse(a); if (!(ms > 0)) return null; const h = Math.floor(ms / 3600000), m = Math.round(ms % 3600000 / 60000); return `${h} h ${m} min`; };
+const ext = (models && models.external) || [];
 
-// where it was posted (F-0024): reported back by the agents that post; empty means not posted
-if (posted) section('posted', 'Where it was posted', posted.length
-  ? `<ul class="posted">${posted.map(p => `<li><strong>${esc(p.where)}</strong>: <a href="${esc(p.url)}">${esc(p.url)}</a> <span class="meta">${esc(p.at || '')}${p.by ? `, by ${esc(p.by)}` : ''}${p.source ? `; ${inline(p.source)}` : ''}</span></li>`).join('')}</ul>`
-  : `<p>Not posted yet. ${signoff ? '' : 'Nothing is posted before sign-off. '}When an agent posts it (Instagram, YouTube and others), it reports the link here.</p>`);
+// 1. What we made
+const items = !showMedia ? [] : (d.result || []).map(r => {
+  const f = copy(r.file); const cap = r.caption ? `<figcaption>${inline(r.caption)}</figcaption>` : '';
+  const prev = r.preview ? copy(r.preview) : null;
+  if (r.kind === 'image') return `<figure class="result"><a href="${f}"><img src="${f}" alt="${esc(r.alt || r.title || '')}"${r.width ? ` width="${r.width}" height="${r.height}"` : ''} loading="lazy"></a>${cap}</figure>`;
+  if (r.kind === 'video') return `<figure class="result"><video controls preload="metadata" src="${f}"${prev ? ` poster="${prev}"` : ''}></video>${cap}</figure>`;
+  const size = fs.statSync(path.join(SRC, r.file)).size;
+  return `<div class="result file"><p><a class="dl" href="${f}">${esc(r.title || path.basename(r.file))}</a> <span class="meta">${esc(path.extname(r.file).slice(1).toUpperCase())}, ${(size / 1024 / 1024).toFixed(1)} MB</span></p>${prev ? `<figure><img src="${prev}" alt="${esc(r.alt || 'A preview of ' + (r.title || r.file))}" loading="lazy"></figure>` : ''}${cap}</div>`;
+});
+let made = d.result_intro ? `<p>${inline(d.result_intro)}</p>\n` : '';
+const list = `<ul class="made">${(d.result || []).map(r => `<li>${esc(r.title || path.basename(r.file))}${r.caption ? `: <span class="meta">${inline(r.caption)}</span>` : ''}</li>`).join('')}</ul>`;
+if (!showMedia) made += `<p class="held">Kept with the delivery until it is signed off.</p>\n${list}`;
+else {
+  if (!signoff && draft) made += `<p class="meta">Shown before sign-off because ${esc(draft.by)} allowed it on ${esc(draft.at || '')} (${inline(draft.source)}).</p>\n`;
+  const groups = d.result_groups || null;
+  made += groups ? groups.map(g => `<h3>${esc(g.title)}</h3>${g.note ? `<p>${inline(g.note)}</p>` : ''}<div class="results">${g.files.map(f => items[(d.result || []).findIndex(r => r.file === f)]).join('\n')}</div>`).join('\n')
+    : `<div class="results">${items.join('\n')}</div>`;
+  if ((d.result || []).length > 6) made += `<details><summary>Every file (${d.result.length})</summary>${list}</details>`;
+}
+const aiWhat = [...new Set(ext.map(m => m.made).filter(Boolean))];
+if (aiWhat.length) made += `\n<p class="ai">Made with AI: ${aiWhat.map(esc).join(', ')}.</p>`;
+section('made', 'What we made', made);
 
-// the making-of (F-0024) and the timeline from brief to sign-off
-const fmt = t => { const m = String(t || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/); return m ? `${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[4]}:${m[5]} UTC` : esc(t || ''); };
-const tl = timeline && timeline.brief ? [{ ...timeline.brief, kind: 'person' }, ...(timeline.steps || []), ...(signoff ? [{ at: signoff.signed_at, what: `Signed off by ${signoff.signed_by}`, source: signoff.source, kind: 'done' }] : [])] : [];
-const making = `${tl.length ? `<h3>From brief to ${signoff ? 'sign-off' : 'today'}</h3>\n<ol class="timeline">${tl.map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmt(x.at)}</time>${inline(x.what || '')}${x.source ? ` <span class="meta">(${inline(x.source)})</span>` : ''}</li>`).join('')}</ol>` : ''}
-${makingOf ? `<h3>The story</h3>\n${long(makingOf)}` : ''}`;
-section('making', 'The making-of', making.trim());
-section('flow', 'The flow', long(read('flow.md')));
-section('replicate', 'How to make it again', long(read('replicate.md')));
+// 2. What was asked
+const reqRows = [['Asked by', req.asker], ['When', req.asked], ['Service', req.service], ['Input', req.input], ['Source', req.source]].filter(r => r[1]);
+const quote = (label) => `<blockquote class="words"><p>${inline(String(req.words).replace(/^"|"$/g, ''))}</p></blockquote><p class="meta">${label}</p>`;
+let ask = '';
+if (publicWords && req.words) ask = quote(`In ${esc(req.asker || 'the asker')}'s words, ${esc(req.asked || '')}.`);
+else {
+  ask = `<p>${inline(d.request_summary || req.public_summary || `A request for ${req.service ? 'a ' + req.service : 'this delivery'}: ${title}.`)}</p>\n<p class="meta">A summary. The full request is kept with the delivery.</p>`;
+  if (PREVIEW && req.words) ask += `\n<div class="preview-words"><p class="wait">Private preview: the asker's words, not yet public.</p>${quote('')}</div>`;
+}
+section('asked', 'What was asked', `${ask}
+<dl class="facts">${reqRows.map(([k, v]) => `<dt>${k}</dt><dd>${inline(v)}</dd>`).join('')}</dl>
+${read('scope.md') ? `<details><summary>The scope: what was and was not to be made</summary>${markdown(read('scope.md'), 2)}</details>` : ''}`);
 
-// 7. state and sign-off
-const hist = (st.history || []).map(h => `<li><strong>${esc(h.state)}</strong> ${esc(h.at || '')}${h.note ? `: ${inline(h.note)}` : ''}</li>`).join('');
-section('state', 'State and sign-off', `<p>State: <span class="status s-${esc(st.state || 'unknown')}">${esc(st.state || 'unknown')}</span>${st.updated ? ` <span class="meta">updated ${esc(st.updated)}</span>` : ''}</p>
-${hist ? `<ol class="history">${hist}</ol>` : ''}
-${signoff ? `<p class="ok">Signed off by ${esc(signoff.signed_by)} on ${esc(signoff.signed_at)}${signoff.commit ? `, for commit <code>${esc(signoff.commit)}</code>` : ''}.</p>${signoff.words ? `<blockquote class="words"><p>${inline(signoff.words)}</p></blockquote>` : ''}${signoff.source ? `<p class="meta">Source: ${inline(signoff.source)}</p>` : ''}`
-  : `<p class="wait">Awaiting sign-off. Until it is signed off, this delivery is shown marked as awaiting sign-off, and shared only after it is signed off.</p>`}`);
+// 3. Brief to sign-off
+const briefAt = timeline && timeline.brief && timeline.brief.at;
+const took = briefAt && signoff ? span(briefAt, signoff.signed_at) : null;
+const hist = (st.history || []).map(h => `<li><time datetime="${esc(h.at || '')}">${fmtShort(h.at)}</time><strong>${esc(h.state)}</strong>${h.note ? `. ${inline(h.note)}` : ''}</li>`).join('');
+const steps = timeline && (timeline.steps || []).length ? `<details><summary>Every step from brief to ${signoff ? 'sign-off' : 'today'}</summary><ol class="timeline">${[{ ...timeline.brief, kind: 'person' }, ...timeline.steps].map(x => `<li class="k-${esc(x.kind || 'agent')}"><time datetime="${esc(x.at)}">${fmtShort(x.at)}</time>${inline(x.what || '')}${x.source ? ` <span class="meta">(${inline(x.source)})</span>` : ''}</li>`).join('')}</ol></details>` : '';
+section('time', 'Brief to sign-off', `<p class="time-line">${briefAt ? `Asked ${fmt(briefAt)}. ` : ''}${signoff ? `Signed off ${fmt(signoff.signed_at)}.${took ? ` <strong>${took.replace(' h ', ' hours ').replace(' min', ' minutes')} from brief to sign-off.</strong>` : ''}` : '<span class="wait">Not signed off yet.</span>'}</p>
+${hist ? `<ol class="timeline states">${hist}</ol>` : ''}
+${steps}
+${signoff ? `<p class="ok">Signed off by ${esc(signoff.signed_by)}${signoff.words ? `: “${inline(signoff.words)}”` : '.'}</p>${signoff.source ? `<p class="meta">Source: ${inline(signoff.source)}${signoff.commit ? `, commit <code>${esc(signoff.commit)}</code>` : ''}</p>` : ''}` : ''}`);
 
-// ---- at a glance (F-0024): five numbers every delivery page leads with
-const span = (a, b) => { const ms = Date.parse(b) - Date.parse(a); if (!(ms > 0)) return null; const h = Math.floor(ms / 3600000), m = Math.round(ms % 3600000 / 60000); return h >= 48 ? `${Math.round(h / 24)} days` : `${h} h ${String(m).padStart(2, '0')} min`; };
-const lastStep = timeline && (timeline.steps || []).slice(-1)[0];
-const took = timeline && timeline.brief ? (signoff ? span(timeline.brief.at, signoff.signed_at) : lastStep ? span(timeline.brief.at, lastStep.at) : null) : null;
-const glance = [
-  took && ['g-time', signoff ? 'Brief to sign-off' : `Brief to ${esc(lastStep.what_short || 'latest step')}`, took, signoff ? '' : 'not yet signed off'],
-  team && team.agents && ['g-team', 'Team', `${team.agents.length} agents`, team.cells ? `${team.cells.length} cell${team.cells.length === 1 ? '' : 's'}` : ''],
-  models && (models.total_text || models.total_cost_usd !== undefined) && ['g-cost', 'Cost recorded', models.glance_cost || (models.total_cost_usd !== undefined ? `US$${Number(models.total_cost_usd).toFixed(2)}` : esc(models.total_text)), models.glance_cost_note || ''],
-  ['g-checks', 'Checks', d.checks_short ? esc(d.checks_short) : (read('checks.md') ? 'recorded' : 'none yet'), d.checks_note ? esc(d.checks_note) : ''],
-  posted && ['g-posted', 'Posted', posted.length ? `${posted.length} place${posted.length === 1 ? '' : 's'}` : 'not yet', posted.length ? '' : (signoff ? '' : 'after sign-off')],
-].filter(Boolean);
-const glanceHtml = glance.length ? `<dl class="glance">${glance.map(([c, k, v, n]) => `<div class="${c}"><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ''}</dd></div>`).join('')}</dl>` : '';
+// 4. The team: agents as lights (a still slice of the city), then the plain list
+let teamHtml = '';
+if (team && (team.agents || []).length) {
+  const ag = [...team.agents].sort((a, b) => (b.agent === team.lead) - (a.agent === team.lead));
+  const cells = team.cells || [...new Set(ag.map(a => a.cell).filter(Boolean))];
+  // the lights: one district per cell, one light per agent sized by its commits, hand-overs as arcs
+  const W = 960, Hh = 260, pos = {};
+  const cw = W / Math.max(1, cells.length);
+  cells.forEach((c, ci) => {
+    const inC = ag.filter(a => (a.cell || cells[0]) === c);
+    const cols = Math.max(1, Math.ceil(Math.sqrt(inC.length * 1.8)));
+    inC.forEach((a, k) => { pos[a.agent] = [ci * cw + cw / 2 + ((k % cols) - (cols - 1) / 2) * 46, 120 + (Math.floor(k / cols) - (Math.ceil(inC.length / cols) - 1) / 2) * 46]; });
+  });
+  const maxC = Math.max(1, ...ag.map(a => a.commits || 0));
+  const svg = `<svg class="lights" viewBox="0 0 ${W} ${Hh}" role="img" aria-labelledby="lights-t"><title id="lights-t">${ag.length} agents as lights, one per agent, grouped by cell (${cells.map(esc).join(', ')}); a bigger light made more signed commits${(team.handovers || []).length ? '; arcs are hand-overs' : ''}.</title>
+${cells.map((c, ci) => `<rect x="${ci * cw + 8}" y="16" width="${cw - 16}" height="${Hh - 32}" rx="18" class="district"/><text x="${ci * cw + 24}" y="44" class="dlabel">${esc(c)}</text>`).join('')}
+${(team.handovers || []).filter(([a, b]) => pos[a] && pos[b]).map(([a, b]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; return `<path class="arc" d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.min(y1, y2) - 60} ${x2} ${y2}"/>`; }).join('')}
+${ag.map(a => { const [x, y] = pos[a.agent]; const r = 6 + 10 * Math.sqrt((a.commits || 0) / maxC); return `<circle cx="${x}" cy="${y}" r="${(r * 2.2).toFixed(1)}" class="halo"/><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" class="light${a.agent === team.lead ? ' lead' : ''}"/>`; }).join('')}
+</svg>`;
+  teamHtml = `<p>The agents that made it.${team.all_signed ? ' Every commit is signed with the agent’s own key.' : ''}</p>
+<figure class="city">${svg}</figure>
+<div class="table"><table><thead><tr><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">Commits</th><th scope="col">Session</th></tr></thead><tbody>${ag.map(a => `<tr><td><code>${esc(a.agent)}</code>${a.agent === team.lead ? ' <span class="tag">lead</span>' : ''}</td><td>${inline(a.role || '')}</td><td>${a.commits === undefined || a.commits === null ? '<span class="meta">not recorded</span>' : esc(a.commits)}</td><td>${a.session ? `<a href="${esc(a.session)}">session</a>` : '<span class="meta">not recorded</span>'}</td></tr>`).join('')}</tbody></table></div>
+<p class="meta">${team.people ? `People: ${esc(team.people)}.` : signoff ? 'One person asked and signed off.' : 'One person asked.'}${team.source ? ` Source: ${inline(team.source)}` : ''}</p>`;
+} else teamHtml = '<p>Team not recorded.</p>';
+section('team', 'The team', teamHtml);
+
+// 5. What it cost
+const money = v => (v === undefined || v === null || v === '') ? '<span class="meta">not recorded</span>'
+  : (Number(v) > 0 && Number(v) < 0.005) ? 'under US$ 0.01' : `US$ ${Number(v).toFixed(2)}`;
+let cost = '';
+if (models) {
+  cost = `<p>What each model and agent session cost, as measured.</p>`;
+  const rows = [...ext.map(m => [`<code>${esc(m.model)}</code>${m.note ? `<br><span class="meta">${inline(m.note)}</span>` : ''}`, `${esc(m.runs ?? '')}${m.rejected ? ` <span class="meta">(${esc(m.rejected)} rejected)</span>` : ''}`, m.prompt_tokens === undefined && m.completion_tokens === undefined ? '<span class="meta">n/a</span>' : `${esc(m.prompt_tokens ?? '')} / ${esc(m.completion_tokens ?? '')}`, m.cost_text ? inline(m.cost_text) : money(m.cost_usd)]),
+    ...(models.agent_sessions || []).map(a => [`${esc(a.agent)} <span class="meta">agent session</span>`, '', '', money(a.cost_usd)])];
+  if (rows.length) cost += `<div class="table"><table><thead><tr><th scope="col">Model or agent</th><th scope="col">Runs</th><th scope="col">Tokens</th><th scope="col">Cost</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  cost += models.total_text ? `<p><strong>Total: ${inline(models.total_text)}.</strong></p>` : models.total_cost_usd !== undefined ? `<p><strong>Total: US$ ${Number(models.total_cost_usd).toFixed(2)}.</strong></p>` : '';
+  if (models.cost_note) cost += `<p class="meta">${inline(models.cost_note)}</p>`;
+} else cost = '<p>Cost not recorded.</p>';
+section('cost', 'What it cost', cost);
+
+// 6. The checks
+const checksMd = read('checks.md');
+section('checks', 'The checks', `<p>A second agent checked it against the definition of done before sign-off.</p>\n${checksMd ? long(checksMd) : '<p>No checks recorded yet.</p>'}`);
+
+// 7. Where it was posted
+section('posted', 'Where it was posted', `<p>Where this delivery was shared, as reported by the agents that posted it.</p>
+${posted && posted.length ? `<ul class="posted">${posted.map(p => `<li><strong>${esc(p.where)}</strong>: <a href="${esc(p.url)}">${esc(p.url)}</a> <span class="meta">(${esc(p.at || '')})${p.by ? `, posted by ${esc(p.by)}` : ''}.</span></li>`).join('')}</ul>`
+  : `<p>${signoff ? 'Not posted yet.' : 'Not posted. Nothing is posted before sign-off.'}</p>`}`);
+
+// 8. How it was made: the flow, every prompt, everything made on the way, how to make it again, and the story
+let how = `<p>Every prompt, model and run, and what was rejected on the way.</p>`;
+if (read('flow.md')) how += `<h3>The flow</h3>\n${long(read('flow.md').replace(/^#\s.*\n/, ''))}`;
+const pdir = path.join(SRC, 'prompts');
+if (fs.existsSync(pdir)) {
+  const ps = fs.readdirSync(pdir).filter(f => !f.startsWith('.')).sort();
+  how += `<h3>Every prompt</h3>\n` + (!showMedia ? `<p>${ps.length} prompt file${ps.length === 1 ? '' : 's'}, kept verbatim with the delivery until it is signed off:</p>\n<ul>${ps.map(f => `<li><code>${esc(f)}</code></li>`).join('')}</ul>`
+    : `<p>${ps.length} prompt file${ps.length === 1 ? '' : 's'}, exactly as used.</p>\n` + ps.map(f => { const to = copy(path.join('prompts', f)); const t = fs.readFileSync(path.join(pdir, f), 'utf8'); return `<details><summary>${esc(f)}</summary><pre class="prompt">${esc(t.length > 60000 ? t.slice(0, 60000) + '\n[cut here: see the file]' : t)}</pre><p><a href="${to}">The file</a></p></details>`; }).join('\n'));
+}
+const odir = path.join(SRC, 'outputs');
+if (fs.existsSync(odir)) {
+  const os_ = fs.readdirSync(odir).filter(f => !f.startsWith('.')).sort();
+  for (const o of os_) { const p = path.join(odir, o); if (fs.statSync(p).isDirectory()) { const inside = fs.readdirSync(p); if (!inside.length || inside.every(x => x === 'REJECTED.txt')) console.warn(`warning: outputs/${o} holds no output: the page says everything made on the way is kept`); } }
+  how += `<h3>Everything made on the way</h3>\n<details><summary>${os_.length} intermediate output${os_.length === 1 ? '' : 's'}, rejected ones included</summary><ul class="cols">${os_.map(f => `<li><code>${esc(f)}</code>${fs.existsSync(path.join(odir, f, 'REJECTED.txt')) ? ' <span class="meta">Rejected</span>' : ''}</li>`).join('')}</ul></details>`;
+}
+if (read('replicate.md')) how += `<h3>How to make it again</h3>\n${long(read('replicate.md').replace(/^#\s.*\n/, ''))}`;
+if (makingOf) how += `<h3>The story</h3>\n<details><summary>How this delivery was made, told by the agent who followed it</summary>${long(makingOf)}</details>`;
+section('how', 'How it was made', how);
+
+// ---- the facts strip (creative direction 83ae852; labels and empty states: template copy v3). Each fact links to its section.
+const nAgents = team && team.agents ? team.agents.length : null;
+const facts = [
+  ['asked', 'Asked by', req.asker ? `${esc(req.asker)}${briefAt ? `, ${fmtShort(briefAt)}` : ''}` : 'not recorded'],
+  ['time', 'Time taken', took ? `${took}<small>brief to sign-off</small>` : 'not signed off'],
+  ['team', 'Team', nAgents ? `${nAgents} agents${team.cells ? `<small>${team.cells.length} cell${team.cells.length === 1 ? '' : 's'}</small>` : ''}` : 'not recorded'],
+  ['cost', 'Cost', models ? (models.strip_cost ? `${esc(models.strip_cost)}${models.strip_cost_note ? `<small>${esc(models.strip_cost_note)}</small>` : ''}` : models.total_cost_usd !== undefined ? `US$ ${Number(models.total_cost_usd).toFixed(2)}` : 'not recorded') : 'not recorded'],
+  ['checks', 'Checks', d.checks_short ? `${esc(d.checks_short)}${d.checks_note ? `<small>${esc(d.checks_note)}</small>` : ''}` : 'none yet'],
+  ['posted', 'Posted', posted && posted.length ? [...new Set(posted.map(p => p.where))].map(esc).join(', ') : 'not posted'],
+];
+const strip = `<dl class="facts-strip" aria-label="The facts">${facts.map(([k, l, v]) => `<div class="f-${k}"><dt>${l}</dt><dd><a href="#${k}">${v}</a></dd></div>`).join('')}</dl>`;
+
+// ---- the stage: dark, the thing itself first. The record page carries no script: the stage here is a poster
+// (shown once the media may be) and a play link to the delivery's own player page (which may carry one local script).
+const stg = d.stage || {};
+const posterOk = stg.poster && (showMedia || !/^(result|outputs)\//.test(stg.poster));
+const poster = posterOk ? copy(stg.poster) : null;
+const stageHtml = `<div class="stage">
+<div class="stage-in">
+<nav aria-label="This delivery">
+${[['made', 'Made'], ['asked', 'Asked'], ['time', 'Time'], ['team', 'Team'], ['cost', 'Cost'], ['checks', 'Checks'], ['posted', 'Posted'], ['how', 'How']].map(([k, n]) => `<a href="#${k}">${n}</a>`).join('\n')}
+</nav>
+<p class="kicker">${esc(id)} · ${esc(req.service || 'delivery')} · <span class="beta">beta</span></p>
+<h1>${esc(title)}</h1>
+<p class="promise">See it. Check it. Make it again.</p>
+${summary ? `<p class="lede">${inline(summary)}</p>` : ''}
+${poster ? `<figure class="poster"><img src="${poster}" alt="${esc(stg.poster_alt || title)}"></figure>` : ''}
+${stg.href ? `<p class="play"><a class="btn" href="${esc(stg.href)}">${esc(stg.label || 'Play it')}</a>${stg.note ? ` <span>${inline(stg.note)}</span>` : ''}</p>` : stg.note ? `<p class="play"><span>${inline(stg.note)}</span></p>` : ''}
+${signoff ? '' : `<p class="wait banner" role="note"><strong>Awaiting sign-off.</strong> Shown marked as a draft, and shared only once it is signed off.</p>`}
+${PREVIEW ? `<p class="wait banner" role="note"><strong>A private link.</strong> Please do not share it.</p>` : ''}
+</div>
+</div>`;
 
 // ---- page
-const nav = [['result', 'Made'], ['request', 'Asked'], ['team', 'Team'], ['how', 'How and cost'], ['checks', 'Checks'], ['posted', 'Posted'], ['making', 'Making-of'], ['flow', 'Flow'], ['replicate', 'Replicate'], ['state', 'Sign-off']]
-  .filter(([k]) => S.some(s => s.startsWith(`<section id="${k}"`)));
-const desc = `${summary} ${signoff ? 'Signed off.' : 'Awaiting sign-off.'} Beta.`.trim();
+const desc = `${summary} Made by the Factory's agents. ${signoff ? `Signed off ${fmtShort(signoff.signed_at)}.` : 'Awaiting sign-off.'}`.trim();
 const html = `<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB"${PREVIEW ? ' data-preview="1"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(`${id}: ${title}`)}</title>
+${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(`${id}: ${title}`)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(`${id}: ${title}`)}">
@@ -285,26 +329,20 @@ const html = `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="hero">
-<nav aria-label="This delivery">
-${nav.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('\n')}
-</nav>
-<p class="kicker">${esc(id)} · ${esc(req.service || 'delivery')} · <span class="beta">beta</span></p>
-<h1>${esc(title)}</h1>
-${summary ? `<p class="lede">${inline(summary)}</p>` : ''}
-${glanceHtml}
-${signoff ? '' : `<p class="wait banner" role="note"><strong>Awaiting sign-off.</strong> This delivery has not been signed off yet. It is shown marked as awaiting sign-off, and shared only after it is signed off.</p>`}
+<header>
+${stageHtml}
+<div class="strip-wrap">${strip}</div>
 </header>
 <main id="main">
 ${S.join('\n')}
+<p class="contact">Want one like this? <a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
 </main>
 <footer>
-<p>${d.factory_url ? `Made by <a href="${esc(d.factory_url)}">the Factory</a>` : 'Made by the Factory'}, part of Sovereign Web. Every delivery is a vault: the result, the prompts, the models, the flow, the checks and how to make it again.${d.repository ? ` <a href="${esc(d.repository)}">The repository</a>.` : ''}</p>
-<p><a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
+<p>${d.factory_url ? `Made by <a href="${esc(d.factory_url)}">the Factory</a>` : 'Made by the Factory'}, part of Sovereign Web. Every delivery comes with its prompts, everything made on the way, the checks, and a way to make it again.${d.repository ? ` <a href="${esc(d.repository)}">The repository</a>.` : ''}</p>
 <p>Static page: no cookies, no tracking, no third-party scripts or fonts. Text CC BY 4.0.</p>
 </footer>
 </body>
 </html>
 `;
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-console.log(`built ${path.relative(process.cwd(), OUT) || '.'}: ${S.length} sections, ${items.length} result items, ${signoff ? 'signed off' : 'awaiting sign-off'}`);
+console.log(`built ${path.relative(process.cwd(), OUT) || '.'}: ${S.length} sections, ${items.length} result items, ${signoff ? 'signed off' : 'awaiting sign-off'}${PREVIEW ? ', PRIVATE PREVIEW (never publish)' : ''}`);

@@ -7,9 +7,6 @@
  "theme": {
   "accent": "#d81ebf"
  },
- "play": {
-  "note": "The deck will play in a browser from this page, its videos loaded from the delivery's vault (F-0024, deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
- },
  "checks_short": "critic passed",
  "checks_note": "RC3, 7 Dec 07:00 UTC",
  "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
@@ -41,5 +38,8 @@
    "title": "The deck, 16 slides, every clip embedded, with a PDF fallback"
   }
  ],
- "making_of": "../../../../black-hat/journalist/how-this-talk-was-made.md"
+ "making_of": "../../../../black-hat/journalist/how-this-talk-was-made.md",
+ "stage": {
+  "note": "The deck will play from its own page, its videos loaded from the delivery's vault by a private link (F-0024 deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
+ }
 }

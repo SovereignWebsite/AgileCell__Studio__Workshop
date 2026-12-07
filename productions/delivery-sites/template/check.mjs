@@ -10,8 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { imageSize } from './imgsize.mjs';
 
-const SITE = path.resolve(process.argv[2] || 'site');
-const SRC = path.resolve(process.argv[3] || path.dirname(SITE));
+const ARGS = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const ALLOW_PREVIEW = process.argv.includes('--allow-preview');
+const SITE = path.resolve(ARGS[0] || 'site');
+const SRC = path.resolve(ARGS[1] || path.dirname(SITE));
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const files = walk(SITE); const pages = files.filter(f => f.endsWith('.html'));
 const problems = []; const bad = (f, m) => problems.push(`${path.relative(SITE, f) || f}: ${m}`);
@@ -31,7 +33,30 @@ for (const f of pages) {
     if (!r || !r[1]) bad(f, `missing meta ${m}`);
     else if (/^(og:url|og:image|twitter:image)$/.test(m) && !/^https:\/\//.test(r[1])) bad(f, `${m} must be an absolute https URL (set base_url in delivery.json)`);
   }
-  for (const t of html.matchAll(/<script\b[^>]*>/gi)) bad(f, `script: ${t[0]}`);
+  // Scripts (lead's decision, 12:24 UTC 7 Dec, PLAN.md): the record (index.html) has none. A stage page (the
+  // delivery's player) may carry one local script, inside its <div class="stage">, with a poster <img> there too
+  // for when it does not run; the script may name no host but the vault host (delivery.json vault_host).
+  const scripts = [...html.matchAll(/<script\b[^>]*>/gi)];
+  if (scripts.length) {
+    const isRecord = path.basename(f) === 'index.html' && path.dirname(f) === SITE;
+    const stageM = html.match(/<div class="stage[^"]*"[^>]*>([\s\S]*)<\/div>\s*<!-- \/stage -->/i);
+    if (isRecord) bad(f, 'the record page must carry no script (a player goes on its own stage page)');
+    else if (scripts.length > 1) bad(f, `a stage page may carry one script, not ${scripts.length}`);
+    else if (!stageM || !/<script\b/i.test(stageM[1])) bad(f, 'the script must sit inside <div class="stage"> ... </div><!-- /stage -->');
+    else {
+      const src = (scripts[0][0].match(/\ssrc="([^"]+)"/) || [])[1];
+      if (!src || /^(https?:)?\/\//i.test(src)) bad(f, `the stage script must be a local file (src="..."): ${scripts[0][0]}`);
+      if (!/<img\b[^>]*\salt="[^"]+"/i.test(stageM[1])) bad(f, 'the stage needs a poster <img> for when the script does not run');
+      if (src && !/^(https?:)?\/\//i.test(src)) {
+        const js = path.resolve(path.dirname(f), src.split('?')[0]);
+        if (fs.existsSync(js)) {
+          const vh = (() => { try { return JSON.parse(fs.readFileSync(path.join(SRC, 'delivery.json'), 'utf8')).vault_host || ''; } catch { return ''; } })();
+          for (const u of fs.readFileSync(js, 'utf8').matchAll(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) if (u[1].toLowerCase() !== vh.toLowerCase()) bad(js, `the stage script may reach only the vault host (${vh || 'set vault_host in delivery.json'}), not ${u[1]}`);
+        }
+      }
+    }
+  }
+  if (/\bdata-preview="1"/.test(html) && !ALLOW_PREVIEW) bad(f, 'a private preview (built with --preview): never publish it; check it with --allow-preview');
   for (const t of html.matchAll(/<link\b[^>]*href="((?:https?:)?\/\/[^"]*)"/gi)) bad(f, `external link tag: ${t[1]}`);
   for (const t of html.matchAll(/<(?:img|iframe|source|video|audio|embed|object)\b[^>]*\s(?:src|data)="(?:https?:)?\/\/[^"]*"/gi)) bad(f, `external resource: ${t[0]}`);
   if (/<iframe|<embed|<object/i.test(html)) bad(f, 'embeds are not allowed');
@@ -70,15 +95,18 @@ if (!fs.existsSync(index)) bad(SITE, 'no index.html');
 else {
   const html = fs.readFileSync(index, 'utf8');
   const order = [...html.matchAll(/<section id="([a-z]+)"/g)].map(m => m[1]);
-  const want = ['result', 'request', 'team', 'how', 'checks', 'posted', 'making', 'flow', 'replicate', 'state'];
-  if (order[0] !== 'result') bad(index, 'the result must be the first section');
-  for (const k of ['result', 'request', 'how', 'state']) if (!order.includes(k)) bad(index, `missing section: ${k}`);
+  const want = ['made', 'asked', 'time', 'team', 'cost', 'checks', 'posted', 'how'];
+  if (order[0] !== 'made') bad(index, 'the result ("What we made") must be the first section');
+  for (const k of want) if (!order.includes(k)) bad(index, `missing section: ${k}`);
   const seen = order.filter(k => want.includes(k));
   if (seen.join() !== want.filter(k => seen.includes(k)).join()) bad(index, `sections out of order: ${order.join(', ')}`);
-  for (const k of ['flow', 'replicate', 'checks']) if (!order.includes(k)) console.warn(`warning: no ${k} section (${k}.md missing)`);
-  // F-0024: every delivery page shows the team, where it was posted and the making-of, and leads with the glance strip
-  for (const k of ['team', 'posted', 'making']) if (!order.includes(k)) bad(index, `missing section: ${k} (F-0024: team.json, posted.json, making-of.md or timeline.json)`);
-  if (!/<dl class="glance">/.test(html.split(/<section\b/i)[0])) bad(index, 'no "at a glance" strip in the header (F-0024)');
+  for (const k of ['flow.md', 'replicate.md', 'checks.md']) if (!fs.existsSync(path.join(SRC, k))) console.warn(`warning: no ${k}`);
+  // F-0024: the stage first, then the facts strip with its six facts in order, each linking to its section
+  const head_ = html.split(/<section\b/i)[0];
+  if (!/<div class="stage">/.test(head_)) bad(index, 'no stage at the top of the page');
+  const strip = (head_.match(/<dl class="facts-strip"[\s\S]*?<\/dl>/) || [''])[0];
+  const labels = [...strip.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m => m[1]);
+  if (labels.join('|') !== 'Asked by|Time taken|Team|Cost|Checks|Posted') bad(index, `the facts strip must read Asked by, Time taken, Team, Cost, Checks, Posted (found: ${labels.join(', ') || 'none'})`);
   if (/<style>(?![\s\S]*?<\/style>)/.test(html) || [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].some(m => !/^:root\{--accent:#[0-9a-f]{6}\}$/i.test(m[1]))) bad(index, 'inline <style> is allowed only for the accent colour');
   const top = html.split(/<section\b/i)[0];
   const banner = /class="[^"]*\bbanner\b[^"]*"[^>]*>[\s\S]*?awaiting sign-off/i.test(top);
@@ -101,7 +129,7 @@ else {
   const req = jr('request.json'), dj = jr('delivery.json');
   const showMedia = signed || Boolean(dj.publish_draft && dj.publish_draft.by && dj.publish_draft.source);
   const text = html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  if (req.public_words !== true) {
+  if (req.public_words !== true && !/\bdata-preview="1"/.test(html)) {
     const said = []; const walkW = (v, k = '') => { if (typeof v === 'string' && /words/i.test(k) && v.length >= 40) said.push(v); else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walkW(vv, Array.isArray(v) ? k : kk); };
     walkW(req);
     // any 10 consecutive words of it, wherever the quote starts (lower case, punctuation and entities dropped)
@@ -109,9 +137,9 @@ else {
     const pw = win(html);
     for (const w of said) { const n = [...win(w)].filter(x => pw.has(x)).length; if (n) bad(index, `shows the asker's words (${n} ten-word window${n === 1 ? '' : 's'}) but request.json does not set "public_words": true`); }
   }
-  if (showMedia && !/class="results"[\s\S]*?(<img|<video|class="dl")/.test(html)) bad(index, 'the result section shows no result (image, video or download)');
+  if (showMedia && !/class="results"[\s\S]*?(<img|<video|class="dl")/.test(html)) bad(index, 'the "What we made" section shows no result (image, video or download)');
   if (!showMedia) {
-    if (/<(img|video|audio)\b/i.test(html.split(/<section id="request"/)[0].split(/<section id="result"/)[1] || '')) bad(index, 'result media shown before sign-off without a publish_draft record');
+    if (/<(img|video|audio)\b/i.test(html.split(/<section id="asked"/)[0].split(/<section id="made"/)[1] || '')) bad(index, 'result media shown before sign-off without a publish_draft record');
     for (const f of files) { const r = path.relative(SITE, f).split(path.sep).join('/'); if (/^files\/(result|outputs|prompts)\//.test(r)) bad(f, 'published before sign-off without a publish_draft record'); }
     if (!/class="held"/.test(html)) bad(index, 'unsigned and no publish_draft: the result section must say the result is kept until sign-off');
   }

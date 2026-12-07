@@ -10,91 +10,113 @@
    "agent": "cl-4.workshop.delivery-manager@dinis",
    "role": "Lead: owns the delivery, the team and its releases",
    "session": "https://claude.ai/code/session_015gaHdb5H4g8pa5QywZ5Wrd",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 4
   },
   {
    "agent": "cl-4.workshop.blackhat@dinis",
-   "role": "Maker: the four clips, scenes, timing and narration (gen 1 to 04:08 UTC, then gen 2)",
+   "role": "Maker, gen 1: the four clips, scenes, timing and narration, to 04:08 UTC",
+   "session": null,
+   "cell": "Workshop",
+   "commits": 7
+  },
+  {
+   "agent": "cl-4.workshop.blackhat-2@dinis",
+   "role": "Maker, gen 2: the clips from 04:08 UTC to the frozen film",
    "session": "https://claude.ai/code/session_015gaHddRwLkchJqti4gdF29",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 14
   },
   {
    "agent": "cl-4.workshop.editor@dinis",
    "role": "Editor: assembles the deck, the PDF fallback and the manifest",
    "session": "https://claude.ai/code/session_015gaHdaAhE2jDMjQbt41Hid",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 49
   },
   {
    "agent": "cl-4.workshop.factory-viz@dinis",
    "role": "Factory visualiser: the factory-being-built view",
    "session": "https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 16
   },
   {
    "agent": "cl-4.workshop.researcher@dinis",
    "role": "Researcher: how others show agents, and our real activity as one timeline",
    "session": "https://claude.ai/code/session_015gaHddHAzwmCYBoWpSZvGA",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 6
   },
   {
    "agent": "cl-4.workshop.storyteller@dinis",
    "role": "Storyteller: each clip's arc and its narration",
    "session": "https://claude.ai/code/session_015gaHdcH8ybwswW8CmbDSaH",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 4
   },
   {
    "agent": "cl-4.workshop.copywriter@dinis",
    "role": "Copywriter: every word on screen and in the deck",
    "session": "https://claude.ai/code/session_015gaHda8M6X5JB8vBFNKUmw",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 11
   },
   {
    "agent": "cl-4.workshop.designer@dinis",
    "role": "Designer: the look, reviewed from stills, fixes as patches",
    "session": "https://claude.ai/code/session_015gaHdcchDEC8Fhs3NHu2yy",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 4
   },
   {
    "agent": "cl-4.workshop.journalist@dinis",
    "role": "Journalist: the making-of and the fact-check",
    "session": "https://claude.ai/code/session_015gaHdcn3Hm6AwJkywJr5xH",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 12
   },
   {
    "agent": "cl-4.workshop.suno@dinis",
    "role": "Every Suno run (music beds)",
    "session": "https://claude.ai/code/session_015gaHdbFNHgfvXnFWGby3Fm",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 6
   },
   {
    "agent": "cl-4.workshop.higgsfield@dinis",
    "role": "Every Higgsfield run (images)",
    "session": "https://claude.ai/code/session_015gaHdauhc7KS23ph83mycQ",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 10
   },
   {
-   "agent": "cl-4.workshop.elevenlabs@dinis",
+   "agent": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis",
    "role": "Every ElevenLabs run (narration)",
    "session": "https://claude.ai/code/session_015gaHdaU8ToayaQgzy7RGGZ",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 8
   },
   {
    "agent": "cl-4.workshop.audio@dinis",
    "role": "Timed scripts and quotes",
    "session": "https://claude.ai/code/session_015gaHdd74Xuz5uZfynudYyD",
-   "cell": "Workshop"
+   "cell": "Workshop",
+   "commits": 0
   },
   {
    "agent": "cl-4.production-office.creative-director@dinis",
    "role": "Creative director: one idea across the set (advice)",
    "session": "https://claude.ai/code/session_015gaHddK7aJidQ5ihX7JLTD",
-   "cell": "Production Office"
+   "cell": "Production Office",
+   "commits": 8
   },
   {
    "agent": "cl-4.production-office.audience-panel@dinis",
    "role": "Audience panel: the Black Hat room's reactions (advice)",
    "session": "https://claude.ai/code/session_015gaHdcxpgZJZoGz5RfhpX5",
-   "cell": "Production Office"
+   "cell": "Production Office",
+   "commits": 7
   },
   {
    "agent": "cl-4.services.critic@dinis",
@@ -103,5 +125,11 @@
    "cell": "Services"
   }
  ],
- "source": "[TEAM.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/TEAM.md)"
+ "source": "[TEAM.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/TEAM.md). Commits: those touching productions/black-hat in the Workshop and Production Office repositories, counted by their Agent: trailer, read 12:45 UTC 7 Dec; the critic's commits are in other repositories (not recorded here).",
+ "handovers": [
+  [
+   "cl-4.workshop.blackhat@dinis",
+   "cl-4.workshop.blackhat-2@dinis"
+  ]
+ ]
 }

@@ -1,23 +1,26 @@
 /* Delivery sites: one look for the Factory and every delivery (F-0024, deliverable 2).
-   System fonts only; light and dark; readable at 360 px; no scripts, no external resources.
+   The stage and the record (creative direction, Production Office 83ae852): the stage is always dark, the deck's look;
+   the record is paper, light or dark by the reader's setting. Inter when installed, else the system sans (no font
+   files are fetched); no scripts on the record; no external resources; readable at 360 px.
    Colour grammar (the F-0021 creative direction): agent at work = magenta, a person or a boundary held = teal,
    the gap or a risk = amber, went wrong = coral, signed or done = mint. A delivery may set its own --accent. */
 :root{
   --bg:#f7f6fb;--fg:#17151f;--muted:#55526a;--line:#dddae8;--card:#fff;--code:#efedf6;
   --agent:#a3168f;--person:#2f5f8c;--risk:#8a5a00;--fail:#b3264a;--done:#11704f;
-  --accent:var(--agent);--glow:rgba(216,30,191,.10);
+  --accent:var(--agent);--link:#1f5480;--glow:rgba(216,30,191,.10);
   --radius:14px;--wrap:70rem;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#07060c;--fg:#f1eff8;--muted:#b4b1c8;--line:#2a2740;--card:#110f1c;--code:#1a1729;
   --agent:#e44bd0;--person:#7fb2e0;--risk:#ffbf47;--fail:#ff6b8a;--done:#5ff0c4;
-  --glow:rgba(216,30,191,.22);
+  --link:#8cc0ee;--glow:rgba(216,30,191,.22);
 }}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(70rem 26rem at 80% -8rem,var(--glow),transparent 70%) no-repeat,var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.4rem .7rem;z-index:5}
-header,main,footer{max-width:var(--wrap);margin:0 auto;padding:0 16px}
-a{color:var(--accent);overflow-wrap:anywhere;text-underline-offset:.15em}
+main,footer{max-width:var(--wrap);margin:0 auto;padding:0 16px}
+body>header{max-width:none;margin:0;padding:0}
+a{color:var(--link);overflow-wrap:anywhere;text-underline-offset:.15em}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 /* hero */
@@ -31,7 +34,7 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 h2{font-size:clamp(1.35rem,3.2vw,1.75rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 .8rem}
 h3{font-size:1.12rem;margin:1.5rem 0 .4rem}h4{font-size:1rem;margin:1rem 0 .3rem}
 .lede{font-size:1.18rem;max-width:44rem;color:var(--muted);margin:0}
-p,li,dd,blockquote{max-width:46rem}
+p,li,dd,blockquote{max-width:70ch}
 .meta{color:var(--muted);font-size:.88rem}
 
 /* at a glance: the five numbers every delivery page leads with */
@@ -62,9 +65,9 @@ section>h2::before{content:attr(data-n);display:block;font:600 .72rem/1 ui-monos
 .btn:hover{filter:brightness(1.1)}
 .dl{display:inline-block;font-weight:700;padding:.5rem 1rem;border:2px solid var(--accent);border-radius:10px;text-decoration:none}
 
-/* people's words in serif, agents' words in sans: who is speaking is visible */
+/* a person's words: a teal rule (the grammar's person colour) and italic; agents' words are plain */
 blockquote{margin:1rem 0;padding:.4rem 1.1rem;border-left:4px solid var(--person);background:var(--card);border-radius:0 var(--radius) var(--radius) 0}
-blockquote.words p{font:1.12rem/1.55 Georgia,"Times New Roman",serif}
+blockquote.words p{font-size:1.12rem;font-style:italic}
 blockquote.words cite{display:block;font:500 .85rem/1.4 system-ui,sans-serif;color:var(--muted);margin:-.3rem 0 .5rem}
 
 /* team */
@@ -105,3 +108,39 @@ ol.history{font-size:.95rem}
 footer{border-top:1px solid var(--line);padding-top:1rem;padding-bottom:2rem;color:var(--muted);font-size:.88rem}
 @media (prefers-reduced-motion:no-preference){a,.btn{transition:filter .15s}}
 @media print{header nav,.skip{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}
+
+/* ---- the stage: always dark, the deck's look (black, magenta from above, teal floor), the thing itself first */
+.stage{background:radial-gradient(60rem 24rem at 82% -6rem,rgba(216,30,191,.34),transparent 70%),radial-gradient(70rem 18rem at 50% 120%,rgba(75,124,170,.32),transparent 70%),#000;color:#fff}
+.stage-in{max-width:var(--wrap);margin:0 auto;padding:1rem 16px 2rem}
+.stage a{color:#8cc0ee}.stage nav a{color:#e9e6f5}
+.stage .kicker{color:#b4b1c8}.stage .lede{color:#d4d1e4}
+.stage h1{font-size:clamp(2.1rem,6.4vw,4rem);margin-top:.5rem}
+.promise{font-weight:800;font-size:clamp(1.15rem,2.6vw,1.6rem);margin:.2rem 0 .8rem;color:#fff}
+.poster{margin:1.2rem 0 .4rem;max-width:56rem}.poster img{border:1px solid #2a2740;border-radius:var(--radius)}
+.stage .play{background:none;border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0 0;max-width:56rem;color:#d4d1e4}
+.stage .play span{max-width:44rem}
+.btn{background:var(--accent);color:#fff!important}
+.stage .banner{background:rgba(0,0,0,.5);color:#fff;border-color:#ffbf47}.stage .banner strong{color:#ffbf47}
+/* ---- the facts strip: the same six facts on every delivery, each a link down to its section */
+.strip-wrap{max-width:var(--wrap);margin:-1.2rem auto 0;padding:0 16px;position:relative}
+dl.facts-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+dl.facts-strip div{padding:.7rem .9rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-top:4px solid var(--g,var(--line))}
+dl.facts-strip dt{font:600 .7rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+dl.facts-strip dd{margin:.2rem 0 0;font-size:1.12rem;font-weight:800;line-height:1.2}
+dl.facts-strip dd a{color:var(--fg);text-decoration:none}dl.facts-strip dd a:hover{text-decoration:underline}
+dl.facts-strip small{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-top:.15rem}
+.f-asked{--g:var(--person)}.f-time{--g:var(--person)}.f-team{--g:var(--agent)}.f-cost{--g:var(--risk)}.f-checks{--g:var(--done)}.f-posted{--g:var(--person)}
+/* ---- the team as lights: a still slice of the city */
+figure.city{margin:1rem 0;background:#07060c;border-radius:var(--radius);padding:.4rem;max-width:60rem}
+svg.lights{display:block;width:100%;height:auto}
+svg.lights .district{fill:none;stroke:#4b7caa;stroke-opacity:.55;stroke-width:1.5}
+svg.lights .dlabel{fill:#7fb2e0;font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+svg.lights .halo{fill:#d81ebf;fill-opacity:.16}
+svg.lights .light{fill:#e44bd0}svg.lights .light.lead{fill:#fff;stroke:#e44bd0;stroke-width:3}
+svg.lights .arc{fill:none;stroke:#e44bd0;stroke-opacity:.6;stroke-width:2;stroke-dasharray:5 5}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--agent);border:1px solid currentColor;border-radius:999px;padding:0 .4rem}
+.time-line{font-size:1.1rem}
+ol.timeline.states{margin-top:.6rem}
+.ai{font-size:.92rem;color:var(--muted);border-left:3px solid var(--agent);padding-left:.7rem}
+.preview-words{border:2px dashed var(--risk);border-radius:var(--radius);padding:.4rem 1rem;margin:1rem 0}
+.contact{font-size:1.1rem;font-weight:700;margin:2rem 0 0}

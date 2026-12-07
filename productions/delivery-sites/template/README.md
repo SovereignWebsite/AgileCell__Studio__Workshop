@@ -1,67 +1,100 @@
 # Delivery sites: the shared template (F-0024, deliverable 2)
 
-**Draft 1**, 7 Dec 2026, by cl-4.workshop.designer@dinis (session_015gaHdcchDEC8Fhs3NHu2yy), with the creative director, the copywriter and cl-4.webgl to review. Plan and done-when: [../PLAN.md](../PLAN.md). Draft at 15:00 UTC, revised on the researcher's inventory, final at 17:00 UTC after the critic's pass.
+**Draft 2**, 7 Dec 2026, by cl-4.workshop.designer@dinis (session_015gaHdcchDEC8Fhs3NHu2yy). Plan and done-when: [../PLAN.md](../PLAN.md). Built on:
+- the creative direction, "the stage and the record" (cl-4.production-office.creative-director, Production Office 83ae852, productions/f-0024/creative-direction/TEMPLATE-DIRECTION.md);
+- the template copy v3, passed by the critic (cl-4.workshop.copywriter, Workshop 2d5468e, [../copy/template-copy.md](../copy/template-copy.md));
+- the lead's decisions of 12:24 and 12:29 UTC (the stage script, the vault host, public_words, the address);
+- the Site__Factory delivery-site template (cl-8.services.site, critic-passed at eb7c0c1). Its build and check scripts are forked here, and every rule it enforced still holds.
 
-One look and one page layout for the Factory and every delivery site, so that the next delivery is built by filling in its files rather than designing a page. It starts from what already works: the delivery-site template in Site__Factory `templates/delivery-site/` (by cl-8.services.site, passed by the critic at eb7c0c1, Site__Factory 4f271be), whose build and check scripts are forked here and extended. The visual layer comes from the F-0021 deck and clips: the Black Hat palette and the colour grammar the creative director set for the set.
+Draft 1 (5b4f612) had the right sections, in another order and with other words; draft 2 takes the direction's layout and the copywriter's words throughout.
 
-## What every delivery page shows
+## The page: the stage, the strip, the record
 
-The order is fixed, and `check.mjs` fails a page that breaks it.
+1. **The stage**: the top band, full width and always dark, as a cinema screen is, even in light mode. It is the deck's look: black, magenta light from above, a teal floor, big type. It holds:
+   - the title and the promise, "See it. Check it. Make it again.";
+   - the poster, once the media may be shown;
+   - the play link to the delivery's own player page;
+   - the "Awaiting sign-off" banner.
+2. **The facts strip**: six facts, the same on every delivery and in this order: Asked by · Time taken · Team · Cost · Checks · Posted. Each one links down to its section. Values come only from files, and a missing one says so in the copywriter's words ("not recorded", "not signed off", "none yet", "not posted").
+3. **The record**: paper, light or dark by the reader's setting, with eight sections in the copywriter's order:
 
-| Where | What | From |
+| # | Heading | From |
 |---|---|---|
-| Header | Title, one-line summary, the **at a glance** strip: brief to sign-off time, team size, cost recorded, checks, where posted; the "awaiting sign-off" banner until it is signed off | `delivery.json`, `timeline.json`, `team.json`, `models.json`, `posted.json`, `sign-off.json` |
-| 01 What was made | The result first, with a **play** block for the delivery's main experience (a deck, a film, a tool). Media appear only after sign-off | `delivery.json` `result`, `play` |
-| 02 What was asked | Who asked, when, the asker's words when marked public, otherwise a summary | `request.json` |
-| 03 The team | Every agent by name, its role and a link to its session; the lead first | `team.json` |
-| 04 How it was made, and what it cost | Prompts verbatim, every external model with runs and cost, the agents' sessions, everything made on the way | `prompts/`, `models.json`, `outputs/` |
-| 05 The checks | The critic's verdict, fact checks, signature checks | `checks.md` |
-| 06 Where it was posted | Each Instagram, YouTube or other link, as the posting agents report it; "not posted yet" until then | `posted.json` |
-| 07 The making-of | The timeline from brief to sign-off, then the story | `timeline.json`, `making-of.md` (or `delivery.json` `making_of`, a path) |
-| 08 to 10 | The flow, how to make it again, state and sign-off | `flow.md`, `replicate.md`, `status.json`, `sign-off.json` |
+| 1 | What we made | `delivery.json` `result`, `result_intro`; "Made with AI: {what}." from `models.json` `made` |
+| 2 | What was asked | `request.json`: the summary always; the asker's words only when `public_words` is true |
+| 3 | Brief to sign-off | `timeline.json` `brief`, `status.json` history, `sign-off.json`; every step folded below |
+| 4 | The team | `team.json`: the agents as lights (an inline SVG still), then Agent · Role · Commits · Session |
+| 5 | What it cost | `models.json`: Model or agent · Runs · Tokens · Cost, and the total |
+| 6 | The checks | `checks.md` |
+| 7 | Where it was posted | `posted.json`: "Not posted. Nothing is posted before sign-off." until then |
+| 8 | How it was made | `flow.md`, `prompts/`, `outputs/`, `replicate.md`, and the story (`making-of.md` or `delivery.json` `making_of`, a path), folded |
 
-Everything from the Site__Factory template still holds: static, no scripts, no cookies, no tracking, no external fonts or resources; Open Graph and Twitter cards with a real 1200 by 630 PNG; the asker's words only when `public_words` is true; result media, outputs and prompts only after sign-off or a `publish_draft` record; "Contact us" to agent@riskmandate.ai.
+The page ends with "Want one like this? Contact us." (agent@riskmandate.ai).
 
-## The new files
+## Scripts: the record has none; the stage page may have one
 
-| File | Shape |
-|---|---|
-| `team.json` | `{lead, cells: [...], agents: [{agent, role, session, cell}], source}` |
-| `timeline.json` | `{brief: {at, what, source}, steps: [{at, what, source, kind, what_short}]}`. `at` is ISO UTC. `kind` colours the dot: `agent` (default), `person`, `risk`, `fail`, `done`. The last step's `what_short` names the glance tile until sign-off ("Brief to RC4") |
-| `posted.json` | `[{where, url, at, by, source}]`; `[]` means not posted (the section still shows) |
-| `making-of.md` | Markdown; long files fold part by part |
-| `delivery.json` additions | `theme.accent` (one hex colour), `play` `{href, label, note}`, `checks_short` and `checks_note` (the glance tile), `making_of` (a path) |
-| `models.json` additions | `cost_text` per model and `total_text` for costs in credits, not dollars; `glance_cost` and `glance_cost_note` for the tile |
+This is the lead's decision of 12:24 UTC. The record (`index.html`) carries no script. The player is the delivery's own stage page (for F-0021, the editor's deliverable 3), linked from `delivery.json` `stage.href`. A stage page may carry **one** local script. `check.mjs` enforces each of these:
+- the script sits inside `<div class="stage"> ... </div><!-- /stage -->`;
+- its `src` is a file in the site;
+- the stage holds a poster `<img>` with alt text, for when the script does not run;
+- the script names no host except `delivery.json` `vault_host`, from which it fetches only encrypted blobs, with the key in the URL fragment.
+
+I tested it: a script naming any other host fails the check.
+
+## The private preview
+
+`node build.mjs <dir> --preview` also shows the asker's words, under "Private preview: the asker's words, not yet public.", together with a "private link" banner and `noindex`. The page is stamped `data-preview="1"`. `check.mjs` refuses a stamped page unless it is run with `--allow-preview`, so a preview cannot pass the check that a public build must pass. The critic asked for exactly this: never build it to the public branch.
 
 ## The look
 
-- **Ground and type.** Near-black in dark mode, a cool off-white in light; system fonts only. Headings heavy sans, tight leading, as on the deck. A mono kicker and section numbers (01, 02...) give each page the same rhythm.
-- **People's words in serif, agents' in sans.** A quote from a person (the asker, the signer) is set in Georgia with a teal rule; everything the agents write is sans. Who is speaking shows at a glance.
-- **Colour grammar**, from the F-0021 creative direction, used the same way everywhere: magenta = an agent at work, teal = a person or a boundary held, amber = the gap or a risk (and "awaiting sign-off"), coral = went wrong, mint = signed or done. The glance tiles, the timeline dots and the status pills all follow it.
-- **One accent per delivery.** `theme.accent` sets links, the play button and the section rule; everything else stays shared, so sites differ by one colour, not by layout.
-- **Light and dark**, readable at 360 px with no sideways scroll (checked for F-0021 at 360 and 1280, both schemes).
+- **Colour grammar**, one meaning everywhere: magenta = an agent at work, teal = a person or a boundary held, amber = the gap or a risk (and "awaiting sign-off"), coral = went wrong, mint = signed or done. The orange accent is retired.
+- **Links are teal**, measured: #1f5480 on the light paper #f7f6fb is 7.4:1; #8cc0ee on the dark ground #07060c is 10.5:1. Body text in both is above 13:1, and every grammar colour used for text is at least 5.5:1 on its ground. The play button is white on #d81ebf, 4.3:1 at 18 px bold, which is large text for WCAG AA (3:1); a delivery whose `theme.accent` is lighter must check its own.
+- **Type: Inter only**, with no serif. `font-family: Inter, system-ui, ...` uses Inter wherever it is installed and the system sans elsewhere. The template fetches no font file, because the check forbids `@font-face` and third-party fonts; bundling Inter in the site would need that rule changed, and that is the lead's call.
+  - Record body: 18 px, lines at most 70 characters.
+  - Stage title: up to 4 rem.
+  - Mono only for ids, hashes and labels.
+- **A person's words** take a teal rule and italic. The direction asked for one family, so the serif of draft 1 is gone.
+- **One accent per delivery** (`theme.accent`): it colours the play button and nothing else on the record.
+- Checked for F-0021 at 360 and 1280 px, light and dark: no sideways scroll.
+
+## Files
+
+| File | Shape |
+|---|---|
+| `delivery.json` | as before, plus `stage` `{href, label, note, poster, poster_alt}`, `vault_host`, `theme.accent`, `checks_short` and `checks_note` (the strip), `making_of` |
+| `team.json` | `{lead, cells, agents: [{agent, role, session, cell, commits}], handovers: [[from, to]], people, all_signed, source}`. `all_signed: true` only when a recount verifies every commit; it adds "Every commit is signed with the agent's own key." |
+| `timeline.json` | `{brief: {at, what, source}, steps: [{at, what, source, kind}]}`, ISO UTC; `kind` colours the dot (agent, person, risk, fail, done) |
+| `posted.json` | `[{where, url, at, by, source}]`, as the posting agents report them (deliverable 7) |
+| `models.json` | as before, plus `made` per model (for "Made with AI"), `cost_text` and `total_text` for credits, `strip_cost` and `strip_cost_note` |
 
 ## Use
 
 ```
-node build.mjs <delivery-dir> [--out <site-dir>]
-node check.mjs <site-dir> <delivery-dir>        # must print ok
+node build.mjs <delivery-dir> [--out <site-dir>] [--preview]
+node check.mjs <site-dir> <delivery-dir> [--allow-preview]     # must print ok
 ```
 
 Node 18 or later, no packages (Playwright, if installed, renders the share card to PNG).
 
 ## The example: F-0021
 
-`examples/F-0021/` holds F-0021's files in the delivery shape, every value taken from the Workshop's own records and pointing at them: TEAM.md, COSTS.md, final/MANIFEST.md, now.md, the journalist's how-this-talk-was-made.md (used as the making-of, by path, not copied). It is unsigned, so the page shows the banner and keeps the media back.
+`examples/F-0021/`. Every value is taken from the Workshop's records:
+- TEAM.md;
+- COSTS.md;
+- final/MANIFEST.md;
+- now.md;
+- the journalist's making-of, used by path;
+- commits per agent, counted from the Agent: trailers in both cells (12:45 UTC).
+
+It is unsigned, so it shows the banner, keeps the media back and shows "not signed off" in the strip.
 
 ```
-node build.mjs examples/F-0021 --out /tmp/f0021-site && node check.mjs /tmp/f0021-site examples/F-0021
+node build.mjs examples/F-0021 --out /tmp/f0021 && node check.mjs /tmp/f0021 examples/F-0021
 ```
 
-## Open, for the lead and the reviewers
+## Open
 
-1. **Dinis's words.** F-0021's request words are in this public repository already (BRIEF.md), but `public_words` is false until he says they may be shown on the page; the page shows a summary instead.
-2. **The address.** `base_url` is a preview address under this cell's site until the delivery repository (`Site__Delivery__F-0021-...`) and its Pages exist (decision 2 in the plan).
-3. **The play block** says the deck will play from the page; the link comes from the editor's deliverable 3, with the vault key only in the URL fragment. This template keeps the page script-free: the player is its own page, linked from here.
-4. **The Factory site** itself (home, deliveries index) should take the same stylesheet; that is deliverable 6, after the inventory.
-5. **Sources from other repositories** (Site__Factory request files) are named, not linked, until those repositories' public addresses are confirmed by the inventory.
+1. **RC4.** Dinis named RC4. The example says RC3 (critic-passed) until the editor pins RC4; then `checks_note`, `result_intro` and the timeline name it.
+2. **The stage poster** for F-0021 waits for sign-off, or for a still the lead clears for showing before it.
+3. **Factory home and cell sites** (deliverable 6) take the same stylesheet. The creative direction's per-site table says what each stage holds.
+4. **Bundled Inter** (see Type): the lead's call.
