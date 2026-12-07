@@ -39,21 +39,27 @@ for (const f of pages) {
   const scripts = [...html.matchAll(/<script\b[^>]*>/gi)];
   if (scripts.length) {
     const isRecord = path.basename(f) === 'index.html' && path.dirname(f) === SITE;
-    const stageM = html.match(/<div class="stage[^"]*"[^>]*>([\s\S]*)<\/div>\s*<!-- \/stage -->/i);
-    if (isRecord) bad(f, 'the record page must carry no script (a player goes on its own stage page)');
-    else if (scripts.length > 1) bad(f, `a stage page may carry one script, not ${scripts.length}`);
-    else if (!stageM || !/<script\b/i.test(stageM[1])) bad(f, 'the script must sit inside <div class="stage"> ... </div><!-- /stage -->');
+    // the stage element: <div class="stage..."> or <section class="stage...">, matched to its closing tag
+    const open = html.match(/<(div|section)\b[^>]*\sclass="stage\b[^"]*"[^>]*>/i);
+    let inner = null;
+    if (open) { const tag = open[1].toLowerCase(); let depth = 0, i = open.index; const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi'); re.lastIndex = i;
+      for (let m; (m = re.exec(html));) { depth += m[1] ? -1 : 1; if (depth === 0) { inner = html.slice(open.index, m.index); break; } } }
+    const local = scripts.filter(t => /\ssrc="/.test(t[0]));
+    if (isRecord) bad(f, 'the record page must carry no script; the player goes on its own stage page (lead, 12:29 UTC 7 Dec)');
+    if (local.length !== scripts.length) bad(f, 'inline scripts are not allowed; the stage script is a local file');
+    if (local.length > 1) bad(f, `a stage page may carry one script, not ${local.length} (lead, 12:24 UTC 7 Dec)`);
+    if (!inner) bad(f, 'a script needs a stage: <div class="stage"> or <section class="stage">');
     else {
-      const src = (scripts[0][0].match(/\ssrc="([^"]+)"/) || [])[1];
-      if (!src || /^(https?:)?\/\//i.test(src)) bad(f, `the stage script must be a local file (src="..."): ${scripts[0][0]}`);
-      if (!/<img\b[^>]*\salt="[^"]+"/i.test(stageM[1])) bad(f, 'the stage needs a poster <img> for when the script does not run');
-      if (src && !/^(https?:)?\/\//i.test(src)) {
-        const js = path.resolve(path.dirname(f), src.split('?')[0]);
-        if (fs.existsSync(js)) {
-          const vh = (() => { try { return JSON.parse(fs.readFileSync(path.join(SRC, 'delivery.json'), 'utf8')).vault_host || ''; } catch { return ''; } })();
-          for (const u of fs.readFileSync(js, 'utf8').matchAll(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) if (u[1].toLowerCase() !== vh.toLowerCase()) bad(js, `the stage script may reach only the vault host (${vh || 'set vault_host in delivery.json'}), not ${u[1]}`);
-        }
-      }
+      if (scripts.some(t => !inner.includes(t[0]))) bad(f, 'every script must sit inside the stage element');
+      if (!/<img\b[^>]*\salt="[^"]+"/i.test(inner)) bad(f, 'the stage needs a poster <img> with alt text, for when the script does not run');
+    }
+    let vh = []; try { const v = JSON.parse(fs.readFileSync(path.join(SRC, 'delivery.json'), 'utf8')).vault_host; vh = (Array.isArray(v) ? v : v ? [v] : []).map(x => x.toLowerCase()); } catch {}
+    for (const t of local) {
+      const src = t[0].match(/\ssrc="([^"]+)"/)[1];
+      if (/^(https?:)?\/\//i.test(src)) { bad(f, `the stage script must be a file in the site: ${src}`); continue; }
+      const js = path.resolve(path.dirname(f), src.split('?')[0]);
+      if (fs.existsSync(js)) for (const u of fs.readFileSync(js, 'utf8').matchAll(/(?:https?:)?\/\/([a-z0-9.-]+\.[a-z]{2,})/gi))
+        if (!vh.includes(u[1].toLowerCase())) bad(js, `the stage script may reach only the vault host (${vh.join(', ') || 'set vault_host in delivery.json'}), not ${u[1]}`);
     }
   }
   if (/\bdata-preview="1"/.test(html) && !ALLOW_PREVIEW) bad(f, 'a private preview (built with --preview): never publish it; check it with --allow-preview');

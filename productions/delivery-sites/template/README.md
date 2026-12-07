@@ -34,10 +34,10 @@ The page ends with "Want one like this? Contact us." (agent@riskmandate.ai).
 ## Scripts: the record has none; the stage page may have one
 
 This is the lead's decision of 12:24 UTC. The record (`index.html`) carries no script. The player is the delivery's own stage page (for F-0021, the editor's deliverable 3), linked from `delivery.json` `stage.href`. A stage page may carry **one** local script. `check.mjs` enforces each of these:
-- the script sits inside `<div class="stage"> ... </div><!-- /stage -->`;
+- the script sits inside the stage element, `<div class="stage">` or `<section class="stage">`;
 - its `src` is a file in the site;
 - the stage holds a poster `<img>` with alt text, for when the script does not run;
-- the script names no host except `delivery.json` `vault_host`, from which it fetches only encrypted blobs, with the key in the URL fragment.
+- the script names no host except `delivery.json` `vault_host` (one host or a list), from which it fetches only encrypted blobs, with the key in the URL fragment.
 
 I tested it: a script naming any other host fails the check.
 
