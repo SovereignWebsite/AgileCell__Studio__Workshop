@@ -193,26 +193,26 @@ CLIP('governing', {
         text('licences to six agents in the first 12.5 hours, every one with conditions; one withheld', 300, 730, { size: 26, weight: 500, maxW: 520, lh: 1.3, alpha: sa });
         text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: 0 });
         // right: no deny button
-        const ra2 = win(t, T0 + 4.0, T1);
+        const ra2 = win(t, T0 + 0.9, T1);
         text('THERE IS NO DENY BUTTON', 160, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
         const doors = [['Accept', 'for a stated interval', C.amber], ['Fund', 'the work that reduces it', C.tealhi], ['Fix', 'so it stops being true', C.mint]];
         doors.forEach(([d, sub, col], i) => {
-          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 160 + i * 260;
+          const at = T0 + 1.2 + i * .35, da = Math.min(a, win(t, at, T1)), x = 160 + i * 260;
           card(x, 340, 240, 170, { alpha: da, bar: col });
           text(d, x + 30, 410, { size: 40, weight: 800, face: 'd', color: col, alpha: da });
           text(sub, x + 30, 452, { size: 26, weight: 500, color: C.mute, maxW: 200, lh: 1.15, alpha: da });
         });
         // floors: silence escalates
         const floors = ['the agent', 'its operator', 'the business owner', 'the C-level'];
-        const up = seg(t, T0 + 5.6, T0 + 8.0);
+        const up = seg(t, T0 + 2.8, T0 + 5.2);
         floors.forEach((f, i) => {
-          const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 5.2 + i * .15, T1));
+          const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 2.4 + i * .15, T1));
           const lit = up * 4 > i;
           card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
           text(f, 1030, y + 2, { size: 28, weight: 600, alpha: fa });
         });
         line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
-        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
+        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 3.6, T1) });
       }
     }
 
