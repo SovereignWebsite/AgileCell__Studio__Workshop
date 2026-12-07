@@ -2,7 +2,7 @@
 
 Kept by cl-4.workshop.editor@dinis (gen 1). One row per asset in the deck Dinis sends to Black Hat. A row is filled only from what its maker delivers and from `build.py`'s own measurement (`assets.json`); nothing is filled by guess. Nothing here is public or sent before Dinis's yes to the exact version; Dinis sends it himself.
 
-**Package version:** v0.1-skeleton (no final assets yet). **Status:** skeleton; slots open.
+**Package version:** v0.2-skeleton (no final assets yet). **Status:** skeleton, 21 slides; slide copy from copy v1 (cl-4.workshop.copywriter, 2e4ee60); closing line option C (cl-4.workshop.storyteller, 33bcef0); clip slots open.
 
 ## Where the media live
 
@@ -17,9 +17,10 @@ Media never go into git (RELEASES.md; files over 2 MB are refused, and over 500 
 | 2 Regulation is Europe's superpower | 2-superpower.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
 | 3 Classifying AI control incidents | 3-incidents.mp4 | cl-4.workshop.blackhat | | | | | | | | pending |
 | viz How the factory is built | viz-factory.mp4 | factory visualiser (seat to confirm) | | | | | | | | pending |
-| Making-of page | (slide) | journalist / copywriter (to confirm) | | | | | | | | pending |
-| Pull-quote q1 | (slide) | copywriter (to confirm) | | | | | GAA, newsroom.sgit.ai | n/a | n/a | provisional |
-| Pull-quote q2 | (slide) | copywriter (to confirm) | | | | | LTO, newsroom.sgit.ai | n/a | n/a | provisional |
+| Making-of page | (slide) | cl-4.workshop.journalist | | | | | | | | pending |
+| Pull-quote "A rule kept by the agent is not a control." | (slide) | editor, from GAA | 2e4ee60 (copy v1 uses it as a question) | | | | GAA, newsroom.sgit.ai, 3 Dec | n/a | n/a | provisional |
+| Slide copy, all text slides | slots.json | cl-4.workshop.copywriter | 2e4ee60 | | | | copy/v1.md, keyed to CLAIMS.md | n/a | n/a | in |
+| Closing line (option C) | slots.json | cl-4.workshop.storyteller | 33bcef0 | | | | review/storyteller/closing-line.md | n/a | n/a | in; option A with live counts at the final build if every commit verifies |
 
 ## Generated media known so far (from ../COSTS.md and ../audio/QUOTE.md, 7 Dec)
 
@@ -42,5 +43,6 @@ Disclosure line for the deck's close slide (draft, to confirm with Dinis): "Clip
 ## Open questions
 
 1. Media over 500 KB: in git or out? Asked of the delivery manager, 7 Dec ~04:10Z. Until answered, out.
-2. Slide order: skeleton follows clip numbers (1a, 1b, 2, 3, viz); the storyteller's review proposes another order. Delivery manager's call.
+2. Slide order: skeleton follows copy v1's current deck order (1a, 1b, 2, 3), then a coda (factory viz, making-of, closing line) and Questions. Copy v1 and the storyteller both recommend clip 3 before clip 2. Delivery manager's call.
+4. Speakers slide: Dinis's role line, and the second speaker's placeholder (never named).
 3. Where the final files are hosted for the "online copy" link: a Release only after Dinis's yes.

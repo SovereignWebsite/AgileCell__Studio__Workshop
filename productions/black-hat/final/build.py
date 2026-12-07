@@ -70,19 +70,28 @@ def data_uri(p, mime):
     return f'data:{mime};base64,' + base64.b64encode(Path(p).read_bytes()).decode()
 
 
+def bullets(items, cls=''):
+    return ''.join(f'<li class="{cls}">{E(b)}</li>' for b in items)
+
+
 def slide_html(s, n, inline):
     k = s['kind']
     if k == 'title':
-        return f'''<section class="s title"><div class="kick">{E(cfg['subtitle'])}</div><h1>{E(cfg['title'])}</h1>
-<div class="rule"></div><p class="who">{E(cfg['presenter'])}</p><p class="when">{E(cfg['when'])}</p></section>'''
+        return f'''<section class="s title"><h1>{E(s['headline'])}</h1><div class="rule"></div>
+<p class="lede">{'<br>'.join(E(b) for b in s['body'])}</p><p class="who">{E(cfg['presenter'])}</p><p class="when">{' · '.join(E(m) for m in s['meta'])}</p></section>'''
+    if k == 'section':
+        return f'''<section class="s section"><div class="kick">{E(s['kick'])}</div><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="lede">{E(s['sub'])}</p></section>'''
+    if k == 'text':
+        pend = ''.join(f'<div class="pending small-p">PENDING: {E(x)}</div>' for x in s.get('pending', []))
+        q = f'<p class="q">For the room: {E(s["question"])}</p>' if s.get('question') else ''
+        return f'''<section class="s text"><div class="kick">{E(s['kick'])}</div><h2>{E(s['headline'])}</h2><div class="rule"></div>
+<ul>{bullets(s['bullets'])}</ul>{pend}{q}</section>'''
     if k == 'close':
-        art = cfg['links']['article']
-        return f'''<section class="s close"><h2>Thank you</h2><div class="rule"></div><p class="who">{E(cfg['presenter'])}</p>
-<p>The talk's article: <a href="{E(art)}">{E(art)}</a></p>
-<p class="small">Clips made by AI agents with AI voice and AI music, from our own signed repositories. Details in MANIFEST.md.</p></section>'''
+        links = ''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t, u in s['links'])
+        return f'''<section class="s close"><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="who">{E(cfg['presenter'])}</p>
+<ul class="links">{links}</ul><p class="small">{E(s['disclosure'])}</p></section>'''
     if k == 'quote':
-        q = cfg['quotes'][s['id']]
-        return f'''<section class="s quote"><blockquote>{E(q['text'])}</blockquote><p class="src">{E(q['source'])}</p></section>'''
+        return f'''<section class="s quote"><blockquote>{E(s['text'])}</blockquote><p class="src">{E(s['source'])}</p></section>'''
     if k == 'making-of':
         return f'''<section class="s pending-slide"><div class="kick">Making of</div><h2>{E(s['title'])}</h2>
 <div class="pending">PENDING: the making-of page, from {E(s['owner'])}</div></section>'''
@@ -117,13 +126,18 @@ h1{font-size:110px;margin:0 0 30px}h2{font-size:72px;margin:0 0 30px}
 .pending{border:3px dashed var(--teal);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:40px;padding:40px}
 .pending span{font-size:30px;margin-top:20px;color:var(--tealhi)}
 .pending-slide .pending{height:600px}
+.lede{font-size:44px;color:var(--mute);max-width:1500px;margin:0 0 40px;line-height:1.3}
+.text ul,.close ul{font-size:46px;line-height:1.35;margin:0;padding-left:50px;max-width:1600px}.text li{margin-bottom:22px}
+.text li::marker,.close li::marker{color:var(--mag)}
+.q{font-size:36px;color:var(--amber);margin-top:40px}.pending.small-p{font-size:30px;padding:16px 24px;margin:16px 0;align-items:flex-start;max-width:1200px}
+.close ul{list-style:none;padding:0;font-size:38px}.close li{margin-bottom:14px}
 .meta{margin:18px 0 0;align-self:center}
 .quote blockquote{font-size:96px;line-height:1.15;margin:0 0 40px;border-left:12px solid var(--mag);padding-left:60px}
 a{color:var(--tealhi)}
 #n{position:fixed;right:16px;bottom:10px;color:#666;font-size:14px}
-@media print{@page{size:13.333in 7.5in;margin:0}html,body{background:var(--bg)}#stage{position:static;display:block}#n{display:none}
-.deck{transform:none!important;width:13.333in;height:auto}
-.s{display:flex!important;position:relative;width:1920px;height:1080px;zoom:.6667;break-after:page}
+@media print{@page{size:1920px 1080px;margin:0}html,body{background:var(--bg)}#stage{position:static;display:block}#n{display:none}
+.deck{transform:none!important;width:1920px;height:auto}
+.s{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;overflow:hidden}
 .frame video{display:none}.still{display:block;width:100%;height:100%;object-fit:contain}}
 '''
 

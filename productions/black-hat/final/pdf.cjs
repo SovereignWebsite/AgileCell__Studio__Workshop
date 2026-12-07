@@ -7,6 +7,6 @@ const path = require('path');
   const p = await b.newPage();
   await p.goto('file://' + path.resolve(src));
   await p.emulateMedia({ media: 'print' });
-  await p.pdf({ path: dst, width: '13.333in', height: '7.5in', printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: dst, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
   await b.close();
 })();
