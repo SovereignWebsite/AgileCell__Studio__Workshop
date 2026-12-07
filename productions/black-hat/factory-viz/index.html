@@ -10,12 +10,12 @@ canvas{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:bl
 #ctl button{background:#111a2e;color:var(--ink);border:1px solid #2a3755;border-radius:6px;padding:4px 10px;cursor:pointer}
 body.rec #ctl{display:none}
 </style></head><body>
-<div id="wrap"><canvas id="c" width="1920" height="1080" aria-label="Animated city of agents: towers grow with each signed commit, sparks fly to repositories, gold arcs are Factory handovers"></canvas></div>
+<div id="wrap"><canvas id="c" width="1920" height="1080" aria-label="Animated city of agents: towers grow with each commit carrying an Agent: trailer, sparks fly to repositories, gold arcs are Factory handovers"></canvas></div>
 <div id="ctl"><button id="pp">Pause</button><button id="rs">Restart</button><span>Real data: git logs (Agent: trailers) and Site__Factory requests. Hover a tower for its agent.</span></div>
 <script>
 'use strict';
 // Factory City. Every tower is an agent, grouped into districts by account and into blocks by area. A tower grows with
-// each commit that agent signed (Agent: trailer); each commit flies as a spark to the repository it landed in. Gold arcs
+// each commit carrying that agent's Agent: trailer; each commit flies as a spark to the repository it landed in. Gold arcs
 // are Factory handovers: a request moving to its next phase in a different agent's hands (requests/*/status.json).
 const W = 1920, H = 1080, cv = document.getElementById('c'), g = cv.getContext('2d')
 const REC = /rec/.test(location.search); if (REC) document.body.classList.add('rec')
@@ -83,7 +83,7 @@ const SC = [
   { at: 34, cam: ['all', 0.98], cap: 'Ten days of the Factory building itself', sub: '' },
   { at: 38, cam: ['cl-4', 1.55], focus: 'cl-4', cap: 'Tonight: F-0021, the Black Hat presentation', sub: 'Account cl-4: the Workshop, the Production Office and the Factory services' },
   { at: 54, cam: ['cl-4', 1.7], focus: 'cl-4' },
-  { at: 58, cam: ['all', 0.9], cap: 'AGENTS agents. Every step on the record, in git.', sub: 'Factory City, a view of the Sovereign Website factory, built by its own agents for F-0021' }]
+  { at: 58, cam: ['all', 0.9], cap: 'AGENTS agent identities. Every step on the record, in git.', sub: 'Factory City, a view of the Sovereign Website factory, built by its own agents for F-0021' }]
 const LOOP = 64
 let paused = false, tStart = null, pauseAt = 0, prevData = null, lastWall = null
 document.getElementById('pp').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause' }
@@ -190,7 +190,7 @@ function draw(s, T, dt) {
   for (const acc in D.district) { const d = D.district[acc], col = ACC_COL[acc], m = 10
     const lp = iso(d.x + d.w + m, d.y + d.h + m, 0)
     g.font = `600 ${Math.round(15 * Math.min(1.4, cam.s))}px Inter,system-ui,sans-serif`; g.fillStyle = rgba(col, foc && foc !== acc ? 0.4 : 0.95); g.textAlign = 'center'
-    g.fillText(ACC_NAME[acc] + '  ·  ' + d.n + ' agents', lp[0], lp[1] + 22 * Math.min(1.4, cam.s))
+    g.fillText(ACC_NAME[acc] + '  ·  ' + d.n + ' agent ids', lp[0], lp[1] + 22 * Math.min(1.4, cam.s))
   }
   // labels in the focused district (agent names are fine; no people)
   if (foc) { g.textAlign = 'left'; g.font = '500 13px Inter,system-ui,sans-serif'
@@ -202,7 +202,7 @@ function draw(s, T, dt) {
   repoPos.forEach((r, i) => { const p = iso(r.x, r.y, r.z), rad = (3 + Math.sqrt(r.n) * 0.35) * cam.s
     g.fillStyle = rgba([255, 255, 255], 0.15 + r.glow * 0.6); g.beginPath(); g.arc(p[0], p[1], rad, 0, 7); g.fill()
     if (r.glow > 0.02) { g.fillStyle = rgba([120, 220, 255], r.glow * 0.25); g.beginPath(); g.arc(p[0], p[1], rad * 2.4, 0, 7); g.fill() }
-    if (r.rank < 12) { g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = 'rgba(190,205,230,0.75)'; g.fillText(REPOS[i].replace(/__/g, ' ').replace(/^Site |^AgileCell /, ''), p[0], p[1] - rad - 6) }
+    if (r.rank < 12 && p[1] > 150) { g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = 'rgba(190,205,230,0.75)'; g.fillText(REPOS[i].replace(/__/g, ' ').replace(/^Site |^AgileCell /, ''), p[0], p[1] - rad - 6) }
     })
   // sparks: agent tower to repository
   g.globalCompositeOperation = 'lighter'
@@ -271,7 +271,7 @@ function hud(s, T) {
   let n = 0, act = new Set(); for (let i = 0; i < ci; i++) { n++; if (C[i][0] > T - 3600 * 6) act.add(C[i][2]) }
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(ds, 36, 60)
   g.font = '500 17px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`${n.toLocaleString('en-GB')} agent commits   ·   ${nm} messages between accounts   ·   ${act.size} agents at work in the last six hours`, 36, 92)
+  g.fillText(`${n.toLocaleString('en-GB')} commits with an Agent: trailer   ·   ${nm} messages between accounts   ·   ${act.size} agents at work in the last six hours`, 36, 92)
   // captions
   const cur = SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
   if (cur) { const age = s - cur.at, a = Math.min(1, age / 0.8) * (age > 8 ? Math.max(0, 1 - (age - 8) / 1.2) : 1)
@@ -280,7 +280,7 @@ function hud(s, T) {
   // progress bar of the data time
   const p = (T - T0) / (T1 - T0); g.fillStyle = 'rgba(120,150,210,0.2)'; g.fillRect(36, H - 26, 1330, 4); g.fillStyle = '#7cc8ff'; g.fillRect(36, H - 26, 1330 * p, 4)
   g.font = '500 11px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'; g.textAlign = 'right'
-  g.fillText(`data: git logs of ${REPOS.length} repositories, Site__Factory and Site__Agent__Maestro, extracted ${D.made}`, 1366, H - 34)
+  g.fillText(`window 27 Nov 04:00 to ${new Date(T1 * 1000).toISOString().slice(5, 16).replace('T', ' ').replace(/^(\d\d)-(\d\d)/, (m, mo, d) => d + (mo === '12' ? ' Dec' : ' Nov'))} UTC  ·  source: git logs of ${REPOS.length} public repositories, Site__Factory, Site__Agent__Maestro`, 1366, H - 34)
 }
 
 // hover: name the agent under the pointer
