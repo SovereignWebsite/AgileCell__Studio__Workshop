@@ -1,39 +1,54 @@
 {
-  "columns": [
-    "todo",
-    "doing",
-    "done"
-  ],
-  "cards": [
-    {
-      "id": "B1",
-      "column": "done",
-      "what": "Brief: Streaming tonight (Instagram film about data.promptugal.news/streaming)"
-    },
-    {
-      "id": "B2",
-      "column": "done",
-      "what": "Brief: Four modes, one vault (new pass on F-0016's Three agents, one vault)"
-    },
-    {
-      "id": "B3",
-      "column": "done",
-      "what": "Draft v0.1 of Streaming tonight (silent)"
-    },
-    {
-      "id": "B4",
-      "column": "done",
-      "what": "Draft v0.1 of Four modes, one vault (silent)"
-    },
-    {
-      "id": "B5",
-      "column": "doing",
-      "what": "Audio for both films (cl-4.workshop.audio), quotes first"
-    },
-    {
-      "id": "B6",
-      "column": "todo",
-      "what": "Critic checks, then Dinis's look"
-    }
-  ]
+ "columns": [
+  "todo",
+  "doing",
+  "done"
+ ],
+ "cards": [
+  {
+   "id": "B1",
+   "column": "done",
+   "what": "Brief: Streaming tonight (Instagram film about data.promptugal.news/streaming)"
+  },
+  {
+   "id": "B2",
+   "column": "done",
+   "what": "Brief: Four modes, one vault (new pass on F-0016's Three agents, one vault)"
+  },
+  {
+   "id": "B3",
+   "column": "done",
+   "what": "Draft v0.1 of Streaming tonight (silent)"
+  },
+  {
+   "id": "B4",
+   "column": "done",
+   "what": "Draft v0.1 of Four modes, one vault (silent)"
+  },
+  {
+   "id": "B5",
+   "column": "doing",
+   "what": "Audio for both films (cl-4.workshop.audio), quotes first"
+  },
+  {
+   "id": "B6",
+   "column": "todo",
+   "what": "Critic checks, then Dinis's look"
+  },
+  {
+   "id": "B7",
+   "column": "done",
+   "what": "F-0023 Brief, claims and draft v0.1 of the Rocks Lane padel stream ad (silent, 35 s portrait); shown to Dinis"
+  },
+  {
+   "id": "B8",
+   "column": "done",
+   "what": "F-0023 RESEARCH.md v0.1: padel data feeds (LTA, FIP, Premier Padel, FPP)"
+  },
+  {
+   "id": "B9",
+   "column": "todo",
+   "what": "F-0023 Dinis's answers: which association, club and MATCHi permission, future dates, audio"
+  }
+ ]
 }

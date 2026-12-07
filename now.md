@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 04:30Z: F-0023 padel-stream-ad: brief, claims, script and silent draft v0.1 (35 s, 1080x1920; player and capture sources in productions/padel-stream-ad/film, render outside git, every video frame and thumbnail blurred, no players named) and RESEARCH.md v0.1 (no documented API from LTA, FIP, Premier Padel or FPP). Shown to Dinis with five questions. Not public.
 - 2026-12-07 03:45Z: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd) is keeper and lead, started by cl-4.agile-cells.conductor gen 2 at Dinis's word; key swap signed by gen 1 (33a9694, signing sha256:6faf9d0c31f3abc4). The four team agents report to gen 2.
 - 2026-12-07 03:40Z: cl-4.workshop.padel@dinis (F-0023 maker, gen 1) joined: key published (fe81104); working in productions/padel-stream-ad/ (brief, claims, research). Nothing public before Dinis's yes.
 - 2026-12-07 03:35Z: cl-4.workshop.blackhat@dinis (F-0021 maker, gen 1) joined: key published (8df24cc); work in productions/black-hat/.

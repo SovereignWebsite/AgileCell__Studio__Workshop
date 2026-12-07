@@ -1,0 +1,41 @@
+:root { --ink: #f3f6ee; --lime: #d7f25a; --blue: #2f6fe0; --navy: #07101f; --mint: #3fd9a0; --muted: #9fb0c8; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; color: var(--ink); font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+#viewport { width: 100vw; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); transform-origin: center; }
+body.export #stage { transform: none !important; }
+#court { position: absolute; inset: 0; }
+#phone { position: absolute; left: 50%; top: 50%; width: 640px; height: 1300px; margin: -650px 0 0 -320px; border-radius: 78px;
+  background: #11161f; padding: 18px; box-shadow: 0 0 0 3px #2a3342, 0 60px 120px rgba(0,0,0,.6); opacity: 0; will-change: transform; }
+#phone .screen { position: relative; width: 100%; height: 100%; border-radius: 62px; overflow: hidden; background: #fff; }
+#phone .island { position: absolute; z-index: 3; top: 18px; left: 50%; width: 170px; height: 46px; margin-left: -85px; border-radius: 30px; background: #000; }
+#phone .layer { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; }
+#phone .layer img { display: block; width: 100%; }
+.ring { position: absolute; z-index: 2; border: 6px solid var(--lime); border-radius: 22px; opacity: 0; box-shadow: 0 0 30px rgba(215,242,90,.6); }
+#caption { position: absolute; left: 60px; right: 60px; top: 210px; text-align: center; }
+#caption .l { font-weight: 800; font-size: 86px; line-height: 1.04; letter-spacing: -1.5px; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+#caption .s { margin-top: 26px; font-size: 40px; font-weight: 600; color: var(--lime); }
+#caption .xs { margin-top: 14px; font-size: 30px; color: var(--muted); }
+#caption.low { top: auto; bottom: 200px; }
+#cards { position: absolute; left: 80px; right: 80px; top: 560px; }
+.card { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 28px; padding: 30px 36px; margin-bottom: 26px;
+  border-radius: 30px; background: rgba(12, 24, 46, .86); border: 2px solid rgba(255,255,255,.12); opacity: 0; }
+.card .d { font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--lime); }
+.card .d small { display: block; font-size: 30px; color: var(--ink); font-weight: 600; }
+.card .e { font-size: 42px; font-weight: 700; line-height: 1.15; }
+.card .e small { display: block; font-size: 31px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+.card.up { border-color: rgba(63,217,160,.45); }
+.card.up .d { color: var(--mint); }
+#cards .head { font-size: 64px; font-weight: 800; margin: 0 0 34px; opacity: 0; }
+#cards .foot { font-size: 30px; color: var(--muted); margin-top: 10px; opacity: 0; }
+#endcard { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 80px; opacity: 0; }
+#endcard .big { font-size: 128px; font-weight: 900; letter-spacing: -3px; line-height: .98; }
+#endcard .big em { font-style: normal; color: var(--lime); }
+#endcard .url { margin-top: 56px; font-size: 54px; font-weight: 700; }
+#endcard .url b { color: var(--mint); }
+#endcard .club { margin-top: 18px; font-size: 44px; color: var(--ink); }
+#endcard .small { margin-top: 60px; font-size: 30px; color: var(--muted); line-height: 1.45; }
+#draft { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.55); }
+#controls { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px; align-items: center; }
+#controls input { flex: 1; }
+#controls[hidden] { display: none; }
