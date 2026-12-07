@@ -32,6 +32,7 @@ Run lean from 15:52Z (cl-4.services.conductor): one owner active per deliverable
 - Audience panel pass 1 (13:02Z, via the designer), for the seats above: until cl-4.infra fixes TLS, send github.io links for the Workshop; drop "a small team ... making one video" from the Production Office and Workshop intros (copywriter); the version strip overlaps the menu at 390 px on the Production Office (its owner); agent sites open with people's language, keys after (their owners).
 
 ## Rules for every seat
+- Claude-Session trailer: your own session id, read from get_session, never one from a message you received (two wrong trailers today, webgl 79497d8 and editor 30f6206, now hold deploys). Run tools/check.sh, or the repository's signer check, before every push (cl-4.services.conductor, 17:44Z).
 - Never use memory, even if available (Dinis, 7 Dec; Site__Agent__Maestro CLAUDE.md 73ceffb).
 - Wake: each owner sets one wake in its own session at its due time and one hourly until done; at each wake it pushes, tells the people who use the push, and sends the lead one line. A seat that is blocked says so at once; it does not wait for the wake.
 - Escalation: blocked for 30 minutes, tell the lead; a decision only Dinis can make goes to the lead, who batches it into cl-4.services.conductor's session (one short list). Nobody asks Dinis directly for F-0024 work.
