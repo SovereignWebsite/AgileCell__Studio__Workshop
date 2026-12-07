@@ -27,6 +27,7 @@ ap.add_argument('--dist', required=True)
 ap.add_argument('--posters', required=True, help='folder with slideN.png, N the deck slide number')
 ap.add_argument('--out', required=True)
 ap.add_argument('--swap', action='append', default=[], help='clip id=video file')
+ap.add_argument('--stills', action='store_true', help='posters only, no videos: a small file for checking an app opens the deck')
 ap.add_argument('--music', default='', help='disclosure for a swapped-in video with music, added to the close slide')
 A = ap.parse_args()
 dist, posters = Path(A.dist), Path(A.posters)
@@ -213,7 +214,10 @@ for sl in cfg['slides']:
         video = Path(swap.get(sl['id'], dist / 'media' / play))
         poster = posters / f'slide{n}.png'
         s = prs.slides.add_slide(BLANK)
-        s.shapes.add_movie(str(video), 0, 0, px(1920), px(1080), poster_frame_image=str(poster), mime_type='video/mp4')
+        if A.stills:
+            s.shapes.add_picture(str(poster), 0, 0, px(1920), px(1080))
+        else:
+            s.shapes.add_movie(str(video), 0, 0, px(1920), px(1080), poster_frame_image=str(poster), mime_type='video/mp4')
         notes(s, f"{sl.get('kick', '')}: {sl.get('headline', sl['title'])}", ledes.get(sl.get('headline', sl['title']), ''),
               f'Click the slide to play. Video: {video.name}', f"Credits: {sl.get('credits', '')}",
               f"Disclosure: {sl.get('disclosure', '')}" + (f' Music: {A.music}.' if sl['id'] in swap and A.music else ''))
