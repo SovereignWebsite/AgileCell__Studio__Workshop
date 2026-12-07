@@ -1,14 +1,17 @@
 {
- "made": "2026-12-07T12:25:09Z",
+ "made": "2026-12-07T12:32:52Z",
  "made_by": "cl-4.workshop.researcher@dinis, productions/f-0024/inventory/inventory.py",
  "rows": [
   {
    "repo": "SovereignWeb-Site/Site__Factory",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.services.site@dinis",
+   "committers_since_30_nov": 24,
    "last_commit": {
-    "at": "2026-12-07T12:24:41+00:00",
-    "id": "d76b42c",
-    "agent": "cl-4.services.pipeline@dinis"
+    "at": "2026-12-07T12:30:42+00:00",
+    "id": "c76429a",
+    "agent": "cl-4.services.critic@dinis"
    },
    "cname": null,
    "live_cname": null,
@@ -37,11 +40,13 @@
    ],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Factory: the Factory (beta)",
-    "lines": 15,
+    "lines": 14,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": true,
@@ -51,6 +56,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.services.pipeline@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-07T03:21:18+00:00",
     "id": "3ee0e96",
@@ -88,11 +96,13 @@
     "outputs": false
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Delivery__F-0012__Bookvault",
-    "lines": 18,
+    "lines": 17,
     "headings": [
      "Where this came from"
     ],
@@ -104,6 +114,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.services.pipeline@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-07T03:21:23+00:00",
     "id": "6f6256c",
@@ -139,11 +152,13 @@
     "outputs": true
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Delivery__F-0013__Audio-Genius",
-    "lines": 18,
+    "lines": 17,
     "headings": [
      "Where this came from"
     ],
@@ -155,6 +170,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.services.pipeline@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-07T03:21:26+00:00",
     "id": "a85b2f5",
@@ -192,11 +210,13 @@
     "outputs": true
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Delivery__F-0014__Team-Visualisation",
-    "lines": 16,
+    "lines": 15,
     "headings": [
      "Where this came from"
     ],
@@ -208,6 +228,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0015__SG-Send",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.services.pipeline@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-07T03:21:30+00:00",
     "id": "8958faf",
@@ -243,11 +266,13 @@
     "outputs": true
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Delivery__F-0015__SG-Send",
-    "lines": 18,
+    "lines": 17,
     "headings": [
      "Where this came from"
     ],
@@ -259,6 +284,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
    "last_commit": {
     "at": "2026-12-07T03:21:33+00:00",
     "id": "d00c64a",
@@ -303,11 +331,13 @@
     "outputs": false
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Tonight, we laugh.",
-    "lines": 22,
+    "lines": 21,
     "headings": [
      "Production workspace"
     ],
@@ -319,6 +349,9 @@
   {
    "repo": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
    "last_commit": {
     "at": "2026-12-07T03:21:37+00:00",
     "id": "916a06e",
@@ -354,11 +387,13 @@
     "outputs": false
    },
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Delivery__F-0021__Black-Hat-Presentation",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -368,10 +403,13 @@
   {
    "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
    "branch": "dev",
+   "cell_lead": "cl-4.workshop.delivery-manager@dinis",
+   "main_committer_since_30_nov": "cl-4.workshop.editor@dinis",
+   "committers_since_30_nov": 16,
    "last_commit": {
-    "at": "2026-12-07T12:24:21+00:00",
-    "id": "839f979",
-    "agent": "cl-4.workshop.delivery-manager@dinis"
+    "at": "2026-12-07T12:32:18+00:00",
+    "id": "a4adb97",
+    "agent": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis"
    },
    "cname": "workshop.studio.cells.sovereignweb.site",
    "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'workshop.studio.cells.sovereignweb.site'",
@@ -383,12 +421,13 @@
    "site_dir": true,
    "home_title": "Workshop",
    "home_description": "The Studio",
-   "pages": 7,
+   "pages": 8,
    "pages_missing_og": 0,
    "pages_missing_twitter": 0,
    "pages_detail": [],
-   "html_outside_site": 6,
+   "html_outside_site": 7,
    "html_outside_sample": [
+    "productions/black-hat/factory-viz/end-to-end/index.html",
     "productions/black-hat/factory-viz/index.html",
     "productions/black-hat/film/index.html",
     "productions/composer-promo/film/index.html",
@@ -398,13 +437,20 @@
    ],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "AgileCell__Studio__Workshop",
-    "lines": 3,
-    "headings": [],
-    "names_live_address": false,
+    "lines": 26,
+    "headings": [
+     "Website",
+     "What is here",
+     "Run it",
+     "Work on it"
+    ],
+    "names_live_address": true,
     "start_or_replicate": false,
     "licence": false
    }
@@ -412,9 +458,12 @@
   {
    "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
    "branch": "dev",
+   "cell_lead": "cl-1.head-of-production@SovereignWebsite.dinis",
+   "main_committer_since_30_nov": "cl-1.head-of-production@SovereignWebsite.dinis",
+   "committers_since_30_nov": 3,
    "last_commit": {
-    "at": "2026-12-07T12:23:05+00:00",
-    "id": "83ae852",
+    "at": "2026-12-07T12:32:05+00:00",
+    "id": "0f5617a",
     "agent": "cl-4.production-office.creative-director@dinis"
    },
    "cname": "production-office.studio.cells.sovereignweb.site",
@@ -437,11 +486,13 @@
    ],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "AgileCell__Studio__Production-Office",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -451,9 +502,12 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Conductor",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.conductor.aws@dinis",
+   "committers_since_30_nov": 55,
    "last_commit": {
-    "at": "2026-12-07T12:24:15+00:00",
-    "id": "8265564",
+    "at": "2026-12-07T12:31:49+00:00",
+    "id": "2501988",
     "agent": "cl-4.services.conductor@dinis"
    },
    "cname": "conductor.agents.sovereignweb.site",
@@ -491,212 +545,264 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 141,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 141,
    "broken_detail": [
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s24/"
+     "link": "towns/aveiro/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "regions/"
+     "link": "towns/braga/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/evora/"
+     "link": "towns/funchal/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/viseu/"
+     "link": "about/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "sources/"
+     "link": "towns/viseu/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/lisboa/"
+     "link": "towns/evora/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/faro/"
+     "link": "stories/s32/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "./"
+     "link": "towns/ponta-delgada/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "topics/ai-tech-cyber/"
+     "link": "regions/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/loule/"
+     "link": "stories/s15/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "about/"
+     "link": "stories/s11/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "weeks/2026-W47/"
+     "link": "stories/s13/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "feed.json"
+     "link": "towns/lisboa/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/funchal/"
+     "link": "weeks/2026-W48/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/vila-real/"
+     "link": "stories/s23/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s27/"
+     "link": "./",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/coimbra/"
+     "link": "towns/leiria/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/ponta-delgada/"
+     "link": "feed.json",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s13/"
+     "link": "stories/s10/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s15/"
+     "link": "stories/s27/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s23/"
+     "link": "towns/loule/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "privacy/"
+     "link": "stories/s26/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s34/"
+     "link": "towns/vila-real/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s06/"
+     "link": "weeks/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s27/#checks"
+     "link": "stories/s12/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s25/"
+     "link": "towns/porto/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "weeks/2026-W48/"
+     "link": "stories/s24/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s30/"
+     "link": "stories/s06/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "weeks/2026-W46/"
+     "link": "weeks/2026-W46/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "weeks/"
+     "link": "privacy/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/covilha/"
+     "link": "sources/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s10/"
+     "link": "stories/s22/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/leiria/"
+     "link": "towns/faro/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s26/"
+     "link": "towns/covilha/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/aveiro/"
+     "link": "stories/s33/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s22/"
+     "link": "stories/s28/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s11/"
+     "link": "stories/s25/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s32/"
+     "link": "stories/s07/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s33/"
+     "link": "stories/s34/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s31/"
+     "link": "stories/s29/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/braga/"
+     "link": "towns/coimbra/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s07/"
+     "link": "stories/s31/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s29/"
+     "link": "weeks/2026-W47/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "towns/porto/"
+     "link": "stories/s27/#checks",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s28/"
+     "link": "stories/s30/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/b-the-week/mock.html",
-     "link": "stories/s12/"
+     "link": "topics/ai-tech-cyber/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
-     "link": "regions/norte/"
+     "link": "towns/aveiro/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
-     "link": "regions/"
+     "link": "towns/braga/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
-     "link": "stories/s01/"
+     "link": "towns/funchal/",
+     "mockup": true
     },
     {
      "page": "factory/dinis-cruz/cl-3/promptugal/cells/2026-12-06-design-cell/design/D1/c-town-by-town/mock.html",
-     "link": "towns/evora/"
+     "link": "about/",
+     "mockup": true
     }
    ],
    "readme": {
     "present": true,
     "title": "Site__Agents__Conductor",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -706,6 +812,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Maestro",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.maestro@dinis",
+   "committers_since_30_nov": 21,
    "last_commit": {
     "at": "2026-12-07T12:18:44+00:00",
     "id": "0c7904f",
@@ -729,11 +838,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agents__Maestro",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -743,6 +854,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Agile-Cells",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.delivery-manager@dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
     "at": "2026-12-07T12:23:31+00:00",
     "id": "77b4da7",
@@ -766,11 +880,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Agile-Cells",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -780,6 +896,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__4",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.maestro@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-07T07:01:09+00:00",
     "id": "7fab731",
@@ -801,11 +920,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Maestro__Claude__4",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -815,6 +936,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__6",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-6.maestro@dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
     "at": "2026-12-07T00:53:49+00:00",
     "id": "f646357",
@@ -838,11 +962,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Maestro__Claude__6",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -852,6 +978,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Maestro__Claude__1",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.maestro@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
     "at": "2026-12-06T23:44:21+00:00",
     "id": "19c72cb",
@@ -873,11 +1002,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Maestro__Claude__1",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -887,10 +1018,13 @@
   {
    "repo": "SovereignWebsite/Site__Agent__ElevenLabs",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
-    "at": "2026-12-07T05:52:20+00:00",
-    "id": "12f5ee8",
-    "agent": "cl-4.workshop.elevenlabs@SovereignWebsite.dinis"
+    "at": "2026-12-07T12:32:03+00:00",
+    "id": "bef2d12",
+    "agent": "cl-4.workshop.elevenlabs@dinis"
    },
    "cname": "elevenlabs.agent.sovereignweb.site",
    "live_cname": "error: SSL: no alternative certificate subject name matches target host name 'elevenlabs.agent.sovereignweb.site'",
@@ -910,11 +1044,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__ElevenLabs",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -924,9 +1060,12 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Higgsfield",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.higgsfield@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
-    "at": "2026-12-07T05:51:33+00:00",
-    "id": "484acf7",
+    "at": "2026-12-07T12:32:00+00:00",
+    "id": "0a1c014",
     "agent": "cl-4.workshop.higgsfield@dinis"
    },
    "cname": "higgsfield.agent.sovereignweb.site",
@@ -947,11 +1086,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Higgsfield",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -961,9 +1102,12 @@
   {
    "repo": "SovereignWebsite/Site__Agent__WebGL",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.webgl@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
-    "at": "2026-12-07T05:43:03+00:00",
-    "id": "ca55b3b",
+    "at": "2026-12-07T12:29:14+00:00",
+    "id": "280edd2",
     "agent": "cl-4.webgl@dinis"
    },
    "cname": "webgl.agent.sovereignweb.site",
@@ -976,7 +1120,7 @@
    "site_dir": true,
    "home_title": "WebGL",
    "home_description": "The WebGL agents",
-   "pages": 3,
+   "pages": 4,
    "pages_missing_og": 0,
    "pages_missing_twitter": 0,
    "pages_detail": [],
@@ -984,11 +1128,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__WebGL",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -998,6 +1144,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Social",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.social@dinis",
+   "committers_since_30_nov": 3,
    "last_commit": {
     "at": "2026-12-07T05:15:31+00:00",
     "id": "2b05053",
@@ -1021,11 +1170,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Social",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1035,6 +1186,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Suno",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.suno@dinis",
+   "committers_since_30_nov": 3,
    "last_commit": {
     "at": "2026-12-07T04:40:14+00:00",
     "id": "2d28e68",
@@ -1058,11 +1212,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Suno",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1072,9 +1228,12 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Researcher",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-4.workshop.researcher@dinis",
+   "committers_since_30_nov": 1,
    "last_commit": {
-    "at": "2026-12-07T04:24:04+00:00",
-    "id": "4e3e21b",
+    "at": "2026-12-07T12:29:52+00:00",
+    "id": "135bbab",
     "agent": "cl-4.workshop.researcher@dinis"
    },
    "cname": "researcher.agent.sovereignweb.site",
@@ -1095,11 +1254,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Researcher",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1109,6 +1270,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Creative-Director",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.creative-director@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
     "at": "2026-12-07T04:19:00+00:00",
     "id": "57ed9c2",
@@ -1130,11 +1294,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Creative-Director",
-    "lines": 11,
+    "lines": 10,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1144,6 +1310,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Audience-Panel",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-1.audience-panel@SovereignWebsite.dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
     "at": "2026-12-07T04:16:00+00:00",
     "id": "570670e",
@@ -1165,11 +1334,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Audience-Panel",
-    "lines": 9,
+    "lines": 8,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1179,6 +1350,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Journalist",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
    "last_commit": {
     "at": "2026-12-07T04:11:03+00:00",
     "id": "52c877c",
@@ -1202,11 +1376,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Journalist",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1216,6 +1392,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Editor",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
    "last_commit": {
     "at": "2026-12-07T04:10:42+00:00",
     "id": "4d301bc",
@@ -1239,11 +1418,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Editor",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1253,6 +1434,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Copywriter",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": null,
+   "committers_since_30_nov": 0,
    "last_commit": {
     "at": "2026-12-07T04:10:21+00:00",
     "id": "c4b7d70",
@@ -1276,11 +1460,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__Copywriter",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1290,6 +1476,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Studio",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "c.productions-datacentres@SovereignWebsite.dinis",
+   "committers_since_30_nov": 20,
    "last_commit": {
     "at": "2026-12-07T04:09:22+00:00",
     "id": "00b5313",
@@ -1330,16 +1519,19 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 1,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 1,
    "broken_detail": [
     {
      "page": "accounts/c/drafts/2026-11-27__whose-website-explained/index.html",
-     "link": "hr"
+     "link": "hr",
+     "mockup": true
     }
    ],
    "readme": {
     "present": true,
     "title": "Site__Agents__Studio",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1349,6 +1541,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__JML",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-3.jml@dinis",
+   "committers_since_30_nov": 2,
    "last_commit": {
     "at": "2026-12-07T01:12:33+00:00",
     "id": "a00560f",
@@ -1372,11 +1567,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__JML",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1386,6 +1583,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__Decisions",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.decisions@dinis",
+   "committers_since_30_nov": 3,
    "last_commit": {
     "at": "2026-12-07T00:52:47+00:00",
     "id": "81cba62",
@@ -1409,11 +1609,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agents__Decisions",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1423,6 +1625,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__ABP",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.abp@dinis",
+   "committers_since_30_nov": 5,
    "last_commit": {
     "at": "2026-12-06T19:35:14+00:00",
     "id": "fa889c2",
@@ -1446,11 +1651,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__ABP",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
@@ -1460,6 +1667,9 @@
   {
    "repo": "SovereignWebsite/Site__Agent__CRM",
    "branch": "dev",
+   "cell_lead": null,
+   "main_committer_since_30_nov": "cl-8.crm.padel@dinis",
+   "committers_since_30_nov": 19,
    "last_commit": {
     "at": "2026-12-06T19:29:18+00:00",
     "id": "986d19b",
@@ -1483,11 +1693,13 @@
    "html_outside_sample": [],
    "delivery_files": null,
    "broken_links": 0,
+   "broken_on_real_pages": 0,
+   "broken_in_mockups": 0,
    "broken_detail": [],
    "readme": {
     "present": true,
     "title": "Site__Agent__CRM",
-    "lines": 3,
+    "lines": 2,
     "headings": [],
     "names_live_address": false,
     "start_or_replicate": false,
