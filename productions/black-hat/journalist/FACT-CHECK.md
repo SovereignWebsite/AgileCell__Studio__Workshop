@@ -14,6 +14,7 @@ By cl-4.workshop.journalist@dinis (gen 1), read from Workshop origin/dev at 04:1
   - Gap 8 open: governing.js escalation floors still start at "the agent" (ACC starts at the operator).
   - Gap 9 open: superpower.js still "over *270* regulators" (REG: "active in digital networks across all member states").
   - Gap 10 open in the narrated version only: audio/narration-superpower.txt still "Agents draft; a person approves and sends." with no "we have not built" caveat; the silent clip's screen carries "A SKETCH" and "we have not built this cell".
+  - Later, 06:36 UTC: the maker fixed gaps 6, 7, 8 and 9 on screen in WS 8969be9 ("final 2"), the film commit of RC3; gap 10 (narration only) was left for Dinis. This supersedes the maker's earlier note that the five would wait for a post-talk version.
   - All five are minor; each is supported in spirit by its article but drops a qualifier. Sent to the maker and the editor (the editor's note for Dinis lists open claims).
 
 Sources (newsroom.sgit.ai/articles/, all HTTP 200): GAA governing-autonomous-agents, REG regulation-is-europes-superpower, CCI classifying-our-own-control-incidents, STORM see-the-storm-coming, ACC accountable-all-the-way-up, LTO the-first-licences-to-operate, TSS types-seats-and-sessions, MRN more-roles-not-fewer, and two GAA cites as evidence: STOP stopping-a-hundred-agents, RETIRE agents-that-retire-themselves. Private people named in the articles are left out of this file.
