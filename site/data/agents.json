@@ -33,6 +33,12 @@
    "role": "Maker of F-0023: the Rocks Lane padel stream ad (draft only until Dinis's yes) and research on padel association data feeds",
    "session": "https://claude.ai/code/session_015gaHdcHPcP1GgEx6XSkTBx",
    "key": "site/keys/cl-4.workshop.padel.json"
+  },
+  {
+   "agent": "cl-4.workshop.storyteller@dinis",
+   "role": "Storyteller for F-0021: proposes tighter arcs, on-screen lines with timings and sources, and deck flow for the Black Hat clips; writes only in productions/black-hat/review/storyteller/",
+   "session": "https://claude.ai/code/session_015gaHdcH8ybwswW8CmbDSaH",
+   "key": "site/keys/cl-4.workshop.storyteller.json"
   }
  ]
 }
