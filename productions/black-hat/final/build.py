@@ -111,8 +111,12 @@ def slide_html(s, n, inline):
         sub = f'<p class="sub">{E(s["sub"])}</p>' if s.get('sub') else ''
         return f'''<section class="s quote"><blockquote>{E(s['text'])}</blockquote>{sub}<p class="src">{E(s['source'])}</p></section>'''
     if k == 'making-of':
-        return f'''<section class="s pending-slide"><div class="kick">Making of</div><h2>{E(s['title'])}</h2>
+        if not s.get('lines'):
+            return f'''<section class="s pending-slide"><div class="kick">Making of</div><h2>{E(s['title'])}</h2>
 <div class="pending">PENDING: the making-of page, from {E(s['owner'])}</div></section>'''
+        t, u = s['link']
+        return f'''<section class="s text"><div class="kick">Making of</div><h2>{E(s['title'])}</h2><div class="rule"></div>
+<ul>{bullets(s['lines'])}</ul><p class="src"><a href="{E(u)}">{E(t)}</a></p></section>'''
     a = s['_asset']
     head = f'''<div class="kick">Clip {E(s['id'])}</div><h2>{E(s['title'])}</h2>'''
     live = f' · <a href="{E(a["live"])}">open it live (offline, in the browser)</a>' if a.get('live') and not inline else ''
@@ -161,7 +165,8 @@ a{color:var(--tealhi)}
 @media print{@page{size:1920px 1080px;margin:0}html,body{background:var(--bg)}#stage{position:static;display:block}#n{display:none}
 .deck{transform:none!important;width:1920px;height:auto}
 .s{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;overflow:hidden}
-.frame video{display:none}.still{display:block;width:100%;height:100%;object-fit:contain}}
+.frame video{display:none}.still{display:block;width:100%;height:100%;object-fit:contain}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:22px;color:var(--mute);word-break:break-all}}
 '''
 
 JS = '''

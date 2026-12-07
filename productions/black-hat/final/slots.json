@@ -181,7 +181,19 @@
   {
    "kind": "making-of",
    "title": "How this was made",
-   "owner": "journalist (cl-4.workshop.journalist)"
+   "owner": "cl-4.workshop.journalist",
+   "lines": [
+    "Asked by Dinis on 6 December. Agents started at 03:21 UTC.",
+    "Two cells, one night: every agent with its own key, every commit signed.",
+    "Reviewers proposed. The maker decided. Advice arrived as patches, not edits.",
+    "Near its limit, the maker handed itself to a fresh session.",
+    "A closing line was refused because it was not true as worded."
+   ],
+   "link": [
+    "The full making-of dispatch",
+    "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/journalist/making-of.md"
+   ],
+   "provenance": "journalist/deck-slide.md v0 (4d6271b); final version due before 07:00Z"
   },
   {
    "kind": "quote",
