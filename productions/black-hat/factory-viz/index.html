@@ -209,10 +209,18 @@ function draw(s, T, dt) {
   for (const i of ordr) { const t = tower[i], col = ACC_COL[A[i].account]
     const hh = 3 + Math.sqrt(t.h) * 7
     box(t.x, t.y, t.w, hh, foc && foc !== A[i].account ? col.map(v => v * 0.45) : col, t.glow) }
+  const pills = []
   for (const acc in D.district) { const d = D.district[acc], col = ACC_COL[acc], m = 10
-    const lp = iso(d.x + d.w + m, d.y + d.h + m, 0)
-    g.font = `600 ${Math.round(15 * Math.min(1.4, cam.s))}px Inter,system-ui,sans-serif`; g.fillStyle = rgba(col, foc && foc !== acc ? 0.4 : 0.95); g.textAlign = 'center'
-    g.fillText(ACC_NAME[acc] + '  ·  ' + d.n + ' agent ids', lp[0], lp[1] + 22 * Math.min(1.4, cam.s))
+    // a pill under the district's front corner, nudged down past any label already placed
+    const lp = iso(d.x + d.w + m, d.y + d.h + m, 0), fs = Math.round(15 * Math.min(1.4, cam.s)), txt = ACC_NAME[acc] + '  ·  ' + d.n + ' agent ids'
+    g.font = `600 ${fs}px Inter,system-ui,sans-serif`; g.textAlign = 'center'
+    const w = g.measureText(txt).width + 16, hgt = fs + 10; let x = lp[0], y = lp[1] + 10 * Math.min(1.4, cam.s)
+    for (let n = 0; n < 6 && pills.some(r => Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < hgt); n++) y += hgt
+    pills.push([x, y, w])
+    const dim = foc && foc !== acc
+    g.fillStyle = `rgba(7,11,24,${dim ? 0.5 : 0.82})`; g.strokeStyle = rgba(col, dim ? 0.25 : 0.6); g.lineWidth = 1
+    g.beginPath(); g.roundRect(x - w / 2, y, w, hgt, hgt / 2); g.fill(); g.stroke()
+    g.fillStyle = rgba(col, dim ? 0.4 : 0.98); g.fillText(txt, x, y + fs + 2)
   }
   // labels in the focused district (agent names are fine; no people)
   if (foc) { g.textAlign = 'left'; g.font = '500 13px Inter,system-ui,sans-serif'
@@ -296,7 +304,7 @@ function panel(s, T) {
   // legend
   const ly = y0 + 22 + R.length * rh + 18
   g.font = '500 15px Inter,system-ui,sans-serif'; g.textAlign = 'left'
-  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['#ffffff', 'white beam: a decision in Dinis\'s word, recorded'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
+  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['#ffffff', 'white beam: a decision in Dinis\'s word, recorded'], ['rgba(255,255,255,0.5)', 'white ring: a decision an agent took within its remit'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
   leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 22, 14, 12); g.fillStyle = '#b4c2dc'; g.fillText(l[1], x0 + 22, ly + 12 + i * 22) })
 }
 
