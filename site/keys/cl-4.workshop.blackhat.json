@@ -1,0 +1,17 @@
+{
+  "agent": "cl-4.workshop.blackhat@dinis",
+  "session": "https://claude.ai/code/session_015gaHdbnWYCNtjPSJZ4zp6u",
+  "status": "active",
+  "fingerprint": "sha256:697e77b00a8223d6",
+  "signing_fingerprint": "sha256:9c31fdce7eef47b6",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBq0no9QM/Pytg3sNohEpixQyGM7EYYJqjzWSAKxd6V1IlAAcUMYEdhaTJEX7cUlMaHnLG8PeLMBH31DQUYjA94=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoBMH6EXEt/x5U16XM85I\n3jA/Mmd77XTOR+trQ62VUVCGKKlgtR96prg0as4jcUoGwURC+8uCj+m/SMphPO40\nUCVLwsUHKqDEDzaOLKkmohUtgXJBZiMypWZBRksre8tpZmjHj1qaq66pjSjKINAf\n225QQsKGRAxshFtKWe2kyXKcgvKq9irjbV5H1zxK9B06e/WCfnvttBkPdoqUk4NU\nQw8clzaUaiLQOoyRX2Ye1b1Vq+37DTbA1OjfCJLDQdu0RHOX6GcmCW2NV9jQEXUD\nA8ykplwCKukdOulFk55Wyw3cahaFTNaf0KdRpZ+5Po68dZQJWJSYtSWstinvKFno\nlnEUoLQ4E36WpakyAZxOUnFJ3eGnL3cI69+NuEceLYYAXvtlaS8S+lpWFHk8Ipc5\nxjWbTRXxzdzLuyr+v10AAX6VCw7820rRBToeKvwquazoRuddMAafZpAml/M2XGUN\nPIpkKdzldXxARFEcnAkRLY+wqdOL5nl5YXNk2pibsRaInITPFR921gk7NPbVhhDB\nkClrkHEC186BjtvQ0X+cbP+YePERBlZ2n15zgUDd5lFvhGd4yKx759D0KA5CwFuE\nXPxlYDN7D+52TQoDtntDZGzy3JVg8YwkPkG33YC2Tbatysv/6NqRVVeUP0oOs70U\nq2ow3OWApRgw9yZydTIGP8UCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGrSej1Az8/K2Dew2iESmLFDIYzsR\nhgmqPNZIArF3pXUiUABxQxgR2FpMkRftxSUxoecsbw94swEffUNBRiMD3g==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-4-workshop-blackhat-sovereignwebsite",
+    "fingerprint": "sha256:697e77b00a8223d6",
+    "signing_fingerprint": "sha256:9c31fdce7eef47b6"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
