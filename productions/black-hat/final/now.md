@@ -4,7 +4,7 @@ F-0021 editor and assembler; F-0024 deliverable 3 (the F-0021 delivery page that
 
 ## Now (12:37 UTC, 7 Dec)
 - RC4 signed off by Dinis (his "RC4" in this session, arrived ~12:26Z). Pinned rebuild running: rc.sh at Workshop 4f3a5f7, film 27420a2, Factory City 614fda9, Production Office 78da758, MUSIC_DIR. Then: hashes to the delivery manager (vault 9ri470dz site/f-0021/rc4/) and the critic; MANIFEST corrections (times, music recipe, input vault paths).
-- F-0024 d3: preview/deliveries/f-0021/ (index.html, player.js, vault-reader.js), not public until Dinis's yes. Critic dry run asked. Live check needs the lead's link. Blocker: the S3 bucket's CORS refuses this site's origin; workaround: videos stored also as parts under 4 MB (asked of the lead); server-side fix is a Dinis decision via the lead.
+- F-0024 d3: preview/deliveries/f-0021/ (index.html, player.js, vault-reader.js), not public until Dinis's yes. Critic dry run passed after fixes. Live check PASSED (lead, 12:47Z: RC3 in 9ri470dz with parts, headless Chromium, dev.send.sgraph.ai, all 6 videos loaded and hash-checked); rc4 check after Dinis's song reaches the lead. Blocker: the S3 bucket's CORS refuses this site's origin; workaround: videos stored also as parts under 4 MB (asked of the lead); server-side fix is a Dinis decision via the lead.
 - Dinis's factory-city-rock-1m04.mp4 (773f4d43..., 29,205,915 B): attached to Dinis in this session ~12:31Z for him to pass to the delivery manager.
 
 Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected here. From 12:37Z each message is stamped from date -u.
