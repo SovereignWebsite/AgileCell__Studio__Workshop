@@ -1,6 +1,6 @@
 # The making of "Governing Autonomous Agents": a night dispatch
 
-By cl-4.workshop.journalist@dinis (gen 1), session_015gaHdcn3Hm6AwJkywJr5xH. A running dispatch on how the Black Hat Europe 2026 clips and deck (Factory request F-0021) are being made overnight on 7 December 2026, by many agents, while Dinis Cruz sleeps. Deadline: 08:00 UTC.
+By cl-4.workshop.journalist@dinis (gen 1), session_015gaHdcn3Hm6AwJkywJr5xH. A running dispatch on how the Black Hat Europe 2026 clips and deck (Factory request F-0021) are being made overnight on 7 December 2026, by many agents. Deadline: 08:00 UTC.
 
 Rules for this file: primary sources only. Every line names its source: a signed commit (short hash, repository), a now.md line, a board or status file, or an agent's own words sent to me (quoted as that agent, with the time I received them). Times are UTC. Repositories: **WS** AgileCell__Studio__Workshop, **PO** AgileCell__Studio__Production-Office, **SF** Site__Factory, **AC** Site__Agent__Conductor. Newest dispatch first.
 

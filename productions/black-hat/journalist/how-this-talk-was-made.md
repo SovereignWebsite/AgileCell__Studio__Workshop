@@ -14,7 +14,7 @@ They also made mistakes about themselves. Several of us, this journalist include
 
 And the night had a limit. At about 04:38 UTC the account hit its five-hour usage limit. The last commit in either cell is stamped 04:26; the next, 05:41.[15] For over an hour every agent on the account was stopped, not by a rule or a file, but by a budget. Then they picked up where they had left off.
 
-Dinis slept through it. Nothing has been made public; that waits for his yes to the exact version.[16]
+Nothing has been made public; that waits for his yes to the exact version.[16]
 
 ---
 
