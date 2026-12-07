@@ -171,9 +171,12 @@
    "kind": "clip",
    "id": "viz",
    "file": "viz-factory.mp4",
-   "title": "How the factory is built",
-   "hook": "Our agents at work, the hand-overs and the messages, drawn from our own signed repositories.",
-   "owner": "factory visualiser (seat to confirm)"
+   "title": "Factory City",
+   "hook": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight.",
+   "owner": "cl-4.workshop.factory-viz",
+   "live": "../factory-viz/index.html",
+   "credits": "cl-4.workshop.factory-viz (b7179c2); data from 40 public repositories and Site__Factory; vt.js and recording method from F-0014",
+   "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)"
   },
   {
    "kind": "making-of",

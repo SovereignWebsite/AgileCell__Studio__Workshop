@@ -67,6 +67,17 @@ for s in cfg['slides']:
         dur2, _, _, audio2 = probe(alt)
         shutil.copy2(alt, out / 'media' / s['alt_file'])
         a['alt'] = {'file': s['alt_file'], 'size': alt.stat().st_size, 'sha256': sha256(alt), 'seconds': round(dur2, 1), 'audio': audio2}
+    if s.get('live'):
+        src_html = (HERE / s['live']).resolve()
+        page_txt = src_html.read_text()
+        data_txt = (src_html.parent / 'data.json').read_text()
+        call = "fetch('data.json').then(r => r.json())"
+        if call in page_txt:
+            page_txt = page_txt.replace(call, 'Promise.resolve(' + data_txt.strip() + ')')
+            (out / 'media' / f"{s['id']}-live.html").write_text(page_txt)
+            a['live'] = f"media/{s['id']}-live.html"
+        else:
+            print(f"  warning: {s['live']} no longer loads data.json the way build.py expects; live copy skipped")
     assets.append(a)
     s['_asset'] = a
 (out / 'assets.json').write_text(json.dumps({'version': cfg['version'], 'assets': assets}, indent=1) + '\n')
@@ -104,8 +115,10 @@ def slide_html(s, n, inline):
 <div class="pending">PENDING: the making-of page, from {E(s['owner'])}</div></section>'''
     a = s['_asset']
     head = f'''<div class="kick">Clip {E(s['id'])}</div><h2>{E(s['title'])}</h2>'''
+    live = f' · <a href="{E(a["live"])}">open it live (offline, in the browser)</a>' if a.get('live') and not inline else ''
     if not a['present']:
-        return f'''<section class="s clip">{head}<div class="frame pending">PENDING: {E(s['file'])} from {E(s['owner'])}<br><span>{E(s['hook'])}</span></div></section>'''
+        lv = f'<p class="meta">{live[3:]}</p>' if live else ''
+        return f'''<section class="s clip">{head}<div class="frame pending">PENDING: {E(s['file'])} from {E(s['owner'])}<br><span>{E(s['hook'])}</span></div>{lv}</section>'''
     vsrc = data_uri(out / 'media' / s['file'], 'video/mp4') if inline else f"media/{s['file']}"
     poster = data_uri(out / 'stills' / f"{s['id']}.jpg", 'image/jpeg') if inline else f"stills/{s['id']}.jpg"
     rel = cfg['links'].get('release')
@@ -115,7 +128,7 @@ def slide_html(s, n, inline):
         link += f' · <a href="media/{E(a["alt"]["file"])}">narrated version</a>'
     return f'''<section class="s clip">{head}<div class="frame"><video controls preload="metadata" playsinline poster="{poster}" src="{vsrc}"></video>
 <img class="still" alt="Still from clip {E(s['id'])}: {E(s['title'])}" src="{poster}"></div>
-<p class="meta">{a['seconds']:.0f} s · {link}{online}</p></section>'''
+<p class="meta">{a['seconds']:.0f} s · {link}{live}{online}</p></section>'''
 
 
 CSS = '''
