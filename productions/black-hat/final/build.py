@@ -121,7 +121,7 @@ else:
 print('  recount:', _first, '(Workshop and Production Office)' if A.po else '(Workshop only)')
 for _s in cfg['slides']:
     if _s['kind'] == 'close' and '{VERIFIED}' in _s.get('disclosure', ''):
-        scope = 'every commit for this deck, in both cells,' if A.po else 'every Workshop commit for this deck'
+        scope = "every commit in this deck's folders, in both cells," if A.po else "every commit in this deck's Workshop folder"
         _s['disclosure'] = (_s['disclosure'].replace('every commit for this deck', scope).replace('{VERIFIED}', VERIFIED) if VERIFIED else
                             _s['disclosure'].replace(', every commit for this deck signed and verified ({VERIFIED})', ''))
 
