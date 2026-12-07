@@ -15,12 +15,12 @@
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
 
-## The version to approve
+## The version to approve: RC3 (critic passed, 07:00 UTC)
 
 - Workshop commit: `8969be9` (deck source and the film both) (deck source, productions/black-hat/final/)
 - Maker's film commit: `8969be9`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
 - Package: `F-0021-deck-8969be9.zip` (267 MB), sha256 `df66900745a66cc6d0e4e7cab2f84fdfa752dc7c0cadbe7696d28a1a24fb42a3` (fallback if needed: RC2, zip d340a381, vault editor/rc2-e0d3442/); inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
-- Every clip matches the maker's published sha256 (RENDERS-final.md a2e4af5). Rebuilt byte-identical by the delivery manager and stored at vault vthdr7iw editor/rc3-8969be9/; the critic's check is pending.
+- Every clip matches the maker's published sha256 (RENDERS-final.md a2e4af5). Rebuilt byte-identical by the delivery manager and stored at vault vthdr7iw editor/rc3-8969be9/; the critic passed RC3 at 07:00 UTC with its own byte-identical rebuild (Site__Factory c973467).
 
 ## What is in it (17 slides)
 
