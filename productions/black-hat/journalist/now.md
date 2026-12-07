@@ -49,3 +49,4 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 18:50 delivery-manager: paraphrase already done (ae4d6ad); verbatim is 82d5f27 for the vault.
 - 18:50 editor: F-0021 page text paraphrased; asked whether the deck link should move off the verbatim how-this-talk-was-made.md.
 - 18:51 editor: critic passed the paraphrases; take pages/F-0021/making-of.md at ae4d6ad plus quotes_reviewed (its 5fa5690 has the old text).
+- 18:52 (no message) how-this-talk-was-made.md: Dinis's ask paraphrased, as in the page text (public_words false).
