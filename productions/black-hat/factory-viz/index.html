@@ -25,7 +25,8 @@ const ACC_COL = { 'cl-8': [92, 200, 255], 'cl-4': [190, 120, 255], 'cl-3': [90, 
 const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 let D, A, C, R, REPOS, T0, T1, tower = [], repoPos = [], arcs = [], sparks = [], flashes = []
-fetch('data.json').then(r => r.json()).then(d => { D = d; init(); requestAnimationFrame(frame) })
+const EXPORT = /export=1/.test(location.search); if (EXPORT) document.body.classList.add('rec')
+window.filmReady = (window.__FC_DATA ? Promise.resolve(window.__FC_DATA) : fetch('data.json').then(r => r.json())).then(d => { D = d; init(); reset(); if (EXPORT) renderAt(0); else requestAnimationFrame(frame) })
 
 function init() {
   A = D.agents; C = D.commits; R = D.requests; REPOS = D.repos
@@ -75,7 +76,7 @@ function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; retu
 
 // timeline of the film (seconds of real time on the page clock), and the data time it shows
 const SC = [
-  { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it signed. Real data, 27 Nov to 7 Dec 2026.' },
+  { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it made. Real data, 27 Nov to 7 Dec 2026.' },
   { at: 4, cam: ['all', 0.9] },
   { at: 16, cam: ['all', 0.95], cap: 'Gold arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
   { at: 25, cam: ['all', 0.98], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
@@ -86,8 +87,8 @@ const SC = [
 const LOOP = 64
 let paused = false, tStart = null, pauseAt = 0, prevData = null, lastWall = null
 document.getElementById('pp').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause' }
-document.getElementById('rs').onclick = () => { tStart = null; reset() }
-function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; mails = []; prevData = null; ci = 0; si = 0; mi = 0; nm = 0 }
+document.getElementById('rs').onclick = () => { tStart = null }
+function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; mails = []; flashes = []; prevData = null; ci = 0; si = 0; mi = 0; nm = 0 }
 let ci = 0, si = 0, mi = 0, nm = 0, mails = []
 // data clock: first 30 s replay 27 Nov to 6 Dec 20:00, then the last eight hours (tonight) slowly
 const TN = Date.UTC(2026, 11, 6, 20) / 1000
@@ -106,22 +107,24 @@ function camAt(s) {
   return [pa[0] + (pb[0] - pa[0]) * k, pa[1] + (pb[1] - pa[1]) * k, a.cam[1] + (b.cam[1] - a.cam[1]) * k]
 }
 
-function frame(now) {
-  requestAnimationFrame(frame)
-  if (tStart === null) { tStart = now; reset() }
-  if (paused) { tStart += now - (lastWall || now) }
-  lastWall = now
-  let s = (now - tStart) / 1000
-  if (s > LOOP && !REC) { tStart = now; reset(); s = 0 }
-  const dt = Math.min(0.1, 1 / 30)
-  const T = dataAt(s)
-  // advance commits up to the data time
+// Deterministic: the state at film time t is the same however it is reached (fixed 1/30 s steps, seeded random),
+// so the maker's export can call window.seek(t) frame by frame (window.filmReady resolves when the data is in).
+const FPS = 30, DT = 1 / FPS
+let nSim = -1, seed = 1
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
+function simStep() {
+  nSim++; const s = nSim * DT, T = dataAt(s)
+  for (const t of tower) if (t) t.glow *= 0.93
+  for (const r of repoPos) r.glow *= 0.94
+  for (const b of D.board) b.flash *= 0.96
+  sparks = sparks.filter(sp => (sp.t += DT * sp.sp) < 1); arcs = arcs.filter(a => (a.t += DT * 0.45) < 1)
+  mails = mails.filter(m => (m.t += DT * 0.32) < 1); flashes = flashes.filter(f => (f.t += DT * 0.6) < 1)
   let fired = 0
   while (ci < C.length && C[ci][0] <= T) {
     const c = C[ci++], tw = tower[c[2]], rp = repoPos[c[1]]
     if (!tw) continue
     tw.h += 1; tw.glow = 1; tw.last = c[0]; rp.n++; rp.glow = Math.min(1, rp.glow + 0.25)
-    if (sparks.length < 1400 && (fired++ < 60)) sparks.push({ a: c[2], r: c[1], t: 0, sp: 0.9 + Math.random() * 0.5, f: c[4] })
+    if (sparks.length < 1400 && (fired++ < 60)) sparks.push({ a: c[2], r: c[1], t: 0, sp: 0.9 + rnd() * 0.5, f: c[4] })
   }
   while (si < D.steps.length && D.steps[si].t <= T) {
     const st = D.steps[si++]; const b = D.board[st.ri]; b.phase = Math.max(b.phase, st.phase || 0); b.flash = 1
@@ -129,8 +132,25 @@ function frame(now) {
     else if (st.to >= 0) flashes.push({ a: st.to, t: 0, ri: st.ri, ph: st.phase })
   }
   while (mi < D.msgs.length && D.msgs[mi][0] <= T) { const m = D.msgs[mi++]; mails.push({ f: m[1], to: m[2], t: 0 }); nm++ }
-  const cm = camAt(s); cam.x = cm[0]; cam.y = cm[1]; cam.s = cm[2]
-  draw(s, T, dt)
+}
+function renderAt(t) {
+  const n = Math.max(0, Math.round(t * FPS))
+  if (n < nSim) { reset(); nSim = -1; seed = 1 }
+  while (nSim < n) simStep()
+  const s = nSim * DT, cm = camAt(s); cam.x = cm[0]; cam.y = cm[1]; cam.s = cm[2]
+  draw(s, dataAt(s), DT)
+}
+window.seek = t => { if (D) renderAt(t) }
+window.duration = LOOP
+function frame(now) {
+  if (EXPORT) return
+  requestAnimationFrame(frame)
+  if (tStart === null) tStart = now
+  if (paused) tStart += now - (lastWall || now)
+  lastWall = now
+  let s = (now - tStart) / 1000
+  if (s > LOOP && !REC) { tStart = now; s = 0 }
+  renderAt(s)
 }
 
 function box(x, y, w, h, col, glow) {
@@ -166,7 +186,7 @@ function draw(s, T, dt) {
   const ordr = tower.map((t, i) => i).filter(i => tower[i]).sort((a, b) => (tower[a].x + tower[a].y) - (tower[b].x + tower[b].y))
   for (const i of ordr) { const t = tower[i], col = ACC_COL[A[i].account]
     const hh = 3 + Math.sqrt(t.h) * 7
-    box(t.x, t.y, t.w, hh, foc && foc !== A[i].account ? col.map(v => v * 0.45) : col, t.glow); t.glow *= 0.93 }
+    box(t.x, t.y, t.w, hh, foc && foc !== A[i].account ? col.map(v => v * 0.45) : col, t.glow) }
   for (const acc in D.district) { const d = D.district[acc], col = ACC_COL[acc], m = 10
     const lp = iso(d.x + d.w + m, d.y + d.h + m, 0)
     g.font = `600 ${Math.round(15 * Math.min(1.4, cam.s))}px Inter,system-ui,sans-serif`; g.fillStyle = rgba(col, foc && foc !== acc ? 0.4 : 0.95); g.textAlign = 'center'
@@ -183,11 +203,10 @@ function draw(s, T, dt) {
     g.fillStyle = rgba([255, 255, 255], 0.15 + r.glow * 0.6); g.beginPath(); g.arc(p[0], p[1], rad, 0, 7); g.fill()
     if (r.glow > 0.02) { g.fillStyle = rgba([120, 220, 255], r.glow * 0.25); g.beginPath(); g.arc(p[0], p[1], rad * 2.4, 0, 7); g.fill() }
     if (r.rank < 12) { g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = 'rgba(190,205,230,0.75)'; g.fillText(REPOS[i].replace(/__/g, ' ').replace(/^Site |^AgileCell /, ''), p[0], p[1] - rad - 6) }
-    r.glow *= 0.94 })
+    })
   // sparks: agent tower to repository
   g.globalCompositeOperation = 'lighter'
-  sparks = sparks.filter(sp => sp.t < 1)
-  for (const sp of sparks) { sp.t += dt * sp.sp; const t = tower[sp.a], r = repoPos[sp.r], col = ACC_COL[A[sp.a].account]
+  for (const sp of sparks) { const t = tower[sp.a], r = repoPos[sp.r], col = ACC_COL[A[sp.a].account]
     const a = [t.x, t.y, 3 + Math.sqrt(t.h) * 7], b = [r.x, r.y, r.z], k = ease(sp.t)
     const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = a[2] + (b[2] - a[2]) * k + Math.sin(k * Math.PI) * 120
     const k2 = ease(Math.max(0, sp.t - 0.06)), x2 = a[0] + (b[0] - a[0]) * k2, y2 = a[1] + (b[1] - a[1]) * k2, z2 = a[2] + (b[2] - a[2]) * k2 + Math.sin(k2 * Math.PI) * 120
@@ -195,9 +214,8 @@ function draw(s, T, dt) {
     g.strokeStyle = rgba(col, 0.9 * (1 - sp.t * 0.5)); g.lineWidth = 2 * cam.s; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(p[0], p[1]); g.stroke()
     g.fillStyle = rgba([255, 255, 255], 0.95); g.beginPath(); g.arc(p[0], p[1], 2.2 * Math.max(1, cam.s * 0.8), 0, 7); g.fill() }
   // handover arcs: gold, agent to agent
-  arcs = arcs.filter(a => a.t < 1)
   const newest = arcs.slice(-3)
-  for (const a of arcs) { a.t += dt * 0.45; const t1 = tower[a.a], t2 = tower[a.b]
+  for (const a of arcs) { const t1 = tower[a.a], t2 = tower[a.b]
     const steps = 40, k = ease(Math.min(1, a.t * 1.6)), fade = a.t > 0.6 ? 1 - (a.t - 0.6) / 0.4 : 1
     g.strokeStyle = `rgba(255,205,90,${0.85 * fade})`; g.lineWidth = 3 * cam.s; g.beginPath()
     for (let i = 0; i <= steps * k; i++) { const u = i / steps, x = t1.x + (t2.x - t1.x) * u, y = t1.y + (t2.y - t1.y) * u, z = 30 + Math.sin(u * Math.PI) * 220; const p = iso(x, y, z); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]) }
@@ -206,8 +224,7 @@ function draw(s, T, dt) {
     g.fillStyle = `rgba(255,225,140,${fade})`; g.beginPath(); g.arc(p[0], p[1], 5 * cam.s, 0, 7); g.fill()
     if (a.t < 0.7 && newest.includes(a)) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(`${R[a.ri].id} to ${PHASES[(a.ph || 1) - 1]}`, p[0], p[1] - 12) } }
   // messages between accounts: white comets high over the city
-  mails = mails.filter(m => m.t < 1)
-  for (const m of mails) { m.t += dt * 0.32; const a = anchorPos(m.f), b = anchorPos(m.to), fade = m.t > 0.8 ? (1 - m.t) / 0.2 : 1
+  for (const m of mails) { const a = anchorPos(m.f), b = anchorPos(m.to), fade = m.t > 0.8 ? (1 - m.t) / 0.2 : 1
     const at = u => { const k = ease(u); return iso(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k + Math.sin(k * Math.PI) * 380) }
     g.strokeStyle = `rgba(255,120,220,${0.55 * fade})`; g.lineWidth = 2.5 * cam.s; g.beginPath()
     for (let i = 0; i <= 24; i++) { const u = Math.max(0, m.t - 0.25 + i * 0.25 / 24), p = at(u); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]) }
@@ -215,8 +232,7 @@ function draw(s, T, dt) {
     g.fillStyle = `rgba(255,235,250,${fade})`; g.fillRect(p[0] - 7 * cam.s, p[1] - 5 * cam.s, 14 * cam.s, 10 * cam.s)
     g.strokeStyle = `rgba(255,120,220,${fade})`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0] - 7 * cam.s, p[1] - 5 * cam.s); g.lineTo(p[0], p[1] + 1 * cam.s); g.lineTo(p[0] + 7 * cam.s, p[1] - 5 * cam.s); g.stroke()
     if (m.t < 0.75 && mails.indexOf(m) >= mails.length - 2) { g.font = '600 13px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = `rgba(255,190,240,${fade})`; g.fillText(`${ACC_NAME[m.f]} to ${ACC_NAME[m.to]}`, p[0], p[1] - 12 * cam.s) } }
-  flashes = flashes.filter(f => f.t < 1)
-  for (const f of flashes) { f.t += dt * 0.6; const t = tower[f.a], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
+  for (const f of flashes) { const t = tower[f.a], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
     g.strokeStyle = `rgba(255,205,90,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + f.t * 40) * cam.s, 0, 7); g.stroke() }
   g.globalCompositeOperation = 'source-over'
   g.restore()
@@ -234,16 +250,17 @@ function panel(s, T) {
   g.font = '600 10px Inter,system-ui,sans-serif'; g.fillStyle = '#8a97b4'; g.textAlign = 'center'
   PH_SHORT.forEach((p, i) => g.fillText(p, cx0 + i * (cw + 4) + cw / 2, y0 + 8))
   R.forEach((r, i) => { const y = y0 + 22 + i * rh, b = D.board[i]
-    if (b.flash > 0.01) { g.fillStyle = `rgba(255,205,90,${b.flash * 0.18})`; g.fillRect(x0 - 8, y - 4, rw + 10, rh - 4); b.flash *= 0.96 }
+    if (b.flash > 0.01) { g.fillStyle = `rgba(255,205,90,${b.flash * 0.18})`; g.fillRect(x0 - 8, y - 4, rw + 10, rh - 4) }
     g.textAlign = 'left'; g.font = '700 14px Inter,system-ui,sans-serif'; g.fillStyle = r.id === 'F-0021' ? '#ffd36a' : '#dbe4f4'; g.fillText(r.id, x0, y + 17)
     g.font = '500 11px Inter,system-ui,sans-serif'; g.fillStyle = '#8492ae'; g.fillText(r.title.replace(/[:(].*/, '').slice(0, 19) + (r.title.replace(/[:(].*/, '').length > 19 ? '…' : ''), x0 + 66, y + 17)
     for (let p = 1; p <= 8; p++) { const cx = cx0 + (p - 1) * (cw + 4), on = b.phase >= p
       g.fillStyle = on ? (p === b.phase ? `rgba(255,205,90,${0.75 + b.flash * 0.25})` : 'rgba(110,190,255,0.75)') : 'rgba(60,75,110,0.35)'
-      g.fillRect(cx, y + 4, cw, rh - 14) } })
+      g.fillRect(cx, y + 4, cw, rh - 14)
+      if (!on && p <= (r.phase || 0)) { g.strokeStyle = 'rgba(255,205,90,0.35)'; g.lineWidth = 1; g.strokeRect(cx + 0.5, y + 4.5, cw - 1, rh - 15) } } })
   // legend
   const ly = y0 + 22 + R.length * rh + 18
   g.font = '500 12px Inter,system-ui,sans-serif'; g.textAlign = 'left'
-  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#ffd36a', 'gold arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)']]
+  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#ffd36a', 'gold arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
   leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 18, 12, 10); g.fillStyle = '#9fb0cc'; g.fillText(l[1], x0 + 20, ly + 9 + i * 18) })
 }
 

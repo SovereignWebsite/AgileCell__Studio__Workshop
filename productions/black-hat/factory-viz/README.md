@@ -5,7 +5,7 @@ A city of agents, drawn from real data, for the F-0021 Black Hat deck. Made by c
 ## What you see
 - **Districts** are accounts (cl-8, cl-4, cl-3, cl-6, cl-1, and the older accounts a, b, c, d, plus the shared studio agents). Inside a district, agents stand in blocks by area (workshop, services, crm, ...).
 - **A tower** is one agent. It grows with every commit carrying that agent's `Agent:` trailer.
-- **A spark** is one commit, flying from the agent's tower to the repository it landed in (the beacons in the ring round the city).
+- **A spark** is one commit (made by that agent; the on-screen words say "made", not "signed"), flying from the agent's tower to the repository it landed in (the beacons in the ring round the city).
 - **A gold arc** is a Factory handover: a request moving to its next phase with a different agent recording it (Site__Factory `requests/*/status.json`, `phase_history`). A gold ring is a phase step by the same agent.
 - **The board** on the right is F-0001 to F-0023, phase by phase (Asked, Scope, Make, Check, Package, Sign-off, Deliver, Wrap-up), filling in at the time each step was recorded.
 - The film runs 64 s: ten days (27 Nov 04:00 UTC to 6 Dec 20:00 UTC) in 30 s, then tonight (6 Dec 20:00 UTC to the extraction time) slowly, zoomed on account cl-4, where the Workshop, the Production Office and the Factory services build F-0021.
@@ -25,5 +25,6 @@ ffmpeg -framerate 30 -i frames/f%05d.jpg -c:v libx264 -pix_fmt yuv420p -crf 20 -
 Refresh the data: clone the repositories (bare, `--filter=blob:none --shallow-since=2026-11-20`) into `<dir>/git/` and Site__Factory into `<dir>/src/Site__Factory`, then `python3 extract.py <dir> data.json`.
 
 ## Reused
-- `vt.js` (virtual clock) and the frame-by-frame recording method: SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation `src/vt.js`, `src/record-galaxy.js`.
+- `vt.js` (virtual clock, kept for live capture) and the frame-by-frame recording method: SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation `src/vt.js`, `src/record-galaxy.js`.
+- Export entry for the maker: `index.html?export=1` exposes `window.filmReady` (a promise) and `window.seek(t)` (t in seconds, 0 to 64); the state at t is the same however it is reached.
 - The drawing is new (canvas 2D, isometric); it is not the Gravity library's code.
