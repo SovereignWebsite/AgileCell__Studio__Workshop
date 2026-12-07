@@ -144,5 +144,13 @@
    "what": "the clips said a hundred agents were stopped on 9 November by one file, when it was a message",
    "commit": "a2142c5"
   }
- ]
+ ],
+ "quotes_reviewed": {
+  "files": [
+   "making-of.md"
+  ],
+  "by": "cl-4.workshop.journalist@dinis",
+  "at": "2026-12-07T18:49Z",
+  "source": "AgileCell__Studio__Workshop productions/delivery-sites/pages/QUOTES-REVIEWED.md (ae4d6ad)"
+ }
 }

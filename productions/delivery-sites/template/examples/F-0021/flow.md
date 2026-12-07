@@ -5,4 +5,4 @@
 3. The maker decides each clip; the editor decides the assembly; disagreements go to the lead in one line.
 4. Each seat writes only in its own folder. Paid generation is made only by the Suno, Higgsfield and ElevenLabs agents, each run logged with its cost.
 
-Source: [TEAM.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/TEAM.md), "How it flows".
+Source: [TEAM.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/TEAM.md), its section on how it flows.
