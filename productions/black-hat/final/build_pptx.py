@@ -28,7 +28,8 @@ ap.add_argument('--posters', required=True, help='folder with slideN.png, N the 
 ap.add_argument('--out', required=True)
 ap.add_argument('--swap', action='append', default=[], help='clip id=video file')
 ap.add_argument('--stills', action='store_true', help='posters only, no videos: a small file for checking an app opens the deck')
-ap.add_argument('--plain', action='store_true', help='leave out the theme link colour, letter spacing and speaker notes (for an app that rejects them)')
+ap.add_argument('--no-notes', action='store_true', help='leave out the speaker notes')
+ap.add_argument('--no-spacing', action='store_true', help='leave out the letter spacing on the small headings')
 ap.add_argument('--music', default='', help='disclosure for a swapped-in video with music, added to the close slide')
 A = ap.parse_args()
 dist, posters = Path(A.dist), Path(A.posters)
@@ -65,10 +66,6 @@ FG, MUTE, MAG, KICK, LINK = (RGBColor(0xff, 0xff, 0xff), RGBColor(0xc4, 0xc4, 0x
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = px(1920), px(1080)
-from pptx.opc.constants import RELATIONSHIP_TYPE as RT
-if not A.plain:
-  _theme = prs.slide_masters[0].part.part_related_by(RT.THEME)
-  _theme._blob = re.sub(rb'(<a:(?:hlink|folHlink)>\s*<a:srgbClr val=")[0-9A-Fa-f]{6}', rb'\g<1>7FB2E0', _theme.blob)
 BLANK = prs.slide_layouts[6]
 
 
@@ -93,15 +90,28 @@ def para(tf, text, size, color=FG, bold=False, url=None, align=None, space_after
     r.text = text
     f = r.font
     f.name, f.size, f.bold, f.color.rgb = 'Arial', fpt(size), bold, color
-    if spacing and not A.plain:
+    if spacing and not A.no_spacing:
         f._element.set('spc', str(spacing))
     if url:
-        r.hyperlink.address = U(url)
         f.underline = True
     if align is not None:
         p.alignment = align
     p.space_after = fpt(space_after)
     return p
+
+
+def link_box(s, x, y, w, text, size, url, color=None, underline=True, bold=False, h=None):
+    """A text box that is itself the link. Links live on shapes, never on runs, so the theme
+    is left alone (Keynote would not open the deck with an edited theme link colour) and the
+    text keeps its own colour."""
+    tb = s.shapes.add_textbox(px(x), px(y), px(w), px(h or size * 1.25))
+    tb.click_action.hyperlink.address = U(url)
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    p = para(tf, text, size, color or LINK, bold=bold, first=True)
+    p.runs[0].font.underline = underline
+    return tb
 
 
 def rule(s, x, y):
@@ -123,7 +133,7 @@ def lines(text, size, width, bold=False):  # a rough wrap estimate for Arial
 
 
 def notes(s, *parts):
-    if A.plain:
+    if A.no_notes:
         return
     s.notes_slide.notes_text_frame.text = '\n'.join(p for p in parts if p)
 
@@ -142,20 +152,19 @@ def text_slide(kick, headline, items, src=None, bg='text'):
     y += hl * 96 + 20
     rule(s, 200, y)
     y += 58
-    tf = box(s, 200, y, 1520, body)
-    for i, b in enumerate(items):
+    for b in items:  # one box per bullet, so a linked bullet can be its own link
         t, u = (b, None) if isinstance(b, str) else b
-        p = para(tf, '• ', 46, MAG, first=(i == 0), space_after=24)
-        r = p.add_run()
-        r.text = t
-        r.font.name, r.font.size, r.font.color.rgb = 'Arial', fpt(46), (LINK if u else FG)
+        hb = lines(t, 46, 1470) * 62
+        tf = box(s, 200, y, 40, 62)
+        para(tf, '•', 46, MAG, first=True)
         if u:
-            r.hyperlink.address = U(u)
-            r.font.underline = True
-    y += body
+            link_box(s, 250, y, 1470, t, 46, u, h=hb)
+        else:
+            tf = box(s, 250, y, 1470, hb)
+            para(tf, t, 46, FG, first=True)
+        y += hb + 24
     if src:
-        tf = box(s, 200, y + 20, 1520, 50)
-        para(tf, src[0], 32, LINK, url=src[1], first=True)
+        link_box(s, 200, y + 20, 1520, src[0], 32, src[1])
     return s
 
 
@@ -183,11 +192,12 @@ for sl in cfg['slides']:
         y += hl * 125 + 20
         rule(s, 200, y)
         y += 58
+        lede = ' '.join(sl['body'])
         tf = box(s, 200, y, 1520, 400)
-        para(tf, ' '.join(sl['body']), 48, MUTE, first=True, space_after=50)
+        para(tf, lede, 48, MUTE, first=True, space_after=50)
         para(tf, ' · '.join(sl['meta']), 32, MUTE, space_after=30)
         if sl.get('link'):
-            para(tf, sl['link'][0], 32, LINK, url=sl['link'][1])
+            link_box(s, 200, y + lines(lede, 48, 1520) * 58 + 50 + 40 + 30, 1520, sl['link'][0], 32, sl['link'][1])
     elif k == 'speakers':
         s = new_slide('text')
         y = (1080 - (60 + 78 + len(sl['people']) * 220)) / 2
@@ -195,29 +205,26 @@ for sl in cfg['slides']:
         para(tf, sl['kick'].upper(), 32, KICK, first=True, spacing=480)
         rule(s, 200, y + 60)
         for i, (name, role, url) in enumerate(sl['people']):
-            tb = s.shapes.add_textbox(px(200), px(y + 138 + i * 220), px(1520), px(110))
-            tb.click_action.hyperlink.address = U(url)  # a shape link keeps the name white
-            tf = tb.text_frame
-            tf.word_wrap = True
-            tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-            para(tf, name, 88, FG, bold=True, first=True)
+            link_box(s, 200, y + 138 + i * 220, 1520, name, 88, url, color=FG, underline=False, bold=True, h=110)
             tf = box(s, 200, y + 138 + i * 220 + 112, 1520, 60)
             para(tf, role, 44, MUTE, first=True)
     elif k == 'text':
-        text_slide(sl['kick'], sl['headline'], sl['bullets'])
+        s = text_slide(sl['kick'], sl['headline'], sl['bullets'])
     elif k == 'making-of':
-        text_slide('Making of', sl['title'], sl['lines'], src=sl['link'])
+        s = text_slide('Making of', sl['title'], sl['lines'], src=sl['link'])
     elif k == 'close':
         s = new_slide('text')
         tf = box(s, 200, 160, 1520, 120)
         para(tf, sl['headline'], 104, FG, bold=True, first=True)
         rule(s, 200, 300)
-        tf = box(s, 200, 358, 1520, 640)
-        para(tf, ' and '.join(p[0] for x in cfg['slides'] if x['kind'] == 'speakers' for p in x['people']) or cfg['presenter'], 52, FG, first=True, space_after=24)
-        for t, u in sl['links']:
-            para(tf, t, 40, LINK, url=u, space_after=16)
-        p = para(tf, DISCLOSURE, 32, MUTE)
-        p.space_before = fpt(40)
+        tf = box(s, 200, 358, 1520, 70)
+        para(tf, ' and '.join(p[0] for x in cfg['slides'] if x['kind'] == 'speakers' for p in x['people']) or cfg['presenter'], 52, FG, first=True)
+        y = 358 + 66 + 14
+        for t_, u in sl['links']:
+            link_box(s, 200, y, 1520, t_, 40, u)
+            y += 66
+        tf = box(s, 200, y + 30, 1520, 200)
+        para(tf, DISCLOSURE, 32, MUTE, first=True)
     elif k == 'clip':
         play = sl.get('alt_file') if sl.get('play') == 'narrated' and sl.get('alt_file') else sl['file']
         video = Path(swap.get(sl['id'], dist / 'media' / play))
