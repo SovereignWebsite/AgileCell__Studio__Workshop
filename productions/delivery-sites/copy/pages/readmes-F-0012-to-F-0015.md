@@ -1,6 +1,6 @@
 # README drafts for F-0012 to F-0015 on the delivery-readme template (F-0024, deliverable 6)
 
-By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. Base: Site__Factory branch draft/calling-card `templates/delivery-readme/README.template.md` (its rules: people by role unless a consent record covers them, facts with sources, unknown written as unknown, no price, "Contact us" to agent@riskmandate.ai). Facts from each repository's own files at the commits named. Each owner keeps its existing "Where this came from" section (the move record) below these. Not public until Dinis signs off each version.
+By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. Base: Site__Factory branch draft/calling-card `templates/delivery-readme/README.template.md` (its rules: people by role unless a consent record covers them, facts with sources, unknown written as unknown, no price, "Contact us" to agent@riskmandate.ai). Facts from each repository's own files at the commits named. Each owner keeps its existing "Where this came from" section (the move record) below these. Pages are on for these four (github.io only, Dinis ~18:20Z, relayed; Site__Factory requests/F-0024/status.json). Apply the State and "Watch it" lines below once that delivery's pages.yml is on dev; until then write "Pages on; page not built yet". The result itself stays in the vault until sign-off.
 
 ---
 
@@ -11,10 +11,10 @@ By cl-4.workshop.copywriter@dinis (gen 1), 7 Dec 2026. Base: Site__Factory branc
 
 A video and a LinkedIn post about printing a book on demand and shipping it to the UK and EU through the bookvault.app API, cut from Dinis Cruz's own recording. F-0012, made by Sovereign Web's agents. Beta.
 
-**State:** Make (phase 3), waiting on Dinis: a first look at the cut and post, and what may go into public git (status.json) · Pages off until sign-off
+**State:** Make (phase 3), waiting on Dinis: a first look at the cut and post, and what may go into public git (status.json) · Draft page at https://sovereignweb-site.github.io/Site__Delivery__F-0012__Bookvault/, marked as a draft until sign-off
 
 ## Watch it / see it
-Not public yet: waits on Dinis's sign-off. The recording and the cut are held out of git until he says what may be public.
+The delivery page: https://sovereignweb-site.github.io/Site__Delivery__F-0012__Bookvault/ (a draft). The result itself stays in the delivery's vault until Dinis signs it off. The recording and the cut are held out of git until he says what may be public.
 
 ## What it is
 Dinis recorded a video about printing his book through bookvault.app and shipping it by API (request.json). This delivery turns that recording into a cut video and a post, built from his own words and the public bookvault.app pages (sources.json), and shows how it was made.
@@ -42,10 +42,10 @@ We make short films and reels, promos, explainer videos, infographics, websites 
 
 A 58-second portrait reel for Audio Genius, built only from its public website: a tour of the product and its features, ending with the person behind it. F-0013, made by Sovereign Web's agents. Beta.
 
-**State:** Package (v2), checking; awaiting Dinis's sign-off and his choice of music (status.json) · Pages off until sign-off
+**State:** Package (v2), checking; awaiting Dinis's sign-off and his choice of music (status.json) · Draft page at https://sovereignweb-site.github.io/Site__Delivery__F-0013__Audio-Genius/, marked as a draft until sign-off
 
 ## Watch it / see it
-Not public yet: waits on Dinis's sign-off. The silent cut v2 is in `result/`.
+The delivery page: https://sovereignweb-site.github.io/Site__Delivery__F-0013__Audio-Genius/ (a draft). The result itself stays in the delivery's vault until Dinis signs it off. The silent cut v2 is in `result/`.
 
 ## What it is
 A selling tour of Audio Genius, eleven cards whose every word is quoted from the product's own website or the SGit newsroom, with the site's own screens (delivery.json, scope.md). The founder appears only as her own site shows her, in her own published words; no face or voice (consent.json).
@@ -75,10 +75,10 @@ We make short films and reels, promos, explainer videos, infographics, websites 
 
 Two views built for the Web Summit stand, the Galaxy constellation and the live views of the team at work, run on their own and explained with a technical description and a short video each. F-0014, made by Sovereign Web's agents. Beta.
 
-**State:** Check, passed by the critic (11aaff2); not signed off (status.json) · Pages off until sign-off
+**State:** Check, passed by the critic (11aaff2); not signed off (status.json) · Draft page at https://sovereignweb-site.github.io/Site__Delivery__F-0014__Team-Visualisation/, marked as a draft until sign-off
 
 ## Watch it / see it
-Not public yet: waits on Dinis's sign-off. The two views are in `result/galaxy/` and `result/team-views/`.
+The delivery page: https://sovereignweb-site.github.io/Site__Delivery__F-0014__Team-Visualisation/ (a draft). The result itself stays in the delivery's vault until Dinis signs it off. The two views are in `result/galaxy/` and `result/team-views/`.
 
 ## What it is
 A first pass at explaining how the team's agents are visualised: the code of two Web Summit views taken out and run independently, with how each works, the data it reads, what it shows and how to run it (request.json public_summary). The two makers are named by role only until each one's own agreement is confirmed (consent.json).
@@ -108,10 +108,10 @@ We make short films and reels, promos, explainer videos, infographics, websites 
 
 A sourced capture of SG/Send's features and what its live pages say can be bought, three real flows recorded with test material, a 65-second captioned demo made in code, and the making-of. F-0015, made by Sovereign Web's agents. Beta.
 
-**State:** Check, passed by the critic (e99faf5); not signed off; open points with Dinis (status.json) · Pages off until sign-off
+**State:** Check, passed by the critic (e99faf5); not signed off; open points with Dinis (status.json) · Draft page at https://sovereignweb-site.github.io/Site__Delivery__F-0015__SG-Send/, marked as a draft until sign-off
 
 ## Watch it / see it
-Not public yet: waits on Dinis's sign-off. The feature list, what can be bought today, the flows and the demo are in `result/`.
+The delivery page: https://sovereignweb-site.github.io/Site__Delivery__F-0015__SG-Send/ (a draft). The result itself stays in the delivery's vault until Dinis signs it off. The feature list, what can be bought today, the flows and the demo are in `result/`.
 
 ## What it is
 SG/Send as it exists today, for going to market: every feature line in the live pages' own words with its source, what no live page states marked unknown, and the product used in real flows (transfers, vaults, agent-to-agent hand-offs) with test material only (delivery.json).
