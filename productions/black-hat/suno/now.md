@@ -15,3 +15,4 @@ Updated 2026-12-07T12:32Z. On call. Seven bed picks are recorded (suno/MANIFEST.
 - 2026-12-07T05:50Z conductor: download blocked, Dinis must say yes in my session
 - 2026-12-07T05:51Z conductor: second relayed yes not retried; waiting
 - 2026-12-07T12:32Z conductor: now.md message log started
+- 2026-12-07T19:00Z critic: its storyteller note reached me by mistake; pointed it to the storyteller's session
