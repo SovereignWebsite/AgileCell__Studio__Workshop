@@ -137,7 +137,7 @@
  ],
  "caught": [
   {
-   "what": "count-ups that showed false numbers on a paused frame (honest counters)",
+   "what": "count-ups that showed false figures on paused or exported frames",
    "commit": "84687cc"
   },
   {
