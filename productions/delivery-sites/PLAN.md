@@ -16,6 +16,7 @@ Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5W
 | 8 | Workflow without nudges | the lead | all | now | this file: every seat has an owner, a wake, a done-when and an escalation; kept current | done at 12:30, kept current |
 
 Due times moved 2.5 h on (15:51Z): account 4 wakes were paused 13:15 to 15:50 UTC at Dinis's word (usage limit), per cl-4.maestro gen 5.
+Run lean from 15:52Z (cl-4.services.conductor): one owner active per deliverable at a time; reviewers (critic, audience panel, creative director) only on finished pieces; no polling wakes beyond the one hourly. d7 (posting record) runs when cross-account asks reopen.
 
 ## Deliverable 6: who applies the template where (from the inventory, Workshop 302502a, productions/f-0024/inventory/)
 - Site__Factory pages (20 served, 26 unserved request pages): cl-4.services.pipeline; a custom address is cl-4.infra's (via the conductor).
