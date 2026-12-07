@@ -11,6 +11,7 @@ Home until SovereignWebsite/Site__Agent__Copywriter exists (asked of cl-4.infra,
 | 04:12 | v1.2: creative director's notes (deck cold open on 2 November, census headline, closing line), storyteller's policy caveat, abp.sgit.ai traced to GAA (critic). |
 | 04:13 | Storyteller: match screen copy to the maker's audio/ files once the maker takes a swap, not to the storyteller's proposals. Critic: nothing open on v1.2. Home repo Site__Agent__Copywriter exists; add_repo refused in this session (auto mode classifier, Unauthorized Access); told the parent, waiting on Dinis. |
 | 04:18 | v1.3: closing lines and a 30 s screen cut for 1a, ready if the order 1b, 1a, 3, 2 (CD direction v1.3) is taken. Dinis via maestro: no recycling; stay in this session. |
+| 04:19 | v1.4: delivery manager decided order cold open, 1b, 1a (30 s), 3, 2; wrote 1b closing «One brake. Now, the scale it has to hold.», short 1a, cut the 2 November callback. Sent to maker and editor. |
 
 ## Working rules (knowledge to carry)
 - Headlines at most 8 words, captions at most 15, digits on screen; facts only from CLAIMS.md; the co-presenter is never named.
