@@ -46,6 +46,25 @@ Inputs that may end up in the clips; a clip's row names the ones it actually use
 
 Disclosure line on the deck's close slide (to confirm with Dinis): "Made by AI agents in our public repositories, every commit signed. Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)." Add AI music if a Suno or ElevenLabs bed is used.
 
+## Package outputs (RC4, working build, 7 Dec ~11:21 UTC)
+
+Dinis, in the editor's session ~11:07 to ~11:20 UTC: speakers and session details from the Black Hat pages; both speakers on the close slide; his own Suno song under Factory City; two Suno songs, picked by the editor, for two more videos; a PowerPoint with the videos embedded. Built by build.py and build_pptx.py from the working tree (slots.json RC4), with RC3's media plus the three music mixes below; **not yet a pinned rc.sh run, and not yet seen by the critic or the delivery manager**. Close-slide count at build: 149 of 149, to 11:14 UTC.
+
+| Output or input | SHA-256 | Size | Notes |
+|---|---|---|---|
+| F-0021-deck-RC4.zip (deck.html, media/, stills/, deck.pdf; no deck-single.html) | `18e794bb831cd3436c288c63d310a7bcf99b046f7854e9ac54e8803e11ff01aa` | 144,589,248 B | not yet in the vault |
+| F-0021-deck-RC4.pptx (17 slides, six videos embedded, byte-identical to the media below) | `ab69fa92ad865b4a60f2b28af7582614be3d3e38d749067e05a8cf705315d515` | 100,198,811 B | not yet in the vault |
+| deck.html | `502c92efbfb08095d084690b7989c20bfbb16dc7dceb907ead14469b3b0b1d47` | 14,276 B | in the zip |
+| deck.pdf | `6cbbcd5dabeb6ae673ad661b08bab9acac83240c170831fb863ec58c99276ae8` | 1,112,210 B | in the zip |
+| viz-factory.mp4 (614fda9 picture, Dinis's song, 64 s, 2.5 s fade) | `1f4e39c6b1ecc729629cc73af317280b5213506c386f6d6591da1e9f3481946b` | 31,834,585 B | picture 6a578ed2..., audio from his upload |
+| Dinis's upload, factory-city-rock-1m04.mp4 (older Factory City cut; only its audio used) | `773f4d4360f8409ae0b3cb5f50e7f49959b12a1bf3cb07c22d99afa8086ba969` | 29,205,915 B | AI music, Suno, made by Dinis |
+| 1b-governing-narrated.mp4 (narration plus Suno 85e1258b, ducked, mux.sh's filter with the voice key padded so the bed runs to 62 s) | `689a00322faf0f914e702406fc0ef5a89be2182899f81cb432cd7f8d14c2c95c` | 8,265,431 B | replaces RC3's |
+| coda-how-this-deck-was-made.mp4 (Suno 87e6bca5, `mux.sh --music --music-db -8`, faded at 56 s) | `b3db9856e9d9712ea23ce88afec411cbf84eab92eadccc442964abb269ba3e9d` | 8,165,603 B | replaces RC3's silent coda |
+| Suno 85e1258b-845c-4c82-aa77-df75cfe2b551 mp3 ("clip 1b bed v2", the Suno listener's 1b pick) | `d80dc2def33610bedf5ddd2a3ed7bcc220d7551ca279bec2ea6e05e1c19c438b` | 1,453,685 B | one download credit |
+| Suno 87e6bca5-a664-4f76-a5c8-894366705870 mp3 ("factory visualisation bed", 9/10, unused once Dinis made his own) | `76c1de4d2e5aa992440bc901e757bd13125c78d2922a8cbdcd2cc107c25dba97` | 2,314,015 B | one download credit |
+
+Cost: two Suno download credits (119 before, 117 after); no new generation.
+
 ## Package outputs (RC3)
 
 Built by `rc.sh` from four pinned commits: Workshop **8969be9** (WS_REV; RC2 b560df6, RC1 a85fa22), film **8969be9** (RC1/RC2 e0d3442), Factory City **614fda9**, Production Office **78da758**; narration and backgrounds from the vault, each checked by sha256. Every video above matches its maker's published sha256 (RENDERS-final.md, factory-viz, coda README). Close-slide count at build: 142 of 142 commits verified, to 06:36 UTC (RC2 135 of 135; RC1 131 of 131).
@@ -68,5 +87,5 @@ Re-run, from a checkout of **c27c910** (its slots.json says RC3; build.py and sl
 2. Slide order: settled, 1a, 1b, 3, 2.
 5. Close slide claims only this deck's commits, verified at build time by recount.sh (critic ~04:18Z); at v0.5 build: 60 of 60.
 6. CLAIMS.md needs a row for the closing sub-line "a key per agent, every commit signed, a person at the top" (critic, ~04:12Z; GAA). Asked of the copywriter.
-4. Speakers slide: Dinis's role line, and the second speaker's placeholder (never named).
+4. Speakers slide: settled by Dinis ~11:10 UTC, both speakers named with their Black Hat roles and links.
 3. Where the final files are hosted for the "online copy" link: a Release only after Dinis's yes.

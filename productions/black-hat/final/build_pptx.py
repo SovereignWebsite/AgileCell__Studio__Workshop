@@ -203,7 +203,7 @@ for sl in cfg['slides']:
         para(tf, sl['headline'], 104, FG, bold=True, first=True)
         rule(s, 200, 300)
         tf = box(s, 200, 358, 1520, 640)
-        para(tf, cfg['presenter'], 52, FG, first=True, space_after=24)
+        para(tf, ' and '.join(p[0] for x in cfg['slides'] if x['kind'] == 'speakers' for p in x['people']) or cfg['presenter'], 52, FG, first=True, space_after=24)
         for t, u in sl['links']:
             para(tf, t, 40, LINK, url=u, space_after=16)
         p = para(tf, DISCLOSURE, 32, MUTE)

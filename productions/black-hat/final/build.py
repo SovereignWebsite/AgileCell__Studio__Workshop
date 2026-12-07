@@ -134,6 +134,10 @@ def bullets(items):  # an item is text, or [text, url] for a linked line
     return ''.join(f'<li><a href="{E(b[1])}">{E(b[0])}</a></li>' if isinstance(b, list) else f'<li>{E(b)}</li>' for b in items)
 
 
+# The close slide names the speakers from the speakers slide, or the presenter if there is none.
+SPEAKERS = ' and '.join(p[0] for s in cfg['slides'] if s['kind'] == 'speakers' for p in s['people']) or cfg['presenter']
+
+
 def slide_html(s, inline):
     k = s['kind']
     bg = bg_style(s.get('bg', 'text'), inline)
@@ -149,7 +153,7 @@ def slide_html(s, inline):
         return f'''<section class="s speakers"{bg}><div class="kick">{E(s['kick'])}</div><div class="rule"></div>{ppl}</section>'''
     if k == 'close':
         links = ''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t, u in s['links'])
-        return f'''<section class="s close"{bg}><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="who">{E(cfg['presenter'])}</p>
+        return f'''<section class="s close"{bg}><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="who">{E(SPEAKERS)}</p>
 <ul class="links">{links}</ul><p class="small">{E(s['disclosure'])}</p></section>'''
     if k == 'quote':
         sub = f'<p class="sub">{E(s["sub"])}</p>' if s.get('sub') else ''

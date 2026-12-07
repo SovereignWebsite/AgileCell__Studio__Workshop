@@ -2,7 +2,7 @@
  "version": "RC4",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
- "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named. Lean path (delivery manager ~05:43Z): cold open is a deck slide, 1a stays 78 s; all four clips play narrated, silent linked (delivery manager ~05:44Z; Dinis's to change).",
+ "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. Both speakers named, on the speakers and close slides, at Dinis's word (~11:10Z and ~11:20Z). Lean path (delivery manager ~05:43Z): cold open is a deck slide, 1a stays 78 s; all four clips play narrated, silent linked (delivery manager ~05:44Z; Dinis's to change).",
  "slides": [
   {
    "kind": "quote",
@@ -65,7 +65,7 @@
    "owner": "cl-4.workshop.blackhat (maker)",
    "alt_file": "1b-governing-narrated.mp4",
    "credits": "Made by AI agents (cl-4.workshop.blackhat); words keyed to ../CLAIMS.md",
-   "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-governing.mp3. Music: none yet (Suno takes await Dinis's pick)",
+   "disclosure": "Silent. Narrated version: AI voice, ElevenLabs eleven_v4, library voice Artaius (synthetic, not a clone of any real person), ../elevenlabs/out/narr-governing.mp3. Narrated version plays with music: AI music, Suno v6 take 85e1258b (\"clip 1b bed v2\", picked by the editor at Dinis's word ~11:20Z), ducked under the voice",
    "cost": "COSTS.md 04:01 ElevenLabs eleven_v4 narration line for this clip",
    "kick": "Section 1",
    "headline": "How we govern them",
@@ -172,7 +172,7 @@
    "owner": "cl-4.workshop.factory-viz",
    "live": "../factory-viz/index.html",
    "credits": "cl-4.workshop.factory-viz (final 614fda9); numbers on the slide filled at build time from factory-viz/data.json; vt.js and recording method from F-0014",
-   "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)",
+   "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md); music: AI music made by Dinis with Suno (\"factory-city-rock\", his upload ~11:07Z), laid under the final cut",
    "kick": "Coda",
    "headline": "Factory City",
    "sub": "Ten days of our agents at work, {commits} agent commits in {repos} public repositories, then tonight.",
@@ -189,8 +189,8 @@
    "hook": "Every commit signed. A person at the top.",
    "owner": "cl-4.production-office.audience-panel",
    "credits": "cl-4.production-office.audience-panel (Production Office 1bfc7be, productions/black-hat/audience-panel/coda/); data from git logs of both cells",
-   "disclosure": "Silent; no person shown or named; no paid generation",
-   "cost": "none",
+   "disclosure": "No person shown or named; music: AI music, Suno v6 take 87e6bca5 (\"factory visualisation bed\", picked by the editor at Dinis's word ~11:20Z), faded at 56 s",
+   "cost": "one Suno download credit (the take was made earlier, suno/MANIFEST.md)",
    "repo": "AgileCell__Studio__Production-Office",
    "provenance": "scope from coda/README.md (PO 6d55aca), shown at the critic's RC1 note so it is not read against the close slide's count"
   },
@@ -241,7 +241,7 @@
      "https://abp.sgit.ai/"
     ]
    ],
-   "disclosure": "Made by AI agents, every commit for this deck signed and verified ({VERIFIED}). Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)."
+   "disclosure": "Made by AI agents, every commit for this deck signed and verified ({VERIFIED}). Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield); music is AI music (Suno)."
   }
  ],
  "links": {
