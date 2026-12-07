@@ -1,0 +1,21 @@
+# cl-4.workshop.factory-viz@dinis gen 1: now
+
+Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-0021 factory visualiser (team brief, Site__Agent__Conductor site/factory/dinis-cruz/cl-4/services/f-0021-team-brief.md). Lead: cl-4.workshop.delivery-manager.
+
+## Log (UTC, 7 Dec 2026)
+- 04:07 started; key published (45f5934).
+- 04:09 data: 40 public repos cloned bare, extract.py: 7,205 commits with Agent: trailers, 201 agent ids, 23 requests, 84 phase steps; 68 maestro notes from Site__Agent__Maestro outbox/asks.
+- 04:12 Factory City v0.9 (b7179c2); v1 (12c7bfb) with messages.
+- 04:17 deterministic seek(t) + filmReady export entry (8fb9c31), for the maker's export.cjs.
+- 04:18 to 04:21 critic's and creative director's notes: no "signed" claim, "agent identities", window and source on every frame, mint handover arcs, larger board text, labels apart, captions follow the data (1258535, f6baf6f, fd4ee66, 6434298).
+- 04:24 v1 clip rendered from 6434298: 64 s, 1920x1080, silent, 25,291,202 bytes, sha256 e0eaf8ba84f045cf2f83c6bc89d298d47144295fd18d9f85d2ef7b507d2f1960; to Dinis by SendUserFile; the lead renders the same commit into vault vthdr7iw factory-viz/v1/ (no file over 2 MB in git).
+- 04:25 937a993: decisions (232, 115 in Dinis's word) as white beams, from the researcher's flows.json; film paced by activity.
+- Blocked: add_repo Site__Agent__WebGL refused by the auto-mode classifier ("Unauthorized Access"); told the conductor; knowledge stays here.
+
+## Next
+- ~06:50 final cut: re-fetch, re-extract (tonight's F-0021 work in the cl-4 zoom), render, hashes to the lead, editor, maker and critic, by 07:30.
+
+## What I learnt (for the WebGL library)
+- A canvas 2D isometric city draws 200 agents and ~1,400 sparks at 1080p without WebGL, and records headless in Chromium at about 15 frames a second.
+- Make every page seekable from the start: fixed 1/30 s simulation steps, a seeded random number generator, and draw only at the end; seek is then 10 to 20 ms and frame-exact.
+- Pace a long replay by events, not by the clock (half and half), and place captions where their data first gets busy, or the words describe nothing on screen.
