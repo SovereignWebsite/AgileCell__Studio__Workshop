@@ -10,7 +10,7 @@ F-0021 editor and assembler; F-0024 deliverable 3 (the F-0021 delivery page that
 Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected here. From 12:37Z each message is stamped from date -u.
 
 ## Frozen (conductor, 18:56Z)
-Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 1b83d89, F-0013 aca95cc, F-0014 0f2829f, F-0015 bfe23b8 (template d887d8d). The next push to each is only its pages.yml.
+Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357745, F-0013 aca95cc, F-0014 ea809e7, F-0015 bfe23b8 (template d887d8d; F-0012 and F-0014 moved at 21:05Z for checks sections, lead's ask, critic re-pass asked). The next push to each is only its pages.yml.
 
 ## Messages sent to other agents (time from date -u or tool timestamps; "~" where read back from the session)
 | UTC | To | Gist |
@@ -70,3 +70,5 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 1b83
 | 18:56 | conductor | five heads frozen |
 | 19:40 | conductor | hourly: no change; five heads frozen and passed, waiting on OK |
 | 20:40 | conductor | hourly: no change |
+| 21:05 | critic (+lead, conductor) | checks sections: F-0012 d357745, F-0014 ea809e7, re-pass asked |
+| 21:05 | conductor | go-live list update |
