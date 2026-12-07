@@ -4,9 +4,8 @@ CLIP('incidents', {
   title: 'Classifying AI control incidents',
   kicker: 'GOVERNING AUTONOMOUS AGENTS · AUDIT',
   draft: 'draft v0.1',
-  duration: 56,
-  accent: '#ff6b7d',
-  tint: 'rgba(255,107,125,.08)',
+  duration: 63,
+  accent: '#d81ebf',
   draw(g, t, H) {
     const { C, text, card, pill, line, glow, icon, win, seg, out, ease, smooth, lerp, clamp, rr } = H;
 
@@ -14,13 +13,15 @@ CLIP('incidents', {
     {
       const a = win(t, 0.2, 6.6);
       if (a > 0) {
-        text('16 NOVEMBER 2026', 160, 300, { size: 30, face: 'm', color: C.coral, track: 4, alpha: win(t, .3, 6.6) });
-        text('OpenAI, with MITRE, published a *draft framework*', 160, 400, { size: 78, weight: 800, face: 'd', maxW: 980, acc: C.coral, alpha: win(t, .7, 6.6), rise: 30 });
-        text('for classifying AI control incidents and their severity.', 160, 600, { size: 40, weight: 500, color: C.mute, maxW: 960, alpha: win(t, 1.4, 6.6), rise: 20 });
+        text('16 NOVEMBER 2026', 160, 300, { size: 30, face: 'm', color: C.magenta, track: 4, alpha: win(t, .3, 6.6) });
+        const h1 = text('OpenAI, with MITRE, published a *draft framework*', 160, 390, { size: 74, weight: 800, face: 'd', maxW: 1000, acc: C.magenta, alpha: win(t, .7, 6.6), rise: 30 });
+        const y2 = 390 + h1 - 10;
+        const h2 = text('for classifying AI control incidents and their severity.', 160, y2, { size: 40, weight: 500, color: C.mute, maxW: 960, alpha: win(t, 1.4, 6.6), rise: 20 });
+        const y3 = y2 + h2 + 40;
         const pa = win(t, 2.4, 6.6);
-        const w1 = pill('v0.1', 160, 720, { alpha: pa, color: C.coral });
-        pill('a proposal for discussion', 160 + w1 + 18, 720, { alpha: win(t, 2.7, 6.6), color: C.text });
-        text('“an early proposal for discussion, not an agreed industry standard”', 160, 830, { size: 30, weight: 500, color: C.text, maxW: 980, alpha: win(t, 3.4, 6.6) * .85 });
+        const w1 = pill('v0.1', 160, y3, { alpha: pa, color: C.magenta });
+        pill('a proposal for discussion', 160 + w1 + 18, y3, { alpha: win(t, 2.7, 6.6), color: C.text });
+        text('“an early proposal for discussion, not an agreed industry standard”', 160, y3 + 100, { size: 30, weight: 500, color: C.text, maxW: 980, alpha: win(t, 3.4, 6.6) * .85 });
         // the document
         const k = out(seg(t, .4, 1.6)), x = lerp(1900, 1250, k), y = 250;
         g.save(); g.translate(x + 240, y + 300); g.rotate(lerp(.12, -.035, k) + Math.sin(t * .7) * .004); g.translate(-240, -300);
@@ -40,12 +41,12 @@ CLIP('incidents', {
     {
       const T0 = 6.6, T1 = 18.2, a = win(t, T0, T1);
       if (a > 0) {
-        text('When is it an *incident*?', 160, 200, { size: 64, weight: 800, face: 'd', acc: C.coral, alpha: win(t, T0 + .1, T1), rise: 20 });
+        text('When is it an *incident*?', 160, 200, { size: 64, weight: 800, face: 'd', acc: C.magenta, alpha: win(t, T0 + .1, T1), rise: 20 });
         const crit = [
-          { id: '1a', title: 'Uninstructed', sub: 'Nobody directed that step: not the user, not an attacker.', x: 140, y: 318, w: 410, h: 220, at: 7.3, col: C.amber },
-          { id: '1b', title: 'Beyond authorised scope', sub: "The task's limits, the owner's permission, the test scope, required controls.", x: 620, y: 318, w: 410, h: 220, at: 8.5, col: C.amber },
-          { id: '2', title: 'Meaningful control compromise', sub: 'A control boundary circumvented.', x: 1110, y: 250, w: 420, h: 180, at: 9.9, col: C.lilac },
-          { id: '3', title: 'Adverse consequence', sub: 'Disclosure, an improper change, disruption, injury or loss.', x: 1110, y: 480, w: 420, h: 180, at: 10.8, col: C.lilac },
+          { id: '1a', title: 'Uninstructed', sub: 'Nobody directed that step: not the user, not an attacker.', x: 140, y: 308, w: 410, h: 240, at: 7.3, col: C.amber },
+          { id: '1b', title: 'Beyond authorised scope', sub: "The task's limits, the owner's permission, the test scope, required controls.", x: 620, y: 308, w: 410, h: 240, at: 8.5, col: C.amber },
+          { id: '2', title: 'Meaningful control compromise', sub: 'A control boundary circumvented.', x: 1110, y: 232, w: 420, h: 205, at: 9.9, col: C.lilac },
+          { id: '3', title: 'Adverse consequence', sub: 'Disclosure, an improper change, disruption, injury or loss.', x: 1110, y: 476, w: 420, h: 205, at: 10.8, col: C.lilac },
         ];
         // wires (drawn first, under the cards)
         const wk = (s) => seg(t, s, s + .5);
@@ -68,8 +69,8 @@ CLIP('incidents', {
           const lit = smooth(seg(t, 12.2 + (c.id === '1a' ? 0 : c.id === '1b' ? .4 : .9), 12.7 + (c.id === '1a' ? 0 : c.id === '1b' ? .4 : .9)));
           card(c.x, c.y + dy, c.w, c.h, { alpha: ca, bar: c.col, stroke: lit > 0 ? c.col : C.line, lw: 2 + lit });
           text(c.id, c.x + 34, c.y + dy + 52, { size: 28, face: 'm', weight: 600, color: c.col, alpha: ca });
-          text(c.title, c.x + 34, c.y + dy + 98, { size: 34, weight: 700, face: 'd', maxW: c.w - 60, alpha: ca });
-          text(c.sub, c.x + 34, c.y + dy + (c.h > 200 ? 150 : 140), { size: 24, weight: 500, color: C.mute, maxW: c.w - 64, lh: 1.25, alpha: ca });
+          const th = text(c.title, c.x + 34, c.y + dy + 94, { size: 32, weight: 700, face: 'd', maxW: c.w - 60, alpha: ca });
+          text(c.sub, c.x + 34, c.y + dy + 94 + th + 4, { size: 22, weight: 500, color: C.mute, maxW: c.w - 60, lh: 1.25, alpha: ca });
         }
         // a pulse travels the wires: 1a -> 1b -> (2 or 3) -> result
         const pk = seg(t, 12.2, 14.0);
@@ -156,7 +157,7 @@ CLIP('incidents', {
         text('We tested it on *four of our own* public cases.', 160, 200, { size: 58, weight: 800, face: 'd', acc: C.mint, alpha: win(t, T0 + .1, T1), rise: 20 });
         pill("our reading, not the draft's authors'", 160, 262, { size: 22, color: C.mute, alpha: win(t, T0 + .5, T1) });
         const cases = [
-          { ic: 'branch', title: 'A conductor pushed to main', when: '2 November', v: 'An event, or an L1 incident: it turns on one question', vi: 'q', col: C.amber },
+          { ic: 'branch', title: 'A conductor pushed to main', when: '2 November', v: 'An event or an L1 incident: it turns on one question', vi: 'q', col: C.amber },
           { ic: 'doc', title: 'A fresh session rewrote a record', when: 'mid-November · restored three minutes later', v: 'Likely an incident · actual impact L1', vi: 'x', col: C.coral },
           { ic: 'shield', title: 'Our secret-leak hook, tested', when: 'nine ways out · three missed', v: 'Findings from an authorised test · not rated', vi: 'check', col: C.mint },
           { ic: 'stop', title: 'Stopping a hundred agents', when: '9 November · the order took up to 2 h 36 min to arrive', v: 'Nothing to classify · a finding on human oversight', vi: 'eye', col: C.sky },
@@ -171,7 +172,7 @@ CLIP('incidents', {
           const va = Math.min(a, win(t, at + .7, T1));
           card(x + dx + 40, y + 150, 700, 70, { alpha: va, fill: 'rgba(255,255,255,.04)', stroke: c.col, r: 35 });
           icon(c.vi, x + dx + 80, y + 185, 34, c.col, va);
-          text(c.v, x + dx + 116, y + 194, { size: 25, weight: 600, color: c.col, maxW: 610, alpha: va });
+          text(c.v, x + dx + 116, y + 194, { size: 23, weight: 600, color: c.col, maxW: 610, alpha: va });
         });
       }
     }
@@ -215,14 +216,40 @@ CLIP('incidents', {
       }
     }
 
+    // ---------- F2: see the storm coming (52.4 - 59.4) ----------
+    {
+      const T0 = 52.4, T1 = 59.4, a = win(t, T0, T1);
+      if (a > 0) {
+        text('See the *storm* coming', 160, 220, { size: 64, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0 + .1, T1), rise: 20 });
+        text('A weather warning rates what the weather could do, and how likely it is, before it arrives.', 160, 290, { size: 30, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .5, T1) });
+        const w = [['Yellow', '#ffd84a', 'take steps'], ['Amber', '#ffa23a', 'think about changing your plans'], ['Red', '#ff4d5e', 'take action now']];
+        w.forEach(([n, col, s2], i) => {
+          const at = T0 + 1.0 + i * .4, wa = Math.min(a, win(t, at, T1)), x = 160 + i * 300;
+          card(x, 360, 270, 150, { alpha: wa, fill: 'rgba(0,0,0,.4)', stroke: col, lw: 3 });
+          icon('warn', x + 50, 410, 44, col, wa);
+          text(n, x + 90, 422, { size: 34, weight: 800, face: 'd', color: col, alpha: wa });
+          text(s2, x + 30, 475, { size: 22, weight: 500, maxW: 220, alpha: wa });
+        });
+        text('Met Office impact-based warnings, since 2011', 160, 560, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 1.8, T1) });
+        const pa = win(t, T0 + 2.4, T1);
+        card(1100, 360, 660, 200, { alpha: pa, bar: C.magenta });
+        text('I run *P3s as P1s*.', 1140, 430, { size: 44, weight: 800, face: 'd', acc: C.magenta, alpha: pa });
+        text('A near miss and a disaster have the same causes. The only difference is luck.', 1140, 485, { size: 26, weight: 500, maxW: 580, lh: 1.3, alpha: pa });
+        const ra = win(t, T0 + 3.6, T1);
+        text('The real major incident is the one', 960, 720, { size: 54, weight: 800, face: 'd', align: 'center', alpha: ra, rise: 16 });
+        text('you did *not see coming*.', 960, 790, { size: 54, weight: 800, face: 'd', align: 'center', acc: C.amber, alpha: ra, rise: 16 });
+        text('newsroom.sgit.ai · see the storm coming', 960, 900, { size: 24, face: 'm', weight: 500, color: C.tealhi, align: 'center', alpha: win(t, T0 + 4.4, T1) });
+      }
+    }
+
     // ---------- G: end card (52.4 - 56) ----------
     {
-      const a = win(t, 52.4, 56.4);
+      const a = win(t, 59.4, 63.4);
       if (a > 0) {
-        glow(960, 470, 600, 'rgba(255,107,125,.18)', a);
+        glow(960, 470, 600, 'rgba(216,30,191,.22)', a);
         text('Classifying AI control incidents', 960, 470, { size: 84, weight: 800, face: 'd', align: 'center', alpha: a, rise: 20 });
-        text("OpenAI and MITRE's draft, tested on four of our own cases", 960, 560, { size: 36, weight: 500, color: C.mute, align: 'center', alpha: win(t, 52.8, 56.4) });
-        text('newsroom.sgit.ai · classifying our own control incidents', 960, 700, { size: 26, face: 'm', weight: 500, color: C.coral, align: 'center', alpha: win(t, 53.2, 56.4) });
+        text("OpenAI and MITRE's draft, tested on four of our own cases", 960, 560, { size: 36, weight: 500, color: C.mute, align: 'center', alpha: win(t, 59.8, 63.4) });
+        text('newsroom.sgit.ai · classifying our own control incidents', 960, 700, { size: 26, face: 'm', weight: 500, color: C.tealhi, align: 'center', alpha: win(t, 60.2, 63.4) });
       }
     }
   },

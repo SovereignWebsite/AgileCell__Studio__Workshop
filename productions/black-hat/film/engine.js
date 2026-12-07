@@ -14,8 +14,9 @@
   const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
   const C = {
-    ink: '#070b18', ink2: '#0d1530', panel: '#111b38', line: '#24345c', mute: '#8794b2', text: '#e9eef6',
-    mint: '#5ff0c4', amber: '#ffbf47', coral: '#ff6b7d', lilac: '#b9a6ff', sky: '#6cc4ff',
+    ink: '#000000', ink2: '#07060d', panel: '#0d0c16', line: '#2c2a44', mute: '#9a98b4', text: '#ffffff',
+    magenta: '#d81ebf', teal: '#4b7caa', tealhi: '#7fb2e0',
+    mint: '#5ff0c4', amber: '#ffbf47', coral: '#ff5c8a', lilac: '#c58cff', sky: '#7fb2e0',
   };
   const FONT = { d: '"Inter Display", Inter, "DejaVu Sans", sans-serif', t: 'Inter, "DejaVu Sans", sans-serif', m: '"JetBrains Mono", "DejaVu Sans Mono", monospace' };
 
@@ -65,7 +66,7 @@
     const a = o.alpha == null ? 1 : o.alpha; if (a <= 0.001) return;
     g.save(); g.globalAlpha *= a;
     rr(x, y, w, h, o.r || 18);
-    g.fillStyle = o.fill || 'rgba(17,27,56,.88)'; g.fill();
+    g.fillStyle = o.fill || 'rgba(13,12,22,.9)'; g.fill();
     g.lineWidth = o.lw || 2; g.strokeStyle = o.stroke || C.line; g.stroke();
     if (o.bar) { g.save(); rr(x, y, w, h, o.r || 18); g.clip(); g.fillStyle = o.bar; g.fillRect(x, y, 8, h); g.restore(); }
     g.restore();
@@ -122,28 +123,39 @@
 
   // ---------- background and chrome ----------
   const dots = (() => { const r = rng(7), a = []; for (let i = 0; i < 140; i++) a.push([r() * W, r() * Hh, .6 + r() * 1.8, r() * 6.28, .15 + r() * .35]); return a; })();
+  // Black, with magenta light from above and a teal floor: the palette of the Black Hat Europe template, drawn here.
   function background(t, tint) {
-    const gr = g.createLinearGradient(0, 0, 0, Hh);
-    gr.addColorStop(0, C.ink2); gr.addColorStop(1, C.ink);
-    g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
-    glow(W * .78, Hh * .18, 900, tint || 'rgba(95,240,196,.10)', 1);
-    glow(W * .12, Hh * .95, 800, 'rgba(108,196,255,.07)', 1);
-    g.save(); g.strokeStyle = 'rgba(120,150,210,.06)'; g.lineWidth = 1;
-    for (let x = 0; x <= W; x += 80) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, Hh); g.stroke(); }
-    for (let y = 0; y <= Hh; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh);
+    const sway = Math.sin(t * .23) * 40;
+    glow(W * .82 + sway, -120, 900, 'rgba(216,30,191,.30)', 1);
+    glow(W * .30 - sway, -260, 700, 'rgba(216,30,191,.14)', 1);
+    glow(W * .5, Hh + 380, 1100, 'rgba(75,124,170,.32)', 1);
+    if (tint) glow(W * .1, Hh * .4, 700, tint, 1);
+    // organic strands, like the template's lattice, as thin animated curves
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 7; i++) {
+      const ph = i * 1.7 + t * .12, y0 = -40 + i * 22;
+      g.strokeStyle = `rgba(216,30,191,${.07 + .03 * Math.sin(ph)})`; g.lineWidth = 2 + (i % 3);
+      g.beginPath(); g.moveTo(W * .45, y0);
+      g.bezierCurveTo(W * .6, y0 + 140 + 40 * Math.sin(ph), W * .78, y0 - 60 + 50 * Math.cos(ph * 1.3), W + 40, y0 + 120 + 30 * Math.sin(ph * .7));
+      g.stroke();
+    }
     g.restore();
     for (const [x, y, r, ph, a] of dots) {
       const yy = (y - t * 9 * r + Hh * 4) % Hh;
-      g.globalAlpha = a * (.6 + .4 * Math.sin(ph + t * .9)); g.fillStyle = '#9fb6e6'; g.beginPath(); g.arc(x, yy, r, 0, 7); g.fill();
+      g.globalAlpha = a * .7 * (.6 + .4 * Math.sin(ph + t * .9)); g.fillStyle = '#d9b8ff'; g.beginPath(); g.arc(x, yy, r * .8, 0, 7); g.fill();
     }
     g.globalAlpha = 1;
+    // bottom band, as on the template's content slides
+    const gb = g.createLinearGradient(0, Hh - 90, 0, Hh); gb.addColorStop(0, 'rgba(75,124,170,0)'); gb.addColorStop(1, 'rgba(75,124,170,.35)');
+    g.fillStyle = gb; g.fillRect(0, Hh - 90, W, 90);
   }
   function chrome(clip, t) {
     const a = smooth(t / .8) * smooth((clip.duration - .6 - t) / .6);
     text(clip.kicker, 96, 92, { size: 24, weight: 600, face: 'm', color: C.mute, track: 3, alpha: a * .9 });
     if (clip.draft) text(clip.draft, W - 96, 92, { size: 22, weight: 500, face: 'm', color: C.mute, align: 'right', alpha: a * .7 });
     g.save(); g.globalAlpha = .9; g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(96, Hh - 54, W - 192, 4);
-    g.fillStyle = clip.accent || C.mint; g.fillRect(96, Hh - 54, (W - 192) * clamp(t / clip.duration), 4); g.restore();
+    g.fillStyle = clip.accent || C.magenta; g.fillRect(96, Hh - 54, (W - 192) * clamp(t / clip.duration), 4); g.restore();
   }
 
   // ---------- player ----------
