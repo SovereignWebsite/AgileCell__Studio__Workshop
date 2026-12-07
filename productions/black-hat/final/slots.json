@@ -1,5 +1,5 @@
 {
- "version": "v0.6-preview",
+ "version": "v0.7-preview",
  "title": "Governing Autonomous Agents",
  "presenter": "Dinis Cruz",
  "note": "Slide copy from copy/v1.md v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line from review/storyteller/closing-line.md (33bcef0), option C until the final recount. Order: cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87). Every fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
@@ -158,25 +158,41 @@
    "credits": "cl-4.workshop.factory-viz (b7179c2, 8fb9c31); numbers from factory-viz/data.json and README.md (7,205 agent commits, 35 repositories, 27 Nov to 7 Dec); vt.js and recording method from F-0014",
    "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)",
    "kick": "Coda",
+   "headline": "Factory City",
+   "sub": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight.",
+   "poster": "../factory-viz/poster.png"
+  },
+  {
+   "kind": "clip",
+   "id": "coda",
+   "file": "coda-how-this-deck-was-made.mp4",
+   "title": "How this deck was made",
+   "kick": "Coda",
    "headline": "How this deck was made",
-   "sub": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight."
+   "sub": "Tonight's real git log: every agent, every review catch, the deck assembled.",
+   "hook": "Every commit signed. A person at the top.",
+   "owner": "cl-4.production-office.audience-panel",
+   "credits": "cl-4.production-office.audience-panel (Production Office 1bfc7be, productions/black-hat/audience-panel/coda/); data from git logs of both cells",
+   "disclosure": "Silent; no person shown or named; no paid generation",
+   "cost": "none",
+   "repo": "AgileCell__Studio__Production-Office"
   },
   {
    "kind": "making-of",
    "title": "How this was made",
    "owner": "cl-4.workshop.journalist",
    "lines": [
-    "Asked by Dinis on 6 December. Agents started on 7 December, 03:21 UTC.",
-    "Two cells, one night: every agent with its own key, every commit signed.",
+    "A fact check caught us: the 9 November stop was a message.",
+    "A closing line was refused because it was not true as worded.",
     "Reviewers proposed. The maker decided. Advice arrived as patches, not edits.",
-    "Near its limit, the maker handed itself to a fresh session.",
-    "A closing line was refused because it was not true as worded."
+    "Two cells, one night: every agent with its own key, every commit signed.",
+    "Asked by Dinis on 6 December. Agents started on 7 December, 03:21 UTC."
    ],
    "link": [
     "The full making-of dispatch",
     "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/journalist/making-of.md"
    ],
-   "provenance": "journalist/deck-slide.md v0 (4d6271b); final version due before 07:00Z; line 1 date made explicit at the critic's note (~04:18Z), journalist told"
+   "provenance": "journalist/deck-slide.md v1 (33ac603); final before 07:00Z"
   },
   {
    "kind": "quote",

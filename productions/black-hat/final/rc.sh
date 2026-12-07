@@ -5,7 +5,7 @@
 # 2. Renders each clip with the maker's own recipe: node export.cjs <id> (silent), then mux.sh --voice narr-<id>.mp3
 #    (narrated, voice at 0.6 s, no music), as the maker set it (message to the editor, 7 Dec ~04:13Z).
 # 3. Runs build.py with --inline --pdf --zip --manifest on the results; prints sha256 of every output.
-# Env: NARR_DIR (narr-<id>.mp3) and ASSETS_DIR (bg-v1-1920.jpg, bg-v4-1920.jpg), both from the F-0021 vault, sha256 checked.
+# Env: PO_DIR (a Production Office clone at the RC's commit, so the close slide counts both cells), NARR_DIR (narr-<id>.mp3) and ASSETS_DIR (bg-v1-1920.jpg, bg-v4-1920.jpg), both from the F-0021 vault, sha256 checked.
 # The factory visualisation MP4, if delivered, goes in <work>/media/ by hand (viz-factory.mp4) before step 3.
 set -euo pipefail
 C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
@@ -33,6 +33,6 @@ for f in "$MEDIA"/*.mp4; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "
 cat "$W/media.sha256"
 OUT="$W/F-0021-deck-$C"; rm -rf "$OUT" "$OUT.zip"
 MF=""; [ "$SKIP" = --skip-render ] || MF=--manifest   # dry runs leave MANIFEST.md alone
-python3 "$FINAL/build.py" --media "$MEDIA" --out "$OUT" --assets "${ASSETS_DIR:?set ASSETS_DIR to the folder with the vault backgrounds}" --inline --pdf --zip $MF
+python3 "$FINAL/build.py" --media "$MEDIA" --out "$OUT" --assets "${ASSETS_DIR:?set ASSETS_DIR to the folder with the vault backgrounds}" --inline --pdf --zip $MF ${PO_DIR:+--po "$PO_DIR"}
 for f in "$OUT/deck.html" "$OUT/deck-single.html" "$OUT/deck.pdf" "$OUT.zip"; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done | tee "$W/package.sha256"
-echo "RC from film commit $C built in $OUT"
+echo "RC from film commit $C, Workshop $(git -C "$ROOT" rev-parse --short HEAD)${PO_DIR:+, Production Office $(git -C "$PO_DIR" rev-parse --short HEAD)}, built in $OUT"

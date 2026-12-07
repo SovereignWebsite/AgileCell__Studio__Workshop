@@ -23,6 +23,7 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--inline', action='store_true')
 ap.add_argument('--pdf', action='store_true')
 ap.add_argument('--zip', action='store_true')
+ap.add_argument('--po', default=None, help='a Production Office clone, so the close slide counts its F-0021 commits too')
 ap.add_argument('--assets', default=None, help='folder outside git with the background images named in slots.json (from the vault)')
 ap.add_argument('--manifest', action='store_true', help='rewrite the clip table in MANIFEST.md from slots.json and what was measured')
 A = ap.parse_args()
@@ -108,18 +109,20 @@ def bg_style(key, inline):
 
 
 # The verified-commit count for the close slide, from recount.sh, at build time.
-_rc = subprocess.run(['bash', str(HERE / 'recount.sh')], capture_output=True, text=True)
+_rc = subprocess.run(['bash', str(HERE / 'recount.sh')] + ([A.po] if A.po else []), capture_output=True, text=True)
 _first = (_rc.stdout.splitlines() or [''])[0]
-import re, datetime
-_m = re.match(r'C=(\d+) .*G=(\d+) verified, S=(\d+)', _first)
-if _m and _m.group(1) == _m.group(2):
-    VERIFIED = f"{_m.group(2)} of {_m.group(1)} commits, {datetime.datetime.now(datetime.timezone.utc):%d %b %Y %H:%M} UTC"
+import re
+_m = re.match(r'C=(\d+) G=(\d+) S=(\d+) T=(.+)$', _first)
+if _m and int(_m.group(1)) > 0 and _m.group(1) == _m.group(2):
+    VERIFIED = f"{_m.group(2)} of {_m.group(1)}, to {_m.group(4)} UTC"
 else:
     VERIFIED = None
-    print('  warning: recount.sh did not verify every commit; the close slide drops the verified claim:', _first)
+    print('  warning: recount.sh did not verify every commit; the close slide drops the verified claim:', _first, _rc.stderr[-300:])
+print('  recount:', _first, '(Workshop and Production Office)' if A.po else '(Workshop only)')
 for _s in cfg['slides']:
     if _s['kind'] == 'close' and '{VERIFIED}' in _s.get('disclosure', ''):
-        _s['disclosure'] = (_s['disclosure'].replace('{VERIFIED}', VERIFIED) if VERIFIED else
+        scope = 'every commit for this deck, in both cells,' if A.po else 'every Workshop commit for this deck'
+        _s['disclosure'] = (_s['disclosure'].replace('every commit for this deck', scope).replace('{VERIFIED}', VERIFIED) if VERIFIED else
                             _s['disclosure'].replace(', every commit for this deck signed and verified ({VERIFIED})', ''))
 
 
@@ -155,6 +158,10 @@ def slide_html(s, inline):
     live = f'<a href="{E(a["live"])}">Open it live</a>' if a.get('live') and not inline else ''
     if not a['present']:
         extra = f'<p class="meta">{live}</p>' if live else ''
+        if s.get('poster'):
+            pst = out / 'stills' / f"{s['id']}-poster.jpg"
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str((HERE / s['poster']).resolve()), '-q:v', '3', str(pst)], check=True)
+            bg = f' style="background-image:url({data_uri(pst, "image/jpeg") if inline else "stills/" + pst.name})"'
         return f'''<section class="s clip"{bg}>{over}<div class="pending small-p">PENDING: {E(s['file'])} from {E(s['owner'])}</div>{extra}</div></section>'''
     vsrc = data_uri(out / 'media' / s['file'], 'video/mp4') if inline else f"media/{s['file']}"
     poster = data_uri(out / 'stills' / f"{s['id']}.jpg", 'image/jpeg') if inline else f"stills/{s['id']}.jpg"
@@ -235,8 +242,14 @@ if A.inline:
     (out / 'deck-single.html').write_text(page(True))
 if A.pdf:
     subprocess.run(['node', str(HERE / 'pdf.cjs'), str(out / 'deck.html'), str(out / 'deck.pdf')], check=True)
-if A.zip:
-    shutil.make_archive(str(out), 'zip', out.parent, out.name)
+if A.zip:  # fixed timestamps and order, so two builds of the same inputs give the same zip
+    import zipfile
+    with zipfile.ZipFile(f'{out}.zip', 'w', zipfile.ZIP_STORED) as z:
+        for f in sorted(p for p in out.rglob('*') if p.is_file()):
+            zi = zipfile.ZipInfo(f'{out.name}/{f.relative_to(out).as_posix()}', date_time=(2026, 12, 8, 14, 30, 0))
+            zi.external_attr = 0o644 << 16
+            with open(f, 'rb') as fh:
+                z.writestr(zi, fh.read())
 if A.manifest:
     rows = ['| Slot | File | Maker | Source commit | SHA-256 | Size | Length | Credits | AI voice / music disclosure | Cost-log line (../COSTS.md) | Status |',
             '|---|---|---|---|---|---|---|---|---|---|---|']
