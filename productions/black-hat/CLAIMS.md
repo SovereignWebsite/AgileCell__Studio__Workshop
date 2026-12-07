@@ -35,6 +35,28 @@ Paraphrases are marked (p). The co-presenter is not named anywhere in the clips 
 
 Staging, not fact: the swarm shows 250 dots and 62 lit ("more than 60"); the walls between accounts are drawn as seven sectors, not a count of accounts; the order in which the hundred agents go dark is illustrative.
 
+## Clip 1a: now (what we are doing right now), 78 s, draft v0.2
+
+Sources added: TSS `types-seats-and-sessions` (5 Dec), MRN `more-roles-not-fewer` (5 Dec). Research sheet with exact sentences: review/FACTS-now.md.
+
+| Time | On screen | Source |
+|---|---|---|
+| 0:00 | One person. Six Claude accounts. | TSS: "Dinis Cruz owns six Claude accounts"; "Each account has a maestro" |
+| 0:03 | 819 names in our public repositories: 690 agents, 83 conductors, 20 maestros, 14 sub-agents, 7 outside models, 5 panel members | TSS: "819 names: 690 agents, 83 conductors, 20 maestros, 5 panel members, 14 sub-agents and 7 outside models" |
+| 0:15 | The census, 5 December 2026: 124 public repositories read, 798 agent entries, about 390 seats, about 250 role types | TSS "The census" (seats and role types are estimates, kept as "~") |
+| 0:26 | 58 agile cells; a small team of people and agents, formed for a piece of work and ended after it; median 7 members; film cells lasted one or two days; 17 agents in more than one cell | TSS "Agile cells" |
+| 0:36 | About 250 role types; the top 10 hold 32%; 155 (62%) held by exactly one agent | TSS: "252 role types: the top 10 hold 32% of agents, and 155 role types (62%) are held by exactly one agent". The column heights are drawn to that shape, not read per type. |
+| 0:40 | PrompTugal.news, 17 days: 19 to 49 kinds of agent | MRN/TSS correction: "the file grew from 19 kinds of agent to 49 between 6 and 23 November" |
+| 0:45 | Type keeper, seat cl-8.crm.keeper, session cl-8.crm.keeper-4 | TSS table |
+| 0:47 | One seat, 11 sessions; the decisions seat on our core account, 10 keys retired, never deleted | TSS: "Our core account's decisions seat has 11 published keys, 10 of them retired"; "status retired, never deleted" |
+| 0:50 | Recycled before 300,000 tokens; the seat lives in its repository | TSS "Why it holds" (p) |
+| 0:51 | 193 sessions on one account (30 Nov): 116 past 300k, 39 past 600k | TSS: "Of 193, 116 were past 300,000 tokens of context, and 39 were past 600,000" |
+| 0:55 | 6 December, one account, one night: a new session stays offline until reviewed and the maestro has signed; four reviews | LTO abstract; LTO "What this does not claim" (one account, an experiment) |
+| 1:01 | 9 licences to six agents in the first 12.5 hours, every one with conditions, one withheld; it caught a cost line under-reported by more than a third, an agent past its recycle point, a shared environment with more access than it needs | LTO abstract |
+| 1:04 | Each review a signed JSON file in a signed commit; the licence, one more | LTO "The record" (p) |
+
+Staging, not fact: the galaxy, the disc sizes and the positions of the lights are illustrative; the 58 cell rings have illustrative sizes around the median of 7.
+
 ## Clip 2: superpower, 60 s
 
 | Time | On screen | Source |

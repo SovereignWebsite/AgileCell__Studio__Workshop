@@ -1,12 +1,14 @@
 // Clip 1: what we do. The scale of our agent teams and how we govern them.
 // Every number on screen is from the talk's article (governing-autonomous-agents) and traced in ../../CLAIMS.md (clip 1).
 CLIP('governing', {
-  title: 'Governing agents at scale',
-  kicker: 'GOVERNING AUTONOMOUS AGENTS · WHAT WE DO',
-  draft: 'draft v0.1',
-  duration: 71,
+  title: 'Governing agents',
+  kicker: 'GOVERNING AUTONOMOUS AGENTS · HOW WE GOVERN',
+  draft: 'draft v0.2',
+  duration: 62,
   accent: '#d81ebf',
-  draw(g, t, H) {
+  draw(g, tNew, H) {
+    // 1b: the old clip's governing beats (21.5 s to 71 s), slowed to 0.8x so the narration fits; scale and licences moved to clip 1a
+    const t = 21.5 + tNew / 1.25;
     const { C, text, card, pill, line, glow, icon, win, seg, out, ease, smooth, lerp, clamp, rng } = H;
 
     // ---------- A: scale (0 - 11.5) ----------
@@ -168,33 +170,33 @@ CLIP('governing', {
       const T0 = 49, T1 = 58, a = win(t, T0, T1);
       if (a > 0) {
         text('Accountable, *all the way up*', 160, 200, { size: 64, weight: 800, face: 'd', acc: C.magenta, alpha: win(t, T0 + .1, T1), rise: 20 });
-        // left: licences to operate
-        const la = win(t, T0 + .5, T1);
+        // left: licences to operate (now in clip 1a; hidden here)
+        const la = 0;
         text('NO LICENCE, NO WORK · 6 DECEMBER', 160, 300, { size: 24, face: 'm', weight: 600, color: C.tealhi, alpha: la });
         const rev = ['joiners and leavers', 'behaviour policies', 'security', 'budget'];
         rev.forEach((r, i) => {
-          const at = T0 + .8 + i * .35, ra = Math.min(a, win(t, at, T1)), y = 340 + i * 82;
+          const at = T0 + .8 + i * .35, ra = 0, y = 340 + i * 82;
           card(160, y, 330, 64, { alpha: ra, r: 32, stroke: C.tealhi });
           icon('sign', 196, y + 32, 28, C.tealhi, ra);
           text(r, 230, y + 42, { size: 24, weight: 600, alpha: ra });
           line(490, y + 32, 560, 480, { color: C.tealhi, lw: 2, k: out(seg(t, at + .3, at + .8)), alpha: ra });
         });
-        const ma = win(t, T0 + 2.4, T1);
+        const ma = 0;
         card(560, 410, 250, 140, { alpha: ma, stroke: C.mint, lw: 3 });
         icon('key', 610, 455, 40, C.mint, ma);
         text('the maestro', 650, 466, { size: 24, weight: 700, alpha: ma });
         text('signs the licence', 590, 520, { size: 24, weight: 500, color: C.mute, alpha: ma });
-        const sa = win(t, T0 + 3.0, T1);
+        const sa = 0;
         const k = ease(seg(t, T0 + 3.0, T0 + 4.4));
         text(String(Math.round(9 * k)), 160, 780, { size: 110, weight: 800, face: 'd', color: C.mint, alpha: sa });
         text('licences to six agents in the first 12.5 hours, every one with conditions; one withheld', 300, 730, { size: 26, weight: 500, maxW: 520, lh: 1.3, alpha: sa });
-        text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: win(t, T0 + 4.2, T1) });
+        text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: 0 });
         // right: no deny button
         const ra2 = win(t, T0 + 4.0, T1);
-        text('THERE IS NO DENY BUTTON', 1000, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
+        text('THERE IS NO DENY BUTTON', 580, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
         const doors = [['Accept', 'for a stated interval', C.amber], ['Fund', 'the work that reduces it', C.tealhi], ['Fix', 'so it stops being true', C.mint]];
         doors.forEach(([d, sub, col], i) => {
-          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 1000 + i * 260;
+          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 580 + i * 260;
           card(x, 340, 240, 170, { alpha: da, bar: col });
           text(d, x + 30, 410, { size: 40, weight: 800, face: 'd', color: col, alpha: da });
           text(sub, x + 30, 452, { size: 22, weight: 500, color: C.mute, maxW: 190, alpha: da });
@@ -205,11 +207,11 @@ CLIP('governing', {
         floors.forEach((f, i) => {
           const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 5.2 + i * .15, T1));
           const lit = up * 4 > i;
-          card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
-          text(f, 1030, y, { size: 24, weight: 600, alpha: fa });
+          card(580, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
+          text(f, 610, y, { size: 24, weight: 600, alpha: fa });
         });
-        line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
-        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
+        line(1140, 880, 1140, 640, { color: C.amber, lw: 5, k: up, alpha: a });
+        text('Silence escalates.', 1170, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
       }
     }
 

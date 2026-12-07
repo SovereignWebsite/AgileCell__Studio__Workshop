@@ -3,8 +3,8 @@
 CLIP('superpower', {
   title: "Regulation is Europe's superpower",
   kicker: 'GOVERNING AUTONOMOUS AGENTS · REGULATION',
-  draft: 'draft v0.1',
-  duration: 60,
+  draft: 'draft v0.2',
+  duration: 66,
   accent: '#d81ebf',
   draw(g, t, H) {
     const { C, text, card, pill, line, glow, icon, win, seg, out, ease, smooth, lerp, clamp, rng } = H;
@@ -173,12 +173,12 @@ CLIP('superpower', {
 
     // ---------- G: end card (56 - 60) ----------
     {
-      const a = win(t, 56, 60.4);
+      const a = win(t, 56, 66.4);
       if (a > 0) {
         glow(960, 470, 650, 'rgba(216,30,191,.25)', a);
         text("Regulation is Europe's superpower.", 960, 440, { size: 80, weight: 800, face: 'd', align: 'center', alpha: a, rise: 20 });
-        text('Now it can *scale*.', 960, 540, { size: 80, weight: 800, face: 'd', align: 'center', acc: C.magenta, alpha: win(t, 56.5, 60.4), rise: 20 });
-        text("newsroom.sgit.ai · regulation is europe's superpower", 960, 720, { size: 26, face: 'm', weight: 500, color: C.tealhi, align: 'center', alpha: win(t, 57, 60.4) });
+        text('Now it can *scale*.', 960, 540, { size: 80, weight: 800, face: 'd', align: 'center', acc: C.magenta, alpha: win(t, 56.5, 66.4), rise: 20 });
+        text("newsroom.sgit.ai · regulation is europe's superpower", 960, 720, { size: 26, face: 'm', weight: 500, color: C.tealhi, align: 'center', alpha: win(t, 57, 66.4) });
       }
     }
   },

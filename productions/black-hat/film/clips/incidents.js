@@ -3,7 +3,7 @@
 CLIP('incidents', {
   title: 'Classifying AI control incidents',
   kicker: 'GOVERNING AUTONOMOUS AGENTS · AUDIT',
-  draft: 'draft v0.1',
+  draft: 'draft v0.2',
   duration: 63,
   accent: '#d81ebf',
   draw(g, t, H) {

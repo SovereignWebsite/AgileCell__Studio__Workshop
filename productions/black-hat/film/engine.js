@@ -124,8 +124,8 @@
   // ---------- background and chrome ----------
   const dots = (() => { const r = rng(7), a = []; for (let i = 0; i < 140; i++) a.push([r() * W, r() * Hh, .6 + r() * 1.8, r() * 6.28, .15 + r() * .35]); return a; })();
   // Black, with magenta light from above and a teal floor: the palette of the Black Hat Europe template, drawn here.
-  function background(t, tint) {
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh);
+  function background(t, tint, overlay) {
+    if (!overlay) { g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); }
     const sway = Math.sin(t * .23) * 40;
     glow(W * .82 + sway, -120, 900, 'rgba(216,30,191,.30)', 1);
     glow(W * .30 - sway, -260, 700, 'rgba(216,30,191,.14)', 1);
@@ -141,7 +141,7 @@
       g.stroke();
     }
     g.restore();
-    for (const [x, y, r, ph, a] of dots) {
+    if (!overlay) for (const [x, y, r, ph, a] of dots) {
       const yy = (y - t * 9 * r + Hh * 4) % Hh;
       g.globalAlpha = a * .7 * (.6 + .4 * Math.sin(ph + t * .9)); g.fillStyle = '#d9b8ff'; g.beginPath(); g.arc(x, yy, r * .8, 0, 7); g.fill();
     }
@@ -165,9 +165,10 @@
   window.H = H;
 
   let clip = null, cur = 0;
+  let glr = null;
   function draw(t) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    background(t, clip.tint);
+    if (glr) { g.clearRect(0, 0, W, Hh); glr.render(t); background(t, clip.tint, true); } else background(t, clip.tint);
     clip.draw(g, t, H);
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     chrome(clip, t);
@@ -181,6 +182,12 @@
     document.title = clip.title;
     await Promise.all(['700 64px "Inter Display"', '800 64px "Inter Display"', '600 40px Inter', '500 40px Inter', '600 24px "JetBrains Mono"', '500 24px "JetBrains Mono"'].map((f) => document.fonts.load(f).catch(() => 0)));
     canvas.width = W; canvas.height = Hh;
+    if (clip.gl && window.THREE) {
+      const glc = document.getElementById('gl'); glc.style.display = 'block'; glc.width = W; glc.height = Hh;
+      const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, Hh, false); renderer.setClearColor(0x000000, 1);
+      glr = clip.gl(THREE, renderer, H);
+    }
     window.seek(0);
     // interactive controls when not exporting
     if (!/export=1/.test(location.search)) {
@@ -192,6 +199,6 @@
       play.onclick = () => { playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; if (playing) { if (cur >= clip.duration) cur = 0; t0 = performance.now(); s0 = cur; requestAnimationFrame(tick); } };
       scrub.oninput = () => { playing = false; play.textContent = 'Play'; window.seek(+scrub.value); tc.textContent = cur.toFixed(1) + ' s'; };
     }
-    return { duration: clip.duration, id, title: clip.title };
+    return { duration: clip.duration, id, title: clip.title, webgl: !!glr };
   })();
 })();

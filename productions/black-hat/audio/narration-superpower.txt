@@ -1,0 +1,15 @@
+When the EU writes a rule, much of the world ends up following it.
+
+It is called the Brussels effect. The GDPR changed how companies everywhere handle personal data.
+
+Its weakness is the cost of applying it. NIS2, the Cyber Resilience Act and the AI Act are published once, flat, the same for everyone.
+
+From a bank to a five-person software firm, every company works out alone what applies, and then proves it.
+
+That work is a non-functional requirement. And non-functional requirements never scaled. Now they can.
+
+An Agile Cell can carry one requirement, such as the Cyber Resilience Act's reporting clocks. Agents draft; a person approves and sends.
+
+Hold the law as a graph, and one control can answer NIS2, the CRA and your own policy, with one piece of evidence.
+
+And the agents need rules too: a policy before, a classification after. A European approach could ask for both.

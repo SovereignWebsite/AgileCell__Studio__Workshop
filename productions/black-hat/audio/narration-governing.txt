@@ -1,0 +1,15 @@
+Every agent has a mandate, and a reach.
+
+Our site factory needed one repository and one DNS change. Its token could delete any repository in the organisation. The gap is where the risk lives.
+
+What stands in the gap? Nothing, an expectation, a setting its own account can switch off, or a boundary above it. Only the last is a control.
+
+Who is responsible? A person or a company, always. An agent can carry a key, but it cannot be accountable.
+
+Audit at machine speed? Every change a signed commit, because an agent's own logs are a self-report.
+
+There is no deny button: accept it for an interval, fund the work, or fix it. Silence escalates.
+
+And one brake. A single file, HOLD dot M D, stops every agent on every account at its next step.
+
+Most of it, we learned from things that went wrong.

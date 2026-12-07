@@ -23,7 +23,7 @@ async function open(browser) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     const out = resolve(pos[1] || `${clip}.mp4`);
     const probe = await open(browser); const dur = probe.info.duration; await probe.p.close();
@@ -34,7 +34,7 @@ async function open(browser) {
       const { p } = await open(browser);
       for (let n = a; n < b; n++) {
         await p.evaluate((t) => window.seek(t), n / FPS);
-        await p.locator('#c').screenshot({ path: join(work, String(n).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+        await p.locator('#stage').screenshot({ path: join(work, String(n).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
       }
       await p.close();
     }));

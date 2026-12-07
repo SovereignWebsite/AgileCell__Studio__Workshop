@@ -1,0 +1,13 @@
+On the sixteenth of November, OpenAI and MITRE published a draft: how to classify AI control incidents.
+
+An incident is an uninstructed action, beyond authorised scope, that compromises a control or causes harm.
+
+Severity is rated twice, on one scale from Low to Critical: what happened, and what could credibly have happened.
+
+We tested it on four of our own public cases. One turned on a single question: is a rule kept only by the agent a control boundary?
+
+Almost everything an assessor reconstructs afterwards can be written down before the agent runs, in a behaviour policy.
+
+That turns potential impact from a post-mortem into a forecast. Like a weather warning: yellow, amber, red, each a call to act.
+
+Near misses and disasters share their causes; the only difference is luck. The real major incident is the one you did not see coming.

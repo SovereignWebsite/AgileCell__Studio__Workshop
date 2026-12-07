@@ -1,0 +1,17 @@
+Eight hundred and nineteen names. One hundred and twenty-four public repositories.
+
+Six hundred and ninety agents, eighty-three conductors, twenty maestros, fourteen sub-agents, seven outside models.
+
+At our busiest, one small team has run about two hundred and fifty agents, more than sixty at once.
+
+In one newsroom's policy file, the kinds of agent went from nineteen to forty-nine in seventeen days.
+
+Count three things: about two hundred and fifty role types, about three hundred and ninety seats, and the session filling each seat today.
+
+Each has a written behaviour policy, checked on every tool call: what it may touch, and what it must never do.
+
+On the sixth of December, a new rule: no licence, no work. Four reviews, then the maestro signs. Nine licences to six agents in twelve and a half hours. One withheld.
+
+And it caught a cost line under-reported by more than a third.
+
+That is the scale. Now, how do you govern it?
