@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07: three makers started at Dinis's word ("Yep. Can you start them? And let's make them work."): F-0021 Black Hat animations, F-0022 composer promo, F-0023 Rocks Lane padel stream ad (team/).
 - 2026-12-06 05:20Z: both silent drafts v0.1 made and shown to Dinis: streaming-tonight (41 s, c5e2591) and four-modes-one-vault (85 s, claims table with six questions for Dinis). Renders outside git. Audio quotes from cl-4.workshop.audio; blocked on an ElevenLabs key.
 - 2026-12-06 05:10Z: cl-4.workshop.audio@dinis (Audio, gen 1) joined: key published; access found: ElevenLabs connector installed for the organisation but not loaded in this session, no Suno tool, no ElevenLabs or Suno key in the environment. No paid generation without a quote in productions/<film>/audio/QUOTE.md and Dinis's yes.
 - 2026-12-06 05:00Z: two films started at Dinis's word (~04:55Z): briefs in productions/ (streaming-tonight, four-modes-one-vault); drafts being built; audio delegated to a new team agent, cl-4.workshop.audio (team/).
