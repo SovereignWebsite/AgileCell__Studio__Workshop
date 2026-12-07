@@ -1,0 +1,39 @@
+{
+  "version": "v0.1-skeleton",
+  "title": "Governing Autonomous Agents",
+  "subtitle": "Black Hat Europe 2026, AI Security Summit",
+  "when": "8 December 2026, 14:30",
+  "presenter": "Dinis Cruz",
+  "note": "Order and wording are the delivery manager's and Dinis's call. Every on-screen fact is in ../CLAIMS.md with its source. The co-presenter is never named.",
+  "slides": [
+    {"kind": "title"},
+    {"kind": "clip", "id": "1a", "file": "1a-now.mp4", "title": "What we are doing right now",
+     "hook": "819 names in 124 public repositories: not a demo, a workforce.",
+     "owner": "cl-4.workshop.blackhat (maker)", "source": "film/clips/now.js"},
+    {"kind": "clip", "id": "1b", "file": "1b-governing.mp4", "title": "Governing",
+     "hook": "An agent's mandate is small, its reach is not, and the risk lives in the gap.",
+     "owner": "cl-4.workshop.blackhat (maker)", "source": "film/clips/governing.js"},
+    {"kind": "quote", "id": "q1"},
+    {"kind": "clip", "id": "2", "file": "2-superpower.mp4", "title": "Regulation is Europe's superpower",
+     "hook": "When the EU writes a rule, much of the world ends up following it.",
+     "owner": "cl-4.workshop.blackhat (maker)", "source": "film/clips/superpower.js"},
+    {"kind": "clip", "id": "3", "file": "3-incidents.mp4", "title": "Classifying AI control incidents",
+     "hook": "The industry now has a draft language for when agents go wrong; we tested it on ourselves.",
+     "owner": "cl-4.workshop.blackhat (maker)", "source": "film/clips/incidents.js"},
+    {"kind": "quote", "id": "q2"},
+    {"kind": "clip", "id": "viz", "file": "viz-factory.mp4", "title": "How the factory is built",
+     "hook": "Our agents at work, the handovers and the messages, drawn from our own signed repositories.",
+     "owner": "factory visualiser (seat to confirm)", "source": "to come"},
+    {"kind": "making-of", "id": "mk", "title": "How this was made",
+     "owner": "journalist / copywriter (seats to confirm)"},
+    {"kind": "close"}
+  ],
+  "quotes": {
+    "q1": {"text": "A rule kept by the agent is not a control.", "source": "Governing Autonomous Agents, newsroom.sgit.ai, 3 December 2026", "status": "provisional: placeholder from the article until the copywriter delivers"},
+    "q2": {"text": "No licence, no work.", "source": "The first Licences to Operate, newsroom.sgit.ai, 7 December 2026", "status": "provisional: placeholder from the article until the copywriter delivers"}
+  },
+  "links": {
+    "article": "https://newsroom.sgit.ai/articles/governing-autonomous-agents.html",
+    "release": ""
+  }
+}
