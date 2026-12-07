@@ -91,3 +91,14 @@ Staging, not fact: the galaxy, the disc sizes and the positions of the lights ar
 | 0:52 | See the storm coming: Yellow, Amber, Red, each a call to act; Met Office impact-based warnings since 2011 | STORM "A warning is a forecast of impact" (p of the three quotes) |
 | 0:55 | I run P3s as P1s: a near miss and a disaster have the same causes; the only difference is luck | STORM abstract (p) |
 | 0:56 | The real major incident is the one you did not see coming | STORM "In short" |
+
+## Deck (title, questions, close), added by the maker gen 2, 7 Dec 2026
+
+All from GAA (governing-autonomous-agents), read 7 Dec 2026 ~04:13Z; rows proposed by the copywriter (copy/v1.md 5a) and the critic.
+
+| On screen | Source |
+|---|---|
+| 8 December 2026, 14:30 | GAA: "Next Tuesday, 8 December, at 14:30, I will be in Victoria 4, on Level 3 of Black Hat Europe in London" |
+| Victoria 4, Level 3 | GAA: "The session page: Black Hat Europe 2026, AI Security Summit, 8 December, Victoria 4, Level 3" |
+| The three session questions | GAA, quoting the session abstract: "It ends with three questions: Who is responsible when an autonomous agent causes harm? How do you audit decisions made at machine speed? ..." (slide 3's shorter third question is a paraphrase) |
+| abp.sgit.ai, the open Agent Behaviour Policy format | GAA: "The standard: abp.sgit.ai, the open Agent Behaviour Policy format, with its capabilities and barriers." |
