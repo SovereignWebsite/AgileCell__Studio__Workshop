@@ -28,6 +28,7 @@ ap.add_argument('--posters', required=True, help='folder with slideN.png, N the 
 ap.add_argument('--out', required=True)
 ap.add_argument('--swap', action='append', default=[], help='clip id=video file')
 ap.add_argument('--stills', action='store_true', help='posters only, no videos: a small file for checking an app opens the deck')
+ap.add_argument('--plain', action='store_true', help='leave out the theme link colour, letter spacing and speaker notes (for an app that rejects them)')
 ap.add_argument('--music', default='', help='disclosure for a swapped-in video with music, added to the close slide')
 A = ap.parse_args()
 dist, posters = Path(A.dist), Path(A.posters)
@@ -51,6 +52,11 @@ for k, b in sections:
         if h and l:
             ledes[strip(h.group(1))] = strip(l.group(1))
 
+from urllib.parse import quote
+def U(u):  # percent-encode what a URI may not carry raw, e.g. the [] in the session page's track[]=
+    return quote(u, safe=":/?#&=%.-_~+,;@!$'()*")
+
+
 PX = 6350  # EMU per CSS pixel on a 1920x1080 page at 13.333 x 7.5 in
 def px(v): return Emu(int(v * PX))
 def fpt(v): return Pt(v * 0.5)  # a CSS pixel is half a point here
@@ -60,8 +66,9 @@ FG, MUTE, MAG, KICK, LINK = (RGBColor(0xff, 0xff, 0xff), RGBColor(0xc4, 0xc4, 0x
 prs = Presentation()
 prs.slide_width, prs.slide_height = px(1920), px(1080)
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
-_theme = prs.slide_masters[0].part.part_related_by(RT.THEME)
-_theme._blob = re.sub(rb'(<a:(?:hlink|folHlink)>\s*<a:srgbClr val=")[0-9A-Fa-f]{6}', rb'\g<1>7FB2E0', _theme.blob)
+if not A.plain:
+  _theme = prs.slide_masters[0].part.part_related_by(RT.THEME)
+  _theme._blob = re.sub(rb'(<a:(?:hlink|folHlink)>\s*<a:srgbClr val=")[0-9A-Fa-f]{6}', rb'\g<1>7FB2E0', _theme.blob)
 BLANK = prs.slide_layouts[6]
 
 
@@ -86,10 +93,10 @@ def para(tf, text, size, color=FG, bold=False, url=None, align=None, space_after
     r.text = text
     f = r.font
     f.name, f.size, f.bold, f.color.rgb = 'Arial', fpt(size), bold, color
-    if spacing:
+    if spacing and not A.plain:
         f._element.set('spc', str(spacing))
     if url:
-        r.hyperlink.address = url
+        r.hyperlink.address = U(url)
         f.underline = True
     if align is not None:
         p.alignment = align
@@ -116,6 +123,8 @@ def lines(text, size, width, bold=False):  # a rough wrap estimate for Arial
 
 
 def notes(s, *parts):
+    if A.plain:
+        return
     s.notes_slide.notes_text_frame.text = '\n'.join(p for p in parts if p)
 
 
@@ -141,7 +150,7 @@ def text_slide(kick, headline, items, src=None, bg='text'):
         r.text = t
         r.font.name, r.font.size, r.font.color.rgb = 'Arial', fpt(46), (LINK if u else FG)
         if u:
-            r.hyperlink.address = u
+            r.hyperlink.address = U(u)
             r.font.underline = True
     y += body
     if src:
@@ -187,7 +196,7 @@ for sl in cfg['slides']:
         rule(s, 200, y + 60)
         for i, (name, role, url) in enumerate(sl['people']):
             tb = s.shapes.add_textbox(px(200), px(y + 138 + i * 220), px(1520), px(110))
-            tb.click_action.hyperlink.address = url  # a shape link keeps the name white
+            tb.click_action.hyperlink.address = U(url)  # a shape link keeps the name white
             tf = tb.text_frame
             tf.word_wrap = True
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
