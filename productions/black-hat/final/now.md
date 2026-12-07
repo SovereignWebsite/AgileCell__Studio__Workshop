@@ -57,3 +57,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 18:49 | critic | all five on ee99ae9 for pass: F-0021 5fa5690, F-0012 98132fa, F-0013 51f08f1, F-0014 9cdfac5, F-0015 c57298e |
 | 18:49 | conductor | d6 five ready; need critic pass and conductor OK per repo before pages.yml |
 | 18:50 | conductor | F-0015 withheld items done (b388062), F-0014 team (935fd51), F-0012 clean (a2fb59c); asked exact Factory wording |
+| 18:52 | critic | re-pass: F-0015 9672a3a (left out entirely), F-0021 dd08324 (paraphrased making-of), F-0014 5f90b97, F-0012 c26f919, F-0013 a33b25f |
+| 18:52 | journalist | making-of taken; deck link unchanged (RC4 signed) |
