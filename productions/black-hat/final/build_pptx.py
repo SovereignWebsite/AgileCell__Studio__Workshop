@@ -13,7 +13,7 @@ PowerPoint text on the same backgrounds, so they can be edited.
 --swap replaces one clip's video, for example the Factory City cut with music.
 Media stay outside git; the .pptx is a release asset, never committed.
 """
-import argparse, html, json, re
+import argparse, html, json, re, subprocess
 from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -28,6 +28,7 @@ ap.add_argument('--posters', required=True, help='folder with slideN.png, N the 
 ap.add_argument('--out', required=True)
 ap.add_argument('--swap', action='append', default=[], help='clip id=video file')
 ap.add_argument('--stills', action='store_true', help='posters only, no videos: a small file for checking an app opens the deck')
+ap.add_argument('--card-frame', metavar='DIR', help='re-encode each video into DIR with its title card as frame one (audio shifted one frame), because Keynote shows a video\'s first frame, not the poster')
 ap.add_argument('--notes', action='store_true', help='add speaker notes (credits, provenance); off by default because Keynote will not open python-pptx notes')
 ap.add_argument('--no-spacing', action='store_true', help='leave out the letter spacing on the small headings')
 ap.add_argument('--music', default='', help='disclosure for a swapped-in video with music, added to the close slide')
@@ -168,6 +169,31 @@ def text_slide(kick, headline, items, src=None, bg='text'):
     return s
 
 
+def card_first(video, poster, outdir):
+    """The same video with the poster as its first frame, one frame long; the audio moves by
+    the same one frame, so picture and sound stay in step."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    out = outdir / video.name
+    fps = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate',
+                          '-of', 'csv=p=0', str(video)], capture_output=True, text=True, check=True).stdout.strip()
+    num, den = map(int, fps.split('/'))
+    ms = round(1000 * den / num)
+    has_audio = bool(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index',
+                                     '-of', 'csv=p=0', str(video)], capture_output=True, text=True).stdout.strip())
+    fc = (f'[1:v]scale=1920:1080,format=yuv420p,fps={fps},trim=end_frame=1,setsar=1[c];'
+          f'[0:v]format=yuv420p,setsar=1[v];[c][v]concat=n=2:v=1:a=0[vo]')
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-loop', '1', '-framerate', fps, '-t', '1', '-i', str(poster)]
+    if has_audio:
+        fc += f';[0:a]adelay={ms}:all=1[ao]'
+        amap = ['-map', '[ao]', '-c:a', 'aac', '-b:a', '192k']
+    else:
+        amap = []
+    subprocess.run(cmd + ['-filter_complex', fc, '-map', '[vo]'] + amap +
+                   ['-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                    '-movflags', '+faststart', str(out)], check=True)
+    return out
+
+
 n = 0
 for sl in cfg['slides']:
     n += 1
@@ -230,6 +256,8 @@ for sl in cfg['slides']:
         video = Path(swap.get(sl['id'], dist / 'media' / play))
         poster = posters / f'slide{n}.png'
         s = prs.slides.add_slide(BLANK)
+        if A.card_frame and not A.stills:
+            video = card_first(video, poster, Path(A.card_frame))
         if A.stills:
             s.shapes.add_picture(str(poster), 0, 0, px(1920), px(1080))
         else:
