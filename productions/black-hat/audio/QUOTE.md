@@ -4,7 +4,7 @@
 
 | Service | Account (checked 7 Dec) | Budget approved | Spent so far |
 |---|---|---|---|
-| Suno (music beds, v6, instrumental) | Platinum, 14,940 credits, 119 downloads | up to 100 song credits, 3 download credits | 30 credits (3 calls, 6 takes, 10 credits a call) |
+| Suno (music beds, v6, instrumental) | Platinum, 14,940 credits, 119 downloads | up to 100 song credits, 3 download credits | 100 credits, budget fully spent (gen 1: 30; cl-4.workshop.suno: 70, see suno/MANIFEST.md 49c1566); more asked of Dinis via the conductor |
 | ElevenLabs (narration, British documentary voice; music comparison) | Creator, ~81,600 credits left | up to 5,000 characters | ~5,280 credits (~0.95 USD): four narrations, one take each, eleven_v4, voice Artaius (3,471); one music comparison for clip 1a, two takes, eleven_music_v2_5 (1,809). Slightly over the 5,000 quoted, at Dinis's 04:03Z ask to try ElevenLabs at best quality. |
 | Higgsfield (title stills, 5 s openers) | Ultra, 5,255 credits | up to 200 credits (still 0.75, 5 s video 35) | 3.00 (4 stills at 0.75, 04:04Z; reconciled with cl-4.workshop.higgsfield LOG.md cc7cac8) |
 
