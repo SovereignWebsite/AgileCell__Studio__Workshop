@@ -58,9 +58,9 @@ function camAt(s) { const cx = D.cityW / 2, cy = D.cityH / 2, k = ease((s - 16) 
   return [(cx - cy) * 0.866 - 20, (cx + cy) * 0.5 - 60 - 20 * k, 1.2 + 0.22 * k] }
 
 const FPS = 30, DT = 1 / FPS
-let nSim = -1, seed = 7, ci = 0, hi = 0, nCrit = 0
+let nSim = -1, seed = 7, ci = 0, hi = 0, nCrit = 0, li = 0, nLet = 0, letters = []
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
-function reset() { tower.forEach(t => { t.h = 0; t.glow = 0; t.born = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); sparks = []; arcs = []; rings = []; ci = 0; hi = 0; nCrit = 0; nSim = -1; seed = 7 }
+function reset() { tower.forEach(t => { t.h = 0; t.glow = 0; t.born = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); sparks = []; arcs = []; rings = []; letters = []; li = 0; nLet = 0; ci = 0; hi = 0; nCrit = 0; nSim = -1; seed = 7 }
 function simStep() {
   nSim++; const T = dataAt(nSim * DT)
   for (const t of tower) { t.glow *= 0.93; if (t.h > 0) t.born = Math.min(1, t.born + DT * 2) }
@@ -71,6 +71,9 @@ function simStep() {
     tw.h++; tw.glow = 1; rp.n++; rp.glow = Math.min(1, rp.glow + 0.3)
     if (fired++ < 30) sparks.push({ a: c[2], r: c[1], t: 0, sp: 0.8 + rnd() * 0.5 })
     if (c[2] === D.critic) { rings.push({ a: c[2], t: 0 }); nCrit++ } }
+  letters = letters.filter(l => (l.t += DT * 0.35) < 1)
+  const LT = D.letters || []
+  while (li < LT.length && LT[li].t <= T) { letters.push({ ...LT[li++], t: 0 }); nLet++ }
   while (hi < D.hand.length && D.hand[hi].t <= T) { const h = D.hand[hi++]; arcs.push({ ...h, t: 0 }) }
 }
 function renderAt(t) { const n = Math.max(0, Math.round(t * FPS)); if (n < nSim) reset(); while (nSim < n) simStep()
@@ -131,6 +134,12 @@ function draw(s, T) {
     g.stroke(); const p = iso(t1.x + (t2.x - t1.x) * k, t1.y + (t2.y - t1.y) * k, 40 + Math.sin(k * Math.PI) * 240)
     g.fillStyle = rgba([200, 255, 235], fade); g.beginPath(); g.arc(p[0], p[1], 6 * cam.s, 0, 7); g.fill()
     if (a.t < 0.7) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('handover: ' + a.label, p[0], p[1] - 14) } }
+  // letters from other accounts' maestros: pink comets from the edge of the map into the tower they were written to
+  for (const l of letters) { const t = tower[l.to], src = [-260, D.cityH + 200, 320], dst = [t.x, t.y, topZ(t)], fade = l.t > 0.8 ? (1 - l.t) / 0.2 : 1
+    const at = u => { const k = ease(u); return iso(src[0] + (dst[0] - src[0]) * k, src[1] + (dst[1] - src[1]) * k, src[2] + (dst[2] - src[2]) * k + Math.sin(k * Math.PI) * 200) }
+    g.strokeStyle = rgba(PINK, 0.6 * fade); g.lineWidth = 2.5 * cam.s; g.beginPath(); for (let i = 0; i <= 20; i++) { const p = at(Math.max(0, l.t - 0.3 + i * 0.015)); i ? g.lineTo(...p) : g.moveTo(...p) } g.stroke()
+    const p = at(l.t); g.fillStyle = `rgba(255,235,250,${fade})`; g.fillRect(p[0] - 8, p[1] - 6, 16, 12)
+    if (l.t < 0.8) { g.font = '600 14px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = rgba([255, 190, 240], fade); g.fillText('letter from ' + l.from + "'s maestro", p[0], p[1] - 14) } }
   for (const r of rings) { const t = tower[r.a], p = iso(t.x, t.y, topZ(t)); g.strokeStyle = rgba(MINT, 1 - r.t); g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + r.t * 44) * cam.s, 0, 7); g.stroke() }
   g.globalCompositeOperation = 'source-over'
   if (stall > 0) { g.fillStyle = `rgba(4,6,14,${0.72 * stall})`; g.fillRect(0, 0, 1360, H)
@@ -163,7 +172,7 @@ function hud(s, T) {
   const d = new Date(T * 1000), born = tower.filter(t => t.h > 0).length, el = Math.max(0, T - M[0].t)
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(d.toISOString().slice(0, 16).replace('T', '  ') + ' UTC', 36, 58)
   g.font = '500 18px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`account cl-4: ${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
+  g.fillText(`account cl-4: ${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${nLet} letters in  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
   // captions: the title, then the current milestone
   if (!NOCAP) { let cap, sub, a
     if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his words this morning. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }

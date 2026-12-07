@@ -62,6 +62,14 @@ M = [{'t': ts(m[0]), 'title': m[1], 'sub': m[2], 'source': m[3]} for m in M]
 BEATS = os.environ.get('BEATS'); B = []
 if BEATS and os.path.exists(BEATS):
     B = [{'t': ts(b['t']), 'headline': b['headline'], 'subline': b['subline'], 'source': b['source']} for b in json.load(open(BEATS))['beats'] if not b.get('optional')]
-json.dump({'made': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'window': [ts(T0), ts(T1)], 'repos': repos, 'agents': A, 'commits': C, 'steps': steps, 'milestones': M, 'beats': B}, open(OUT, 'w'), separators=(',', ':'))
-print(len(C), 'commits', len(A), 'agents', len(repos), 'repos', len(steps), 'steps', len(M), 'milestones')
+# letters into account cl-4 from other accounts' maestros (the researcher's f0021-timeline.json, kind "message":
+# notes added to Site__Agent__Maestro outbox and asks folders; no text)
+TL = os.environ.get('TIMELINE'); L = []
+TO = {'cl-4-infra': 'infra', 'cl-4-services-conductor': 'services.conductor', 'cl-4-maestro': 'maestro', 'cl-4': 'maestro'}
+if TL and os.path.exists(TL):
+    for e in json.load(open(TL))['events']:
+        if e.get('kind') == 'message' and e.get('to') in TO and TO[e['to']] in idx:
+            L.append({'t': ts(e['t']), 'from': e.get('from', '').split('.')[0].replace('account-', 'account '), 'to': idx[TO[e['to']]]})
+json.dump({'made': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'window': [ts(T0), ts(T1)], 'repos': repos, 'agents': A, 'commits': C, 'steps': steps, 'milestones': M, 'beats': B, 'letters': L}, open(OUT, 'w'), separators=(',', ':'))
+print(len(L), 'letters into cl-4'); print(len(C), 'commits', len(A), 'agents', len(repos), 'repos', len(steps), 'steps', len(M), 'milestones')
 print([(a['id'], a['cell'], a['n']) for a in A])
