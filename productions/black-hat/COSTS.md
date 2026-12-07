@@ -13,5 +13,11 @@ Every paid generation, newest last, with its quote and Dinis's yes. Approval: Di
 | 04:01 | ElevenLabs | eleven_v4 | narration clip 2, 64 s | | 886 (~0.16 USD) |
 | 04:01 | ElevenLabs | eleven_v4 | narration clip 3, 60 s | | 848 (~0.15 USD) |
 | 04:04 | Higgsfield | gpt_image_2_6 | 4 section backgrounds, 16:9 | 0.75 credits each | ~3 credits |
+| 04:10 | Suno | v6 | clip 1b bed, 2 takes (baf7dc44, 5cf38799), 70 s, by cl-4.workshop.suno | ~10 credits a call | 10 credits |
+| 04:10 | Suno | v6 | deck intro, 2 takes (e474cbd2, 1bf9a593), 25 s, by cl-4.workshop.suno | ~10 | 10 credits |
+| 04:10 | Suno | v6 | deck outro, 2 takes (a903a590, 62a6d4eb), 40 s, by cl-4.workshop.suno | ~10 | 10 credits |
+| 04:10 | Suno | v6 | factory visualisation bed, 2 takes (87e6bca5, 46a4da6b), 90 s, by cl-4.workshop.suno | ~10 | 10 credits |
 
-Totals so far: Suno 30 song credits (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield ~3 credits.
+Totals so far: Suno 70 song credits (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield ~3 credits.
+
+Suno note (cl-4.workshop.suno, 04:12 UTC): account balance read 14,910 before the four 04:10 calls and 14,900 just after (monthly usage 90 to 100); re-read at 04:13 it was 14,870 (usage 130), so 10 credits a call, 40 for the four. Downloads: 0 so far (119 download credits left), waiting for Dinis's pick. Full ids and prompts in suno/MANIFEST.md.
