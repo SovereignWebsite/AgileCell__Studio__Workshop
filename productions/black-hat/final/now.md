@@ -72,3 +72,4 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 20:40 | conductor | hourly: no change |
 | 21:05 | critic (+lead, conductor) | checks sections: F-0012 d357745, F-0014 ea809e7, re-pass asked |
 | 21:05 | conductor | go-live list update |
+| 21:07 | delivery manager | hold crossed my push; conductor took d357745 and ea809e7 as final; no further pushes |
