@@ -25,7 +25,7 @@ const ACC_COL = { 'cl-8': [92, 200, 255], 'cl-4': [190, 120, 255], 'cl-3': [90, 
 const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 let D, A, C, R, REPOS, T0, T1, tower = [], repoPos = [], arcs = [], sparks = [], flashes = []
-const EXPORT = /export=1/.test(location.search); if (EXPORT) document.body.classList.add('rec')
+const EXPORT = /export=1/.test(location.search), NOCAP = /nocap=1/.test(location.search); if (EXPORT) document.body.classList.add('rec')
 window.filmReady = (window.__FC_DATA ? Promise.resolve(window.__FC_DATA) : fetch('data.json').then(r => r.json())).then(d => { D = d; init(); reset(); if (EXPORT) renderAt(0); else requestAnimationFrame(frame) })
 
 function init() {
@@ -78,8 +78,8 @@ function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; retu
 const SC = [
   { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it made. Real data, 27 Nov to 7 Dec 2026.' },
   { at: 4, cam: ['all', 0.9] },
-  { at: 16, cam: ['all', 0.95], cap: 'Mint arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
-  { at: 25, cam: ['all', 0.98], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
+  { at: 16, cam: ['all', 0.95], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
+  { at: 25.5, cam: ['all', 0.98], cap: 'Mint arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
   { at: 34, cam: ['all', 0.98], cap: 'Ten days of the Factory building itself', sub: '' },
   { at: 38, cam: ['cl-4', 1.55], focus: 'cl-4', cap: 'Tonight: F-0021, the Black Hat presentation', sub: 'Account cl-4: the Workshop, the Production Office and the Factory services' },
   { at: 54, cam: ['cl-4', 1.7], focus: 'cl-4' },
@@ -277,7 +277,7 @@ function hud(s, T) {
   g.font = '500 17px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
   g.fillText(`${n.toLocaleString('en-GB')} commits with an Agent: trailer   ·   ${nm} messages between accounts   ·   ${act.size} agent ids at work in the last six hours`, 36, 92)
   // captions
-  const cur = SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
+  const cur = NOCAP ? null : SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
   if (cur) { const age = s - cur.at, a = Math.min(1, age / 0.8) * (age > 8 ? Math.max(0, 1 - (age - 8) / 1.2) : 1)
     if (a > 0) { g.textAlign = 'left'; g.font = '800 46px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cur.cap, 36, H - 92)
       if (cur.sub) { g.font = '500 22px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(190,205,230,${a})`; g.fillText(cur.sub, 36, H - 56) } } }

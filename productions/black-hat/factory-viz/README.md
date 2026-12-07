@@ -27,4 +27,5 @@ Refresh the data: clone the repositories (bare, `--filter=blob:none --shallow-si
 ## Reused
 - `vt.js` (virtual clock, kept for live capture) and the frame-by-frame recording method: SovereignWeb-Site/Site__Delivery__F-0014__Team-Visualisation `src/vt.js`, `src/record-galaxy.js`.
 - Export entry for the maker: `index.html?export=1` exposes `window.filmReady` (a promise) and `window.seek(t)` (t in seconds, 0 to 64); the state at t is the same however it is reached.
+- `?export=1&nocap=1` draws without the captions (for stills and backdrops). `poster.png` is t=28 s without captions: the busiest moment (5 Dec, handovers and messages in flight).
 - The drawing is new (canvas 2D, isometric); it is not the Gravity library's code.
