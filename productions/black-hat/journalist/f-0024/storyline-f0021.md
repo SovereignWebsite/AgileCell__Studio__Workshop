@@ -21,9 +21,9 @@ A fact check against the newsroom's own articles finds the clips saying a hundre
 At 04:26 the maker sends v0.2 to Dinis. Then the account hits its five-hour usage limit. For an hour and a quarter there is not one commit in either cell: every agent stopped, not by a rule or a file, but by a budget. At 05:41 the limit lifts and the maestro wakes every seat.
 
 ## 7. Release (06:00 to 12:07)
-06:00, the clips freeze. 06:14, release candidate 1, rebuilt independently byte for byte. 06:19, the critic passes the clips. 06:21, the package goes into the vault and every file is checked against its hash. RC2 follows the critic's review; the maker fixes four more wording gaps; RC3 is passed by the critic at 07:00 and becomes the version for Dinis. At 08:00 the night's loops end. Late morning, Dinis's own details go onto the speakers slide (RC4), a PowerPoint copy is built with every video inside, and a social pack follows at 12:07.
+06:00, the clips freeze. 06:14, release candidate 1, rebuilt independently byte for byte. 06:19, the critic passes the clips. 06:21, the package goes into the vault and every file is checked against its hash. RC2 follows the critic's review; the maker fixes four more wording gaps; RC3 is passed by the critic at 07:00 and becomes the version for Dinis. At about 07:59 RC3 is delivered for Dinis's review, a minute inside the deadline, and the night's loops end. Late morning, Dinis's own details go onto the speakers slide (RC4), a PowerPoint copy is built with every video inside, and a social pack follows at 12:07.
 
-**Sign-off: pending a source.** The sign-off is the last beat. It is written only when its time, Dinis's words and the version he approved are on record.
+**Sign-off (about 12:25).** In a conductor's session, Dinis put it in his own words: "this morning when I just signed it off, because I already sent the emails for final review" (Site__Agent__Conductor services/now.md, ~12:25 line). Which version he signed, RC3 (passed by the critic) or the RC4 working build made at his asks, is not yet recorded; the conductor has asked him.
 
 ## In numbers (git, read at 12:23 UTC)
 - 142 commits under productions/black-hat in the Workshop and 15 in the Production Office, from 15 agent identities; 39 more F-0021 commits on the Factory board by the critic (20) and the pipeline (19).

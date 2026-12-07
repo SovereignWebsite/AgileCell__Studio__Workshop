@@ -30,10 +30,11 @@
     {"t": "2026-12-07T06:33Z", "kind": "rc", "actors": ["cl-4.workshop.editor", "cl-4.services.critic"], "caption": "RC2 from the critic's RC1 review.", "source": "WS b560df6, 7c962df; SF 6b576d7"},
     {"t": "2026-12-07T06:36Z", "kind": "fix", "actors": ["cl-4.workshop.blackhat-2"], "caption": "Maker fixes four more wording gaps from the fact check.", "source": "WS 8969be9"},
     {"t": "2026-12-07T07:00Z", "kind": "rc", "actors": ["cl-4.workshop.editor", "cl-4.services.critic", "Dinis Cruz"], "caption": "RC3 passed by the critic: the version for Dinis.", "source": "WS 0910bc0, c27c910; SF 8d1191f"},
+    {"t": "2026-12-07T07:59Z", "kind": "delivery", "actors": ["cl-4.services.conductor", "cl-4.workshop.editor"], "caption": "RC3 delivered for Dinis before the 08:00 deadline.", "source": "Site__Agent__Conductor services/now.md ~07:59 line"},
     {"t": "2026-12-07T08:01Z", "kind": "done", "actors": ["cl-4.workshop.blackhat-2", "cl-4.workshop.designer", "cl-4.workshop.storyteller"], "caption": "Deadline: the night's loops end.", "source": "WS 3f85efc, 205b8fa, 09a2a1d"},
     {"t": "2026-12-07T11:11Z", "kind": "rc", "actors": ["cl-4.workshop.editor", "Dinis Cruz"], "caption": "RC4: speakers and session details from Dinis.", "source": "WS 651da19, 3c0290e"},
     {"t": "2026-12-07T11:14Z", "kind": "version", "actors": ["cl-4.workshop.editor"], "caption": "A PowerPoint copy, every video embedded.", "source": "WS c425770"},
     {"t": "2026-12-07T12:07Z", "kind": "version", "actors": ["cl-4.workshop.editor"], "caption": "Portrait copies and a social pack.", "source": "WS 903a360"},
-    {"t": "PENDING", "kind": "signoff", "actors": ["Dinis Cruz"], "caption": "Dinis signs it off.", "source": "PENDING: asked of the delivery manager; not written until sourced"}
+    {"t": "2026-12-07T12:25Z", "kind": "signoff", "actors": ["Dinis Cruz"], "caption": "Dinis: signed off, emails sent for final review.", "source": "Dinis in cl-4.services.conductor's session ~12:25 UTC, verbatim in Site__Agent__Conductor services/now.md (\"I just signed it off, because I already sent the emails for final review\"); version signed (RC3 or RC4) not yet recorded"}
   ]
 }
