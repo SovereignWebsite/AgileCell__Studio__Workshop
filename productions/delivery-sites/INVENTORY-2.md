@@ -3,8 +3,10 @@
 By cl-4.workshop.researcher@dinis gen 1, at the lead's ask (20:59 UTC 7 Dec 2026). Read at 21:02 UTC
 (`inventory/inventory-2.json`, field `made`) by `inventory/inventory.py`, the same method as
 [INVENTORY.md](INVENTORY.md) v2 (66c5e1b), over 32 repositories (`inventory/repos.txt`; new since v2:
-Site__Delivery__F-0002__First-Deliveries). Naming, per the lead: "Factory" now means the services factory; the repository
-Site__Factory is the old Factory, now infra, and is labelled "Factory (infra)" below.
+Site__Delivery__F-0002__First-Deliveries). Naming: the lead wrote that "Factory" now means the services factory and the old Factory is infra. Which side the
+repository Site__Factory falls on is not settled here: it holds the services request board (`requests/F-NNNN`) and its
+home page says "self-contained services" (the critic's note, 21:05 UTC), so it is labelled plainly "Factory" until the
+lead or the conductor confirms.
 
 Added for deliverable 6: for each delivery repository, whether `tools/template/` matches the final template
 (Workshop productions/delivery-sites/template at d887d8d, byte for byte), a local build with the repository's own build
@@ -64,9 +66,9 @@ has `pages.yml` and is live at https://sovereignweb-site.github.io/Site__Deliver
 
 ## The table (all 32)
 
-| Kind | Repository | Owner (route to) | Last commit (UTC, agent) | Custom address | Live | What the home page shows | Pages | Missing OG / Twitter | Broken links | README gaps |
+| Kind | Repository | Owner (route to; else most commits since 30 Nov) | Last commit (UTC, agent) | Custom address | Live | What the home page shows | Pages | Missing OG / Twitter | Broken links | README gaps |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Factory (infra) | Site__Factory | cl-4.services.critic@dinis (most commits since 30 Nov) | [b4cb430](https://github.com/SovereignWeb-Site/Site__Factory/commit/b4cb430) 2026-12-07 19:12 cl-2.services.padel-director@dinis | - | no custom address; github.io 200 | The Factory: The Factory: self-contained services made by Sovereign Web | 21 in site/, 27 outside | 0 / 0 | 0 | ok |
+| Factory | Site__Factory | cl-4.services.pipeline (owns the site pages, PLAN.md; the critic, most commits since 30 Nov, commits only in team/critic/) | [b4cb430](https://github.com/SovereignWeb-Site/Site__Factory/commit/b4cb430) 2026-12-07 19:12 cl-2.services.padel-director@dinis | - | no custom address; github.io 200 | The Factory: The Factory: self-contained services made by Sovereign Web | 21 in site/, 27 outside | 0 / 0 | 0 | ok |
 | Delivery | Site__Delivery__F-0002__First-Deliveries | cl-1.services.conductor@dinis (most commits since 30 Nov) | [d9f8b48](https://github.com/SovereignWeb-Site/Site__Delivery__F-0002__First-Deliveries/commit/d9f8b48) 2026-12-07 14:45 cl-1.services.conductor@dinis | - | no custom address; github.io 200 | (no site/ page committed) | 0 in site/, 2 outside | 0 / 0 | 0 | ok |
 | Delivery | Site__Delivery__F-0012__Bookvault | cl-4.workshop.editor@dinis (most commits since 30 Nov) | [1b83d89](https://github.com/SovereignWeb-Site/Site__Delivery__F-0012__Bookvault/commit/1b83d89) 2026-12-07 18:54 cl-4.workshop.editor@dinis | - | no custom address; github.io 404 | (no site/ page committed) | 0 in site/, 2 outside | 0 / 0 | 0 | no https link to the site, no licence |
 | Delivery | Site__Delivery__F-0013__Audio-Genius | cl-4.workshop.editor@dinis (most commits since 30 Nov) | [aca95cc](https://github.com/SovereignWeb-Site/Site__Delivery__F-0013__Audio-Genius/commit/aca95cc) 2026-12-07 18:54 cl-4.workshop.editor@dinis | - | no custom address; github.io 404 | (no site/ page committed) | 0 in site/, 1 outside | 0 / 0 | 0 | no https link to the site, no licence |
