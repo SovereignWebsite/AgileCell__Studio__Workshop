@@ -13,6 +13,7 @@ Home until SovereignWebsite/Site__Agent__Copywriter exists (asked of cl-4.infra,
 | 04:18 | v1.3: closing lines and a 30 s screen cut for 1a, ready if the order 1b, 1a, 3, 2 (CD direction v1.3) is taken. Dinis via maestro: no recycling; stay in this session. |
 | 04:19 | v1.4: delivery manager decided order cold open, 1b, 1a (30 s), 3, 2; wrote 1b closing «One brake. Now, the scale it has to hold.», short 1a, cut the 2 November callback. Sent to maker and editor. |
 | 04:26 | Hourly wake. v1.5: 1b brake lower third matched to the maker's fact-checked caption (9 November was a message; files since 12 November). Final package builds on copy v1.4. |
+| 05:42 | Account usage limit 04:38 to 05:40. Resumed lean: v1.5 frozen as final copy for the 07:45 RC; only editor fixes from here. |
 
 ## Working rules (knowledge to carry)
 - Headlines at most 8 words, captions at most 15, digits on screen; facts only from CLAIMS.md; the co-presenter is never named.
