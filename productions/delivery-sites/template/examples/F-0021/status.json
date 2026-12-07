@@ -1,0 +1,31 @@
+{
+ "state": "release candidate",
+ "updated": "2026-12-07T11:21Z",
+ "history": [
+  {
+   "state": "v0.1",
+   "at": "2026-12-07T03:45Z",
+   "note": "three silent clips and a 13-slide deck"
+  },
+  {
+   "state": "v0.2",
+   "at": "2026-12-07T04:26Z",
+   "note": "four narrated clips and a 16-slide deck, sent to Dinis"
+  },
+  {
+   "state": "frozen",
+   "at": "2026-12-07T06:06Z",
+   "note": "final clips frozen (RENDERS-final.md)"
+  },
+  {
+   "state": "RC3",
+   "at": "2026-12-07T07:00Z",
+   "note": "critic passed; shown to Dinis"
+  },
+  {
+   "state": "RC4 working build",
+   "at": "2026-12-07T11:21Z",
+   "note": "Dinis's changes in the editor's session; not yet pinned"
+  }
+ ]
+}

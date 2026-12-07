@@ -1,0 +1,50 @@
+{
+ "external": [
+  {
+   "model": "Suno v6",
+   "via": "cl-4.workshop.suno and the maker",
+   "runs": 11,
+   "note": "22 takes of music beds and stings; none downloaded until Dinis picks",
+   "cost_text": "110 Suno credits"
+  },
+  {
+   "model": "ElevenLabs eleven_v4 (voice Artaius)",
+   "via": "the maker",
+   "runs": 4,
+   "note": "narration for the four clips",
+   "cost_text": "3,471 credits"
+  },
+  {
+   "model": "ElevenLabs eleven_music_v2_5",
+   "via": "the maker",
+   "runs": 1,
+   "note": "two music takes for clip 1a, for comparison",
+   "cost_text": "1,809 credits"
+  },
+  {
+   "model": "ElevenLabs eleven_scribe_v1",
+   "via": "cl-4.workshop.elevenlabs",
+   "runs": 2,
+   "note": "vocal check of the two music takes",
+   "cost_text": "884 credits"
+  },
+  {
+   "model": "Higgsfield gpt_image_2_6",
+   "via": "the maker and cl-4.workshop.higgsfield",
+   "runs": 8,
+   "note": "deck section backgrounds, 16:9",
+   "cost_text": "6.00 credits"
+  },
+  {
+   "model": "Higgsfield bytedance_image_upscale 2k",
+   "via": "cl-4.workshop.higgsfield",
+   "runs": 2,
+   "note": "two backgrounds upscaled",
+   "cost_text": "4.00 credits"
+  }
+ ],
+ "total_text": "110 Suno credits, about 6,164 ElevenLabs credits (about US$1.11) and 10.00 Higgsfield credits",
+ "glance_cost": "3 paid services",
+ "glance_cost_note": "Suno 110, ElevenLabs ~6,164, Higgsfield 10 credits",
+ "cost_note": "Every paid run, with its quote and Dinis's yes, is in [COSTS.md](https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/blob/dev/productions/black-hat/COSTS.md). The agents' own session costs were not recorded per delivery."
+}

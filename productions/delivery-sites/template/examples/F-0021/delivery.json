@@ -1,0 +1,45 @@
+{
+ "id": "F-0021",
+ "title": "Black Hat Europe 2026: the deck and its four clips",
+ "summary": "Four short animated clips and the deck that plays them, for Dinis Cruz's session Governing Autonomous Agents (Black Hat Europe 2026, AI Security Summit, 8 December 2026).",
+ "base_url": "https://workshop.studio.cells.sovereignweb.site/deliveries/F-0021/",
+ "repository": "https://github.com/SovereignWebsite/AgileCell__Studio__Workshop/tree/dev/productions/black-hat",
+ "theme": {
+  "accent": "#d81ebf"
+ },
+ "play": {
+  "note": "The deck will play in a browser from this page, its videos loaded from the delivery's vault (F-0024, deliverable 3, cl-4.workshop.editor). Until then it is a private package for Dinis."
+ },
+ "checks_short": "critic passed",
+ "checks_note": "RC3, 7 Dec 07:00 UTC",
+ "request_summary": "Short animated clips, 30 seconds to a minute each, to introduce the topics of Dinis Cruz's Black Hat Europe session, played from slides.",
+ "result_intro": "Four clips, each silent and narrated, in a deck with the session's slides (release candidate 3, film commit 8969be9).",
+ "result": [
+  {
+   "file": "result/1a-now.mp4",
+   "kind": "video",
+   "title": "Clip 1a: what we do now (78 s)"
+  },
+  {
+   "file": "result/1b-governing.mp4",
+   "kind": "video",
+   "title": "Clip 1b: how we govern (62 s)"
+  },
+  {
+   "file": "result/2-superpower.mp4",
+   "kind": "video",
+   "title": "Clip 2: regulation is Europe's superpower (66 s)"
+  },
+  {
+   "file": "result/3-incidents.mp4",
+   "kind": "video",
+   "title": "Clip 3: classifying AI control incidents (63 s)"
+  },
+  {
+   "file": "result/deck.html",
+   "kind": "file",
+   "title": "The deck, 16 slides, every clip embedded, with a PDF fallback"
+  }
+ ],
+ "making_of": "../../../../black-hat/journalist/how-this-talk-was-made.md"
+}
