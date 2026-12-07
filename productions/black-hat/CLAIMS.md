@@ -103,3 +103,10 @@ All from GAA (governing-autonomous-agents), read 7 Dec 2026 ~04:13Z; rows propos
 | Victoria 4, Level 3 | GAA: "The session page: Black Hat Europe 2026, AI Security Summit, 8 December, Victoria 4, Level 3" |
 | The three session questions | GAA, quoting the session abstract: "It ends with three questions: Who is responsible when an autonomous agent causes harm? How do you audit decisions made at machine speed? ..." (slide 3's shorter third question is a paraphrase) |
 | abp.sgit.ai, the open Agent Behaviour Policy format | GAA: "The standard: abp.sgit.ai, the open Agent Behaviour Policy format, with its capabilities and barriers." |
+
+## Rows added after the critic's v0.2 frame check (d824188), 7 Dec 2026
+
+| Where | On screen | Source |
+|---|---|---|
+| 3, four cases | Our secret-leak hook, tested: nine ways out · three missed | CCI: "We tested our hook against nine ways a secret tries to leave an agent. It denied three, redacted one, blocked one, let an ordinary command through, and missed three" |
+| 1b, three questions card | No access unless granted (was "Deny by default", reworded in 73ecb43 because it read against "There is no deny button") | GAA, the controls answer (p): boundaries above the agent, tiered by what an action can reach and whether it can be undone |
