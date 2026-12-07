@@ -33,3 +33,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 12:44 | conductor | RC4 for 6 Sign-off: 8f3603c, zip 7fa79486... |
 | 12:44 | critic | RC4 recipe to check; d3 restructured to the template |
 | 12:45 | designer | four template findings fixed; vault_host and stage.href for delivery.json; RC4 facts |
+| 12:46 | conductor | hourly: RC4 pinned, d3 fits the template; waiting on Dinis's song to the DM and the designer's delivery.json |
+| 12:46 | delivery manager | one host only (887e4c1); live-check expectation |
