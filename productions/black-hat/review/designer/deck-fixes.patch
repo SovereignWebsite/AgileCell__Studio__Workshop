@@ -1,0 +1,56 @@
+diff --git a/productions/black-hat/deck/build_deck.py b/productions/black-hat/deck/build_deck.py
+index 60ffbe4..77946af 100644
+--- a/productions/black-hat/deck/build_deck.py
++++ b/productions/black-hat/deck/build_deck.py
+@@ -30,6 +30,7 @@ ap.add_argument('--stills', required=True)
+ ap.add_argument('--out', required=True)
+ ap.add_argument('--photo', default=None)
+ ap.add_argument('--hf', default=None, help='dir with bg-1..4.png section backgrounds (Higgsfield stills)')
++ap.add_argument('--logos', action='store_true', help='draw the logo placeholder boxes (off: the brief allows no logos or event branding)')
+ ap.add_argument('--suffix', default='', help='clip file suffix, e.g. -narrated')
+ A = ap.parse_args()
+ assets, clips, stills = Path(A.assets), Path(A.clips), Path(A.stills)
+@@ -85,6 +86,7 @@ def placeholder(s, x, y, w, h, label):
+ 
+ 
+ def logo_spot(s):
++    if not A.logos: return  # designer: no logo boxes in the shown deck (BRIEF: no logos or event branding)
+     placeholder(s, W - Inches(1.75), H - Inches(0.75), Inches(1.4), Inches(0.5), '2026 logo')
+ 
+ 
+@@ -122,18 +124,18 @@ def discuss(title, ours, theirs_prompt, note):
+         x = Inches(0.6 + i * 6.25)
+         rule(s, x, Inches(1.55), Pt(3), col, Inches(4.9))
+         tb(s, x + Inches(0.2), Inches(1.5), Inches(5.6), Inches(0.5), who, size=18, bold=True, color=col, upper=True)
+-        tb(s, x + Inches(0.2), Inches(2.1), Inches(5.6), Inches(4.3), body, size=16, color=WHITE)
++        tb(s, x + Inches(0.2), Inches(2.1), Inches(5.6), Inches(4.3), body, size=19, color=WHITE)
+     logo_spot(s)
+     notes(s, note)
+ 
+ 
+ # 1. Title
+ s = slide('bg-title.jpg')
+-placeholder(s, Inches(0.5), Inches(0.35), Inches(2.0), Inches(0.75), 'Black Hat Europe 2026 logo')
++if A.logos: placeholder(s, Inches(0.5), Inches(0.35), Inches(2.0), Inches(0.75), 'Black Hat Europe 2026 logo')
+ tb(s, Inches(0.5), Inches(3.6), Inches(12.3), Inches(1.0), 'Governing Autonomous Agents', size=40, bold=True, upper=True)
+ rule(s, Inches(0.5), Inches(4.65), Inches(6.5), TEAL)
+-tb(s, Inches(0.5), Inches(4.8), Inches(10), Inches(0.5), 'Who is responsible, how to audit at machine speed, and what keeps agents inside their mandate', size=16, color=TEALHI)
+-tb(s, Inches(0.5), Inches(5.4), Inches(10), Inches(0.5), 'AI Security Summit · 8 December 2026, 14:30 · Victoria 4, Level 3', size=14, color=MUTE)
++tb(s, Inches(0.5), Inches(4.8), Inches(10), Inches(0.5), 'Who is responsible, how to audit at machine speed, and what keeps agents inside their mandate', size=20, color=TEALHI)
++tb(s, Inches(0.5), Inches(5.75), Inches(10), Inches(0.5), 'AI Security Summit · 8 December 2026, 14:30 · Victoria 4, Level 3', size=16, color=MUTE)
+ notes(s, 'Session: "Governing Autonomous Agents", Black Hat Europe, AI Security Summit, 8 December, 14:30, Victoria 4, Level 3 (governing-autonomous-agents).')
+ 
+ # 2. Speakers
+@@ -159,9 +161,9 @@ qs = [('Who is responsible', 'when an autonomous agent causes harm?'),
+ for i, (a, b) in enumerate(qs):
+     x = Inches(0.6 + i * 4.15)
+     rule(s, x, Inches(1.7), Inches(3.8), [MAGENTA, TEAL, AMBER][i], Pt(3))
+-    tb(s, x, Inches(1.85), Inches(3.8), Inches(0.6), a, size=20, bold=True, upper=True)
+-    tb(s, x, Inches(2.5), Inches(3.8), Inches(2.0), b, size=18, color=MUTE)
+-tb(s, Inches(0.6), Inches(5.6), Inches(12), Inches(0.8), 'From the session abstract: agents "now operate with minimal human oversight", and organisations "struggle to govern systems that learn, adapt, and act independently".', size=14, italic=True, color=MUTE)
++    tb(s, x, Inches(1.85), Inches(3.8), Inches(0.6), a, size=22, bold=True, upper=True)
++    tb(s, x, Inches(2.5), Inches(3.8), Inches(2.6), b, size=24, color=WHITE)
++tb(s, Inches(0.6), Inches(5.6), Inches(12), Inches(0.8), 'From the session abstract: agents "now operate with minimal human oversight", and organisations "struggle to govern systems that learn, adapt, and act independently".', size=16, color=MUTE)
+ logo_spot(s)
+ notes(s, 'The three questions and the two quotes are from the session abstract, as quoted in governing-autonomous-agents.')
+ 

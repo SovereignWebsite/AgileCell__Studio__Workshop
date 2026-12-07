@@ -53,3 +53,20 @@ No new facts. Every number and line on screen is the one already in CLAIMS.md; t
 ## What already works
 
 The black ground with magenta from above and the teal floor matches the template look; the HOLD.md scene (100 agents in six accounts going dark) is the strongest infographic in the set; the incident test (1a and 1b, then 2 or 3) and the two gauges read cleanly from a distance; the "reconstructed after" vs "written down before" scene is a good visual argument.
+
+## The deck (build_deck.py at 2dcf070)
+
+Built with the 2025 template backgrounds from the-cyber-boardroom/Presentation__BlackHat-EU__Dec-2025, stand-in clips and my stills as posters, and rendered through LibreOffice (16 slides). One patch: `git apply productions/black-hat/review/designer/deck-fixes.patch`.
+
+| # | Slide | Before | After (in the patch) |
+|---|---|---|---|
+| K1 | every slide | A dashed "2026 logo" box at bottom right and a "Black Hat Europe 2026 logo" box on the title. The brief says no logos or event branding; a dashed box on screen reads as unfinished | Off by default; `--logos` brings them back if Dinis supplies a logo and says yes |
+| K2 | title | Subtitle 16 pt in teal, date line 14 pt: hard to read from the back | 20 pt and 16 pt, the date line moved down so the two-line subtitle clears it |
+| K3 | the three questions | Questions 18 pt grey, the lower half of the slide empty | 24 pt white, headings 22 pt; quote 16 pt upright (italic Arial at 14 pt breaks up on a projector) |
+| K4 | the four discussion slides | Body 16 pt | 19 pt: the most that still fits the longest column |
+
+Not in the patch:
+1. **Placeholders still on screen:** "[your points]", "[The co-presenter's view...]", "[role and organisation to confirm]", "[CO-PRESENTER]" and the two "photo" boxes. Each needs real text or nothing before Dinis sees the deck as final.
+2. **The title and closing slides** have a flat light-blue band across the bottom fifth (from bg-title.jpg). On the template it carries the sponsor strip; empty, it looks like a rendering fault. Crop it out (place the picture 1.4 in taller and let the band fall off the slide) or put the session line on it in dark type.
+3. **Posters** (the still each video slide shows before it plays): export them from the final render without "draft v0.x", at a frame where the headline is fully in (now 0:12, governing 0:08, superpower 0:47, incidents 0:31 work well).
+4. **Type:** the deck is Arial and the clips are Inter. If the presenting laptop has Inter, set `f.name = 'Inter'` in `tb()`; otherwise keep Arial, which is the safe choice, and accept the difference.
