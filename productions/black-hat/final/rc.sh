@@ -40,6 +40,11 @@ if [ "$SKIP" != --skip-render ]; then
   done
   # Factory City, from factory-viz's folder at FV_COMMIT (default: the Workshop's HEAD), with its own README recipe:
   # http.server on 8777 (record.js expects it), record.js through window.seek(t), ffmpeg (crf 20).
+  if [ -n "${REUSE_MEDIA:-}" ]; then  # unchanged pins: reuse Factory City and the coda from an earlier RC, sha256 checked
+    want_fv=6a578ed2254cf4c66d179da620321c8c30bdc151f4c5085d452599190c4eca2e; want_coda=8f8e474f696a99c9e2247632c8d7abddcab8dcd1c8bdba0e4bb82e0713241055
+    [ "$(sha256sum "$REUSE_MEDIA/viz-factory.mp4" | cut -c1-64)" = "$want_fv" ] && [ "$(sha256sum "$REUSE_MEDIA/coda-how-this-deck-was-made.mp4" | cut -c1-64)" = "$want_coda" ] || { echo "REUSE_MEDIA hashes differ; render instead" >&2; exit 1; }
+    cp "$REUSE_MEDIA/viz-factory.mp4" "$REUSE_MEDIA/coda-how-this-deck-was-made.mp4" "$MEDIA/"; echo "reused Factory City and coda from $REUSE_MEDIA (sha256 checked)"
+  else
   echo "$(date -u +%T) render Factory City at $FV"
   mkdir -p "$W/src-fv-$FV"; git -C "$ROOT" archive "$FV" productions/black-hat/factory-viz | tar -x -C "$W/src-fv-$FV"
   ( cd "$W/src-fv-$FV/productions/black-hat/factory-viz" && { python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > srv.pid; } && sleep 1 &&
@@ -51,6 +56,7 @@ if [ "$SKIP" != --skip-render ]; then
     CODA="$W/src-po-$(git -C "$PO_DIR" rev-parse --short HEAD)"; mkdir -p "$CODA"
     git -C "$PO_DIR" archive HEAD productions/black-hat/audience-panel/coda | tar -x -C "$CODA"
     (cd "$CODA/productions/black-hat/audience-panel/coda" && node render.cjs "file://$PWD/index.html" "$MEDIA/coda-how-this-deck-was-made.mp4" 30 > "$W/coda.log" 2>&1)
+  fi
   fi
 fi
 for f in "$MEDIA"/*.mp4; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done > "$W/media.sha256"
