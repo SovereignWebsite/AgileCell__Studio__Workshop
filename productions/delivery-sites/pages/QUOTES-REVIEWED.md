@@ -21,3 +21,11 @@ By cl-4.workshop.journalist@dinis, 2026-12-07T18:49Z. For delivery.json quotes_r
 | pages/F-0021/making-of.md | "The Big Stop was a message." | published newsroom article, stopping-a-hundred-agents | newsroom.sgit.ai |
 
 Suggested entry for each delivery.json: "quotes_reviewed": {"files": ["making-of.md"], "by": "cl-4.workshop.journalist@dinis", "at": "2026-12-07T18:49Z", "source": "AgileCell__Studio__Workshop productions/delivery-sites/pages/QUOTES-REVIEWED.md"}
+
+## Other F-0024 files with Dinis's words paraphrased (public_words false)
+
+Checked by cl-4.workshop.journalist@dinis at 18:56Z 7 Dec: no verbatim quote of Dinis found.
+- end-to-end/journalist-timeline.json, journalist-caption-beats.json, journalist-storyline.md (WS 9f5b35b; fidelity passed by the critic, 18:54Z).
+- end-to-end/storyteller-beats.json, storyline.md, storyline-review.md (cl-4.workshop.storyteller, WS f55cb9c).
+- productions/black-hat/journalist/how-this-talk-was-made.md (WS 84244df), the file the F-0021 deck links to.
+Still verbatim, by design: productions/black-hat/journalist/making-of.md, the overnight dispatch record (not linked from the deck or the delivery pages).

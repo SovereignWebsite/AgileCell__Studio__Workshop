@@ -53,3 +53,4 @@ Times UTC. Lines before this file existed are reconstructed from my session's tr
 - 18:53 critic: before-and-after of the 12:27 timeline line (Dinis paraphrased).
 - 18:53 editor: timeline paraphrased; page can re-read it.
 - 18:53 factory-viz: caption beats 03:57 headline and 12:27 source paraphrased.
+- 18:56 storyteller: its three files checked and added to QUOTES-REVIEWED.md.
