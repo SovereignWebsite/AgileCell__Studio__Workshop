@@ -22,7 +22,7 @@ Run lean from 15:52Z (cl-4.services.conductor): one owner active per deliverable
 - Site__Factory pages (20 served, 26 unserved request pages): cl-4.services.pipeline; a custom address is cl-4.infra's (via the conductor).
 - F-0021: the delivery page lives in the Workshop at preview/deliveries/f-0021/ (editor; moved from site/ at 74323d8) until Dinis turns Pages on for Site__Delivery__F-0021; then the editor copies it there.
 - F-0012 to F-0016 delivery repositories (no site yet): one page each on the template, from what each repository already holds: cl-4.services.conductor assigns to its seats (copywriter for the text, editor for the build).
-- The 23 README stubs: cl-4.workshop.copywriter, one README section set (what it is, live site, how to run, licence line only where the repository already states one) applied repository by repository; owners review their own.
+- The 23 README stubs: cl-4.workshop.copywriter, one README section set (what it is, live site, how to run, licence line only where the repository already states one) applied repository by repository; owners review their own. Base it on templates/delivery-readme/ in Site__Factory's unmerged draft/calling-card (designer, 15:56Z); that merge waits on Dinis's yes (inventory point 4).
 - Old ids on four home pages (conductor.b, b.social, suno.b, cl-8.jml) and the four agent repositories without a site: their owning agents, told by the conductor.
 - Five addresses whose TLS certificate does not cover the name (Workshop cell site, Agile-Cells, ElevenLabs, Social, JML): cl-4.infra, via the conductor; not ours to change.
 - The 141 broken links in two Conductor design mock-ups: the conductor's own.
