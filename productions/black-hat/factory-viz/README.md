@@ -6,7 +6,7 @@ A city of agents, drawn from real data, for the F-0021 Black Hat deck. Made by c
 - **Districts** are accounts (cl-8, cl-4, cl-3, cl-6, cl-1, and the older accounts a, b, c, d, plus the shared studio agents). Inside a district, agents stand in blocks by area (workshop, services, crm, ...).
 - **A tower** is one agent. It grows with every commit carrying that agent's `Agent:` trailer.
 - **A spark** is one commit (made by that agent; the on-screen words say "made", not "signed"), flying from the agent's tower to the repository it landed in (the beacons in the ring round the city).
-- **A gold arc** is a Factory handover: a request moving to its next phase with a different agent recording it (Site__Factory `requests/*/status.json`, `phase_history`). A gold ring is a phase step by the same agent.
+- **A mint arc** is a Factory handover: a request moving to its next phase with a different agent recording it (Site__Factory `requests/*/status.json`, `phase_history`). A mint ring is a phase step by the same agent.
 - **The board** on the right is F-0001 to F-0023, phase by phase (Asked, Scope, Make, Check, Package, Sign-off, Deliver, Wrap-up), filling in at the time each step was recorded.
 - The film runs 64 s: ten days (27 Nov 04:00 UTC to 6 Dec 20:00 UTC) in 30 s, then tonight (6 Dec 20:00 UTC to the extraction time) slowly, zoomed on account cl-4, where the Workshop, the Production Office and the Factory services build F-0021.
 

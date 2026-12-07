@@ -78,7 +78,7 @@ function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; retu
 const SC = [
   { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it made. Real data, 27 Nov to 7 Dec 2026.' },
   { at: 4, cam: ['all', 0.9] },
-  { at: 16, cam: ['all', 0.95], cap: 'Gold arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
+  { at: 16, cam: ['all', 0.95], cap: 'Mint arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
   { at: 25, cam: ['all', 0.98], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
   { at: 34, cam: ['all', 0.98], cap: 'Ten days of the Factory building itself', sub: '' },
   { at: 38, cam: ['cl-4', 1.55], focus: 'cl-4', cap: 'Tonight: F-0021, the Black Hat presentation', sub: 'Account cl-4: the Workshop, the Production Office and the Factory services' },
@@ -217,11 +217,11 @@ function draw(s, T, dt) {
   const newest = arcs.slice(-3)
   for (const a of arcs) { const t1 = tower[a.a], t2 = tower[a.b]
     const steps = 40, k = ease(Math.min(1, a.t * 1.6)), fade = a.t > 0.6 ? 1 - (a.t - 0.6) / 0.4 : 1
-    g.strokeStyle = `rgba(255,205,90,${0.85 * fade})`; g.lineWidth = 3 * cam.s; g.beginPath()
+    g.strokeStyle = `rgba(95,240,196,${0.85 * fade})`; g.lineWidth = 3 * cam.s; g.beginPath()
     for (let i = 0; i <= steps * k; i++) { const u = i / steps, x = t1.x + (t2.x - t1.x) * u, y = t1.y + (t2.y - t1.y) * u, z = 30 + Math.sin(u * Math.PI) * 220; const p = iso(x, y, z); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]) }
     g.stroke()
     const u = k, p = iso(t1.x + (t2.x - t1.x) * u, t1.y + (t2.y - t1.y) * u, 30 + Math.sin(u * Math.PI) * 220)
-    g.fillStyle = `rgba(255,225,140,${fade})`; g.beginPath(); g.arc(p[0], p[1], 5 * cam.s, 0, 7); g.fill()
+    g.fillStyle = `rgba(170,255,225,${fade})`; g.beginPath(); g.arc(p[0], p[1], 5 * cam.s, 0, 7); g.fill()
     if (a.t < 0.7 && newest.includes(a)) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(`${R[a.ri].id} to ${PHASES[(a.ph || 1) - 1]}`, p[0], p[1] - 12) } }
   // messages between accounts: white comets high over the city
   for (const m of mails) { const a = anchorPos(m.f), b = anchorPos(m.to), fade = m.t > 0.8 ? (1 - m.t) / 0.2 : 1
@@ -233,7 +233,7 @@ function draw(s, T, dt) {
     g.strokeStyle = `rgba(255,120,220,${fade})`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0] - 7 * cam.s, p[1] - 5 * cam.s); g.lineTo(p[0], p[1] + 1 * cam.s); g.lineTo(p[0] + 7 * cam.s, p[1] - 5 * cam.s); g.stroke()
     if (m.t < 0.75 && mails.indexOf(m) >= mails.length - 2) { g.font = '600 13px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = `rgba(255,190,240,${fade})`; g.fillText(`${ACC_NAME[m.f]} to ${ACC_NAME[m.to]}`, p[0], p[1] - 12 * cam.s) } }
   for (const f of flashes) { const t = tower[f.a], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
-    g.strokeStyle = `rgba(255,205,90,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + f.t * 40) * cam.s, 0, 7); g.stroke() }
+    g.strokeStyle = `rgba(95,240,196,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + f.t * 40) * cam.s, 0, 7); g.stroke() }
   g.globalCompositeOperation = 'source-over'
   g.restore()
   panel(s, T)
@@ -260,7 +260,7 @@ function panel(s, T) {
   // legend
   const ly = y0 + 22 + R.length * rh + 18
   g.font = '500 12px Inter,system-ui,sans-serif'; g.textAlign = 'left'
-  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#ffd36a', 'gold arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
+  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
   leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 18, 12, 10); g.fillStyle = '#9fb0cc'; g.fillText(l[1], x0 + 20, ly + 9 + i * 18) })
 }
 
