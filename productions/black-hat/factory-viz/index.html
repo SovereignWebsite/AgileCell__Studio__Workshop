@@ -67,7 +67,27 @@ function init() {
     A.forEach((a, i) => { if (a.account === acc && a.area === 'maestro' && (best < 0 || a.n > A[best].n)) best = i })
     D.anchor[acc] = best >= 0 ? { i: best } : { x: d.x + d.w / 2, y: d.y + d.h / 2 } }
   D.msgs = (D.messages || []).filter(m => D.anchor[m[1]] && D.anchor[m[2]])
+  // decisions (Site__Agent__Decisions, via the researcher's flows.json): Dinis's word comes down from the owner's star
+  const idOf = n => A.findIndex(a => a.id === n)
+  D.decs = (D.decisions || []).map(x => [x[0], idOf(x[1]), x[2]]).filter(x => x[1] >= 0)
+  D.star = [D.cityW / 2, D.cityH / 2, 400]
+  // the ten days play at the pace of the work: half by the clock, half by the count of events, so quiet days pass quickly
+  const TNn = Date.UTC(2026, 11, 6, 20) / 1000, ev = []
+  C.forEach(c => ev.push(c[0])); D.msgs.forEach(m => ev.push(m[0], m[0], m[0], m[0])); D.decs.forEach(x => ev.push(x[0], x[0])); D.steps.forEach(x => ev.push(x.t, x.t, x.t))
+  const evs = ev.filter(t => t >= T0 && t <= TNn).sort((a, b) => a - b), N = 2000
+  const F = T => 0.5 * (T - T0) / (TNn - T0) + 0.5 * (lowerB(evs, T) / Math.max(1, evs.length))
+  D.warp = []; let lo = T0
+  for (let i = 0; i <= N; i++) { const u = i / N; let a = lo, b = TNn; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; F(m) < u ? a = m : b = m } D.warp.push(b); lo = b }
+  // each caption appears when what it names is first busy on screen
+  const film = T => { let i = 0; while (i < N && D.warp[i] < T) i++; return 4 + 30 * (i / N) }
+  const nth = (arr, n) => arr[Math.min(arr.length - 1, n)]
+  const cD = SC.find(x => /White beams/.test(x.cap || '')), cM = SC.find(x => /Pink comets/.test(x.cap || '')), cA = SC.find(x => /Mint arcs/.test(x.cap || ''))
+  cD.at = Math.max(5.5, film(nth(D.decs.filter(x => x[2]).map(x => x[0]), 3)) - 0.5)
+  cM.at = Math.max(cD.at + 8, film(nth(D.msgs.map(m => m[0]), 8)) - 0.5)
+  cA.at = Math.max(cM.at + 7, Math.min(29, film(nth(D.steps.filter(x => x.from >= 0 && x.to >= 0 && x.from !== x.to).map(x => x.t), 6)) - 0.5))
+  SC.sort((a, b) => a.at - b.at)
 }
+function lowerB(a, x) { let l = 0, h = a.length; while (l < h) { const m = (l + h) >> 1; a[m] < x ? l = m + 1 : h = m } return l }
 function anchorPos(acc) { const a = D.anchor[acc]; if (a.i !== undefined) { const t = tower[a.i]; return [t.x, t.y, 3 + Math.sqrt(t.h) * 7] } return [a.x, a.y, 20] }
 
 // world (x, y, z) to screen, through the camera
@@ -77,10 +97,10 @@ function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; retu
 // timeline of the film (seconds of real time on the page clock), and the data time it shows
 const SC = [
   { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it made. Real data, 27 Nov to 7 Dec 2026.' },
-  { at: 4, cam: ['all', 0.9] },
+  { at: 6.5, cam: ['all', 0.9], cap: 'White beams are decisions', sub: 'Dinis\'s word, recorded by the decisions agents (Site__Agent__Decisions)' },
   { at: 16, cam: ['all', 0.95], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
   { at: 25.5, cam: ['all', 0.98], cap: 'Mint arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
-  { at: 34, cam: ['all', 0.98], cap: 'Ten days of the Factory building itself', sub: '' },
+  { at: 34, cam: ['all', 0.98] },
   { at: 38, cam: ['cl-4', 1.55], focus: 'cl-4', cap: 'Tonight: F-0021, the Black Hat presentation', sub: 'Account cl-4: the Workshop, the Production Office and the Factory services' },
   { at: 54, cam: ['cl-4', 1.7], focus: 'cl-4' },
   { at: 58, cam: ['all', 0.9], cap: 'AGENTS agent identities. Every step on the record, in git.', sub: 'Factory City, a view of the Sovereign Website factory, built by its own agents for F-0021' }]
@@ -88,13 +108,13 @@ const LOOP = 64
 let paused = false, tStart = null, pauseAt = 0, prevData = null, lastWall = null
 document.getElementById('pp').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause' }
 document.getElementById('rs').onclick = () => { tStart = null }
-function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; mails = []; flashes = []; prevData = null; ci = 0; si = 0; mi = 0; nm = 0 }
-let ci = 0, si = 0, mi = 0, nm = 0, mails = []
+function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; mails = []; flashes = []; beams = []; di = 0; nd = 0; ndo = 0; prevData = null; ci = 0; si = 0; mi = 0; nm = 0 }
+let ci = 0, si = 0, mi = 0, nm = 0, mails = [], di = 0, nd = 0, ndo = 0, beams = []
 // data clock: first 30 s replay 27 Nov to 6 Dec 20:00, then the last eight hours (tonight) slowly
 const TN = Date.UTC(2026, 11, 6, 20) / 1000
 function dataAt(s) {
   if (s < 4) return T0
-  if (s < 34) return T0 + (TN - T0) * ease((s - 4) / 30 * 0.98 + 0.01) * 1
+  if (s < 34) { const u = (s - 4) / 30 * D.warp.length; const i = Math.min(D.warp.length - 2, Math.floor(u)); return D.warp[i] + (D.warp[i + 1] - D.warp[i]) * (u - i) }
   const TL = T1 - 3 * 3600   // tonight: 20:00 to three hours before the extraction quickly, the last three hours slowly
   if (s < 39) return TN + (TL - TN) * ease((s - 34) / 5)
   if (s < 54) return TL + (T1 - TL) * Math.min(1, (s - 39) / 15)
@@ -131,6 +151,8 @@ function simStep() {
     if (st.from >= 0 && st.to >= 0 && st.from !== st.to) arcs.push({ a: st.from, b: st.to, t: 0, ri: st.ri, ph: st.phase })
     else if (st.to >= 0) flashes.push({ a: st.to, t: 0, ri: st.ri, ph: st.phase })
   }
+  beams = beams.filter(b => (b.t += DT * 0.7) < 1)
+  while (di < D.decs.length && D.decs[di][0] <= T) { const x = D.decs[di++]; beams.push({ a: x[1], own: x[2], t: 0 }); nd++; ndo += x[2]; tower[x[1]].glow = 1 }
   while (mi < D.msgs.length && D.msgs[mi][0] <= T) { const m = D.msgs[mi++]; mails.push({ f: m[1], to: m[2], t: 0 }); nm++ }
 }
 function renderAt(t) {
@@ -236,6 +258,16 @@ function draw(s, T, dt) {
     g.fillStyle = `rgba(255,235,250,${fade})`; g.fillRect(p[0] - 7 * cam.s, p[1] - 5 * cam.s, 14 * cam.s, 10 * cam.s)
     g.strokeStyle = `rgba(255,120,220,${fade})`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0] - 7 * cam.s, p[1] - 5 * cam.s); g.lineTo(p[0], p[1] + 1 * cam.s); g.lineTo(p[0] + 7 * cam.s, p[1] - 5 * cam.s); g.stroke()
     if (m.t < 0.75 && mails.indexOf(m) >= mails.length - 2) { g.font = '600 13px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = `rgba(255,190,240,${fade})`; g.fillText(`${ACC_NAME[m.f]} to ${ACC_NAME[m.to]}`, p[0], p[1] - 12 * cam.s) } }
+  // decisions: a white beam from the owner's star to the decisions agent that recorded it (Dinis's own word),
+  // or a white ring on that agent (decided by the agent, within what it may decide)
+  if (D.decs.length) { const sp = iso(...D.star), on = beams.some(b => b.own)
+    g.fillStyle = `rgba(255,255,255,${on ? 0.95 : 0.55})`; g.beginPath(); g.arc(sp[0], sp[1], (on ? 7 : 5) * Math.max(1, cam.s * 0.7), 0, 7); g.fill()
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(sp[0], sp[1], 22 * Math.max(1, cam.s * 0.7), 0, 7); g.fill()
+    if (sp[1] > 140) { g.font = '600 14px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(235,240,250,0.85)'; g.fillText('Dinis Cruz, the owner', sp[0], sp[1] - 18) } }
+  for (const b of beams) { const t = tower[b.a], top = [t.x, t.y, 3 + Math.sqrt(t.h) * 7], p = iso(...top), fade = 1 - b.t
+    if (b.own) { const q = iso(...D.star), k = ease(Math.min(1, b.t * 2.2)), e = [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k]
+      g.strokeStyle = `rgba(255,255,255,${0.8 * fade})`; g.lineWidth = 2.2 * Math.max(1, cam.s * 0.8); g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(e[0], e[1]); g.stroke() }
+    g.strokeStyle = `rgba(255,255,255,${0.9 * fade})`; g.lineWidth = 1.5; g.beginPath(); g.arc(p[0], p[1], (6 + b.t * 30) * cam.s, 0, 7); g.stroke() }
   for (const f of flashes) { const t = tower[f.a], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
     g.strokeStyle = `rgba(95,240,196,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + f.t * 40) * cam.s, 0, 7); g.stroke() }
   g.globalCompositeOperation = 'source-over'
@@ -264,7 +296,7 @@ function panel(s, T) {
   // legend
   const ly = y0 + 22 + R.length * rh + 18
   g.font = '500 15px Inter,system-ui,sans-serif'; g.textAlign = 'left'
-  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
+  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#5ff0c4', 'mint arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)'], ['#ffffff', 'white beam: a decision in Dinis\'s word, recorded'], ['rgba(255,205,90,0.35)', 'outline: where the request stands now']]
   leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 22, 14, 12); g.fillStyle = '#b4c2dc'; g.fillText(l[1], x0 + 22, ly + 12 + i * 22) })
 }
 
@@ -275,7 +307,7 @@ function hud(s, T) {
   let n = 0, act = new Set(); for (let i = 0; i < ci; i++) { n++; if (C[i][0] > T - 3600 * 6) act.add(C[i][2]) }
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(ds, 36, 60)
   g.font = '500 17px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`${n.toLocaleString('en-GB')} commits with an Agent: trailer   ·   ${nm} messages between accounts   ·   ${act.size} agent ids at work in the last six hours`, 36, 92)
+  g.fillText(`${n.toLocaleString("en-GB")} commits with an Agent: trailer  ·  ${nm} messages between accounts  ·  ${nd} decisions, ${ndo} in Dinis's word  ·  ${act.size} agent ids at work (last 6 h)`, 36, 92)
   // captions
   const cur = NOCAP ? null : SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
   if (cur) { const age = s - cur.at, a = Math.min(1, age / 0.8) * (age > 8 ? Math.max(0, 1 - (age - 8) / 1.2) : 1)
@@ -284,7 +316,7 @@ function hud(s, T) {
   // progress bar of the data time
   const p = (T - T0) / (T1 - T0); g.fillStyle = 'rgba(120,150,210,0.2)'; g.fillRect(36, H - 26, 1330, 4); g.fillStyle = '#7cc8ff'; g.fillRect(36, H - 26, 1330 * p, 4)
   g.font = '500 11px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'; g.textAlign = 'right'
-  g.fillText(`window 27 Nov 04:00 to ${new Date(T1 * 1000).toISOString().slice(5, 16).replace('T', ' ').replace(/^(\d\d)-(\d\d)/, (m, mo, d) => d + (mo === '12' ? ' Dec' : ' Nov'))} UTC  ·  source: git logs of ${REPOS.length} public repositories, Site__Factory, Site__Agent__Maestro`, 1366, H - 34)
+  g.fillText(`window 27 Nov 04:00 to ${new Date(T1 * 1000).toISOString().slice(5, 16).replace('T', ' ').replace(/^(\d\d)-(\d\d)/, (m, mo, d) => d + (mo === '12' ? ' Dec' : ' Nov'))} UTC  ·  source: git logs of ${REPOS.length} public repositories, Site__Factory, Site__Agent__Maestro, Site__Agent__Decisions`, 1366, H - 34)
 }
 
 // hover: name the agent under the pointer

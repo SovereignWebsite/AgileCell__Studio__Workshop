@@ -81,3 +81,13 @@ for line in out.splitlines():
 M.sort()
 d0 = json.load(open(OUT)); d0['messages'] = M; json.dump(d0, open(OUT, 'w'), separators=(',', ':'))
 print(len(M), 'messages', M[:5])
+# decisions: from the researcher's flows.json (Site__Agent__Decisions records, Dinis's owner folder only)
+FL = os.environ.get('FLOWS')
+if FL and os.path.exists(FL):
+    ev = json.load(open(FL))['events']; DEC = []
+    for e in ev:
+        if e.get('kind') != 'decision' or not e.get('to'): continue
+        t = int(dt.datetime.fromisoformat(e['t'].replace('Z', '+00:00')).timestamp())
+        DEC.append([t, norm(e['to']), 1 if e.get('decided_by') == 'Dinis Cruz' else 0])
+    DEC.sort(); d0 = json.load(open(OUT)); d0['decisions'] = DEC; json.dump(d0, open(OUT, 'w'), separators=(',', ':'))
+    print(len(DEC), 'decisions', sum(x[2] for x in DEC), 'by Dinis')
