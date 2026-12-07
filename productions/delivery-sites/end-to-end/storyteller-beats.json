@@ -27,9 +27,9 @@
   },
   {
    "t": "2026-12-07T03:57Z",
-   "headline": "03:57. Dinis asks for more agents.",
+   "headline": "03:57. Dinis: top priority, push hard.",
    "subline": "A designer and a storyteller join within a minute.",
-   "source": "WS eb1ffc6, b3b3c86, 4605c5e; Site__Agent__Conductor services/now.md 03:58 line"
+   "source": "Paraphrase, not his words: Site__Agent__Conductor services/now.md gen 2, 03:58 line (top priority in the services factory, a hard push); SF 7b162d0. Subline: WS eb1ffc6 (start prompts, 03:57:30), b3b3c86 and 4605c5e (keys, 03:58)"
   },
   {
    "t": "2026-12-07T04:07Z",
