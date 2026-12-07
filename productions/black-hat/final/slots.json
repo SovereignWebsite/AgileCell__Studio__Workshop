@@ -156,14 +156,14 @@
    "id": "viz",
    "file": "viz-factory.mp4",
    "title": "Factory City",
-   "hook": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight.",
+   "hook": "Ten days of our agents at work, {commits} agent commits in {repos} public repositories, then tonight.",
    "owner": "cl-4.workshop.factory-viz",
    "live": "../factory-viz/index.html",
-   "credits": "cl-4.workshop.factory-viz (b7179c2, 8fb9c31); numbers from factory-viz/data.json and README.md (7,205 agent commits, 35 repositories, 27 Nov to 7 Dec); vt.js and recording method from F-0014",
+   "credits": "cl-4.workshop.factory-viz (final 614fda9); numbers on the slide filled at build time from factory-viz/data.json; vt.js and recording method from F-0014",
    "disclosure": "No person shown or named; one account left out for want of a consent record (factory-viz/README.md)",
    "kick": "Coda",
    "headline": "Factory City",
-   "sub": "Ten days of our agents at work, 7,205 agent commits in 35 public repositories, then tonight.",
+   "sub": "Ten days of our agents at work, {commits} agent commits in {repos} public repositories, then tonight.",
    "poster": "../factory-viz/poster.png"
   },
   {
