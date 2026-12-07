@@ -1,0 +1,343 @@
+diff --git a/productions/black-hat/film/clips/governing.js b/productions/black-hat/film/clips/governing.js
+index aaee9c6..0de53b9 100644
+--- a/productions/black-hat/film/clips/governing.js
++++ b/productions/black-hat/film/clips/governing.js
+@@ -106,10 +106,11 @@ CLIP('governing', {
+         g.save(); g.globalAlpha = a * mk; g.fillStyle = '#0b1a2a'; g.strokeStyle = C.tealhi; g.lineWidth = 4;
+         g.beginPath(); g.ellipse(cx - 120, cy + 70, 140 * mk, 110 * mk, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+         text('MANDATE', cx - 120, cy + 60, { size: 28, face: 'm', weight: 600, color: C.tealhi, align: 'center', alpha: a * mk });
+-        text('what it was asked', cx - 120, cy + 100, { size: 22, weight: 500, color: C.text, align: 'center', alpha: a * mk });
++        text('what it was asked', cx - 120, cy + 100, { size: 26, weight: 500, color: C.text, align: 'center', alpha: a * mk });
+         text('REACH', cx + 200, cy - 190, { size: 28, face: 'm', weight: 600, color: C.magenta, align: 'center', alpha: a * rk });
+-        text('what its keys and tools can do', cx + 200, cy - 150, { size: 22, weight: 500, align: 'center', alpha: a * rk });
+-        text('the gap is where the risk lives', cx + 170, cy + 190, { size: 28, weight: 700, color: C.text, align: 'center', alpha: Math.min(a, gk) });
++        text('what its keys and tools can do', cx + 200, cy - 150, { size: 28, weight: 500, align: 'center', alpha: a * rk });
++        card(cx + 60, cy + 40, 340, 104, { alpha: Math.min(a, gk), fill: 'rgba(0,0,0,.78)', stroke: C.magenta, r: 14 });
++        text('the gap is where\nthe risk lives', cx + 230, cy + 84, { size: 32, weight: 800, face: 'd', color: C.text, align: 'center', lh: 1.1, alpha: Math.min(a, gk) });
+         // the example
+         const ea = win(t, T0 + 4.6, T1);
+         text('Our own site factory', 160, 380, { size: 30, face: 'm', weight: 600, color: C.mute, alpha: ea });
+@@ -193,13 +194,13 @@ CLIP('governing', {
+         text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: 0 });
+         // right: no deny button
+         const ra2 = win(t, T0 + 4.0, T1);
+-        text('THERE IS NO DENY BUTTON', 580, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
++        text('THERE IS NO DENY BUTTON', 160, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
+         const doors = [['Accept', 'for a stated interval', C.amber], ['Fund', 'the work that reduces it', C.tealhi], ['Fix', 'so it stops being true', C.mint]];
+         doors.forEach(([d, sub, col], i) => {
+-          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 580 + i * 260;
++          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 160 + i * 260;
+           card(x, 340, 240, 170, { alpha: da, bar: col });
+           text(d, x + 30, 410, { size: 40, weight: 800, face: 'd', color: col, alpha: da });
+-          text(sub, x + 30, 452, { size: 22, weight: 500, color: C.mute, maxW: 190, alpha: da });
++          text(sub, x + 30, 452, { size: 26, weight: 500, color: C.mute, maxW: 200, lh: 1.15, alpha: da });
+         });
+         // floors: silence escalates
+         const floors = ['the agent', 'its operator', 'the business owner', 'the C-level'];
+@@ -207,11 +208,11 @@ CLIP('governing', {
+         floors.forEach((f, i) => {
+           const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 5.2 + i * .15, T1));
+           const lit = up * 4 > i;
+-          card(580, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
+-          text(f, 610, y, { size: 24, weight: 600, alpha: fa });
++          card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
++          text(f, 1030, y + 2, { size: 28, weight: 600, alpha: fa });
+         });
+-        line(1140, 880, 1140, 640, { color: C.amber, lw: 5, k: up, alpha: a });
+-        text('Silence escalates.', 1170, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
++        line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
++        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
+       }
+     }
+ 
+diff --git a/productions/black-hat/film/clips/incidents.js b/productions/black-hat/film/clips/incidents.js
+index fe2ba29..a118160 100644
+--- a/productions/black-hat/film/clips/incidents.js
++++ b/productions/black-hat/film/clips/incidents.js
+@@ -138,7 +138,7 @@ CLIP('incidents', {
+             g.strokeStyle = cols[i]; g.globalAlpha = da * k; g.beginPath(); g.arc(cx, cy, R, a0, lerp(a0, a1, k)); g.stroke(); g.restore();
+             const am = (a0 + a1) / 2;
+             text(levels[i][0], cx + Math.cos(am) * R, cy + Math.sin(am) * R + 9, { size: 24, face: 'm', weight: 600, color: '#0b1226', align: 'center', alpha: da * k });
+-            text(levels[i][1], cx + Math.cos(am) * (R + 62), cy + Math.sin(am) * (R + 62) + 8, { size: 22, weight: 600, color: C.text, align: 'center', alpha: da * k * .9 });
++            text(levels[i][1], cx + Math.cos(am) * (R + 80), cy + Math.sin(am) * (R + 70) + 8, { size: 24, weight: 600, color: C.text, align: 'center', alpha: da * k * .9 });
+           }
+           text(label, cx, cy - 34, { size: 40, weight: 800, face: 'd', align: 'center', alpha: da });
+           text(sub, cx, cy + 16, { size: 26, weight: 500, color: C.mute, align: 'center', maxW: 380, alpha: da });
+@@ -202,7 +202,7 @@ CLIP('incidents', {
+             g.restore();
+           });
+           const pk = out(seg(t, 48.5, 49.6));
+-          card(1150, 470, 500, 360, { alpha: ba * pk, stroke: C.mint, r: 18 });
++          card(1150, 470, 600, 360, { alpha: ba * pk, stroke: C.mint, r: 18 });
+           icon('doc', 1210, 530, 52, C.mint, ba * pk);
+           text('Agent Behaviour Policy', 1250, 542, { size: 32, weight: 800, face: 'd', alpha: ba * pk });
+           const rows = ['the task', 'what its grants reach', 'what holds each row of the gap', 'the safeguards in force'];
+diff --git a/productions/black-hat/film/clips/now.js b/productions/black-hat/film/clips/now.js
+index f061493..05a57b8 100644
+--- a/productions/black-hat/film/clips/now.js
++++ b/productions/black-hat/film/clips/now.js
+@@ -12,12 +12,12 @@ CLIP('now', {
+     const { clamp, lerp, ease, smooth, seg, rng } = H;
+     // kinds, in census order: [count, colour, size]
+     const KINDS = [
+-      ['agents', 690, [0.50, 0.70, 0.88], 7],
+-      ['conductors', 83, [0.85, 0.12, 0.75], 10],
+-      ['maestros', 20, [1.0, 1.0, 1.0], 13],
+-      ['sub-agents', 14, [0.37, 0.94, 0.77], 8],
+-      ['outside models', 7, [0.77, 0.55, 1.0], 9],
+-      ['panel members', 5, [1.0, 0.75, 0.28], 11],
++      ['agents', 690, [0.50, 0.70, 0.88], 11],
++      ['conductors', 83, [0.85, 0.12, 0.75], 16],
++      ['maestros', 20, [1.0, 1.0, 1.0], 20],
++      ['sub-agents', 14, [0.37, 0.94, 0.77], 13],
++      ['outside models', 7, [0.77, 0.55, 1.0], 14],
++      ['panel members', 5, [1.0, 0.75, 0.28], 18],
+     ];
+     const N = KINDS.reduce((n, k) => n + k[1], 0) + 1; // + the person
+     const kind = new Int16Array(N), r = rng(1234);
+@@ -90,6 +90,7 @@ CLIP('now', {
+     conds.forEach((c, j) => linkPairs.push([maes[j % maes.length], c]));
+     const orgLinks = linkPairs.length;
+     for (let s = 0; s < 17; s++) { const a = 15 + Math.floor(r() * 43), b = 15 + Math.floor(r() * 43); const ka = pool.findIndex((k) => inCell[k] === a), kb = pool.findIndex((k) => inCell[k] === b); if (ka >= 0 && kb >= 0 && a !== b) linkPairs.push([pool[ka], pool[kb]]); }
++    const shared = new Set(); for (let L = orgLinks; L < linkPairs.length; L++) { shared.add(linkPairs[L][0]); shared.add(linkPairs[L][1]); }
+     const lpos = new Float32Array(linkPairs.length * 6), lgeo = new THREE.BufferGeometry();
+     lgeo.setAttribute('position', new THREE.BufferAttribute(lpos, 3));
+     const lmat = new THREE.LineBasicMaterial({ color: 0xd81ebf, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+@@ -110,7 +111,7 @@ CLIP('now', {
+           if (ra) a = rot(a[0], a[1], a[2], angle, tilt);
+           if (rb) b = rot(b[0], b[1], b[2], angle, tilt);
+           pos[k * 3] = lerp(a[0], b[0], e); pos[k * 3 + 1] = lerp(a[1], b[1], e); pos[k * 3 + 2] = lerp(a[2], b[2], e);
+-          const kd = kind[k], c = kd < 0 ? [1, .85, .55] : KINDS[kd][2];
++          const kd = kind[k], c = kd < 0 ? [1, .85, .55] : (shared.has(k) && t > 27.5 && t < 34.5) ? [1, .75, .28] : KINDS[kd][2];
+           col[k * 3] = c[0]; col[k * 3 + 1] = c[1]; col[k * 3 + 2] = c[2];
+           const appear = smooth((t - born[k]) / .8);
+           let al = appear;
+@@ -119,7 +120,7 @@ CLIP('now', {
+           al *= far;
+           if (t > 64) al *= lerp(1, .45, smooth((t - 64) / 2));
+           alpha[k] = al;
+-          size[k] = (kd < 0 ? 26 : KINDS[kd][3]) * (kd < 0 ? 1 + .15 * Math.sin(t * 2) : 1);
++          size[k] = (kd < 0 ? 34 : KINDS[kd][3]) * (shared.has(k) && t > 27.5 && t < 34.5 ? 1 + .9 * smooth((t - 27.5) / 1.2) : 1) * (kd < 0 ? 1 + .15 * Math.sin(t * 2) : 1);
+         }
+         geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.attributes.size.needsUpdate = true; geo.attributes.alpha.needsUpdate = true;
+         for (let L = 0; L < linkPairs.length; L++) { const [a, b] = linkPairs[L]; for (let d = 0; d < 3; d++) { lpos[L * 6 + d] = pos[a * 3 + d]; lpos[L * 6 + 3 + d] = pos[b * 3 + d]; } }
+@@ -127,7 +128,7 @@ CLIP('now', {
+         // org links in the galaxy, cell links among the cells (by draw range)
+         const orgA = smooth((t - 5) / 2) * (1 - smooth((t - 12.5) / 1.5)), cellA = smooth((t - 28) / 1.5) * (1 - smooth((t - 33.5) / 1));
+         if (orgA > cellA) { lgeo.setDrawRange(0, orgLinks * 2); lmat.opacity = .28 * orgA; lmat.color.setRGB(.85, .12, .75); }
+-        else { lgeo.setDrawRange(orgLinks * 2, (linkPairs.length - orgLinks) * 2); lmat.opacity = .7 * cellA; lmat.color.setRGB(1, .75, .28); }
++        else { lgeo.setDrawRange(orgLinks * 2, (linkPairs.length - orgLinks) * 2); lmat.opacity = .18 * cellA; lmat.color.setRGB(1, .75, .28); }
+         // camera: a slow push in, then frontal for the flat charts
+         camera.position.z = 2015 + (1 - smooth(t / 14)) * 500;
+         camera.lookAt(0, 0, 0);
+@@ -144,14 +145,13 @@ CLIP('now', {
+       const a = win(t, .2, 13.8);
+       text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
+       text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
+-      const k = ease(seg(t, 3.2, 11)), n = Math.round(819 * k);
+-      text(String(n), 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) });
++      H.odo('819', 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) }, seg(t, 3.2, 4.2));
+       text('names in our public repositories', 1800, 920, { size: 30, weight: 600, align: 'right', alpha: win(t, 3.6, 13.8) });
+       const legend = [['690 agents', C.tealhi], ['83 conductors', C.magenta], ['20 maestros', '#ffffff'], ['14 sub-agents', C.mint], ['7 outside models', C.lilac], ['5 panel members', C.amber]];
+       legend.forEach(([s, c], i) => {
+         const la = Math.min(a, win(t, 6 + i * .5, 13.8));
+-        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 820 + i * 38, 9, 0, 7); g.fill(); g.restore();
+-        text(s, 156, 829 + i * 38, { size: 26, weight: 600, alpha: la });
++        g.save(); g.globalAlpha = la; g.fillStyle = c; g.beginPath(); g.arc(134, 760 + i * 40, 10, 0, 7); g.fill(); g.restore();
++        text(s, 156, 769 + i * 40, { size: 26, weight: 600, alpha: la });
+       });
+     }
+     // B: the census (13.5 - 24.5)
+@@ -168,9 +168,9 @@ CLIP('now', {
+         });
+         const stats = [['124', 'public repositories read'], ['798', 'agent entries'], ['~390', 'seats'], ['~250', 'role types']];
+         stats.forEach(([n, s], i) => {
+-          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1240 + (i % 2) * 300, y = 380 + Math.floor(i / 2) * 150;
++          const sa = Math.min(a, win(t, T0 + 3.4 + i * .5, T1)), x = 1200 + (i % 2) * 340, y = 380 + Math.floor(i / 2) * 150;
+           text(n, x, y, { size: 64, weight: 800, face: 'd', color: C.text, alpha: sa });
+-          text(s, x, y + 40, { size: 22, weight: 600, color: C.mute, alpha: sa });
++          text(s, x, y + 42, { size: 24, weight: 600, color: C.mute, alpha: sa });
+         });
+       }
+     }
+@@ -178,8 +178,8 @@ CLIP('now', {
+     {
+       const T0 = 25.5, T1 = 34.5, a = win(t, T0, T1);
+       if (a > 0) {
+-        text('*58* agile cells', 120, 150, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
+-        text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 206, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
++        text('*58* agile cells', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
++        text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
+         const fa = win(t, T0 + 2.5, T1);
+         text('median *7* members', 120, 930, { size: 34, weight: 700, acc: C.amber, alpha: fa });
+         text('film cells lasted *one or two days*', 560, 930, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
+@@ -193,9 +193,9 @@ CLIP('now', {
+         text('About *250* role types', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.tealhi, alpha: win(t, T0, T1), rise: 20 });
+         text('More roles, not fewer: each a narrow job one agent does well.', 120, 226, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
+         const ba = win(t, T0 + 2.2, T1);
+-        text('the top 10 hold *32%*', X(-700), Y(330), { size: 32, weight: 700, acc: C.magenta, alpha: ba });
++        text('the top 10 hold *32%*', X(-560), Y(250), { size: 32, weight: 700, acc: C.magenta, alpha: ba });
+         text('*155* role types (62%) are held by exactly one agent', X(-60), Y(-10), { size: 32, weight: 700, acc: C.magenta, alpha: win(t, T0 + 3, T1), maxW: 760 });
+-        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
++        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
+         const pa = win(t, T0 + 4.2, T1);
+         card(1240, 300, 560, 150, { alpha: pa, bar: C.amber });
+         text('PrompTugal.news, 17 days', 1280, 350, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: pa });
+@@ -213,7 +213,7 @@ CLIP('now', {
+           card(120, y, 780, 100, { alpha: ra, bar: C.mint });
+           text(k, 160, y + 60, { size: 24, face: 'm', weight: 600, color: C.mint, alpha: ra });
+           text(v, 330, y + 48, { size: 34, face: 'm', weight: 600, alpha: ra });
+-          text(s, 330, y + 82, { size: 22, weight: 500, color: C.mute, alpha: ra });
++          text(s, 330, y + 84, { size: 24, weight: 500, color: C.mute, alpha: ra });
+         });
+         // one seat, eleven sessions
+         const sa = win(t, T0 + 2.4, T1);
+@@ -224,7 +224,7 @@ CLIP('now', {
+           g.beginPath(); g.arc(cx, cy, 40 + s * 18, 0, 7); g.stroke(); g.restore();
+         }
+         text('one seat, *11* sessions', cx, cy + 290, { size: 34, weight: 800, face: 'd', align: 'center', acc: C.mint, alpha: sa });
+-        text('the decisions seat on our core account: 10 keys retired, never deleted', cx, cy + 330, { size: 22, weight: 500, color: C.mute, align: 'center', maxW: 600, alpha: sa });
++        text('the decisions seat on our core account: 10 keys retired, never deleted', cx, cy + 330, { size: 26, weight: 500, color: C.mute, align: 'center', maxW: 640, alpha: sa });
+         const ra2 = win(t, T0 + 5, T1);
+         text('Recycled before *300,000* tokens: the seat lives in its repository, not in a conversation.', 120, 700, { size: 30, weight: 600, acc: C.mint, maxW: 820, alpha: ra2 });
+         text('193 sessions on one account (30 Nov): 116 past 300k, 39 past 600k', 120, 820, { size: 24, face: 'm', weight: 500, color: C.mute, maxW: 840, alpha: win(t, T0 + 6, T1) });
+@@ -246,17 +246,17 @@ CLIP('now', {
+           line(cx, cy, x, y, { color: signed ? c : 'rgba(255,255,255,.15)', lw: signed ? 3 : 2, alpha: ra });
+           g.save(); g.globalAlpha = ra; g.fillStyle = c; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.restore();
+           if (signed) glow(x, y, 60, 'rgba(255,255,255,.5)', ra * (1 - seg(t, T0 + 1.8 + i * .9, T0 + 2.6 + i * .9)));
+-          text(n, x, y + 46, { size: 22, weight: 600, align: 'center', alpha: ra });
++          text(n, x, Math.sin(an) < -.3 ? y - 34 : y + 50, { size: 26, weight: 600, align: 'center', alpha: ra });
+           if (signed) icon('sign', x + 30, y - 26, 26, c, ra);
+         });
+         const lic = t > T0 + 5.6;
+         const ag = win(t, T0 + .8, T1);
+         g.save(); g.globalAlpha = ag; g.fillStyle = lic ? C.mint : '#3a3550'; g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.fill(); g.restore();
+         if (lic) { glow(cx, cy, 160, 'rgba(95,240,196,.6)', ag * (1 - seg(t, T0 + 5.6, T0 + 7))); icon('key', cx, cy, 34, '#062', ag); }
+-        text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 260, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
++        text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 300, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
+         // the numbers
+         const na = win(t, T0 + 6.4, T1), k = ease(seg(t, T0 + 6.4, T0 + 8));
+-        text(String(Math.round(9 * k)), 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na });
++        H.odo('9', 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na }, k);
+         text('licences to six agents, in the first 12.5 hours', 1330, 470, { size: 30, weight: 600, maxW: 480, alpha: na });
+         text('every one with conditions · one withheld', 1330, 540, { size: 26, weight: 500, color: C.mute, maxW: 480, alpha: na });
+         const ca = win(t, T0 + 8.4, T1);
+diff --git a/productions/black-hat/film/clips/superpower.js b/productions/black-hat/film/clips/superpower.js
+index 3c676d9..63e9d0e 100644
+--- a/productions/black-hat/film/clips/superpower.js
++++ b/productions/black-hat/film/clips/superpower.js
+@@ -48,9 +48,9 @@ CLIP('superpower', {
+         const laws = ['NIS2', 'Cyber Resilience Act', 'AI Act'];
+         laws.forEach((l, i) => {
+           const at = T0 + .5 + i * .35, la = Math.min(a, win(t, at, T1)), dy = (1 - out(seg(t, at, at + .5))) * -40;
+-          card(160, 290 + i * 120 + dy, 420, 96, { alpha: la, fill: '#e9ecf3', stroke: '#c5cbe0', r: 8 });
+-          icon('doc', 205, 338 + i * 120 + dy, 40, '#2a2f4a', la);
+-          text(l, 245, 350 + i * 120 + dy, { size: 32, weight: 800, face: 'd', color: '#141a33', alpha: la });
++          card(160, 290 + i * 120 + dy, 420, 96, { alpha: la, fill: 'rgba(255,191,71,.08)', stroke: C.amber, lw: 3, r: 8 });
++          icon('doc', 205, 338 + i * 120 + dy, 40, C.amber, la);
++          text(l, 245, 350 + i * 120 + dy, { size: 32, weight: 800, face: 'd', color: C.text, alpha: la });
+         });
+         text('published once, flat,', 160, 700, { size: 32, weight: 600, alpha: win(t, T0 + 1.8, T1) });
+         text('the same for everyone', 160, 742, { size: 32, weight: 600, alpha: win(t, T0 + 1.8, T1) });
+@@ -59,15 +59,15 @@ CLIP('superpower', {
+         firms.forEach((f, i) => {
+           const x = 760 + (i % 4) * 280, y = 330 + Math.floor(i / 4) * 230, at = T0 + 2.2 + i * .18;
+           const fa = Math.min(a, win(t, at, T1));
+-          line(580, 430, x, y + 60, { color: 'rgba(255,191,71,.25)', lw: 2, k: out(seg(t, at, at + .5)), alpha: fa });
++          line(580, 430, x, y + 60, { color: 'rgba(255,191,71,.55)', lw: 3, k: out(seg(t, at, at + .5)), alpha: fa });
+           card(x, y, 250, 180, { alpha: fa });
+           icon('q', x + 125, y + 60, 50, C.amber, fa * (.6 + .4 * Math.sin(t * 2.4 + i)));
+-          text(f, x + 125, y + 140, { size: 22, weight: 600, align: 'center', maxW: 220, alpha: fa });
++          text(f, x + 125, y + 136, { size: 26, weight: 600, align: 'center', maxW: 230, lh: 1.1, alpha: fa });
+         });
+         text('Every company works out alone what applies, and then proves it.', 760, 860, { size: 30, weight: 600, maxW: 1100, alpha: win(t, T0 + 4.4, T1) });
+         const da = win(t, T0 + 5.6, T1);
+         text('around *100* tech-focused laws · over *270* regulators', 760, 930, { size: 28, face: 'm', weight: 500, acc: C.amber, color: C.mute, alpha: da });
+-        text("Draghi report, September 2024, as reported by Legal Dive", 760, 972, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: da * .8 });
++        text("Draghi report, September 2024, as reported by Legal Dive", 760, 972, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: da * .8 });
+       }
+     }
+ 
+@@ -91,13 +91,13 @@ CLIP('superpower', {
+       if (a > 0) {
+         text('An *Agile Cell* can carry a requirement', 160, 200, { size: 62, weight: 800, face: 'd', acc: C.magenta, alpha: win(t, T0 + .1, T1), rise: 20 });
+         // the cell
+-        const cx = 420, cy = 590, R = 210, ck = out(seg(t, T0 + .5, T0 + 1.5));
++        const cx = 420, cy = 610, R = 250, ck = out(seg(t, T0 + .5, T0 + 1.5));
+         g.save(); g.globalAlpha = a * ck; g.strokeStyle = C.magenta; g.lineWidth = 4; g.fillStyle = 'rgba(216,30,191,.08)';
+         g.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 6 + i * Math.PI / 3; g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(an) * R * ck, cy + Math.sin(an) * R * ck); } g.closePath(); g.fill(); g.stroke(); g.restore();
+         const parts = [['one job', -1, -1], ['a behaviour policy', 1, -1], ['a person who owns it', -1, 1], ['evidence, left as it works', 1, 1]];
+         parts.forEach(([p, sx, sy], i) => {
+           const pa = Math.min(a, win(t, T0 + 1.3 + i * .35, T1));
+-          text(p, cx + sx * 0, cy - 75 + i * 52, { size: 28, weight: 600, align: 'center', color: i === 2 ? C.amber : C.text, alpha: pa });
++          text(p, cx + sx * 0, cy - 66 + i * 50, { size: 27, weight: 600, align: 'center', color: i === 2 ? C.amber : C.text, alpha: pa });
+         });
+         // the CRA reporting cell, as a pipeline
+         text("A SKETCH · THE CYBER RESILIENCE ACT'S VULNERABILITY REPORTING", 760, 330, { size: 22, face: 'm', weight: 600, color: C.mute, alpha: win(t, T0 + 2.6, T1) });
+@@ -116,8 +116,8 @@ CLIP('superpower', {
+           text(s, 860, y + 52, { size: 28, weight: last ? 700 : 500, maxW: 760, alpha: sa });
+           icon('sign', 1715, y + 42, 32, C.mint, Math.min(sa, win(t, at + .4, T1)) * (last ? 0 : 1));
+         });
+-        text('each step a signed commit', 1760, 930, { size: 22, face: 'm', weight: 500, color: C.mint, align: 'right', alpha: win(t, T0 + 6, T1) });
+-        text('Reporting obligations since 11 September 2026 · in full from 11 December 2027 · we have not built this cell', 160, 990, { size: 21, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 6.5, T1) });
++        text('each step a signed commit', 1760, 930, { size: 26, face: 'm', weight: 500, color: C.mint, align: 'right', alpha: win(t, T0 + 6, T1) });
++        text('Reporting obligations since 11 September 2026 · in full from 11 December 2027 · we have not built this cell', 160, 990, { size: 24, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 6.5, T1) });
+       }
+     }
+ 
+@@ -142,16 +142,20 @@ CLIP('superpower', {
+         tgt.forEach(([n, s, x, y], i) => {
+           const at = T0 + 4.0 + i * .5, ta = Math.min(a, win(t, at, T1));
+           line(cx, cy, x, y, { color: C.magenta, lw: 4, k: out(seg(t, at, at + .6)), alpha: ta });
+-          card(x - 200, y - 55, 400, 110, { alpha: ta, stroke: C.magenta });
++          card(x - 220, y - 55, 440, 110, { alpha: ta, stroke: C.magenta });
+           text(n, x, y - 8, { size: 32, weight: 800, face: 'd', align: 'center', alpha: ta });
+-          text(s, x, y + 30, { size: 20, weight: 500, color: C.mute, align: 'center', alpha: ta });
++          text(s, x, y + 32, { size: 22, weight: 500, color: C.mute, align: 'center', alpha: ta });
+         });
++        line(560, 300 + 4 * 105, cx - 180, cy, { color: C.tealhi, lw: 3, dash: [10, 10], k: out(seg(t, T0 + 3.2, T0 + 4.0)), alpha: oa });
+         glow(cx, cy, 200, 'rgba(216,30,191,.5)', oa);
+         card(cx - 180, cy - 60, 360, 120, { alpha: oa, fill: '#1a0b1c', stroke: '#fff', lw: 3 });
+         text('signed commits with a', cx, cy - 8, { size: 26, weight: 700, align: 'center', alpha: oa });
+         text('required review', cx, cy + 26, { size: 26, weight: 700, align: 'center', alpha: oa });
+         text('One node, three edges, *one piece of evidence*.', 1250, 990, { size: 34, weight: 700, align: 'center', acc: C.magenta, alpha: win(t, T0 + 6.2, T1) });
+-        pill('our AI Act graph: 1,523 nodes', 1580, 250, { size: 22, color: C.tealhi, alpha: win(t, T0 + 7, T1), align: 'center' });
++        const na = win(t, T0 + 7, T1);
++        card(1440, 118, 360, 132, { alpha: na, stroke: C.tealhi, r: 16 });
++        H.odo('1,523', 1470, 196, { size: 64, weight: 800, face: 'd', color: C.tealhi, alpha: na }, seg(t, T0 + 7, T0 + 7.8));
++        text('nodes in our AI Act graph', 1470, 234, { size: 24, weight: 600, color: C.mute, alpha: na });
+       }
+     }
+ 
+diff --git a/productions/black-hat/film/engine.js b/productions/black-hat/film/engine.js
+index aa83014..36eb46a 100644
+--- a/productions/black-hat/film/engine.js
++++ b/productions/black-hat/film/engine.js
+@@ -60,6 +60,18 @@
+   }
+   function measure(str, o) { return Math.max(...layout(str, o).map((L) => L.w)); }
+ 
++  // Honest counter (designer fix G1): the number is always its final value; it rises into view
++  // behind a mask instead of counting up, so no paused or exported frame shows a wrong figure.
++  // Leave the counting to a chart beside it. k: 0 hidden, 1 fully shown.
++  function odo(str, x, y, o = {}, k = 1) {
++    const a = o.alpha == null ? 1 : o.alpha; if (a <= 0.001 || k <= 0) return;
++    if (k >= 1) { text(str, x, y, o); return; }
++    const size = o.size || 40, e = 1 - Math.pow(1 - k, 3);
++    g.save(); g.beginPath(); g.rect(0, y - size * 1.05, W, size * 1.35); g.clip();
++    text(str, x, y + (1 - e) * size * 1.1, { ...o, alpha: a * clamp(k * 2) });
++    g.restore();
++  }
++
+   // ---------- shapes ----------
+   function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+   function card(x, y, w, h, o = {}) {
+@@ -161,7 +173,7 @@
+   // ---------- player ----------
+   const CLIPS = {};
+   window.CLIP = (id, def) => { CLIPS[id] = def; };
+-  const H = { W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
++  const H = { odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
+   window.H = H;
+ 
+   let clip = null, cur = 0;
