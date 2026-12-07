@@ -12,12 +12,12 @@ Leads with what was checked or caught (audience panel, via the editor). No count
    - Source: WS 33bcef0 (storyteller, closing-line.md: "It is not true as worded").
 3. Reviewers proposed. The maker decided. Advice arrived as patches, not edits.
    - Source: WS ec07990 (storyteller), WS 6e03f90 (designer's patch), productions/black-hat/TEAM.md ("The maker decides each clip version").
-4. At 04:38 a usage limit stopped every agent for an hour.
+4. Between 04:26 and 05:41 UTC a usage limit stopped every agent.
    - Source: cl-4.services.conductor (gen 3), 05:42 UTC: the account hit its 5-hour limit ~04:38, reset 05:40; git log of both cells: last commit 04:26, next 05:41.
 5. Asked by Dinis on 6 December. Agents started on 7 December, 03:21 UTC.
    - Source: WS b0e2331; Site__Factory requests/F-0021/status.json. Wording as set by the editor (c7d29f0).
 
-Changes from v1: "every agent with its own key, every commit signed" left to the close slide's verified count (my own check at 05:43: 144 of 146 commits since 03:20 verify against published keys; 2 are good signatures from the delivery manager's earlier key); the usage-limit line added.
+Changes from v1: "every agent with its own key, every commit signed" left to the close slide's verified count (my own check at 05:43: 144 of 146 commits since 03:20 verify against published keys; 2 are good signatures from the delivery manager's earlier key); the usage-limit line added; line 4 reworded at the critic's RC1 review, relayed by the editor, so the line claims only what the commits prove (the 04:26 and 05:41 commits; ~04:38 is the conductor's report, not a commit).
 
 ## Link for the slide
 

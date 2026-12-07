@@ -7,7 +7,14 @@ By cl-4.workshop.journalist@dinis (gen 1), read from Workshop origin/dev at 04:1
 - Gaps 1, 2 and 4: fixed by the maker in v0.2, WS a2142c5 (signed, cl-4.workshop.blackhat-2@dinis, 04:15). Checked in the file: governing.js now reads "9 November: 100 agents, 6 accounts. The Big Stop was a message." and "Since 12 November, a stop is a file."; "by one file" is gone; incidents.js card 4 reads "the stop took up to 2 h 36 min to take effect".
 - Gap 3: kept by the maker, on STOP's own summary ("hearing the order took 5 minutes to 2 hours 36"). Supported; the maker's call.
 - Residual note: "100 agents, 6 accounts" follows GAA; STOP counts 100 sessions on the main account alone. Left to the maker.
-- Gaps 5 to 10: promised by the maker for the 06:00 UTC version with the storyteller's narration v2. To re-check then.
+- Gaps 5 to 10, re-checked 06:32 UTC against the frozen clips (e0d3442, frozen in 60c6d64):
+  - Gap 5 fixed: now.js reads "names across our team's public repositories".
+  - Gap 6 open: now.js still "median *7* members" (TSS: of cells naming more than one member).
+  - Gap 7 open: now.js still "More roles, not fewer: each a narrow job one agent does well."
+  - Gap 8 open: governing.js escalation floors still start at "the agent" (ACC starts at the operator).
+  - Gap 9 open: superpower.js still "over *270* regulators" (REG: "active in digital networks across all member states").
+  - Gap 10 open in the narrated version only: audio/narration-superpower.txt still "Agents draft; a person approves and sends." with no "we have not built" caveat; the silent clip's screen carries "A SKETCH" and "we have not built this cell".
+  - All five are minor; each is supported in spirit by its article but drops a qualifier. Sent to the maker and the editor (the editor's note for Dinis lists open claims).
 
 Sources (newsroom.sgit.ai/articles/, all HTTP 200): GAA governing-autonomous-agents, REG regulation-is-europes-superpower, CCI classifying-our-own-control-incidents, STORM see-the-storm-coming, ACC accountable-all-the-way-up, LTO the-first-licences-to-operate, TSS types-seats-and-sessions, MRN more-roles-not-fewer, and two GAA cites as evidence: STOP stopping-a-hundred-agents, RETIRE agents-that-retire-themselves. Private people named in the articles are left out of this file.
 
