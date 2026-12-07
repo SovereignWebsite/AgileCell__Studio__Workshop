@@ -52,13 +52,13 @@ Built by `rc.sh` from four pinned commits: Workshop **b560df6** (WS_REV; RC1 was
 
 | Output | SHA-256 | Size | Where |
 |---|---|---|---|
-| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `d340a3816a4e3acb96b1fee671cda6e33ce177531bfc1314cee15ac3d4d9cc91` | 266,525,087 B | vault: RC2 path from the delivery manager (RC1 at editor/rc1-e0d3442/) |
+| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `d340a3816a4e3acb96b1fee671cda6e33ce177531bfc1314cee15ac3d4d9cc91` | 266,525,087 B | vault vthdr7iw editor/rc2-e0d3442/F-0021-deck-e0d3442.zip |
 | deck.html | `e77abfa5de4bf98ee1602a7ae780babd76f9d849ee7f927d4ea42350e4e5971a` | 13,434 B | in the zip |
 | deck-single.html (every video inside) | `19273e826165f8928e18a680c56675eba411601c76f9193141b6ff6137f5a275` | 125,037,780 B | in the zip |
 | deck.pdf (stills and links) | `f101cf56f85456a00bc5d9861678fefdc7aa990d79b0c86fbb0ce457c83c9b4e` | 1,113,461 B | in the zip |
 | narr-now-trim.mp3 (intermediate) | `42d84fbbeeb4eb9d7748e531790c6167442104b59dad58a76df33eb079c0761a` | 802,970 B | matches RENDERS-final.md |
 
-**Independent rebuilds:** RC2: the critic built it from the same pins (~06:32 UTC) with identical hashes for all four outputs. RC1: the delivery manager re-ran rc.sh from its pins on 7 Dec ~06:20 UTC: zip, deck.html, deck-single.html and deck.pdf byte-identical; all ten videos and narr-now-trim.mp3 match. RC1 stored in vault vthdr7iw at `editor/rc1-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, narr-now-trim.mp3, media/ with the ten MP4s, SHA256SUMS); Factory City also at `factory-viz/final/factory-city-614fda9.mp4` (same bytes).
+**Independent rebuilds:** RC2: the critic and the delivery manager each built it from the same pins (~06:32 and ~06:35 UTC), identical hashes for all four outputs; stored at vault vthdr7iw `editor/rc2-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, SHA256SUMS, README.txt); its videos and narr-now-trim.mp3 are RC1's, at `editor/rc1-e0d3442/media/` and `editor/rc1-e0d3442/narr-now-trim.mp3`. RC1: the delivery manager re-ran rc.sh from its pins on 7 Dec ~06:20 UTC: zip, deck.html, deck-single.html and deck.pdf byte-identical; all ten videos and narr-now-trim.mp3 match. RC1 stored in vault vthdr7iw at `editor/rc1-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, narr-now-trim.mp3, media/ with the ten MP4s, SHA256SUMS); Factory City also at `factory-viz/final/factory-city-614fda9.mp4` (same bytes).
 
 Re-run: `WS_REV=b560df6 FV_COMMIT=614fda9 PO_DIR=<Production Office clone at 78da758> NARR_DIR=<vault elevenlabs/v1> ASSETS_DIR=<vault higgsfield/v1> bash productions/black-hat/final/rc.sh e0d3442 <work dir outside git>`
 
