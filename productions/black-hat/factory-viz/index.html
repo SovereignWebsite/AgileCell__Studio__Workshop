@@ -52,15 +52,22 @@ function init() {
   const cnt = REPOS.map(() => 0); C.forEach(c => cnt[c[1]]++)
   D.repoCount = cnt
   const ring = REPOS.map((r, i) => i).sort((a, b) => cnt[b] - cnt[a])
-  ring.forEach((ri, k) => { const ang = Math.PI * 0.25 + (k / ring.length) * Math.PI * 2, cx = D.cityW / 2, cy = D.cityH / 2, rad = Math.max(D.cityW, D.cityH) * 0.62
-    repoPos[ri] = { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad, z: 150, glow: 0, n: 0, rank: k } })
+  ring.forEach((ri, k) => { const ang = Math.PI * 0.62 + ((k % 2 ? ring.length - k : k) / ring.length) * Math.PI * 1.26, cx = D.cityW / 2, cy = D.cityH / 2, rad = Math.max(D.cityW, D.cityH) * 0.66
+    repoPos[ri] = { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad, z: 330, glow: 0, n: 0, rank: k } })
   // handovers: each phase step whose agent differs from the previous step's agent
   const key = s => { if (!s) return -1; const n = s.replace(/ .*/, ''); let i = A.findIndex(a => a.id === n); if (i < 0) i = A.findIndex(a => a.id.split('@')[0] === n.split('@')[0]); return i }
   D.steps = []
   R.forEach((r, ri) => { let prev = -1; r.history.sort((a, b) => a.t - b.t).forEach(h => { const k = key(h.by); D.steps.push({ t: h.t, ri, phase: h.phase, from: prev, to: k }); if (k >= 0) prev = k }) })
   D.steps.sort((a, b) => a.t - b.t)
   D.board = R.map(() => ({ phase: 0, flash: 0 }))
+  // messages between accounts land on each district's busiest maestro (or its centre when it has none)
+  D.anchor = {}
+  for (const acc in D.district) { const d = D.district[acc]; let best = -1
+    A.forEach((a, i) => { if (a.account === acc && a.area === 'maestro' && (best < 0 || a.n > A[best].n)) best = i })
+    D.anchor[acc] = best >= 0 ? { i: best } : { x: d.x + d.w / 2, y: d.y + d.h / 2 } }
+  D.msgs = (D.messages || []).filter(m => D.anchor[m[1]] && D.anchor[m[2]])
 }
+function anchorPos(acc) { const a = D.anchor[acc]; if (a.i !== undefined) { const t = tower[a.i]; return [t.x, t.y, 3 + Math.sqrt(t.h) * 7] } return [a.x, a.y, 20] }
 
 // world (x, y, z) to screen, through the camera
 const cam = { x: 0, y: 0, s: 1 }
@@ -70,7 +77,8 @@ function iso(x, y, z) { const sx = (x - y) * 0.866, sy = (x + y) * 0.5 - z; retu
 const SC = [
   { at: 0, cam: ['all', 0.9], cap: 'Factory City', sub: 'Every tower is an agent. Every spark is a commit it signed. Real data, 27 Nov to 7 Dec 2026.' },
   { at: 4, cam: ['all', 0.9] },
-  { at: 20, cam: ['all', 0.98], cap: 'Gold arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
+  { at: 16, cam: ['all', 0.95], cap: 'Gold arcs are handovers', sub: 'A Factory request moving to its next phase, in a different agent\'s hands' },
+  { at: 25, cam: ['all', 0.98], cap: 'Pink comets are messages', sub: 'Maestros writing to each other across accounts' },
   { at: 34, cam: ['all', 0.98], cap: 'Ten days of the Factory building itself', sub: '' },
   { at: 38, cam: ['cl-4', 1.55], focus: 'cl-4', cap: 'Tonight: F-0021, the Black Hat presentation', sub: 'Account cl-4: the Workshop, the Production Office and the Factory services' },
   { at: 54, cam: ['cl-4', 1.7], focus: 'cl-4' },
@@ -79,14 +87,16 @@ const LOOP = 64
 let paused = false, tStart = null, pauseAt = 0, prevData = null, lastWall = null
 document.getElementById('pp').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Play' : 'Pause' }
 document.getElementById('rs').onclick = () => { tStart = null; reset() }
-function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; prevData = null; ci = 0; si = 0 }
-let ci = 0, si = 0
+function reset() { tower.forEach(t => { t.h = 0; t.glow = 0 }); repoPos.forEach(r => { r.glow = 0; r.n = 0 }); D.board.forEach(b => { b.phase = 0; b.flash = 0 }); sparks = []; arcs = []; mails = []; prevData = null; ci = 0; si = 0; mi = 0; nm = 0 }
+let ci = 0, si = 0, mi = 0, nm = 0, mails = []
 // data clock: first 30 s replay 27 Nov to 6 Dec 20:00, then the last eight hours (tonight) slowly
 const TN = Date.UTC(2026, 11, 6, 20) / 1000
 function dataAt(s) {
   if (s < 4) return T0
   if (s < 34) return T0 + (TN - T0) * ease((s - 4) / 30 * 0.98 + 0.01) * 1
-  if (s < 54) return TN + (T1 - TN) * Math.min(1, (s - 34) / 20)
+  const TL = T1 - 3 * 3600   // tonight: 20:00 to three hours before the extraction quickly, the last three hours slowly
+  if (s < 39) return TN + (TL - TN) * ease((s - 34) / 5)
+  if (s < 54) return TL + (T1 - TL) * Math.min(1, (s - 39) / 15)
   return T1
 }
 function camAt(s) {
@@ -118,6 +128,7 @@ function frame(now) {
     if (st.from >= 0 && st.to >= 0 && st.from !== st.to) arcs.push({ a: st.from, b: st.to, t: 0, ri: st.ri, ph: st.phase })
     else if (st.to >= 0) flashes.push({ a: st.to, t: 0, ri: st.ri, ph: st.phase })
   }
+  while (mi < D.msgs.length && D.msgs[mi][0] <= T) { const m = D.msgs[mi++]; mails.push({ f: m[1], to: m[2], t: 0 }); nm++ }
   const cm = camAt(s); cam.x = cm[0]; cam.y = cm[1]; cam.s = cm[2]
   draw(s, T, dt)
 }
@@ -150,15 +161,17 @@ function draw(s, T, dt) {
     const pts = [iso(d.x - m, d.y - m, 0), iso(d.x + d.w + m, d.y - m, 0), iso(d.x + d.w + m, d.y + d.h + m, 0), iso(d.x - m, d.y + d.h + m, 0)]
     g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach(p => g.lineTo(...p)); g.closePath()
     g.fillStyle = rgba(col, foc && foc !== acc ? 0.03 : 0.08); g.fill(); g.strokeStyle = rgba(col, 0.45); g.lineWidth = 1.5; g.stroke()
-    const lp = iso(d.x - m, d.y + d.h + m + 4, 0)
-    g.font = `600 ${Math.round(15 * Math.min(1.4, cam.s))}px Inter,system-ui,sans-serif`; g.fillStyle = rgba(col, 0.95); g.textAlign = 'right'
-    g.fillText(ACC_NAME[acc] + '  ' + d.n, lp[0] - 6, lp[1] + 4)
   }
   // towers, back to front
   const ordr = tower.map((t, i) => i).filter(i => tower[i]).sort((a, b) => (tower[a].x + tower[a].y) - (tower[b].x + tower[b].y))
   for (const i of ordr) { const t = tower[i], col = ACC_COL[A[i].account]
     const hh = 3 + Math.sqrt(t.h) * 7
     box(t.x, t.y, t.w, hh, foc && foc !== A[i].account ? col.map(v => v * 0.45) : col, t.glow); t.glow *= 0.93 }
+  for (const acc in D.district) { const d = D.district[acc], col = ACC_COL[acc], m = 10
+    const lp = iso(d.x + d.w + m, d.y + d.h + m, 0)
+    g.font = `600 ${Math.round(15 * Math.min(1.4, cam.s))}px Inter,system-ui,sans-serif`; g.fillStyle = rgba(col, foc && foc !== acc ? 0.4 : 0.95); g.textAlign = 'center'
+    g.fillText(ACC_NAME[acc] + '  ·  ' + d.n + ' agents', lp[0], lp[1] + 22 * Math.min(1.4, cam.s))
+  }
   // labels in the focused district (agent names are fine; no people)
   if (foc) { g.textAlign = 'left'; g.font = '500 13px Inter,system-ui,sans-serif'
     const k = ease((s - 38) / 2.5)
@@ -183,6 +196,7 @@ function draw(s, T, dt) {
     g.fillStyle = rgba([255, 255, 255], 0.95); g.beginPath(); g.arc(p[0], p[1], 2.2 * Math.max(1, cam.s * 0.8), 0, 7); g.fill() }
   // handover arcs: gold, agent to agent
   arcs = arcs.filter(a => a.t < 1)
+  const newest = arcs.slice(-3)
   for (const a of arcs) { a.t += dt * 0.45; const t1 = tower[a.a], t2 = tower[a.b]
     const steps = 40, k = ease(Math.min(1, a.t * 1.6)), fade = a.t > 0.6 ? 1 - (a.t - 0.6) / 0.4 : 1
     g.strokeStyle = `rgba(255,205,90,${0.85 * fade})`; g.lineWidth = 3 * cam.s; g.beginPath()
@@ -190,7 +204,17 @@ function draw(s, T, dt) {
     g.stroke()
     const u = k, p = iso(t1.x + (t2.x - t1.x) * u, t1.y + (t2.y - t1.y) * u, 30 + Math.sin(u * Math.PI) * 220)
     g.fillStyle = `rgba(255,225,140,${fade})`; g.beginPath(); g.arc(p[0], p[1], 5 * cam.s, 0, 7); g.fill()
-    if (a.t < 0.7) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(`${R[a.ri].id} to ${PHASES[(a.ph || 1) - 1]}`, p[0], p[1] - 12) } }
+    if (a.t < 0.7 && newest.includes(a)) { g.font = '600 15px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(`${R[a.ri].id} to ${PHASES[(a.ph || 1) - 1]}`, p[0], p[1] - 12) } }
+  // messages between accounts: white comets high over the city
+  mails = mails.filter(m => m.t < 1)
+  for (const m of mails) { m.t += dt * 0.32; const a = anchorPos(m.f), b = anchorPos(m.to), fade = m.t > 0.8 ? (1 - m.t) / 0.2 : 1
+    const at = u => { const k = ease(u); return iso(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k + Math.sin(k * Math.PI) * 380) }
+    g.strokeStyle = `rgba(255,120,220,${0.55 * fade})`; g.lineWidth = 2.5 * cam.s; g.beginPath()
+    for (let i = 0; i <= 24; i++) { const u = Math.max(0, m.t - 0.25 + i * 0.25 / 24), p = at(u); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]) }
+    g.stroke(); const p = at(m.t)
+    g.fillStyle = `rgba(255,235,250,${fade})`; g.fillRect(p[0] - 7 * cam.s, p[1] - 5 * cam.s, 14 * cam.s, 10 * cam.s)
+    g.strokeStyle = `rgba(255,120,220,${fade})`; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0] - 7 * cam.s, p[1] - 5 * cam.s); g.lineTo(p[0], p[1] + 1 * cam.s); g.lineTo(p[0] + 7 * cam.s, p[1] - 5 * cam.s); g.stroke()
+    if (m.t < 0.75 && mails.indexOf(m) >= mails.length - 2) { g.font = '600 13px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = `rgba(255,190,240,${fade})`; g.fillText(`${ACC_NAME[m.f]} to ${ACC_NAME[m.to]}`, p[0], p[1] - 12 * cam.s) } }
   flashes = flashes.filter(f => f.t < 1)
   for (const f of flashes) { f.t += dt * 0.6; const t = tower[f.a], p = iso(t.x, t.y, 3 + Math.sqrt(t.h) * 7)
     g.strokeStyle = `rgba(255,205,90,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], (8 + f.t * 40) * cam.s, 0, 7); g.stroke() }
@@ -219,16 +243,18 @@ function panel(s, T) {
   // legend
   const ly = y0 + 22 + R.length * rh + 18
   g.font = '500 12px Inter,system-ui,sans-serif'; g.textAlign = 'left'
-  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#ffd36a', 'gold arc in the city: a handover']]
+  const leg = [['rgba(110,190,255,0.9)', 'phase done'], ['rgba(255,205,90,0.95)', 'current phase'], ['#ffd36a', 'gold arc in the city: a handover'], ['#ff78dc', 'pink comet: a message between accounts (maestro notes)']]
   leg.forEach((l, i) => { g.fillStyle = l[0]; g.fillRect(x0, ly + i * 18, 12, 10); g.fillStyle = '#9fb0cc'; g.fillText(l[1], x0 + 20, ly + 9 + i * 18) })
 }
 
 function hud(s, T) {
+  const sh = g.createLinearGradient(0, 0, 0, 130); sh.addColorStop(0, 'rgba(7,11,24,0.95)'); sh.addColorStop(1, 'rgba(7,11,24,0)'); g.fillStyle = sh; g.fillRect(0, 0, 1400, 130)
+  const sb = g.createLinearGradient(0, H - 150, 0, H); sb.addColorStop(0, 'rgba(7,11,24,0)'); sb.addColorStop(1, 'rgba(7,11,24,0.9)'); g.fillStyle = sb; g.fillRect(0, H - 150, 1400, 150)
   const d = new Date(T * 1000), ds = d.toISOString().slice(0, 16).replace('T', '  ') + ' UTC'
   let n = 0, act = new Set(); for (let i = 0; i < ci; i++) { n++; if (C[i][0] > T - 3600 * 6) act.add(C[i][2]) }
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(ds, 36, 60)
   g.font = '500 17px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`${n.toLocaleString('en-GB')} agent commits   ·   ${act.size} agents at work in the last six hours   ·   ${REPOS.length} repositories`, 36, 92)
+  g.fillText(`${n.toLocaleString('en-GB')} agent commits   ·   ${nm} messages between accounts   ·   ${act.size} agents at work in the last six hours`, 36, 92)
   // captions
   const cur = SC.filter(x => x.cap && s >= x.at).pop(); if (cur) cur.cap = cur.cap.replace('AGENTS', A.length)
   if (cur) { const age = s - cur.at, a = Math.min(1, age / 0.8) * (age > 8 ? Math.max(0, 1 - (age - 8) / 1.2) : 1)
@@ -237,7 +263,7 @@ function hud(s, T) {
   // progress bar of the data time
   const p = (T - T0) / (T1 - T0); g.fillStyle = 'rgba(120,150,210,0.2)'; g.fillRect(36, H - 26, 1330, 4); g.fillStyle = '#7cc8ff'; g.fillRect(36, H - 26, 1330 * p, 4)
   g.font = '500 11px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'; g.textAlign = 'right'
-  g.fillText(`data: git logs of ${REPOS.length} repositories and Site__Factory, extracted ${D.made}`, 1366, H - 34)
+  g.fillText(`data: git logs of ${REPOS.length} repositories, Site__Factory and Site__Agent__Maestro, extracted ${D.made}`, 1366, H - 34)
 }
 
 // hover: name the agent under the pointer

@@ -59,3 +59,25 @@ print(len(repos), 'repos', len(A), 'agents', len(C), 'commits', len(R), 'request
 from collections import Counter
 print(Counter(a['account'] for a in A)); print(Counter(c[2] for c in C if 0) )
 print([ (r['id'], r['title'][:40], len(r['history'])) for r in R])
+# messages between accounts: notes added to Site__Agent__Maestro outbox/ and asks/ folders (file name says to whom)
+M = []
+md = os.path.join(GIT, 'Site__Agent__Maestro.git')
+out = subprocess.run(['git', '-C', md, 'log', '--all', '--since=' + SINCE, '--diff-filter=A', '--name-only', '--format=@@%cI'], capture_output=True, text=True).stdout
+t = 0; seenf = set()
+def acc_of(tok):
+    m = re.match(r'cl-(\d+)', tok)
+    if m: return 'cl-' + m.group(1)
+    m = re.match(r'(?:account-)?([a-g])(?:-|$)', tok)
+    if m: return 'acct-' + m.group(1)
+    return None
+for line in out.splitlines():
+    if line.startswith('@@'): t = int(dt.datetime.fromisoformat(line[2:]).timestamp()); continue
+    m = re.match(r'site/factory/dinis-cruz/([^/]+)/(outbox|asks)/[^/]*__to-([^_]+)__', line)
+    if not m or line in seenf: continue
+    seenf.add(line)
+    src = acc_of(m.group(1)); dsts = [acc_of(x) for x in re.split(r'-and-', m.group(3))]
+    for d in dsts:
+        if src and d and d != src: M.append([t, src, d, m.group(2)])
+M.sort()
+d0 = json.load(open(OUT)); d0['messages'] = M; json.dump(d0, open(OUT, 'w'), separators=(',', ':'))
+print(len(M), 'messages', M[:5])
