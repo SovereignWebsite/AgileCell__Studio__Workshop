@@ -60,6 +60,20 @@ This is the lead's decision of 12:24 UTC. The record (`index.html`) carries no s
 
 I tested it: a script naming any other host fails the check.
 
+## Quoted words in the Markdown files
+
+`public_words` governs the asker's words in `request.json`. Scope, flow, checks, how to make it again and the making-of are rendered from Markdown, and they often quote people. The editor found Dinis's words in the built F-0012 to F-0015 pages this way, at 18:44 UTC on 7 December.
+
+So, safe by default: unless `public_words` is true, the build withholds, in every Markdown file it renders,
+- each quotation of three or more words, straight or curly quotes, which becomes "(words kept with the delivery)";
+- each block quote.
+
+The private preview shows them all.
+
+`check.mjs` fails a public build that still shows such a quotation or block quote in "What was asked", "The checks" or "How it was made" (tables and code excepted).
+
+A file whose quotes have been checked and are all agents', or all cleared, can be listed in `delivery.json` `quotes_reviewed` `{files: ["making-of.md"], by, at, source}`; it is then rendered as written. F-0021 lists none: its making-of quotes Dinis.
+
 ## The private preview
 
 `node build.mjs <dir> --preview` also shows the asker's words, under "Private preview: the asker's words, not yet public.", together with a "private link" banner and `noindex`. The page is stamped `data-preview="1"`. `check.mjs` refuses a stamped page unless it is run with `--allow-preview`, so a preview cannot pass the check that a public build must pass. The critic asked for exactly this: never build it to the public branch.
