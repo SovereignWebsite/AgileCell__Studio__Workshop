@@ -1,0 +1,61 @@
+# Extract real activity for the factory visualisation: Agent: trailers from git logs, Factory requests and phase handovers.
+import json, os, re, subprocess, sys, glob, datetime as dt
+S = sys.argv[1]; OUT = sys.argv[2]; SINCE = '2026-11-27'
+GIT = os.path.join(S, 'git'); FAC = os.path.join(S, 'src/Site__Factory')
+EXCLUDE = re.compile(r'angelo', re.I)   # another person's account: no consent record, left out
+def account(a):
+    m = re.match(r'cl-(\d+)\.', a)
+    if m: return 'cl-' + m.group(1)
+    m = re.search(r'@account-([a-g])\.', a) or re.match(r'([a-g])\.', a) or re.search(r'\.([a-g])(?=[-@.]|$)', a.split('@')[0]) or re.search(r'\(account-([a-g])\)', a)
+    if m: return 'acct-' + m.group(1)
+    return 'acct-c' if a.startswith('c.') else 'other'
+def area(a):
+    n = a.split('@')[0].split(' ')[0]; n = re.sub(r'^cl-\d+\.', '', n); n = re.sub(r'^[a-g]\.', '', n); n = re.sub(r'\.[a-g]$', '', n)
+    return n.split('.')[0].split('-gen')[0]
+def norm(a):
+    a = a.strip().split(' ')[0]
+    a = re.sub(r'-gen\d+@', '@', a); a = re.sub(r'(conductor)-\d+@', r'\1@', a)
+    return a
+commits = []; agents = {}; repos = []
+for d in sorted(glob.glob(GIT + '/*.git')):
+    repo = os.path.basename(d)[:-4]
+    out = subprocess.run(['git', '-C', d, 'log', '--all', '--since=' + SINCE, '--format=%H%x09%cI%x09%(trailers:key=Agent,valueonly,separator=|)%x09%G?%x09%s'], capture_output=True, text=True).stdout
+    seen = set(); n0 = len(commits)
+    for line in out.splitlines():
+        p = line.split('\t')
+        if len(p) < 5 or p[0] in seen: continue
+        seen.add(p[0]); ag = p[2].split('|')[0].strip()
+        if not ag or EXCLUDE.search(ag): continue
+        ag = norm(ag)
+        t = int(dt.datetime.fromisoformat(p[1]).timestamp())
+        subj = p[4]; fm = re.findall(r'F-00\d\d', subj)
+        if repo not in repos: repos.append(repo)
+        agents.setdefault(ag, 0); agents[ag] += 1
+        commits.append([t, repos.index(repo), ag, p[0][:7], fm[0] if fm else ''])
+commits.sort()
+names = sorted(agents, key=lambda a: -agents[a]); idx = {a: i for i, a in enumerate(names)}
+A = [{'id': a, 'account': account(a), 'area': area(a), 'n': agents[a]} for a in names]
+C = [[c[0], c[1], idx[c[2]], c[3], c[4]] for c in commits]
+# Factory requests and their phase handovers
+R = []
+for f in sorted(glob.glob(FAC + '/requests/F-00*/')):
+    rid = os.path.basename(f.rstrip('/'))
+    try: st = json.load(open(f + 'status.json'))
+    except Exception: st = {}
+    try: rq = json.load(open(f + 'request.json'))
+    except Exception: rq = {}
+    title = rq.get('title') or rq.get('name') or st.get('title') or ''
+    ph = []
+    for h in st.get('phase_history', []):
+        at = h.get('at', '')
+        try: t = int(dt.datetime.fromisoformat(at.replace('Z', '+00:00')).timestamp())
+        except Exception: continue
+        by = norm(re.sub(r' gen \d+.*', '', h.get('by', '') or '')).strip()
+        if EXCLUDE.search(by): by = ''
+        ph.append({'phase': h.get('phase'), 't': t, 'by': by})
+    R.append({'id': rid, 'title': title[:90], 'state': st.get('state', ''), 'phase': st.get('phase'), 'phase_name': st.get('phase_name', ''), 'who': norm(st.get('who', '') or ''), 'history': ph})
+json.dump({'made': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'since': SINCE, 'repos': repos, 'agents': A, 'commits': C, 'requests': R}, open(OUT, 'w'), separators=(',', ':'))
+print(len(repos), 'repos', len(A), 'agents', len(C), 'commits', len(R), 'requests', sum(len(r['history']) for r in R), 'phase steps')
+from collections import Counter
+print(Counter(a['account'] for a in A)); print(Counter(c[2] for c in C if 0) )
+print([ (r['id'], r['title'][:40], len(r['history'])) for r in R])
