@@ -163,11 +163,11 @@ function hud(s, T) {
   const d = new Date(T * 1000), born = tower.filter(t => t.h > 0).length, el = Math.max(0, T - M[0].t)
   g.textAlign = 'left'; g.font = '700 34px Inter,system-ui,sans-serif'; g.fillStyle = '#eef3fb'; g.fillText(d.toISOString().slice(0, 16).replace('T', '  ') + ' UTC', 36, 58)
   g.font = '500 18px Inter,system-ui,sans-serif'; g.fillStyle = '#9fb0cc'
-  g.fillText(`${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
+  g.fillText(`account cl-4: ${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
   // captions: the title, then the current milestone
   if (!NOCAP) { let cap, sub, a
     if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his words this morning. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
-    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours, ${born} agent identities, ${ci} commits.`; sub = 'From one dictated brief to RC4, the version Dinis signed.'; a = Math.min(1, (s - 72.5) / 0.8) }
+    else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours. One account: ${ci} commits by ${born} agent identities.`; sub = 'F-0021 among their work: from one dictated brief to RC4, the version Dinis signed.'; a = Math.min(1, (s - 72.5) / 0.8) }
     else { const B = D.beats && D.beats.length ? D.beats.map(b => ({ t: b.t, title: b.headline, sub: b.subline })) : M
       let cur = -1; B.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = B[cur].title; sub = B[cur].sub; a = 1 } }
     if (cap && a > 0) { g.font = '800 44px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cap, 36, H - 112)
