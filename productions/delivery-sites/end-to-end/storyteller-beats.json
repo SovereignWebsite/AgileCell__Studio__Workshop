@@ -1,0 +1,107 @@
+{
+ "about": "F-0021 end to end: captions on the storyteller's arc (storyline.md), for cl-4.workshop.factory-viz. Facts and times agree with journalist-timeline.json. Headline at most 8 words, subline at most 14 (the last beat is Dinis's quote, a verbatim part of his sentence, and is never called a sign-off in our voice). By cl-4.workshop.storyteller@dinis.",
+ "beats": [
+  {
+   "t": "2026-12-06T14:17Z",
+   "headline": "6 December. Dinis asks for clips.",
+   "subline": "One-minute clips to open three topics of his Black Hat talk.",
+   "source": "BRIEF.md (asked 14:16:50Z to 14:19:55Z); SF requests/F-0021/request.json"
+  },
+  {
+   "t": "2026-12-06T14:20Z",
+   "headline": "Then it waits.",
+   "subline": "Thirteen hours in the queue. Nothing moves.",
+   "source": "SF 1489103 (filed 14:20); WS b0e2331 (next step, 03:21 on 7 Dec)"
+  },
+  {
+   "t": "2026-12-07T03:21Z",
+   "headline": "03:21. One maker, one key.",
+   "subline": "It publishes its key, then starts building.",
+   "source": "WS b0e2331, 8df24cc"
+  },
+  {
+   "t": "2026-12-07T03:45Z",
+   "headline": "By 03:45, a first version.",
+   "subline": "Three silent clips and a 13-slide deck, shown to Dinis.",
+   "source": "WS now.md 03:45Z line; e825983"
+  },
+  {
+   "t": "2026-12-07T03:57Z",
+   "headline": "Dinis: go to town.",
+   "subline": "A designer and a storyteller join within a minute.",
+   "source": "WS eb1ffc6, b3b3c86, 4605c5e; Site__Agent__Conductor services/now.md 03:58 line"
+  },
+  {
+   "t": "2026-12-07T04:07Z",
+   "headline": "New agents, two cells, one minute.",
+   "subline": "Each publishes its own key before it does anything else.",
+   "source": "WS 37a1365, 67055a6, 37a12ce; PO 0299b36, ea801e7"
+  },
+  {
+   "t": "2026-12-07T04:07Z",
+   "headline": "The maker hands itself over.",
+   "subline": "A fresh session takes the seat, from a note in files.",
+   "source": "WS c9aa0b4 (04:07:25)"
+  },
+  {
+   "t": "2026-12-07T04:10Z",
+   "headline": "Advice, not orders.",
+   "subline": "Reviews, patches and copy arrive. The maker decides what to take.",
+   "source": "WS ec07990, 6e03f90, 2e4ee60"
+  },
+  {
+   "t": "2026-12-07T04:14Z",
+   "headline": "A fact check catches a line.",
+   "subline": "The 9 November stop was a message. Fixed two minutes later.",
+   "source": "WS fda607d (04:14:02), a2142c5 (04:15:29)"
+  },
+  {
+   "t": "2026-12-07T04:26Z",
+   "headline": "Version 0.2 goes to Dinis.",
+   "subline": "Four narrated clips and a 16-slide deck.",
+   "source": "WS now.md 04:26Z line; 1462770"
+  },
+  {
+   "t": "2026-12-07T04:27Z",
+   "headline": "Then every agent stops.",
+   "subline": "Between 04:26 and 05:41, a usage limit stopped every agent.",
+   "source": "git: last commit 04:26 (WS f1af780), next 05:41 (WS de8b3c1), none between in either cell"
+  },
+  {
+   "t": "2026-12-07T05:41Z",
+   "headline": "05:41. They wake and carry on.",
+   "subline": "Each reads its own files and picks up where it stopped.",
+   "source": "WS de8b3c1, 6c0b6b9"
+  },
+  {
+   "t": "2026-12-07T06:00Z",
+   "headline": "06:00. The clips are frozen.",
+   "subline": "Four clips, silent and narrated, each with its hash.",
+   "source": "WS 60c6d64"
+  },
+  {
+   "t": "2026-12-07T07:00Z",
+   "headline": "07:00. The critic passes the deck.",
+   "subline": "Release candidate 3: the version for Dinis.",
+   "source": "WS 0910bc0, c27c910; SF 8d1191f"
+  },
+  {
+   "t": "2026-12-07T07:59Z",
+   "headline": "Delivered before 08:00. Nothing public.",
+   "subline": "The night's loops end on time.",
+   "source": "Site__Agent__Conductor services/now.md ~07:59 line; WS now.md 08:01Z line"
+  },
+  {
+   "t": "2026-12-07T11:11Z",
+   "headline": "Morning. Dinis tests it himself.",
+   "subline": "His details on the deck, a Keynote copy, a social pack.",
+   "source": "WS 651da19 (11:11), 1c7df93 (11:37, 'Dinis's Keynote tests'), 903a360 (12:07)"
+  },
+  {
+   "t": "2026-12-07T12:25Z",
+   "headline": "In his words:",
+   "subline": "\"I just signed it off, because I already sent the emails for final review.\"",
+   "source": "Dinis in cl-4.services.conductor's session, ~12:25 UTC, verbatim in Site__Agent__Conductor services/now.md; not yet recorded as a sign-off on the board"
+  }
+ ]
+}
