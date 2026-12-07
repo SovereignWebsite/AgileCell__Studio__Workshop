@@ -44,8 +44,8 @@ M = [
  ['2026-12-07T03:27Z', 'The maker starts: brief, player, clip 3', 'Workshop d51aaf3', 'Workshop research/f0021-journey.md'],
  ['2026-12-07T03:39Z', 'Deck v0.1 shown to Dinis', 'Workshop e825983', SF + ' phase_history 3'],
  ['2026-12-07T03:57Z', 'Top priority for the Factory', 'Dinis, in the maestro\'s session', SF + ' feedback 2'],
- ['2026-12-07T04:04Z', 'Both cells, many agents', 'Dinis; 11 seats started 04:06 to 04:12', SF + ' feedback 3'],
- ['2026-12-07T04:38Z', 'Usage limit: every session stops', 'the account\'s 5-hour cap, about 04:38', CN + ' (~05:43 entry)'],
+ ['2026-12-07T04:04Z', 'Both cells, many agents', 'a dozen new seats; their keys land 03:58 to 04:09', SF + ' feedback 3; Workshop productions/black-hat/TEAM.md'],
+ ['2026-12-07T04:38Z', 'Usage limit: every session stops', 'no commit in these repositories from 04:26 to 05:41', CN + ' (~05:43 entry); git log'],
  ['2026-12-07T05:40Z', 'The limit resets; the team resumes', 'resumed lean before 08:00', CN + ' (~05:43 entry)'],
  ['2026-12-07T06:19Z', 'Critic passes the four final clips', 'byte-identical re-render, OCR clean; RC1 built', SF + ' phase_history 4'],
  ['2026-12-07T06:21Z', 'RC1 stored in the vault', 'vthdr7iw editor/rc1-e0d3442/', SF + ' phase_history 5'],
@@ -54,9 +54,13 @@ M = [
  ['2026-12-07T07:59Z', 'RC3 delivered for Dinis\'s review', 'critic passed; nothing public', CN + ' (~07:59 entry)'],
  ['2026-12-07T11:21Z', 'RC4: speakers, Dinis\'s song, Keynote', 'built at his word, 11:07 to 11:20', 'Workshop productions/black-hat/final/MANIFEST.md'],
  ['2026-12-07T12:00Z', 'Social pack for the social team', 'six clips, landscape and portrait', 'Workshop productions/black-hat/final/MANIFEST.md'],
- ['2026-12-07T12:25Z', '"I already sent the emails for final review"', 'Dinis, in the services conductor\'s session', CN + ' (~12:25 entry)'],
+ ['2026-12-07T12:25Z', 'In his words: emails sent for final review', 'Dinis, about 12:25, in the services conductor\'s session', CN + ' (~12:25 entry)'],
 ]
 M = [{'t': ts(m[0]), 'title': m[1], 'sub': m[2], 'source': m[3]} for m in M]
-json.dump({'made': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'window': [ts(T0), ts(T1)], 'repos': repos, 'agents': A, 'commits': C, 'steps': steps, 'milestones': M}, open(OUT, 'w'), separators=(',', ':'))
+# captions: the journalist's sourced beats (productions/delivery-sites/end-to-end/journalist-caption-beats.json), without the optional one
+BEATS = os.environ.get('BEATS'); B = []
+if BEATS and os.path.exists(BEATS):
+    B = [{'t': ts(b['t']), 'headline': b['headline'], 'subline': b['subline'], 'source': b['source']} for b in json.load(open(BEATS))['beats'] if not b.get('optional')]
+json.dump({'made': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'window': [ts(T0), ts(T1)], 'repos': repos, 'agents': A, 'commits': C, 'steps': steps, 'milestones': M, 'beats': B}, open(OUT, 'w'), separators=(',', ':'))
 print(len(C), 'commits', len(A), 'agents', len(repos), 'repos', len(steps), 'steps', len(M), 'milestones')
 print([(a['id'], a['cell'], a['n']) for a in A])

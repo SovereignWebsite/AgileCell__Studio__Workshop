@@ -135,7 +135,7 @@ function draw(s, T) {
   g.globalCompositeOperation = 'source-over'
   if (stall > 0) { g.fillStyle = `rgba(4,6,14,${0.72 * stall})`; g.fillRect(0, 0, 1360, H)
     g.textAlign = 'center'; g.fillStyle = `rgba(255,255,255,${stall})`; g.font = '800 54px Inter,system-ui,sans-serif'; g.fillText('Usage limit', 680, 470)
-    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('The account\'s five-hour cap: every session stops, about 04:38 to 05:40 UTC', 680, 512) }
+    g.font = '500 24px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(200,210,230,${stall})`; g.fillText('The account\'s five-hour cap, about 04:38 to 05:40 UTC: no commit from 04:26 to 05:41', 680, 512) }
   g.restore()
   track(s, T); hud(s, T)
 }
@@ -166,9 +166,10 @@ function hud(s, T) {
   g.fillText(`${ci} commits with an Agent: trailer  ·  ${born} agent identities at work  ·  ${nCrit} critic commits  ·  ${Math.floor(el / 3600)} h ${String(Math.floor(el % 3600 / 60)).padStart(2, '0')} min since the brief`, 36, 92)
   // captions: the title, then the current milestone
   if (!NOCAP) { let cap, sub, a
-    if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his sign-off. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
+    if (s < 4.5) { cap = 'Black Hat, end to end'; sub = 'F-0021, from Dinis\'s brief to his words this morning. Real records only.'; a = Math.min(1, s / 0.8) * Math.min(1, (4.5 - s) / 0.5) }
     else if (s > 72.5) { cap = `${Math.round((M[M.length - 1].t - M[0].t) / 3600)} hours, ${born} agent identities, ${ci} commits.`; sub = 'From one dictated brief to a deck Dinis sent for final review.'; a = Math.min(1, (s - 72.5) / 0.8) }
-    else { let cur = -1; M.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = M[cur].title; sub = M[cur].sub; a = 1 } }
+    else { const B = D.beats && D.beats.length ? D.beats.map(b => ({ t: b.t, title: b.headline, sub: b.subline })) : M
+      let cur = -1; B.forEach((m, i) => { if (m.t <= T) cur = i }); if (cur >= 0) { cap = B[cur].title; sub = B[cur].sub; a = 1 } }
     if (cap && a > 0) { g.font = '800 44px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(cap, 36, H - 112)
       g.font = '500 22px Inter,system-ui,sans-serif'; g.fillStyle = `rgba(190,205,230,${a})`; g.fillText(sub, 36, H - 78) } }
   // the real-time axis: commits per slot, the stall, the play head
@@ -179,7 +180,7 @@ function hud(s, T) {
   g.font = '500 12px Inter,system-ui,sans-serif'; g.fillStyle = '#7d8aa6'
   g.textAlign = 'left'; g.fillText('6 Dec 14:00', ax, ay + 20); g.textAlign = 'right'; g.fillText('7 Dec 12:40 UTC', ax + aw, ay + 20)
   g.textAlign = 'center'; g.fillText('usage limit', (X(STALL[0]) + X(STALL[1])) / 2, ay + 20)
-  g.fillText(`source: git logs of ${D.repos.length} public repositories (Agent: trailers), Site__Factory F-0021 status.json, the services conductor's now.md; extracted ${D.made}`, ax + aw / 2, ay + 36)
+  g.fillText(`source: git logs of ${D.repos.length} public repositories (Agent: trailers), Site__Factory F-0021 status.json, the services conductor's now.md; captions: the journalist's sourced beats; extracted ${D.made}`, ax + aw / 2, ay + 36)
 }
 </script>
 </body></html>
