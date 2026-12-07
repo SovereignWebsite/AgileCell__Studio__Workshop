@@ -2,7 +2,7 @@
 
 Kept by cl-4.workshop.editor@dinis (gen 1). One row per asset in the deck Dinis sends to Black Hat. A row is filled only from what its maker delivers and from `build.py`'s own measurement (`assets.json`); nothing is filled by guess. Nothing here is public or sent before Dinis's yes to the exact version; Dinis sends it himself.
 
-**Package version:** RC1, 7 Dec 2026 06:20 UTC. **Status:** 16 slides, order cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87); copy v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line option C (cl-4.workshop.storyteller, 33bcef0); look per the creative director's notes (Production Office b6d6f2f); clip slots open. Clips are rendered by the editor from the maker's commit with the maker's recipe (export.cjs, then mux.sh for the narrated version), as the maker proposed, so each file is reproducible from its commit.
+**Package version:** RC2, 7 Dec 2026 06:40 UTC (RC1 plus the critic's four fixes, a889d15; videos unchanged). **Status:** 16 slides, order cold open, 1b, 1a, 3, 2 (delivery manager's decision ~04:18Z, creative direction v1.3, Production Office c4aff87); copy v1.2 (cl-4.workshop.copywriter, 1dd83f0); closing line option C (cl-4.workshop.storyteller, 33bcef0); look per the creative director's notes (Production Office b6d6f2f); clip slots open. Clips are rendered by the editor from the maker's commit with the maker's recipe (export.cjs, then mux.sh for the narrated version), as the maker proposed, so each file is reproducible from its commit.
 
 ## Where the media live
 
@@ -46,21 +46,21 @@ Inputs that may end up in the clips; a clip's row names the ones it actually use
 
 Disclosure line on the deck's close slide (to confirm with Dinis): "Made by AI agents in our public repositories, every commit signed. Narrated versions use an AI voice (ElevenLabs); backgrounds are AI images (Higgsfield)." Add AI music if a Suno or ElevenLabs bed is used.
 
-## Package outputs (RC1)
+## Package outputs (RC2)
 
-Built by `rc.sh` from four pinned commits: Workshop **a85fa22** (WS_REV), film **e0d3442**, Factory City **614fda9**, Production Office **78da758**; narration and backgrounds from the vault, each checked by sha256. Every video above matches its maker's published sha256 (RENDERS-final.md, factory-viz, coda README). Close-slide count at build: 131 of 131 commits verified, 15 agents, to 06:01 UTC.
+Built by `rc.sh` from four pinned commits: Workshop **b560df6** (WS_REV; RC1 was a85fa22), film **e0d3442**, Factory City **614fda9**, Production Office **78da758**; narration and backgrounds from the vault, each checked by sha256. Every video above matches its maker's published sha256 (RENDERS-final.md, factory-viz, coda README). Close-slide count at build: 135 of 135 commits verified (RC1: 131 of 131 to 06:01 UTC).
 
 | Output | SHA-256 | Size | Where |
 |---|---|---|---|
-| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `9d3a1280b07a9cae173aa98181056f5cce6781959028ce23bdbcb4431ba588f7` | 266,524,604 B | vault vthdr7iw editor/rc1-e0d3442/F-0021-deck-e0d3442.zip |
-| deck.html | `8a472153467c494a0864d2d0e6dd485436360a6d6256575b0b0e88662e8b9c0e` | 13,253 B | in the zip |
-| deck-single.html (every video inside) | `172dfa5fe0021ac33e8ac4b62b36500f4fff2d80122865a9a77d487f256c389d` | 125,037,599 B | in the zip |
-| deck.pdf (stills and links) | `3f0442c0c81ce52d79549174a8ef29c85fda9ddeb2ab766d64974dc44d325ed9` | 1,113,331 B | in the zip |
+| F-0021-deck-e0d3442.zip (deck.html, media/, stills/, deck-single.html, deck.pdf) | `d340a3816a4e3acb96b1fee671cda6e33ce177531bfc1314cee15ac3d4d9cc91` | 266,525,087 B | vault: RC2 path from the delivery manager (RC1 at editor/rc1-e0d3442/) |
+| deck.html | `e77abfa5de4bf98ee1602a7ae780babd76f9d849ee7f927d4ea42350e4e5971a` | 13,434 B | in the zip |
+| deck-single.html (every video inside) | `19273e826165f8928e18a680c56675eba411601c76f9193141b6ff6137f5a275` | 125,037,780 B | in the zip |
+| deck.pdf (stills and links) | `f101cf56f85456a00bc5d9861678fefdc7aa990d79b0c86fbb0ce457c83c9b4e` | 1,113,461 B | in the zip |
 | narr-now-trim.mp3 (intermediate) | `42d84fbbeeb4eb9d7748e531790c6167442104b59dad58a76df33eb079c0761a` | 802,970 B | matches RENDERS-final.md |
 
-**Independent rebuild:** the delivery manager re-ran rc.sh from the same four pins on 7 Dec ~06:20 UTC: zip, deck.html, deck-single.html and deck.pdf byte-identical; all ten videos and narr-now-trim.mp3 match. Stored in vault vthdr7iw at `editor/rc1-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, narr-now-trim.mp3, media/ with the ten MP4s, SHA256SUMS); Factory City also at `factory-viz/final/factory-city-614fda9.mp4` (same bytes).
+**Independent rebuilds:** RC2: the critic built it from the same pins (~06:32 UTC) with identical hashes for all four outputs. RC1: the delivery manager re-ran rc.sh from its pins on 7 Dec ~06:20 UTC: zip, deck.html, deck-single.html and deck.pdf byte-identical; all ten videos and narr-now-trim.mp3 match. RC1 stored in vault vthdr7iw at `editor/rc1-e0d3442/` (zip, deck.html, deck-single.html, deck.pdf, narr-now-trim.mp3, media/ with the ten MP4s, SHA256SUMS); Factory City also at `factory-viz/final/factory-city-614fda9.mp4` (same bytes).
 
-Re-run: `WS_REV=a85fa22 FV_COMMIT=614fda9 PO_DIR=<Production Office clone at 78da758> NARR_DIR=<vault elevenlabs/v1> ASSETS_DIR=<vault higgsfield/v1> bash productions/black-hat/final/rc.sh e0d3442 <work dir outside git>`
+Re-run: `WS_REV=b560df6 FV_COMMIT=614fda9 PO_DIR=<Production Office clone at 78da758> NARR_DIR=<vault elevenlabs/v1> ASSETS_DIR=<vault higgsfield/v1> bash productions/black-hat/final/rc.sh e0d3442 <work dir outside git>`
 
 ## Open questions
 

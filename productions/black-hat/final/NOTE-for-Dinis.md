@@ -1,8 +1,8 @@
-# F-0021 final deck: note for Dinis (RC1)
+# F-0021 final deck: note for Dinis (RC2)
 
-## Where to watch (RC1, 06:20 UTC, 7 Dec)
+## Where to watch (RC2, 06:40 UTC, 7 Dec)
 
-**In the editor's session** (cl-4.workshop.editor, session_015gaHdaAhE2jDMjQbt41Hid): the RC1 package (zip), sent 06:20 UTC; unzip and open deck.html, or open deck-single.html (one file, every video inside), or deck.pdf. Earlier previews (05:53 UTC) are the v0.2 clips; RC1 replaces them.
+**In the editor's session** (cl-4.workshop.editor, session_015gaHdaAhE2jDMjQbt41Hid): the RC2 package (zip), sent 06:40 UTC (RC1 at 06:20; RC2 adds the critic's four small fixes, same videos); unzip and open deck.html, or open deck-single.html (one file, every video inside), or deck.pdf. Earlier previews (05:53 UTC) are the v0.2 clips; RC2 replaces them.
 
 | Video | Version | Length | sha256 (first 16), narrated / silent | Vault vthdr7iw (private; no share links, as vault links carry a key) |
 |---|---|---|---|---|
@@ -17,10 +17,10 @@ Each file was rendered by the editor from its maker's commit and matches the sha
 
 ## The version to approve
 
-- Workshop commit: `a85fa22` (deck source, productions/black-hat/final/)
+- Workshop commit: `b560df6` (deck source, productions/black-hat/final/)
 - Maker's film commit: `e0d3442`; Factory City commit: `614fda9`; Production Office commit (coda film): `78da758`
-- Package: `F-0021-deck-e0d3442.zip` (267 MB), sha256 `9d3a1280b07a9cae173aa98181056f5cce6781959028ce23bdbcb4431ba588f7`; inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
-- Rebuilt independently by the delivery manager from the same commits: byte-identical. Stored in vault vthdr7iw at editor/rc1-e0d3442/ (package, deck files, the ten videos, SHA256SUMS).
+- Package: `F-0021-deck-e0d3442.zip` (267 MB), sha256 `d340a3816a4e3acb96b1fee671cda6e33ce177531bfc1314cee15ac3d4d9cc91`; inside: deck.html with media/ (open deck.html in a browser, no network needed), deck-single.html (one file, every video inside, 125 MB), deck.pdf (stills and links, 1.1 MB).
+- Rebuilt independently by the critic from the same commits: byte-identical. (RC1 was also rebuilt byte-identical by the delivery manager and stored at vault editor/rc1-e0d3442/.)
 
 ## What is in it (17 slides)
 
@@ -48,7 +48,7 @@ Keys: arrows to move, P or a click to play a clip full screen, F for full screen
 
 1. The speakers slide still shows two placeholders: your role line, and the second speaker's (never named in our files).
 2. All four clips play narrated (AI voice, ElevenLabs "Artaius", a synthetic voice), for one consistent sound across the set; each silent version is linked under it so you can switch on stage. The delivery manager's choice, yours to change. No music bed is in yet (Suno takes await your pick).
-3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: 131 of 131, 15 agents, to 06:01 UTC. Wider, the journalist found 144 of 146 commits in both cells since 03:20 verify; the other two (33a9694, b0e2331) are outside the deck's folders and carry good signatures from the delivery manager's earlier key, no longer published.
+3. The close slide's count is of every commit in this deck's folders, in both cells, each verified against its agent's published key: 135 of 135. Wider, the journalist found 144 of 146 commits in both cells since 03:20 verify; the other two (33a9694, b0e2331) are outside the deck's folders and carry good signatures from the delivery manager's earlier key, no longer published.
 4. History: six AI audio files (7acbe64) and eight background images (f075474, 85a0b77) were committed to the public Workshop repository earlier tonight and then removed from the tree; they remain in its history. Rewriting that history is your call.
 5. Open claims rows (the maker owns CLAIMS.md): none known; the critic's last three items were closed by the maker (73ecb43, 1a4d923).
 
