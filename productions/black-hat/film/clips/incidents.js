@@ -138,7 +138,7 @@ CLIP('incidents', {
             g.strokeStyle = cols[i]; g.globalAlpha = da * k; g.beginPath(); g.arc(cx, cy, R, a0, lerp(a0, a1, k)); g.stroke(); g.restore();
             const am = (a0 + a1) / 2;
             text(levels[i][0], cx + Math.cos(am) * R, cy + Math.sin(am) * R + 9, { size: 24, face: 'm', weight: 600, color: '#0b1226', align: 'center', alpha: da * k });
-            text(levels[i][1], cx + Math.cos(am) * (R + 62), cy + Math.sin(am) * (R + 62) + 8, { size: 22, weight: 600, color: C.text, align: 'center', alpha: da * k * .9 });
+            text(levels[i][1], cx + Math.cos(am) * (R + 80), cy + Math.sin(am) * (R + 70) + 8, { size: 24, weight: 600, color: C.text, align: 'center', alpha: da * k * .9 });
           }
           text(label, cx, cy - 34, { size: 40, weight: 800, face: 'd', align: 'center', alpha: da });
           text(sub, cx, cy + 16, { size: 26, weight: 500, color: C.mute, align: 'center', maxW: 380, alpha: da });
@@ -202,7 +202,7 @@ CLIP('incidents', {
             g.restore();
           });
           const pk = out(seg(t, 48.5, 49.6));
-          card(1150, 470, 500, 360, { alpha: ba * pk, stroke: C.mint, r: 18 });
+          card(1150, 470, 600, 360, { alpha: ba * pk, stroke: C.mint, r: 18 });
           icon('doc', 1210, 530, 52, C.mint, ba * pk);
           text('Agent Behaviour Policy', 1250, 542, { size: 32, weight: 800, face: 'd', alpha: ba * pk });
           const rows = ['the task', 'what its grants reach', 'what holds each row of the gap', 'the safeguards in force'];

@@ -48,9 +48,9 @@ CLIP('superpower', {
         const laws = ['NIS2', 'Cyber Resilience Act', 'AI Act'];
         laws.forEach((l, i) => {
           const at = T0 + .5 + i * .35, la = Math.min(a, win(t, at, T1)), dy = (1 - out(seg(t, at, at + .5))) * -40;
-          card(160, 290 + i * 120 + dy, 420, 96, { alpha: la, fill: '#e9ecf3', stroke: '#c5cbe0', r: 8 });
-          icon('doc', 205, 338 + i * 120 + dy, 40, '#2a2f4a', la);
-          text(l, 245, 350 + i * 120 + dy, { size: 32, weight: 800, face: 'd', color: '#141a33', alpha: la });
+          card(160, 290 + i * 120 + dy, 420, 96, { alpha: la, fill: 'rgba(255,191,71,.08)', stroke: C.amber, lw: 3, r: 8 });
+          icon('doc', 205, 338 + i * 120 + dy, 40, C.amber, la);
+          text(l, 245, 350 + i * 120 + dy, { size: 32, weight: 800, face: 'd', color: C.text, alpha: la });
         });
         text('published once, flat,', 160, 700, { size: 32, weight: 600, alpha: win(t, T0 + 1.8, T1) });
         text('the same for everyone', 160, 742, { size: 32, weight: 600, alpha: win(t, T0 + 1.8, T1) });
@@ -59,15 +59,15 @@ CLIP('superpower', {
         firms.forEach((f, i) => {
           const x = 760 + (i % 4) * 280, y = 330 + Math.floor(i / 4) * 230, at = T0 + 2.2 + i * .18;
           const fa = Math.min(a, win(t, at, T1));
-          line(580, 430, x, y + 60, { color: 'rgba(255,191,71,.25)', lw: 2, k: out(seg(t, at, at + .5)), alpha: fa });
+          line(580, 430, x, y + 60, { color: 'rgba(255,191,71,.55)', lw: 3, k: out(seg(t, at, at + .5)), alpha: fa });
           card(x, y, 250, 180, { alpha: fa });
           icon('q', x + 125, y + 60, 50, C.amber, fa * (.6 + .4 * Math.sin(t * 2.4 + i)));
-          text(f, x + 125, y + 140, { size: 22, weight: 600, align: 'center', maxW: 220, alpha: fa });
+          text(f, x + 125, y + 136, { size: 26, weight: 600, align: 'center', maxW: 230, lh: 1.1, alpha: fa });
         });
         text('Every company works out alone what applies, and then proves it.', 760, 860, { size: 30, weight: 600, maxW: 1100, alpha: win(t, T0 + 4.4, T1) });
         const da = win(t, T0 + 5.6, T1);
         text('around *100* tech-focused laws · over *270* regulators', 760, 930, { size: 28, face: 'm', weight: 500, acc: C.amber, color: C.mute, alpha: da });
-        text("Draghi report, September 2024, as reported by Legal Dive", 760, 972, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: da * .8 });
+        text("Draghi report, September 2024, as reported by Legal Dive", 760, 972, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: da * .8 });
       }
     }
 
@@ -91,13 +91,13 @@ CLIP('superpower', {
       if (a > 0) {
         text('An *Agile Cell* can carry a requirement', 160, 200, { size: 62, weight: 800, face: 'd', acc: C.magenta, alpha: win(t, T0 + .1, T1), rise: 20 });
         // the cell
-        const cx = 420, cy = 590, R = 210, ck = out(seg(t, T0 + .5, T0 + 1.5));
+        const cx = 420, cy = 610, R = 250, ck = out(seg(t, T0 + .5, T0 + 1.5));
         g.save(); g.globalAlpha = a * ck; g.strokeStyle = C.magenta; g.lineWidth = 4; g.fillStyle = 'rgba(216,30,191,.08)';
         g.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 6 + i * Math.PI / 3; g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(an) * R * ck, cy + Math.sin(an) * R * ck); } g.closePath(); g.fill(); g.stroke(); g.restore();
         const parts = [['one job', -1, -1], ['a behaviour policy', 1, -1], ['a person who owns it', -1, 1], ['evidence, left as it works', 1, 1]];
         parts.forEach(([p, sx, sy], i) => {
           const pa = Math.min(a, win(t, T0 + 1.3 + i * .35, T1));
-          text(p, cx + sx * 0, cy - 75 + i * 52, { size: 28, weight: 600, align: 'center', color: i === 2 ? C.amber : C.text, alpha: pa });
+          text(p, cx + sx * 0, cy - 66 + i * 50, { size: 27, weight: 600, align: 'center', color: i === 2 ? C.amber : C.text, alpha: pa });
         });
         // the CRA reporting cell, as a pipeline
         text("A SKETCH · THE CYBER RESILIENCE ACT'S VULNERABILITY REPORTING", 760, 330, { size: 22, face: 'm', weight: 600, color: C.mute, alpha: win(t, T0 + 2.6, T1) });
@@ -116,8 +116,8 @@ CLIP('superpower', {
           text(s, 860, y + 52, { size: 28, weight: last ? 700 : 500, maxW: 760, alpha: sa });
           icon('sign', 1715, y + 42, 32, C.mint, Math.min(sa, win(t, at + .4, T1)) * (last ? 0 : 1));
         });
-        text('each step a signed commit', 1760, 930, { size: 22, face: 'm', weight: 500, color: C.mint, align: 'right', alpha: win(t, T0 + 6, T1) });
-        text('Reporting obligations since 11 September 2026 · in full from 11 December 2027 · we have not built this cell', 160, 990, { size: 21, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 6.5, T1) });
+        text('each step a signed commit', 1760, 930, { size: 26, face: 'm', weight: 500, color: C.mint, align: 'right', alpha: win(t, T0 + 6, T1) });
+        text('Reporting obligations since 11 September 2026 · in full from 11 December 2027 · we have not built this cell', 160, 990, { size: 24, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 6.5, T1) });
       }
     }
 
@@ -142,16 +142,20 @@ CLIP('superpower', {
         tgt.forEach(([n, s, x, y], i) => {
           const at = T0 + 4.0 + i * .5, ta = Math.min(a, win(t, at, T1));
           line(cx, cy, x, y, { color: C.magenta, lw: 4, k: out(seg(t, at, at + .6)), alpha: ta });
-          card(x - 200, y - 55, 400, 110, { alpha: ta, stroke: C.magenta });
+          card(x - 220, y - 55, 440, 110, { alpha: ta, stroke: C.magenta });
           text(n, x, y - 8, { size: 32, weight: 800, face: 'd', align: 'center', alpha: ta });
-          text(s, x, y + 30, { size: 20, weight: 500, color: C.mute, align: 'center', alpha: ta });
+          text(s, x, y + 32, { size: 22, weight: 500, color: C.mute, align: 'center', alpha: ta });
         });
+        line(560, 300 + 4 * 105, cx - 180, cy, { color: C.tealhi, lw: 3, dash: [10, 10], k: out(seg(t, T0 + 3.2, T0 + 4.0)), alpha: oa });
         glow(cx, cy, 200, 'rgba(216,30,191,.5)', oa);
         card(cx - 180, cy - 60, 360, 120, { alpha: oa, fill: '#1a0b1c', stroke: '#fff', lw: 3 });
         text('signed commits with a', cx, cy - 8, { size: 26, weight: 700, align: 'center', alpha: oa });
         text('required review', cx, cy + 26, { size: 26, weight: 700, align: 'center', alpha: oa });
         text('One node, three edges, *one piece of evidence*.', 1250, 990, { size: 34, weight: 700, align: 'center', acc: C.magenta, alpha: win(t, T0 + 6.2, T1) });
-        pill('our AI Act graph: 1,523 nodes', 1580, 250, { size: 22, color: C.tealhi, alpha: win(t, T0 + 7, T1), align: 'center' });
+        const na = win(t, T0 + 7, T1);
+        card(1440, 118, 360, 132, { alpha: na, stroke: C.tealhi, r: 16 });
+        H.odo('1,523', 1470, 196, { size: 64, weight: 800, face: 'd', color: C.tealhi, alpha: na }, seg(t, T0 + 7, T0 + 7.8));
+        text('nodes in our AI Act graph', 1470, 234, { size: 24, weight: 600, color: C.mute, alpha: na });
       }
     }
 

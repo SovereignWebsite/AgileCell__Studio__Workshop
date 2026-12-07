@@ -200,9 +200,26 @@ discuss('Who is responsible? How do we audit?',
          'Could a published behaviour policy, beside the vendor\'s prompt, become something a buyer asks for?'],
         'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
 
-# Topic 2
-section(3, "Regulation is Europe's superpower", 'And now it can scale', 'Clip 2 follows (66 s). Source: regulation-is-europes-superpower.')
-video('superpower', "Clip 2, 60 seconds, silent. The Brussels effect (Anu Bradford, 2020); around 100 tech-focused laws and over 270 regulators "
+# Topic 3 (played third, before topic 2; storyteller review v1)
+section(3, 'Classifying AI control incidents', "OpenAI and MITRE's draft, tested on our own cases",
+        'Clip 3 follows (63 s). Source: classifying-our-own-control-incidents, see-the-storm-coming.')
+video('incidents', 'Clip 3, 63 s. OpenAI, with MITRE, published the draft framework v0.1 on 16 November; the incident test '
+      '(1a and 1b, then 2 or 3); findings, events, suspected incidents, blocked attempts, near misses; actual and potential impact, L1 Low to '
+      'L5 Critical, never added; four of our cases (our reading, not the authors\'); see the storm coming: P3s as P1s.')
+discuss('From post-mortem to forecast',
+        ['Is a rule kept only by the agent a control boundary?',
+         'Write the scope down before, not reconstruct it after: an Agent Behaviour Policy.',
+         'The real major incident is the one you did not see coming.',
+         '[your points]'],
+        ['[The co-presenter\'s view]',
+         '',
+         'Questions from the article to explore:',
+         'Disclosure for agents: what does coordinated disclosure look like for an agent whose reach is bigger than its mandate?'],
+        'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
+
+# Topic 2 (played fourth: its last line calls back to clip 3; storyteller review v1)
+section(4, "Regulation is Europe's superpower", 'And now it can scale', 'Clip 2 follows (66 s). Source: regulation-is-europes-superpower.')
+video('superpower', "Clip 2, 66 s. The Brussels effect (Anu Bradford, 2020); around 100 tech-focused laws and over 270 regulators "
       '(Draghi report, September 2024, as reported by Legal Dive); the CRA reporting cell is a sketch, not built; CRA reporting obligations since '
       '11 September 2026, in full from 11 December 2027; our AI Act graph has 1,523 nodes.')
 discuss('Making regulation scale',
@@ -215,23 +232,6 @@ discuss('Making regulation scale',
          'Questions from the article to explore:',
          'Where should the graph live, and who signs it?',
          'What counts as evidence? Who owns the one-way doors? How do small companies get this?'],
-        'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
-
-# Topic 3
-section(4, 'Classifying AI control incidents', "OpenAI and MITRE's draft, tested on our own cases",
-        'Clip 3 follows (63 s). Source: classifying-our-own-control-incidents, see-the-storm-coming.')
-video('incidents', 'Clip 3, about 63 seconds, silent. OpenAI, with MITRE, published the draft framework v0.1 on 16 November; the incident test '
-      '(1a and 1b, then 2 or 3); findings, events, suspected incidents, blocked attempts, near misses; actual and potential impact, L1 Low to '
-      'L5 Critical, never added; four of our cases (our reading, not the authors\'); see the storm coming: P3s as P1s.')
-discuss('From post-mortem to forecast',
-        ['Is a rule kept only by the agent a control boundary?',
-         'Write the scope down before, not reconstruct it after: an Agent Behaviour Policy.',
-         'The real major incident is the one you did not see coming.',
-         '[your points]'],
-        ['[The co-presenter\'s view]',
-         '',
-         'Questions from the article to explore:',
-         'Disclosure for agents: what does coordinated disclosure look like for an agent whose reach is bigger than its mandate?'],
         'Placeholder for the conversation. Left: Dinis. Right: the co-presenter, to fill in.')
 
 # Close

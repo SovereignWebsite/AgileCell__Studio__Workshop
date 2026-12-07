@@ -106,10 +106,11 @@ CLIP('governing', {
         g.save(); g.globalAlpha = a * mk; g.fillStyle = '#0b1a2a'; g.strokeStyle = C.tealhi; g.lineWidth = 4;
         g.beginPath(); g.ellipse(cx - 120, cy + 70, 140 * mk, 110 * mk, 0, 0, 7); g.fill(); g.stroke(); g.restore();
         text('MANDATE', cx - 120, cy + 60, { size: 28, face: 'm', weight: 600, color: C.tealhi, align: 'center', alpha: a * mk });
-        text('what it was asked', cx - 120, cy + 100, { size: 22, weight: 500, color: C.text, align: 'center', alpha: a * mk });
+        text('what it was asked', cx - 120, cy + 100, { size: 26, weight: 500, color: C.text, align: 'center', alpha: a * mk });
         text('REACH', cx + 200, cy - 190, { size: 28, face: 'm', weight: 600, color: C.magenta, align: 'center', alpha: a * rk });
-        text('what its keys and tools can do', cx + 200, cy - 150, { size: 22, weight: 500, align: 'center', alpha: a * rk });
-        text('the gap is where the risk lives', cx + 170, cy + 190, { size: 28, weight: 700, color: C.text, align: 'center', alpha: Math.min(a, gk) });
+        text('what its keys and tools can do', cx + 200, cy - 150, { size: 28, weight: 500, align: 'center', alpha: a * rk });
+        card(cx + 60, cy + 40, 340, 104, { alpha: Math.min(a, gk), fill: 'rgba(0,0,0,.78)', stroke: C.magenta, r: 14 });
+        text('the gap is where\nthe risk lives', cx + 230, cy + 84, { size: 32, weight: 800, face: 'd', color: C.text, align: 'center', lh: 1.1, alpha: Math.min(a, gk) });
         // the example
         const ea = win(t, T0 + 4.6, T1);
         text('Our own site factory', 160, 380, { size: 30, face: 'm', weight: 600, color: C.mute, alpha: ea });
@@ -193,13 +194,13 @@ CLIP('governing', {
         text('It caught a cost line under-reported by more than a third.', 160, 870, { size: 24, weight: 500, color: C.mute, maxW: 680, alpha: 0 });
         // right: no deny button
         const ra2 = win(t, T0 + 4.0, T1);
-        text('THERE IS NO DENY BUTTON', 580, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
+        text('THERE IS NO DENY BUTTON', 160, 300, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: ra2 });
         const doors = [['Accept', 'for a stated interval', C.amber], ['Fund', 'the work that reduces it', C.tealhi], ['Fix', 'so it stops being true', C.mint]];
         doors.forEach(([d, sub, col], i) => {
-          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 580 + i * 260;
+          const at = T0 + 4.3 + i * .35, da = Math.min(a, win(t, at, T1)), x = 160 + i * 260;
           card(x, 340, 240, 170, { alpha: da, bar: col });
           text(d, x + 30, 410, { size: 40, weight: 800, face: 'd', color: col, alpha: da });
-          text(sub, x + 30, 452, { size: 22, weight: 500, color: C.mute, maxW: 190, alpha: da });
+          text(sub, x + 30, 452, { size: 26, weight: 500, color: C.mute, maxW: 200, lh: 1.15, alpha: da });
         });
         // floors: silence escalates
         const floors = ['the agent', 'its operator', 'the business owner', 'the C-level'];
@@ -207,11 +208,11 @@ CLIP('governing', {
         floors.forEach((f, i) => {
           const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 5.2 + i * .15, T1));
           const lit = up * 4 > i;
-          card(580, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
-          text(f, 610, y, { size: 24, weight: 600, alpha: fa });
+          card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
+          text(f, 1030, y + 2, { size: 28, weight: 600, alpha: fa });
         });
-        line(1140, 880, 1140, 640, { color: C.amber, lw: 5, k: up, alpha: a });
-        text('Silence escalates.', 1170, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
+        line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
+        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 6.4, T1) });
       }
     }
 

@@ -60,6 +60,18 @@
   }
   function measure(str, o) { return Math.max(...layout(str, o).map((L) => L.w)); }
 
+  // Honest counter (designer fix G1): the number is always its final value; it rises into view
+  // behind a mask instead of counting up, so no paused or exported frame shows a wrong figure.
+  // Leave the counting to a chart beside it. k: 0 hidden, 1 fully shown.
+  function odo(str, x, y, o = {}, k = 1) {
+    const a = o.alpha == null ? 1 : o.alpha; if (a <= 0.001 || k <= 0) return;
+    if (k >= 1) { text(str, x, y, o); return; }
+    const size = o.size || 40, e = 1 - Math.pow(1 - k, 3);
+    g.save(); g.beginPath(); g.rect(0, y - size * 1.05, W, size * 1.35); g.clip();
+    text(str, x, y + (1 - e) * size * 1.1, { ...o, alpha: a * clamp(k * 2) });
+    g.restore();
+  }
+
   // ---------- shapes ----------
   function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function card(x, y, w, h, o = {}) {
@@ -161,7 +173,7 @@
   // ---------- player ----------
   const CLIPS = {};
   window.CLIP = (id, def) => { CLIPS[id] = def; };
-  const H = { W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
+  const H = { odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
   window.H = H;
 
   let clip = null, cur = 0;

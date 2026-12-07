@@ -281,8 +281,7 @@ CLIP('now', {
       const a = win(t, .2, 13.8);
       text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
       text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
-      const k = ease(seg(t, 3.2, 11)), n = Math.round(819 * k);
-      text(String(n), 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) });
+      H.odo('819', 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) }, seg(t, 3.2, 4.2));
       text('names in our public repositories', 1800, 920, { size: 30, weight: 600, align: 'right', alpha: win(t, 3.6, 13.8) });
       const legend = [['690 agents', C.tealhi], ['83 conductors', C.magenta], ['20 maestros', '#ffffff'], ['14 sub-agents', C.mint], ['7 outside models', C.lilac], ['5 panel members', C.amber]];
       legend.forEach(([s, c], i) => {
@@ -317,8 +316,8 @@ CLIP('now', {
     {
       const T0 = 25.5, T1 = 34.5, a = win(t, T0, T1);
       if (a > 0) {
-        text('*58* agile cells', 120, 150, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
-        text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 206, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
+        text('*58* agile cells', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.amber, alpha: win(t, T0, T1), rise: 20 });
+        text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
         const fa = win(t, T0 + 2.5, T1);
         text('median *7* members', 120, 950, { size: 34, weight: 700, acc: C.amber, alpha: fa });
         text('film cells lasted *one or two days*', 560, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
@@ -345,7 +344,7 @@ CLIP('now', {
         line(colX(97) - 3, 912, colX(97) - 3, 924, { color: C.magenta, lw: 3, alpha: sa });
         line(colX(251) + 3, 912, colX(251) + 3, 924, { color: C.magenta, lw: 3, alpha: sa });
         text('*155* role types (62%) are held by exactly one agent', colX(97), 890, { size: 32, weight: 700, acc: C.magenta, alpha: sa });
-        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 20, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
+        text('Shape drawn from the census counts; one light per agent.', 120, 1000, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 3.5, T1) });
         const pa = win(t, T0 + 4.2, T1);
         card(1240, 300, 560, 150, { alpha: pa, bar: C.amber });
         text('PrompTugal.news, 17 days', 1280, 350, { size: 24, face: 'm', weight: 600, color: C.amber, alpha: pa });
@@ -363,7 +362,7 @@ CLIP('now', {
           card(120, y, 780, 100, { alpha: ra, bar: C.mint });
           text(k, 160, y + 60, { size: 24, face: 'm', weight: 600, color: C.mint, alpha: ra });
           text(v, 330, y + 48, { size: 34, face: 'm', weight: 600, alpha: ra });
-          text(s, 330, y + 82, { size: 22, weight: 500, color: C.mute, alpha: ra });
+          text(s, 330, y + 84, { size: 24, weight: 500, color: C.mute, alpha: ra });
         });
         // one seat, eleven sessions
         const sa = win(t, T0 + 2.4, T1);
@@ -375,7 +374,7 @@ CLIP('now', {
           g.beginPath(); g.arc(cx, cy, 40 + s * 18, 0, 7); g.stroke(); g.restore();
         }
         text('one seat, *11* sessions', cx, cy + 290, { size: 34, weight: 800, face: 'd', align: 'center', acc: C.mint, alpha: sa });
-        text('the decisions seat on our core account: 10 keys retired, never deleted', cx, cy + 330, { size: 22, weight: 500, color: C.mute, align: 'center', maxW: 600, alpha: sa });
+        text('the decisions seat on our core account: 10 keys retired, never deleted', cx, cy + 330, { size: 26, weight: 500, color: C.mute, align: 'center', maxW: 640, alpha: sa });
         const ra2 = win(t, T0 + 5, T1);
         text('Recycled before *300,000* tokens: the seat lives in its repository, not in a conversation.', 120, 700, { size: 30, weight: 600, acc: C.mint, maxW: 820, alpha: ra2 });
         text('193 sessions on one account (30 Nov): 116 past 300k, 39 past 600k', 120, 820, { size: 24, face: 'm', weight: 500, color: C.mute, maxW: 840, alpha: win(t, T0 + 6, T1) });
@@ -396,17 +395,17 @@ CLIP('now', {
           line(cx, cy, x, y, { color: signed ? c : 'rgba(255,255,255,.15)', lw: signed ? 3 : 2, alpha: ra });
           g.save(); g.globalAlpha = ra; g.fillStyle = c; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.restore();
           if (signed) glow(x, y, 60, 'rgba(255,255,255,.5)', ra * (1 - seg(t, T0 + 1.8 + i * .9, T0 + 2.6 + i * .9)));
-          text(n, x, y + 46, { size: 22, weight: 600, align: 'center', alpha: ra });
+          text(n, x, Math.sin(an) < -.3 ? y - 34 : y + 50, { size: 26, weight: 600, align: 'center', alpha: ra });
           if (signed) icon('sign', x + 30, y - 26, 26, c, ra);
         });
         const lic = t > T0 + 5.6;
         const ag = win(t, T0 + .8, T1);
         g.save(); g.globalAlpha = ag; g.fillStyle = lic ? C.mint : '#3a3550'; g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.fill(); g.restore();
         if (lic) { glow(cx, cy, 160, 'rgba(95,240,196,.6)', ag * (1 - seg(t, T0 + 5.6, T0 + 7))); icon('key', cx, cy, 34, '#062', ag); }
-        text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 260, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
+        text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 300, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
         // the numbers
         const na = win(t, T0 + 6.4, T1), k = ease(seg(t, T0 + 6.4, T0 + 8));
-        text(String(Math.round(9 * k)), 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na });
+        H.odo('9', 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na }, k);
         text('licences to six agents, in the first 12.5 hours', 1330, 470, { size: 30, weight: 600, maxW: 480, alpha: na });
         text('every one with conditions · one withheld', 1330, 540, { size: 26, weight: 500, color: C.mute, maxW: 480, alpha: na });
         const ca = win(t, T0 + 8.4, T1);
