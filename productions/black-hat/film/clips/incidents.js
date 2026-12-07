@@ -225,12 +225,12 @@ CLIP('incidents', {
         const w = [['Yellow', '#ffd84a', 'take steps'], ['Amber', '#ffa23a', 'think about changing your plans'], ['Red', '#ff4d5e', 'take action now']];
         w.forEach(([n, col, s2], i) => {
           const at = T0 + 1.0 + i * .4, wa = Math.min(a, win(t, at, T1)), x = 160 + i * 300;
-          card(x, 360, 270, 150, { alpha: wa, fill: 'rgba(0,0,0,.4)', stroke: col, lw: 3 });
+          card(x, 360, 270, 190, { alpha: wa, fill: 'rgba(0,0,0,.4)', stroke: col, lw: 3 });
           icon('warn', x + 50, 410, 44, col, wa);
           text(n, x + 90, 422, { size: 34, weight: 800, face: 'd', color: col, alpha: wa });
           text(s2, x + 30, 472, { size: 25, weight: 600, maxW: 230, lh: 1.1, alpha: wa });
         });
-        text('Met Office impact-based warnings, since 2011', 160, 560, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 1.8, T1) });
+        text('Met Office impact-based warnings, since 2011', 160, 590, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 1.8, T1) });
         const pa = win(t, T0 + 2.4, T1);
         card(1100, 360, 660, 200, { alpha: pa, bar: C.magenta });
         text('I run *P3s as P1s*.', 1140, 430, { size: 44, weight: 800, face: 'd', acc: C.magenta, alpha: pa });
