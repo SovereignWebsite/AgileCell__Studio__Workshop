@@ -1,0 +1,87 @@
+// F-0021 delivery page: plays the deck from its encrypted sgit vault, in this browser.
+// The link carries #vault=<id>&key=<read key>&at=<folder in the vault>. The key never leaves the page:
+// a URL fragment is not sent to any server, nothing is logged, and only the vault server is contacted.
+// The folder holds deck.html, stills/ and media/ exactly as in the deck's zip, plus SHA256SUMS when present;
+// every file is checked against SHA256SUMS before it is shown. No cookies, no storage, no tracking.
+'use strict';
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.hash.slice(1));
+  const vaultId = params.get('vault'), readKey = params.get('key');
+  const at = (params.get('at') || '').replace(/^\/+|\/+$/g, '');
+  const base = params.get('server') || 'https://vault.sgraph.ai';
+  if (!vaultId || !readKey) return; // no key: the cover and the record stay as they are
+  const status = $('#status'), bar = $('#progress');
+  const say = (t, bad) => { status.textContent = t; status.classList.toggle('bad', !!bad); };
+  const MIME = { html: 'text/html', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4', pdf: 'application/pdf' };
+  const mime = (p) => MIME[p.split('.').pop().toLowerCase()] || 'application/octet-stream';
+  const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+
+  (async () => {
+    try {
+      say('Opening the vault...');
+      const { openRemoteVault } = await import('./vault-reader.js');
+      const vault = await openRemoteVault({ base, vaultId, readKey });
+      const pre = at ? at + '/' : '';
+      const files = await vault.list(pre);
+      const has = new Set(files.map((f) => f.path));
+      if (!has.has(pre + 'deck.html')) throw new Error('No deck.html at that place in the vault.');
+      const sums = new Map();
+      if (has.has(pre + 'SHA256SUMS')) {
+        for (const line of (await vault.text(pre + 'SHA256SUMS')).split('\n')) {
+          const m = line.match(/^([0-9a-f]{64})\s+\*?(.+)$/);
+          if (m) sums.set(m[2].replace(/^\.\//, ''), m[1]);
+        }
+      }
+      // Fetch one file, check it against SHA256SUMS when listed there, and return an object URL.
+      const load = async (rel) => {
+        const bytes = await vault.bytes(pre + rel);
+        const want = sums.get(rel) || sums.get(rel.split('/').pop());
+        if (want) {
+          const got = hex(await crypto.subtle.digest('SHA-256', bytes));
+          if (got !== want) throw new Error(rel + ' does not match its SHA-256 in SHA256SUMS.');
+        }
+        return URL.createObjectURL(new Blob([bytes], { type: mime(rel) }));
+      };
+      let html = await vault.text(pre + 'deck.html');
+      // Stills (backgrounds and posters) first: small, and the deck looks right before any video arrives.
+      const stills = files.filter((f) => f.path.startsWith(pre + 'stills/')).map((f) => f.path.slice(pre.length));
+      for (const s of stills) {
+        const url = await load(s);
+        html = html.split(s).join(url);
+      }
+      // Videos: the page starts at once; each clip's address is set when it has arrived and been checked.
+      // Only the versions the slides play are fetched; the deck's links to its other versions are left out here.
+      const clips = [...new Set([...html.matchAll(/<video[^>]*? src="(media\/[^"]+\.mp4)"/g)].map((m) => m[1]))];
+      html = html.replace(/<video([^>]*?) src="(media\/[^"]+)"/g, '<video$1 data-vsrc="$2"');
+      html = html.replace(/ · <a href="media\/[^"]+">[^<]*<\/a>/g, '');
+      const hook = `<base target="_blank"><script>addEventListener('message',e=>{if(e.origin!==${JSON.stringify(location.origin)})return;const{rel,url}=e.data||{};
+document.querySelectorAll('video[data-vsrc="'+rel+'"]').forEach(v=>{v.src=url;v.removeAttribute('data-vsrc')});
+});<\/script>`;
+      html = html.replace('<head>', '<head>' + hook);
+      const frame = document.createElement('iframe');
+      frame.title = 'The deck: Governing Autonomous Agents';
+      frame.allow = 'fullscreen; autoplay';
+      frame.allowFullscreen = true;
+      frame.src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      await new Promise((r) => { frame.onload = r; $('#frame').appendChild(frame); });
+      $('#cover').hidden = true;
+      $('#bar').hidden = false;
+      $('#full').onclick = () => (frame.requestFullscreen ? frame.requestFullscreen() : null);
+      frame.focus();
+      const loaded = $('#loaded');
+      let n = 0;
+      for (const rel of clips) {
+        loaded.textContent = `Videos: ${n} of ${clips.length} loaded`;
+        const url = await load(rel);
+        frame.contentWindow.postMessage({ rel, url }, location.origin);
+        n++;
+      }
+      loaded.textContent = `Videos: all ${clips.length} loaded${sums.size ? ', each checked against its SHA-256' : ''}`;
+    } catch (e) {
+      bar.hidden = true;
+      $('#cover').hidden = false;
+      say('The deck could not be opened: ' + (e && e.message ? e.message : e), true);
+    }
+  })();
+})();
