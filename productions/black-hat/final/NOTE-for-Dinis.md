@@ -11,7 +11,7 @@
 | 3 Classifying AI control incidents | maker final 2, 8969be9 (unchanged) | 63 s | b4800f65b5b9df24 / a54b4c3330ae1192 | editor/rc1-e0d3442/media/ |
 | 2 Regulation is Europe's superpower | maker final 2, 8969be9 | 66 s | c6b75b4ca8189d90 / b083c5a43f4be220 | editor/rc3-8969be9/media/ |
 | Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 (silent) | factory-viz/final/factory-city-614fda9.mp4 |
-| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc3-8969be9/media/ |
+| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 (silent) | editor/rc1-e0d3442/media/ |
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
 
