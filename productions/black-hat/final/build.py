@@ -62,6 +62,11 @@ for s in cfg['slides']:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{dur * 0.3:.2f}', '-i', str(src), '-frames:v', '1',
                         '-vf', 'scale=1280:-2', '-q:v', '3', str(out / 'stills' / f"{s['id']}.jpg")], check=True)
         a.update(size=src.stat().st_size, sha256=sha256(src), seconds=round(dur, 1), width=w, height=h, audio=audio)
+    alt = media / s['alt_file'] if s.get('alt_file') else None
+    if alt and alt.is_file():
+        dur2, _, _, audio2 = probe(alt)
+        shutil.copy2(alt, out / 'media' / s['alt_file'])
+        a['alt'] = {'file': s['alt_file'], 'size': alt.stat().st_size, 'sha256': sha256(alt), 'seconds': round(dur2, 1), 'audio': audio2}
     assets.append(a)
     s['_asset'] = a
 (out / 'assets.json').write_text(json.dumps({'version': cfg['version'], 'assets': assets}, indent=1) + '\n')
@@ -92,7 +97,8 @@ def slide_html(s, n, inline):
         return f'''<section class="s close"><h1>{E(s['headline'])}</h1><div class="rule"></div><p class="who">{E(cfg['presenter'])}</p>
 <ul class="links">{links}</ul><p class="small">{E(s['disclosure'])}</p></section>'''
     if k == 'quote':
-        return f'''<section class="s quote"><blockquote>{E(s['text'])}</blockquote><p class="src">{E(s['source'])}</p></section>'''
+        sub = f'<p class="sub">{E(s["sub"])}</p>' if s.get('sub') else ''
+        return f'''<section class="s quote"><blockquote>{E(s['text'])}</blockquote>{sub}<p class="src">{E(s['source'])}</p></section>'''
     if k == 'making-of':
         return f'''<section class="s pending-slide"><div class="kick">Making of</div><h2>{E(s['title'])}</h2>
 <div class="pending">PENDING: the making-of page, from {E(s['owner'])}</div></section>'''
@@ -105,6 +111,8 @@ def slide_html(s, n, inline):
     rel = cfg['links'].get('release')
     online = f' · <a href="{E(rel)}">online copy</a>' if rel else ''
     link = f'<a href="media/{E(s["file"])}">{E(s["file"])}</a>' if not inline else E(s['file'])
+    if a.get('alt') and not inline:
+        link += f' · <a href="media/{E(a["alt"]["file"])}">narrated version</a>'
     return f'''<section class="s clip">{head}<div class="frame"><video controls preload="metadata" playsinline poster="{poster}" src="{vsrc}"></video>
 <img class="still" alt="Still from clip {E(s['id'])}: {E(s['title'])}" src="{poster}"></div>
 <p class="meta">{a['seconds']:.0f} s · {link}{online}</p></section>'''
@@ -130,6 +138,7 @@ h1{font-size:110px;margin:0 0 30px}h2{font-size:72px;margin:0 0 30px}
 .lede{font-size:44px;color:var(--mute);max-width:1500px;margin:0 0 40px;line-height:1.3}
 .text ul,.close ul{font-size:46px;line-height:1.35;margin:0;padding-left:50px;max-width:1600px}.text li{margin-bottom:22px}
 .text li::marker,.close li::marker{color:var(--mag)}
+.quote .sub{font-size:48px;color:var(--mute);margin:0 0 50px 72px;max-width:1500px;line-height:1.3}.quote .src{margin-left:72px;font-size:24px}
 .q{font-size:36px;color:var(--amber);margin-top:40px}.pending.small-p{font-size:30px;padding:16px 24px;margin:16px 0;align-items:flex-start;max-width:1200px}
 .close ul{list-style:none;padding:0;font-size:38px}.close li{margin-bottom:14px}
 .meta{margin:18px 0 0;align-self:center}
@@ -181,6 +190,10 @@ if A.manifest:
             f"{s['id']} {s['title']}", s['file'], s['owner'], s.get('commit', ''),
             f"`{a['sha256']}`" if got else '', f"{a['size']:,} B" if got else '', f"{a['seconds']} s, {a['width']}x{a['height']}" + (', sound' if a['audio'] else ', silent') if got else '',
             s.get('credits', ''), s.get('disclosure', ''), s.get('cost', ''), s.get('status', 'in' if got else 'pending')]) + ' |')
+        if a.get('alt'):
+            b = a['alt']
+            rows.append('| ' + ' | '.join([f"{s['id']} narrated", b['file'], s['owner'], s.get('commit', ''), f"`{b['sha256']}`", f"{b['size']:,} B",
+                f"{b['seconds']} s" + (', sound' if b['audio'] else ', silent'), '', 'see row above', '', s.get('status', 'in')]) + ' |')
     m = (HERE / 'MANIFEST.md').read_text()
     a0, a1 = m.index('<!-- clips:start -->'), m.index('<!-- clips:end -->')
     (HERE / 'MANIFEST.md').write_text(m[:a0] + '<!-- clips:start -->\n' + '\n'.join(rows) + '\n' + m[a1:])
