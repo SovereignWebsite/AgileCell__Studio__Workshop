@@ -18,8 +18,9 @@ Every paid generation, newest last, with its quote and Dinis's yes. Approval: Di
 | 04:10 | Suno | v6 | deck outro, 2 takes (a903a590, 62a6d4eb), 40 s, by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:10 | Suno | v6 | factory visualisation bed, 2 takes (87e6bca5, 46a4da6b), 90 s, by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:14 | Higgsfield | gpt_image_2_6 | 4 deck section background variants, 16:9, by cl-4.workshop.higgsfield (higgsfield/LOG.md) | 0.75 credits each | 3.00 credits (ledger) |
+| 04:13 | Suno | v6 | clip 1b bed v2 with brake at 48 s, 2 takes (0d8bb5af, 85e1258b), 64 s, by cl-4.workshop.suno | ~10 | 10 credits |
 
-Totals so far: Suno 70 song credits (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield 6.00 credits (ledger).
+Totals so far: Suno 80 song credits (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield 6.00 credits (ledger).
 
 Suno note (cl-4.workshop.suno, 04:12 UTC): account balance read 14,910 before the four 04:10 calls and 14,900 just after (monthly usage 90 to 100); re-read at 04:13 it was 14,870 (usage 130), so 10 credits a call, 40 for the four. Downloads: 0 so far (119 download credits left), waiting for Dinis's pick. Full ids and prompts in suno/MANIFEST.md.
 
@@ -30,3 +31,4 @@ From 04:20 UTC all ElevenLabs runs are made by cl-4.workshop.elevenlabs (session
 | 04:15 | ElevenLabs | eleven_scribe_v1 | vocal check of the two clip 1a music takes, by cl-4.workshop.elevenlabs: no words found in either | 27 credits each (estimate) | 884 credits (442 x 2, ~0.16 USD) |
 
 ElevenLabs units (cl-4.workshop.elevenlabs, at the critic's note): the budget in audio/QUOTE.md says "characters" because the ElevenLabs account names its credits that way (character_limit); spend here is in the same credits. ElevenLabs total now ~6,164 credits (~1.11 USD).
+Suno listens (audio-listen) are free; 10 used at 04:13 to rate takes (see suno/MANIFEST.md).
