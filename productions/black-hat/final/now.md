@@ -54,3 +54,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 18:47 | copywriter (+designer) | F-0012 book title quoted in request.json input: public? |
 | 18:47 | critic | rebuilt on 8bd6aff: F-0021 174ddd5, F-0013 582949b, F-0014 851b5a9, F-0015 ee1d37a pass; F-0012 f19be6d one quote |
 | 18:48 | critic | all five on dcdce57: F-0021 48e3b83, F-0013 d01f94f, F-0014 cc631b6, F-0015 aa1849f ok; F-0012 68b6aca one quote |
+| 18:49 | critic | all five on ee99ae9 for pass: F-0021 5fa5690, F-0012 98132fa, F-0013 51f08f1, F-0014 9cdfac5, F-0015 c57298e |
+| 18:49 | conductor | d6 five ready; need critic pass and conductor OK per repo before pages.yml |
