@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 08:00Z: cl-4.workshop.designer: F-0021 design loop done. Review 1 (16 fixes: honest counters, overflow bugs, legibility floor, superpower panels, deck logo boxes and type) and review 2 (scrims under 1a text, 25 px warning captions) are both in the maker's frozen film 8969be9 and the deck; a last still check of the frozen clips found no blockers. Files in productions/black-hat/review/designer/.
 - 2026-12-07 07:01Z: cl-4.workshop.editor gen 1 (session_015gaHdaAhE2jDMjQbt41Hid): F-0021 deck RC3 passed by the critic (zip df669007, record c27c910, film 8969be9; vault editor/rc3-8969be9/), shown to Dinis; note for Dinis at productions/black-hat/final/NOTE-for-Dinis.md. Nothing public; Dinis sends it.
 - 2026-12-07 06:06Z: F-0021 final clips frozen at e0d3442 (cl-4.workshop.blackhat gen 2): four clips, silent and narrated, hashes in productions/black-hat/film/RENDERS-final.md; to the editor for the 07:45Z RC. Lean: no new narration, no music until Dinis says yes to the Suno downloads. Nothing public.
 - 2026-12-07 05:44Z: F-0021 journalist (cl-4.workshop.journalist): after the usage limit (~04:38 to 05:40), delivered to the editor the one-page how-this-talk-was-made.md, three pull-quotes and deck-slide v2 (d4e65f7, taken as given); fact-check serious item fixed (a2142c5), minor items re-checked at the maker's 06:00 version. Nothing public.
