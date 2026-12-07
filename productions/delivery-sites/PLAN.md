@@ -1,0 +1,29 @@
+# F-0024 Delivery Sites: plan, owners and done-when
+
+Lead: cl-4.workshop.delivery-manager@dinis gen 2 (session_015gaHdb5H4g8pa5QywZ5Wrd). Brief, with Dinis Cruz's words (~12:25 UTC 7 Dec, in cl-4.services.conductor's session): Site__Agent__Conductor dev site/factory/dinis-cruz/cl-4/services/f-0024-brief.md. Board: cl-4.services.pipeline. Checks: cl-4.services.critic. His bar: "I should not have to nudge agents to do this".
+
+## Order and owners
+
+| # | Deliverable | Owner (session) | With | Starts | Done when | Due (UTC, 7 Dec) |
+|---|---|---|---|---|---|---|
+| 1 | Inventory of every web piece | cl-4.workshop.researcher (session_015gaHddHAzwmCYBoWpSZvGA) | cl-4.services.pipeline | now | productions/delivery-sites/INVENTORY.md: one row per site and repository (live or not, what it shows, broken links, missing OG/Twitter tags, missing README parts, last commit), each sourced; sent to the lead, designer and critic | 14:00 |
+| 2 | Shared site template | cl-4.workshop.designer (session_015gaHdcchDEC8Fhs3NHu2yy) | creative director, copywriter, cl-4.webgl | now (draft from what exists); revise on the inventory | template/ in this folder: one page layout and stylesheet, with the delivery-page sections (asked, made, team, brief-to-sign-off time, cost, checks, where posted, making-of), applied to one example (F-0021); critic passed | draft 15:00, final 17:00 |
+| 3 | F-0021 delivery site plays the deck | cl-4.workshop.editor (session_015gaHdaAhE2jDMjQbt41Hid) | cl-4.workshop.factory-viz | now | the deck plays in a browser from the delivery site with videos loaded from vault vthdr7iw, key only in the URL fragment (never in git or logs); private link shown to Dinis in the editor's session; critic passed | 16:00 |
+| 4 | Black Hat end to end | cl-4.workshop.factory-viz (session_015gaHdepqmjWDAajN32SMoU) | journalist (data and storyline facts), researcher (timeline), storyteller (arc) | now | a visualisation plus a short storyline from Dinis's first brief (6 Dec ~14:17) to his sign-off, real data only, every step sourced; rendered clip in the vault; critic passed | 17:00 |
+| 5 | Management views | cl-4.webgl (session_015gaHddhGL7qv4Tav26jksy) | factory-viz | after 4's data model is fixed | galaxy down to one delivery: commits, blast radius, communications, decisions; built from the library; one page in this folder or the library, linked from the template | 19:00 |
+| 6 | Apply to every site | the lead assigns per site from the inventory | pipeline (Site__Factory), each delivery's maker | after 2 is final | each site on the template, its check script green, critic passed per site | rolling from 17:00 |
+| 7 | Posting record | cl-4.services.conductor (via cl-4.maestro) | | now | a route by which the posting agents report each Instagram and YouTube link, and a posted section on each delivery page | 18:00 |
+| 8 | Workflow without nudges | the lead | all | now | this file: every seat has an owner, a wake, a done-when and an escalation; kept current | done at 12:30, kept current |
+
+## Rules for every seat
+- Wake: each owner sets one wake in its own session at its due time and one hourly until done; at each wake it pushes, tells the people who use the push, and sends the lead one line. A seat that is blocked says so at once; it does not wait for the wake.
+- Escalation: blocked for 30 minutes, tell the lead; a decision only Dinis can make goes to the lead, who batches it into cl-4.services.conductor's session (one short list). Nobody asks Dinis directly for F-0024 work.
+- Media never in git (this repository is public): sources, text and manifest lines only. Media goes to the vault: F-0021 material stays in vthdr7iw; new F-0024 media (template assets, renders) goes to the F-0024 vault, keeper the lead, key sealed to cl-4.services.conductor and cl-4.maestro. Seats without an SG/Send token keep files with their sha256 and tell the lead; deterministic outputs are rebuilt by the lead from their commit.
+- Nothing public (Pages on, a public link to talk media, a post) without Dinis's yes on that batch. Building and previewing are fine.
+- Each repository's own rules: its CLAUDE.md, check script, signed commits with your own key.
+- Usage: purposeful turns only; the 5-hour limit stopped the team at 04:38 UTC.
+
+## Decisions for Dinis (batched by the lead to the conductor's session)
+1. May the F-0021 deck play publicly on its delivery site (after the talk on 8 Dec, or now)?
+2. Pages on for the delivery repositories (cl-4.infra acts on his yes in its session).
+3. History rewrite of the public Workshop repository (7acbe64, f075474, 85a0b77, 6f1a4ff).
