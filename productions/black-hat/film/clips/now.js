@@ -279,6 +279,7 @@ CLIP('now', {
     // A: one person, many accounts, a galaxy (0 - 13.5)
     {
       const a = win(t, .2, 13.8);
+      H.scrim(90, 120, 960, 180, a); H.scrim(100, 720, 420, 300, win(t, 6, 13.8)); H.scrim(1120, 720, 720, 230, win(t, 3.2, 13.8));
       text('One person.', 120, 200, { size: 64, weight: 800, face: 'd', alpha: win(t, .4, 13.8), rise: 20 });
       text('Six Claude accounts. Agents on every one.', 120, 260, { size: 34, weight: 600, color: C.mute, alpha: win(t, 1.6, 13.8) });
       H.odo('819', 1800, 860, { size: 150, weight: 800, face: 'd', align: 'right', alpha: win(t, 3.2, 13.8) }, seg(t, 3.2, 4.2));
@@ -405,6 +406,7 @@ CLIP('now', {
         text(lic ? 'LICENSED · the maestro signed last' : 'offline: awaiting four reviews', cx, cy + 300, { size: 24, face: 'm', weight: 600, color: lic ? C.mint : C.mute, align: 'center', alpha: ag });
         // the numbers
         const na = win(t, T0 + 6.4, T1), k = ease(seg(t, T0 + 6.4, T0 + 8));
+        H.scrim(1150, 380, 700, 230, na);
         H.odo('9', 1180, 520, { size: 140, weight: 800, face: 'd', color: C.mint, alpha: na }, k);
         text('licences to six agents, in the first 12.5 hours', 1330, 470, { size: 30, weight: 600, maxW: 480, alpha: na });
         text('every one with conditions · one withheld', 1330, 540, { size: 26, weight: 500, color: C.mute, maxW: 480, alpha: na });

@@ -228,7 +228,7 @@ CLIP('incidents', {
           card(x, 360, 270, 150, { alpha: wa, fill: 'rgba(0,0,0,.4)', stroke: col, lw: 3 });
           icon('warn', x + 50, 410, 44, col, wa);
           text(n, x + 90, 422, { size: 34, weight: 800, face: 'd', color: col, alpha: wa });
-          text(s2, x + 30, 475, { size: 22, weight: 500, maxW: 220, alpha: wa });
+          text(s2, x + 30, 472, { size: 25, weight: 600, maxW: 230, lh: 1.1, alpha: wa });
         });
         text('Met Office impact-based warnings, since 2011', 160, 560, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: win(t, T0 + 1.8, T1) });
         const pa = win(t, T0 + 2.4, T1);

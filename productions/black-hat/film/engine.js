@@ -72,6 +72,13 @@
     g.restore();
   }
 
+  // Scrim (designer review 2): a soft, feathered dark patch under a text block that sits on moving points.
+  function scrim(x, y, w, h, a = 1, strength = .92) {
+    if (a <= 0.001) return;
+    g.save(); g.globalAlpha = a * strength; g.filter = 'blur(18px)'; g.fillStyle = '#000';
+    g.fillRect(x, y, w, h); g.fillRect(x + 20, y + 20, w - 40, h - 40); g.restore();
+  }
+
   // ---------- shapes ----------
   function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function card(x, y, w, h, o = {}) {
@@ -173,7 +180,7 @@
   // ---------- player ----------
   const CLIPS = {};
   window.CLIP = (id, def) => { CLIPS[id] = def; };
-  const H = { odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
+  const H = { scrim, odo, W, H: Hh, C, clamp, lerp, smooth, ease, out, seg, win, rng, text, measure, rr, card, pill, line, glow, icon, g: () => g, font };
   window.H = H;
 
   let clip = null, cur = 0;
