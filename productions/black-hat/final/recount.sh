@@ -18,7 +18,7 @@ for f in glob.glob(sys.argv[1]+'/site/keys/*.json'):
   git -C "$1" -c gpg.ssh.program=ssh-keygen -c gpg.ssh.allowedSignersFile="$t/signers" \
     log "$2" --format='%h %G? %ct %(trailers:key=Agent,valueonly,separator=)' -- productions/black-hat | sed "s#^#$(basename "$1") #"
 }
-{ count "$WS" HEAD; [ -n "$PO" ] && count "$PO" "$POC"; } > "$t/log"
+{ count "$WS" "${WS_REV:-HEAD}"; [ -n "$PO" ] && count "$PO" "$POC"; } > "$t/log"
 C=$(grep -c . "$t/log" || true); G=$(awk '$3=="G"' "$t/log" | grep -c . || true)
 S=$(awk '{print $5}' "$t/log" | grep . | sort -u | wc -l)
 T=$(awk '{print $4}' "$t/log" | sort -n | tail -1); T=$(date -u -d "@$T" '+%d %b %Y %H:%M')

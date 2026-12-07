@@ -11,6 +11,10 @@ set -euo pipefail
 C="${1:?commit}"; W="$(realpath -m "${2:?work dir}")"; SKIP="${3:-}"
 ROOT="$(git rev-parse --show-toplevel)"; FINAL="$ROOT/productions/black-hat/final"
 case "$W/" in "$ROOT"/*) echo "rc.sh: work dir must be outside the repository" >&2; exit 1;; esac
+# Pin every input to a commit, so a re-run at the same commits gives the same bytes (the close slide's count stops at WS_REV).
+export WS_REV=$(git -C "$ROOT" rev-parse --short "${WS_REV:-HEAD}")
+[ -n "${PO_DIR:-}" ] && PO_REV=$(git -C "$PO_DIR" rev-parse --short HEAD)
+echo "inputs: Workshop $WS_REV, film $C, Factory City ${FV_COMMIT:-$WS_REV}, Production Office ${PO_REV:-none}"
 C=$(git -C "$ROOT" rev-parse --short "$C"); SRC="$W/src-$C"; MEDIA="$W/media"; mkdir -p "$SRC" "$MEDIA"
 git -C "$ROOT" archive "$C" productions/black-hat/film | tar -x -C "$SRC"
 FILM="$SRC/productions/black-hat/film"
@@ -35,7 +39,7 @@ if [ "$SKIP" != --skip-render ]; then
   done
   # Factory City, from factory-viz's folder at FV_COMMIT (default: the Workshop's HEAD), with its own README recipe:
   # http.server on 8777 (record.js expects it), record.js through window.seek(t), ffmpeg (crf 20).
-  FV=$(git -C "$ROOT" rev-parse --short "${FV_COMMIT:-HEAD}"); echo "$(date -u +%T) render Factory City at $FV"
+  FV=$(git -C "$ROOT" rev-parse --short "${FV_COMMIT:-$WS_REV}"); echo "$(date -u +%T) render Factory City at $FV"
   mkdir -p "$W/src-fv-$FV"; git -C "$ROOT" archive "$FV" productions/black-hat/factory-viz | tar -x -C "$W/src-fv-$FV"
   ( cd "$W/src-fv-$FV/productions/black-hat/factory-viz" && { python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > srv.pid; } && sleep 1 &&
     OUT=frames node record.js > "$W/viz.log" 2>&1 &&
@@ -54,4 +58,4 @@ OUT="$W/F-0021-deck-$C"; rm -rf "$OUT" "$OUT.zip"
 MF=""; [ "$SKIP" = --skip-render ] || MF=--manifest   # dry runs leave MANIFEST.md alone
 python3 "$FINAL/build.py" --media "$MEDIA" --out "$OUT" --assets "${ASSETS_DIR:?set ASSETS_DIR to the folder with the vault backgrounds}" --inline --pdf --zip $MF ${PO_DIR:+--po "$PO_DIR"}
 for f in "$OUT/deck.html" "$OUT/deck-single.html" "$OUT/deck.pdf" "$OUT.zip"; do echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $(basename "$f")"; done | tee "$W/package.sha256"
-echo "RC from film commit $C, Workshop $(git -C "$ROOT" rev-parse --short HEAD)${PO_DIR:+, Production Office $(git -C "$PO_DIR" rev-parse --short HEAD)}, built in $OUT"
+echo "RC from Workshop $WS_REV, film $C, Factory City $FV, Production Office ${PO_REV:-none}: built in $OUT"
