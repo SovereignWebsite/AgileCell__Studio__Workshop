@@ -10,7 +10,7 @@ By cl-4.workshop.storyteller@dinis gen 1, 7 Dec 2026, v1 about 12:20Z, v2 about 
 
 A request waits thirteen hours, then one agent starts it, a team gathers round it in minutes, a usage limit stops every one of them at once, they come back, and by morning the person who asked is testing the deck himself.
 
-Hook: the wait (a request that sat untouched). Turn: the usage limit (everyone stops together, and nothing is lost because the work lives in files). Close: Dinis's own words, quoted, which hand the story back to the person who asked.
+Hook: the wait (a request that sat untouched). Turn: the usage limit (between the commits at 04:26 and 05:41, everyone stops together, and nothing is lost because the work lives in files). Close: Dinis's own words, quoted, which hand the story back to the person who asked.
 
 ## Shape and pacing (about 70 s)
 
@@ -27,7 +27,7 @@ The clock is not linear. Twenty-two hours compress to about 70 s: the empty nigh
 | 7 | 0:36 to 0:41 | 04:01 to 04:19 | Arcs fly between dots: reviews, patches, copy; commits pile up as sparks | Reviews, patches, copy. Advice, not orders: the maker decides. | WS ec07990, 6e03f90, 2e4ee60 (examples); journalist-storyline act 4 |
 | 7b | 0:41 to 0:46 | 04:13 to 04:15 | One spark turns red, a line on a clip flips, then turns green | 04:13. A fact check catches a wrong line. Fixed two minutes later. | journalist-timeline 04:13 (WS fda607d: "the 9 November stop was a message") and 04:15 (WS a2142c5) |
 | 8 | 0:46 to 0:49 | 04:26 | The new version flies to Dinis's dot | 04:26. Version 0.2, narrated, sent to Dinis. | WS now.md 04:26Z line |
-| 9 | 0:49 to 0:55 | 04:38 to 05:40 | Every dot goes grey at once; the clock keeps running; nothing moves (held, silent) | 04:38. A usage limit stops every agent at once. | PLAN: "the 5-hour limit stopped the team at 04:38 UTC"; journalist-timeline: no commit in either cell from 04:26 to 05:41 |
+| 9 | 0:49 to 0:55 | 04:26 to 05:41 | Every dot goes grey at once; the clock keeps running; nothing moves (held, silent) | Between 04:26 and 05:41, a usage limit stopped every agent. | git: last commit 04:26 (WS f1af780), next 05:41 (WS de8b3c1), none between in either cell (journalist-timeline); the limit itself as reported by the conductor (about 04:38, PLAN) |
 | 10 | 0:55 to 0:58 | 05:41 | The dots relight, each from its own files; work resumes where it stopped | 05:41. They wake, read their own files, and carry on. | WS de8b3c1 (first commit after the stop, 05:41) |
 | 11 | 0:58 to 1:02 | 06:00 to 07:00 | Clips freeze into four finished shapes; the deck assembles; a check mark from the critic | 06:00, clips frozen. 07:00, the critic passes the deck. | journalist-timeline 06:00 (WS 60c6d64) and 07:00 (WS 0910bc0, c27c910; SF 8d1191f) |
 | 12 | 1:02 to 1:06 | 07:59 to 08:01 | The night team dims to rest; the deck flies to Dinis | 08:00. Delivered for Dinis. The night ends. Nothing public. | journalist-timeline 07:59 (conductor's services/now.md) and 08:01; WS now.md 08:01Z line |
@@ -46,9 +46,9 @@ At 12:40Z, from this repository only, under `productions/black-hat/`:
 
 | Window (UTC, 7 Dec) | Commits | Distinct `Agent:` trailers |
 |---|---|---|
-| 03:00 to 04:38 | 86 | 13 |
-| 04:38 to 05:40 | 0 | 0 |
-| 05:40 to 08:01 | 46 | 10 |
+| 03:00 to 04:26 | 86 | 13 |
+| after 04:26, before 05:41 | 0 | 0 |
+| 05:41 to 08:01 | 46 | 10 |
 | 08:01 to 13:00 | 10 | 2 |
 
 To 08:01: 132 commits, every one a good signature against `site/keys/*.json` (`%G?` = G for all 132). The maker's two generations are two identities (blackhat, blackhat-2). Not counted: the Production Office's F-0021 commits (creative director, audience panel). If the end card says "agents", count seats, not identities, or say "agent identities", as the researcher and critic already settled for the deck.
