@@ -12,11 +12,13 @@ const GAL = +(process.env.GAL || 10), MAP = +(process.env.MAP || 36)
   let n = 0; const shot = async p => p.screenshot({ path: `${OUT}/f${String(n++).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 90 })
   // 1. the galaxy, on a virtual clock
   const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 } })
+  // a fixed seed for Math.random, so two runs of the galaxy draw the same frames (vt.js fixes the clock)
+  await ctx.addInitScript(() => { let s = 20261207; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } })
   await ctx.addInitScript({ path: path.join(__dirname, '..', 'vt.js') })
   const g = await ctx.newPage(); g.on('pageerror', e => console.log('ERR galaxy', e.message.slice(0, 160)))
-  await g.goto(BASE + '#stage=galaxy'); await g.evaluate(() => window.viewsReady); await g.waitForTimeout(6000)
-  await g.evaluate(() => __vt.start())
-  for (let i = 0; i < 60; i++) await g.evaluate(() => __vt.step(1000 / 30))   // settle one virtual second
+  await g.goto(BASE + '#stage=galaxy'); await g.evaluate(() => window.viewsReady)
+  await g.evaluate(() => __vt.start())   // from here the page sees only virtual time
+  for (let i = 0; i < 180; i++) await g.evaluate(() => __vt.step(1000 / 30))   // settle six virtual seconds
   for (let i = 0; i < GAL * FPS; i++) { await g.evaluate(() => __vt.step(1000 / 30)); await shot(g) }
   console.log('galaxy', n)
   // 2. one delivery, by its own seek
