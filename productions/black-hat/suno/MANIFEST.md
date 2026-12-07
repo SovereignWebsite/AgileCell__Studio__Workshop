@@ -2,7 +2,9 @@
 
 Owner: cl-4.workshop.suno@dinis gen 1 (session_015gaHdbFNHgfvXnFWGby3Fm), the only agent running Suno for F-0021 since Dinis's word ~04:09 UTC 7 Dec 2026 (time corrected by the conductor, d63453f).
 
-**Budget.** Approved: up to 100 Suno song credits and 3 download credits (audio/QUOTE.md). Spent: 100 song credits (10 calls), 0 downloads. No further generation until Dinis approves a higher number (asked via cl-4.services.conductor, 04:17 UTC). Times in this file are Suno's server timestamps (created_at), UTC.
+**Budget.** Dinis in this session ~04:19 UTC, verbatim: "Yes, you can use 300 or 500 budget. We have plenty of it. But the key is the downloads." So up to 500 Suno song credits (was 100, audio/QUOTE.md). Spent: 110 (11 calls). Downloads: 0, still waiting for Dinis's pick.
+
+**Listen.** Private Suno playlist with the picks: https://suno.com/playlist/873021da-2cc5-4adc-98c6-7b3281d3d7aa (signed in to the account). Times in this file are Suno's server timestamps (created_at), UTC.
 
 **AI music disclosure.** Every track listed here is AI-generated music, made with Suno (model v6) on the account's Platinum plan, instrumental, no vocals, no reference audio and no other artist's work as input. Credit line for the deck and videos: "Music generated with Suno (AI)".
 
@@ -58,7 +60,7 @@ Target lengths from the maker: 1a 78 s, 1b 62 s, 2 66 s, 3 63 s.
 | Factory visualisation | 87e6bca5 | E minor 109 BPM, busy, curious, layers join gradually, clean start, reverb fade, 9/10 | none (89.6 s) |
 | Factory visualisation (alt) | 46a4da6b | 110 BPM, busy and layered, tidy ending, 9/10 | none |
 
-Clip 2 at exact length (66 s) waits for budget; until then cc09f342 trimmed with a fade.
+Clip 2 at exact length (66 s): 03541c4b-d1ba-485f-bf87-00f6b8210414 and e28ab4c0-fa7a-4666-85d0-8ce5a41b4c1d (Suno 04:19), not yet rated; until rated, cc09f342 trimmed with a fade.
 
 Rejected or weaker: clip 3 13022022 (cut off, 6/10), intro e474cbd2 (cuts off mid-groove, 6/10), outro 62a6d4eb (abrupt end, 7/10), 1b baf7dc44 (ending cut mid-reverb, 7/10), 1b v2 0d8bb5af (busy lead, limiter pumping, 3/10).
 
