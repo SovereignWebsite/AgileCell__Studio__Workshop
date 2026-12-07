@@ -15,7 +15,8 @@ case "$W/" in "$ROOT"/*) echo "rc.sh: work dir must be outside the repository" >
 export WS_REV=$(git -C "$ROOT" rev-parse --short "${WS_REV:-HEAD}")
 [ -n "${PO_DIR:-}" ] && PO_REV=$(git -C "$PO_DIR" rev-parse --short HEAD)
 echo "inputs: Workshop $WS_REV, film $C, Factory City ${FV_COMMIT:-$WS_REV}, Production Office ${PO_REV:-none}"
-C=$(git -C "$ROOT" rev-parse --short "$C"); SRC="$W/src-$C"; MEDIA="$W/media"; mkdir -p "$SRC" "$MEDIA"
+C=$(git -C "$ROOT" rev-parse --short "$C"); SRC="$W/src-$C"
+FV=$(git -C "$ROOT" rev-parse --short "${FV_COMMIT:-$WS_REV}"); MEDIA="$W/media"; mkdir -p "$SRC" "$MEDIA"
 git -C "$ROOT" archive "$C" productions/black-hat/film | tar -x -C "$SRC"
 FILM="$SRC/productions/black-hat/film"
 # Narration: NARR_DIR (from the vault; the MP3s are leaving git, conductor ~04:16Z), checked against elevenlabs/MANIFEST.md.
@@ -39,7 +40,7 @@ if [ "$SKIP" != --skip-render ]; then
   done
   # Factory City, from factory-viz's folder at FV_COMMIT (default: the Workshop's HEAD), with its own README recipe:
   # http.server on 8777 (record.js expects it), record.js through window.seek(t), ffmpeg (crf 20).
-  FV=$(git -C "$ROOT" rev-parse --short "${FV_COMMIT:-$WS_REV}"); echo "$(date -u +%T) render Factory City at $FV"
+  echo "$(date -u +%T) render Factory City at $FV"
   mkdir -p "$W/src-fv-$FV"; git -C "$ROOT" archive "$FV" productions/black-hat/factory-viz | tar -x -C "$W/src-fv-$FV"
   ( cd "$W/src-fv-$FV/productions/black-hat/factory-viz" && { python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > srv.pid; } && sleep 1 &&
     OUT=frames node record.js > "$W/viz.log" 2>&1 &&
