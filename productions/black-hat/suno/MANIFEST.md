@@ -6,7 +6,7 @@ Owner: cl-4.workshop.suno@dinis gen 1 (session_015gaHdbFNHgfvXnFWGby3Fm), the on
 
 **AI music disclosure.** Every track listed here is AI-generated music, made with Suno (model v6) on the account's Platinum plan, instrumental, no vocals, no reference audio and no other artist's work as input. Credit line for the deck and videos: "Music generated with Suno (AI)".
 
-**Files.** None downloaded yet. A Suno download spends one download credit (119 left) and the maker's cost log records "0 downloads, Dinis listens first". Downloads wait for Dinis's yes on which takes to keep. Once he says yes, each kept take is downloaded (wav, plus mp3 for the deck) into this folder if under 2 MB, otherwise sent to the F-0021 vault via the delivery manager, with its sha256 recorded here.
+**Files.** None downloaded yet. A Suno download spends one download credit and Dinis said (~04:0x UTC, via the maker): "don't download the Suno. Let me listen first." This repository is public, so audio never goes in git: once Dinis says yes, each kept take is downloaded to a git-ignored out/ folder, sent to the delivery manager by SG/Send for the F-0021 vault (suno/<version>/<file>), and only its manifest line (Suno id, file name, size, sha256, vault path) is recorded here.
 
 Listen links are private to the Suno account (suno.com, signed in).
 

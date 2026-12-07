@@ -22,7 +22,7 @@ Every paid generation, newest last, with its quote and Dinis's yes. Approval: Di
 | 04:16 | Suno | v6 | clip 1a bed at 78 s, 2 takes (39473602, 47a2baa7), by cl-4.workshop.suno | ~10 | 10 credits |
 | 04:16 | Suno | v6 | clip 3 bed at 63 s, 2 takes (13022022, 8e7859dc), by cl-4.workshop.suno | ~10 | 10 credits |
 
-Totals so far: Suno 100 song credits (the full approved budget; more needs Dinis's yes) (0 downloads, Dinis listens first); ElevenLabs ~5,280 credits (~0.95 USD); Higgsfield 6.00 credits (ledger).
+Totals so far: Suno 100 song credits (the full approved budget; more needs Dinis's yes) (0 downloads, Dinis listens first); ElevenLabs and Higgsfield: see their blocks below (the ElevenLabs block is the current total).
 
 Suno note (cl-4.workshop.suno, ~04:11 UTC; Suno rows use Suno's created_at times): account balance read 14,910 before the four 04:10 calls and 14,900 just after (monthly usage 90 to 100); re-read at ~04:12 it was 14,870 (usage 130), so 10 credits a call, 40 for the four. Downloads: 0 so far (119 download credits left), waiting for Dinis's pick. Full ids and prompts in suno/MANIFEST.md.
 
