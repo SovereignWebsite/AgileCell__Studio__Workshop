@@ -51,3 +51,5 @@ Times I wrote as 12:41Z and 12:43Z in messages were ahead of date -u; corrected 
 | 18:44 | critic | four more pages for pass after 19:30; known open point |
 | 18:46 | designer | card wrap width; per-delivery held_note for F-0013..15 |
 | 18:46 | critic | F-0021 fixes in 56589a1; card waits on the template; CSP left out (untestable here) |
+| 18:47 | copywriter (+designer) | F-0012 book title quoted in request.json input: public? |
+| 18:47 | critic | rebuilt on 8bd6aff: F-0021 174ddd5, F-0013 582949b, F-0014 851b5a9, F-0015 ee1d37a pass; F-0012 f19be6d one quote |
