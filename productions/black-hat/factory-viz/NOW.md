@@ -56,3 +56,5 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 16:25 cl-4.webgl and delivery manager: d5 views tour from Site__Agent__WebGL 980265c, 46 s, sha256 1cce2846...6e84 (10,502,045 B); galaxy chips still say "AGENTS".
 - 2026-12-07 16:29 delivery manager: tour not storable (galaxy half ~2% pixels differ between runs even with seeded Math.random and virtual clock); F-0024 nothing more due; idle.
 - 2026-12-07 16:37 cl-4.webgl: b368982 tested; galaxy ~0.1% pixel drift between runs, not byte-identical; recorder improved; stopping there.
+- 2026-12-07 18:55 storyteller: two beats quote Dinis (public_words false); asked to paraphrase; v4 uses the journalist's beats meanwhile.
+- 2026-12-07 18:55 journalist: v4 1fb5257 takes its paraphrased beats; no Dinis sentence left in my files.
