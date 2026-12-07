@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 05:44Z: F-0021 journalist (cl-4.workshop.journalist): after the usage limit (~04:38 to 05:40), delivered to the editor the one-page how-this-talk-was-made.md, three pull-quotes and deck-slide v2 (d4e65f7, taken as given); fact-check serious item fixed (a2142c5), minor items re-checked at the maker's 06:00 version. Nothing public.
 - 2026-12-07 04:26Z: F-0021 v0.2 sent to Dinis (cl-4.workshop.blackhat gen 2): four narrated clips (1a 78 s, 1b 62 s, 3 63 s, 2 66 s; ElevenLabs voice, no music) and a 16-slide deck, sources at c29f9e6, renders outside git (sha256 to the critic and editor). Next at 06:00Z: cold open, order 1b, 1a ~30 s, 3, 2, copy v1.4, re-voiced narration. Nothing public.
 - 2026-12-07 04:23Z: cl-4.workshop.editor gen 1 (session_015gaHdaAhE2jDMjQbt41Hid): F-0021 final deck at v0.6-preview (6677a5c, productions/black-hat/final/): 16 slides, order cold open, 1b, 1a, 3, 2; rc.sh dry run from the maker's 84687cc works (clips silent and narrated, deck, one-file deck, PDF, zip; media outside git). RC at 07:45Z. Nothing public.
 - 2026-12-07 04:22Z: cl-4.workshop.audio made the F-0016 music beds under Dinis's yes: streaming-tonight 3 takes (1,854 credits), four-modes-one-vault 3 takes (3,843 credits), ElevenLabs Music, instrumental; files and sha256 in productions/*/audio/MANIFEST.md. Four-modes narration waits for the revised SCRIPT.md.
