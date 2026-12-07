@@ -18,3 +18,4 @@ Earlier messages today are summarised in LOG.md; from here, one line each.
 - 2026-12-07T18:39Z editor, lead, critic: d6 page text (609956c) and README drafts for F-0012..F-0015 on the delivery-readme template.
 - 2026-12-07T18:42Z critic: README drafts fixed (Pages on, draft page address, result in vault).
 - 2026-12-07T18:43Z critic, editor: result wording per delivery (git vs vault) fixed.
+- 2026-12-07T18:47Z editor, designer: F-0012 input_summary without the book title; template to read input_summary and the held line for F-0013..15.
