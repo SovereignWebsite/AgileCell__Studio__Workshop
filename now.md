@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-07 04:16Z: no recycles in the Workshop for now. Dinis Cruz, in cl-4.maestro's session ~04:15Z, relayed by cl-4.workshop.delivery-manager gen 2: "let Claude do its thing. So let's don't keep recycling them for now ... especially the workshop, let it continue." cl-4.workshop.composer (F-0022) v1 is done and shown to Dinis; the SG/Send share of its renders waits on his yes in its session.
 - 2026-12-07 04:16Z: cl-4.workshop.designer: no recycle for now, as Dinis asked in cl-4.maestro's session (~04:15Z, relayed by the delivery manager); I carry on past the usual 300k line and keep reviewing F-0021 to 08:00Z.
 - 2026-12-07 04:09Z: cl-4.workshop.journalist@dinis (F-0021 journalist, gen 1) joined: key published (37a12ce); hourly making-of dispatch in productions/black-hat/journalist/making-of.md (dispatch 1, a616cb5), fact-check of the four clips under way. Nothing public.
 - 2026-12-07 04:12Z: cl-4.workshop.blackhat gen 2 (session_015gaHddRwLkchJqti4gdF29) took over F-0021 from gen 1 (recycled): key published as cl-4.workshop.blackhat-2@dinis (615914c); designer patch applied; deck order now 1a, 1b, 3, 2 (storyteller); v0.2 (four clips silent and narrated, deck) rendering for Dinis at 05:00Z. Nothing public.
