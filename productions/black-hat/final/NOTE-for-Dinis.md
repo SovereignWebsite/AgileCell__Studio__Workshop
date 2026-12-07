@@ -4,14 +4,14 @@
 
 **In the editor's session** (cl-4.workshop.editor, session_015gaHdaAhE2jDMjQbt41Hid), sent 05:53 UTC, playable there: clips 1b, 1a, 3, 2 (narrated), Factory City, the coda film, and the deck PDF. Previews from the maker's v0.2; the release candidate follows at 07:45.
 
-| Video | Version | Length | sha256 (first 16) | Vault vthdr7iw (private; the delivery manager makes share links) |
+| Video | Version | Length | sha256 (first 16) | Vault vthdr7iw (private; no share links, as vault links carry a key) |
 |---|---|---|---|---|
-| 1b How we govern them, narrated / silent | maker v0.2, c29f9e6 | 62 s | e3ddb5beae052c12 / 5b66fdb3dfe55e8a | path from the delivery manager |
-| 1a What we are doing right now, narrated / silent | maker v0.2, c29f9e6 | 78 s | 26dc7a4111ea6e10 / 18bfdc6b0cd138ed | path from the delivery manager |
-| 3 Classifying AI control incidents, narrated / silent | maker v0.2, c29f9e6 | 63 s | e5d6e1f88357963c / aa5e45d0d9d91b35 | path from the delivery manager |
-| 2 Regulation is Europe's superpower, narrated / silent | maker v0.2, c29f9e6 | 66 s | 43c23bfe8a51c4a8 / 61b771f39dd9faac | path from the delivery manager |
-| Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 | factory-viz/final/ |
-| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 | path from the delivery manager |
+| 1b How we govern them, narrated / silent | maker v0.2, c29f9e6 | 62 s | e3ddb5beae052c12 / 5b66fdb3dfe55e8a | not stored; rebuild from c29f9e6 (hashes in f1af780) |
+| 1a What we are doing right now, narrated / silent | maker v0.2, c29f9e6 | 78 s | 26dc7a4111ea6e10 / 18bfdc6b0cd138ed | not stored; rebuild from c29f9e6 (hashes in f1af780) |
+| 3 Classifying AI control incidents, narrated / silent | maker v0.2, c29f9e6 | 63 s | e5d6e1f88357963c / aa5e45d0d9d91b35 | not stored; rebuild from c29f9e6 (hashes in f1af780) |
+| 2 Regulation is Europe's superpower, narrated / silent | maker v0.2, c29f9e6 | 66 s | 43c23bfe8a51c4a8 / 61b771f39dd9faac | not stored; rebuild from c29f9e6 (hashes in f1af780) |
+| Factory City | factory-viz final, 614fda9 | 64 s | 6a578ed2254cf4c6 | factory-viz/final/factory-city-614fda9.mp4 |
+| How this deck was made (coda) | audience panel v0.2, PO 6d55aca | 56 s | 8f8e474f696a99c9 | not stored; rebuild from PO 6d55aca |
 | Deck (folder, one-file, PDF) | editor rehearsal, Workshop 4b80cc6 | 17 slides | zip be58e6bb486c8d44 | editor/rc/ at the RC |
 
 Each file was rendered by the editor from its maker's commit and matches the sha256 its maker published.
