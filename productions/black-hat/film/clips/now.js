@@ -321,6 +321,7 @@ CLIP('now', {
         text('A small team of people and agents, formed for a piece of work and ended after it.', 120, 228, { size: 28, weight: 500, color: C.mute, maxW: 1500, alpha: win(t, T0 + .4, T1) });
         const fa = win(t, T0 + 2.5, T1);
         text('median *7* members', 120, 950, { size: 34, weight: 700, acc: C.amber, alpha: fa });
+        text('of cells naming more than one', 120, 988, { size: 24, weight: 500, color: C.mute, alpha: fa });
         text('film cells lasted *one or two days*', 560, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.2, T1) });
         text('*17* agents sit in more than one cell', 1150, 950, { size: 34, weight: 700, acc: C.amber, alpha: win(t, T0 + 3.9, T1) });
       }
@@ -330,7 +331,7 @@ CLIP('now', {
       const T0 = 35.5, T1 = 43.3, a = win(t, T0, T1);
       if (a > 0) {
         text('About *250* role types', 120, 170, { size: 60, weight: 800, face: 'd', acc: C.tealhi, alpha: win(t, T0, T1), rise: 20 });
-        text('More roles, not fewer: each a narrow job one agent does well.', 120, 226, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
+        text('More roles, not fewer: focused agents, each with one job.', 120, 226, { size: 28, weight: 500, color: C.mute, alpha: win(t, T0 + .4, T1) });
         // chart geometry matches the WebGL layout: columns from screen x 120 to 1800, base at screen y 938
         const cw = 1680 / 251, colX = (c) => 120 + c * cw;
         const ba = win(t, T0 + 2.2, T1);

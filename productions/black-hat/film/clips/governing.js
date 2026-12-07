@@ -203,16 +203,16 @@ CLIP('governing', {
           text(sub, x + 40, 490, { size: 32, weight: 500, color: C.mute, maxW: 420, alpha: da });
         });
         // floors: silence escalates
-        const floors = ['the agent', 'its operator', 'the business owner', 'the C-level'];
+        const floors = ['its operator', 'the business owner', 'the C-level'];
         const up = seg(t, T0 + 2.0, T0 + 4.4);
         floors.forEach((f, i) => {
           const y = 880 - i * 80, fa = Math.min(a, win(t, T0 + 1.6 + i * .15, T1));
-          const lit = up * 4 > i;
+          const lit = up * 3 > i;
           card(1000, y - 40, 500, 60, { alpha: fa, r: 10, stroke: lit ? C.amber : C.line, fill: lit ? 'rgba(255,191,71,.10)' : undefined });
           text(f, 1030, y + 2, { size: 28, weight: 600, alpha: fa });
         });
-        line(1560, 880, 1560, 640, { color: C.amber, lw: 5, k: up, alpha: a });
-        text('Silence escalates.', 1590, 760, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 2.8, T1) });
+        line(1560, 880, 1560, 720, { color: C.amber, lw: 5, k: up, alpha: a });
+        text('Silence escalates.', 1590, 800, { size: 32, weight: 800, face: 'd', color: C.amber, maxW: 240, alpha: win(t, T0 + 2.8, T1) });
       }
     }
 

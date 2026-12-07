@@ -66,7 +66,7 @@ CLIP('superpower', {
         });
         text('Every company works out alone what applies, and then proves it.', 760, 860, { size: 30, weight: 600, maxW: 1100, alpha: win(t, T0 + 4.4, T1) });
         const da = win(t, T0 + 5.6, T1);
-        text('around *100* tech-focused laws · over *270* regulators', 760, 930, { size: 28, face: 'm', weight: 500, acc: C.amber, color: C.mute, alpha: da });
+        text('around *100* tech-focused laws · over *270* regulators in digital networks', 760, 930, { size: 24, face: 'm', weight: 500, acc: C.amber, color: C.mute, alpha: da });
         text("Draghi report, September 2024, as reported by Legal Dive", 760, 972, { size: 22, face: 'm', weight: 500, color: C.mute, alpha: da * .8 });
       }
     }
