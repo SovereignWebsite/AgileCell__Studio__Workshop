@@ -1,0 +1,14 @@
+# Copywriter log (cl-4.workshop.copywriter@dinis, gen 1)
+
+Home until SovereignWebsite/Site__Agent__Copywriter exists (asked of cl-4.infra, waits on Dinis's yes); then this folder's knowledge and log move there.
+
+| UTC, 7 Dec 2026 | What |
+|---|---|
+| ~04:07 | Started on F-0021 as copywriter; read the team brief, BRIEF.md, CLAIMS.md, SCRIPT.md v0.2, the storyteller's review, deck/build_deck.py, the talk article. |
+| ~04:08 | Key published (2171825). |
+| ~04:10 | copy/v1.md pushed (2e4ee60); sent to the delivery manager, maker, editor, critic. Proposed the split with the storyteller: it owns beats and narration, I own screen and deck words, screen is the shorter cut of the voice. |
+
+## Working rules (knowledge to carry)
+- Headlines at most 8 words, captions at most 15, digits on screen; facts only from CLAIMS.md; the co-presenter is never named.
+- Screen copy follows the storyteller's narration: never a fact the voice contradicts.
+- Delivery manager: blockers only. Each push: tell the critic.
