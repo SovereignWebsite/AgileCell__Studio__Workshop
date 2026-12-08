@@ -95,3 +95,4 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 15:40 (8 Dec) | conductor | hourly: no change; talk slot passed |
 | 16:40 (8 Dec) | conductor | hourly: no change |
 | 17:40 (8 Dec) | conductor | hourly: no change |
+| 18:40 (8 Dec) | conductor | hourly: no change |
