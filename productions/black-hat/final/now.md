@@ -84,3 +84,4 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 04:40 (8 Dec) | conductor | hourly: no change |
 | 05:40 (8 Dec) | conductor | hourly: no change |
 | 06:40 (8 Dec) | conductor | hourly: no change |
+| 07:40 (8 Dec) | conductor | hourly: no change; talk 14:30Z, Dinis's deck does not depend on the open items |
