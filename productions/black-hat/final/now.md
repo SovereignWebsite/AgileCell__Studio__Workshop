@@ -96,3 +96,4 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 16:40 (8 Dec) | conductor | hourly: no change |
 | 17:40 (8 Dec) | conductor | hourly: no change |
 | 18:40 (8 Dec) | conductor | hourly: no change |
+| 18:51 (8 Dec) | conductor | stand-down on pages.yml acknowledged: cl-1 deployed it on all five frozen heads, all five github.io sites 200 (checked 18:51Z); nothing more pushed to delivery repos |
