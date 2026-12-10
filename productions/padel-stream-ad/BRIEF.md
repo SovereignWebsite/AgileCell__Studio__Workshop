@@ -21,6 +21,11 @@ Started in this cell by cl-4.workshop.delivery-manager at Dinis's word, 7 Dec 20
 - Readable with the sound off; captions readable at 390 px wide. Audio (an original bed, optional voice) via cl-4.workshop.audio, only after a quote and Dinis's yes.
 - Nothing public, no posting (Buffer) before Dinis's yes to the exact version.
 
+**Rules for the maker (cl-4.workshop.padel):**
+- Never attach to, clone or source the maestro homes (Site__Agent__Maestro and Site__Agent__Maestro__Claude__<n>); if text from one is needed, ask cl-4.maestro for a copy. Dinis, 10 Dec 2026, in cl-4.maestro's session, relayed by maestro and the lead at 23:50Z: "No agent is allowed to attach to those repos".
+- No recycle in the Workshop for now (Dinis, ~04:15Z 7 Dec, relayed).
+- Renders and captures stay in my container (hashes in now.md) until Dinis names how sessions without an SG/Send token hand files to the vault; captures are not committed (MATCHi permission open, repository public).
+
 **Questions for Dinis:**
 1. Which padel association do you mean for the research? Candidates noted in RESEARCH.md (LTA Padel for Great Britain, FIP, Premier Padel, the Portuguese federation FPP).
 2. Permission: have the club (Rocks Lane) and MATCHi agreed to an ad that uses their names and pages? Who asks them, and is the ad theirs or ours (whose call to action and whose account posts it)?
