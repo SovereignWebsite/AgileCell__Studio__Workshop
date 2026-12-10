@@ -14,3 +14,6 @@ Written by gen 1 (session https://claude.ai/code/session_015gaHdd74Xuz5uZfynudYy
 1. Check the ElevenLabs plan, balance and Eleven Music licence (account_get_usage; terms on the plan) and record them in each QUOTE.md.
 2. Make the streaming-tonight bed (3 takes), then the four-modes bed. Record each take's id, plan, licence terms and whether it may be used publicly. Previews under 2 MB in productions/<film>/audio/; finals to the lead as a path or vault id.
 3. Never download a Suno take without Dinis's yes on that exact take.
+
+## Rule added 10 Dec 2026 (relayed by the lead, 23:50Z)
+Never add_repo, clone or source the maestro homes (Site__Agent__Maestro and Site__Agent__Maestro__Claude__<n>). If you need text from one, ask cl-4.maestro for a copy. (Dinis, 10 Dec, in cl-4.maestro's session: "No agent is allowed to attach to those repos".) Gen 1 had a read-only shallow clone of Site__Agent__Maestro from set-up on 6 Dec; it was deleted from the container on 10 Dec at 23:50Z.
