@@ -7,8 +7,9 @@ html,body{margin:0;height:100%;background:#05080f;overflow:hidden}
 canvas{height:100vh;width:56.25vh;max-width:100vw;max-height:177.78vw;display:block}
 </style></head><body>
 <div id="wrap"><canvas id="c" width="1080" height="1920" aria-label="A 9:16 film: should you write your agent docs in Simplified Technical English? Our F-0033 data says no, and shows what works instead"></canvas></div>
-<script>
+<script type="module">
 'use strict';
+import { mountCast } from './cast/characters.js'
 // STE rebuttal (F-0033 add-on). A 9:16 film drawn from data.json, every number sourced to the F-0033 release.
 // Deterministic: ?export=1 gives window.filmReady and window.seek(t); the same t always draws the same frame.
 // Words on screen come from beats.json (the storyteller's script); the scenes are drawn here.
@@ -18,7 +19,11 @@ const C = { bg: '#05080f', ink: '#eef3fb', dim: '#8fa0bd', mint: '#5ff0c4', ambe
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
 let D, B, LOOP = 48
-window.filmReady = Promise.all([fetch('data.json').then(r => r.json()), fetch('beats.json').then(r => r.json())]).then(([d, b]) => { D = d; B = b.beats; LOOP = b.duration || LOOP; window.duration = LOOP; if (EXPORT) draw(0); else requestAnimationFrame(loop) })
+const NOCAST = /nocast=1/.test(location.search), BAND = { y: 1480, h: 330 }
+let CAST = null
+window.filmReady = Promise.all([fetch('data.json').then(r => r.json()), fetch('beats.json').then(r => r.json())]).then(async ([d, b]) => { D = d; B = b.beats; LOOP = b.duration || LOOP; window.duration = LOOP
+  if (!NOCAST) CAST = await mountCast({ beats: B, duration: LOOP, width: W, height: BAND.h })
+  if (EXPORT) draw(0); else requestAnimationFrame(loop) })
 window.seek = t => { if (D) draw(t) }
 let t0 = null
 function loop(now) { requestAnimationFrame(loop); if (t0 === null) t0 = now; let s = (now - t0) / 1000; if (s > LOOP) { t0 = now; s = 0 } draw(s) }
@@ -95,7 +100,14 @@ function draw(s) {
   const bg = g.createRadialGradient(540, 900, 50, 540, 900, 1100); bg.addColorStop(0, 'rgba(40,70,120,0.28)'); bg.addColorStop(1, 'rgba(5,8,15,0)'); g.fillStyle = bg; g.fillRect(0, 0, W, H)
   let i = B.length - 1; for (let j = 0; j < B.length; j++) if (s < B[j].at + B[j].len) { i = j; break }
   const b = B[i], k = clamp((s - b.at) / b.len, 0, 1), a = Math.min(1, (s - b.at) / 0.35, (b.at + b.len - s) / 0.35, 1)
+  // the charts sit above the cast band: scaled to fit between the words and the band (the cast is characters only, no numbers)
+  const S = CAST ? 0.78 : 1
+  g.save(); g.translate(540 * (1 - S), 470 * (1 - S)); g.scale(S, S)
   const sc = SCENES[b.scene]; if (sc) sc(k, clamp(a, 0, 1))
+  g.restore()
+  if (CAST) CAST.drawInto(g, s, 0, BAND.y, W, BAND.h)
+  if (CAST) { const fd = g.createLinearGradient(0, BAND.y - 4, 0, BAND.y + 70); fd.addColorStop(0, 'rgba(5,8,15,1)'); fd.addColorStop(1, 'rgba(5,8,15,0)'); g.fillStyle = fd; g.fillRect(0, BAND.y - 4, W, 74)
+    const fb = g.createLinearGradient(0, BAND.y + BAND.h - 60, 0, BAND.y + BAND.h + 4); fb.addColorStop(0, 'rgba(5,8,15,0)'); fb.addColorStop(1, 'rgba(5,8,15,1)'); g.fillStyle = fb; g.fillRect(0, BAND.y + BAND.h - 60, W, 64) }
   // words: headline at the top, subline under it; source tag at the bottom
   g.globalAlpha = clamp(a, 0, 1); const hh = text(b.headline || '', 70, 190, 76, C.ink, 800); if (b.subline) text(b.subline, 70, 190 + hh + 20, 44, C.dim, 500)
   g.globalAlpha = 1; { const tg = b.tag || D.release; g.font = '500 26px Inter,system-ui,sans-serif'; const two = g.measureText(tg).width > W - 140; text(tg, 70, H - (two ? 102 : 70), 26, 'rgba(143,160,189,0.8)', 500, 'left', W - 140) }

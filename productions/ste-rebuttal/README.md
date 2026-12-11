@@ -4,5 +4,6 @@ A vertical film (1080x1920, about 48 s) answering a viral short that says to wri
 
 - `data.json`: every number on screen, each with the release line it comes from.
 - `beats.json`: the words and timing (the storyteller's script; until it lands, placeholder words by factory-viz, marked so).
+- `cast/`: cl-4.webgl's cast layer (Site__Agent__WebGL hold/cl-4.webgl 467d2ec, preview/ste-reel/), copied here: the presenters library 0.1.0 (Apache-2.0 code, CC BY 4.0 data) with The Agent, Researcher, Mocho the owl (an existing character in a new role, the ontologist) and Conductor, each tagged "synthetic presenter"; three.js 0.187.0 (MIT) loads from cdn.tool.sovereignweb.site. One addition by factory-viz: a `slip` entry in PLAN. The cast carries no numbers or words beyond names and tags. Render forward from 0 (its springs are exact forward, not when seeking backwards). `?nocast=1` draws without it.
 - `index.html`: the scenes. `?export=1` gives `window.filmReady` and `window.seek(t)`; the same t always draws the same frame. Record with `../black-hat/factory-viz/record.js` (`URL=.../ste-rebuttal/index.html?export=1`, VW=1080 VH=1920).
 - Rules kept: Dinis is paraphrased, never quoted; the other short's creator is not named (the claim is); the STE dictionary and the ASD cover art are not shown; no private person; plain British English.
