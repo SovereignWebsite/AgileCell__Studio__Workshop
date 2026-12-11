@@ -68,7 +68,7 @@ const SCENES = {
     rows.forEach((r, i) => { const v = r[1], y = 720 + i * 360, p = ease(k * 2.2 - i * 0.3), x0 = 150, w = 780
       text(r[0], x0, y - 30, 46, C.ink, 700); rr(x0, y, w, 90, 12); g.fillStyle = '#122036'; g.fill()
       g.fillStyle = r[2]; rr(x0, y, w * v * p, 90, 12); g.fill()
-      text(Math.round(v * 100 * p) + '%', x0 + w, y + 170, 56, r[2], 800, 'right') })
+      g.globalAlpha = a * ease(k * 2.2 - i * 0.3 - 0.5); text(Math.round(v * 100) + '%', x0 + w, y + 170, 56, r[2], 800, 'right'); g.globalAlpha = a })
     text(D.graphs.what, 540, 1560, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
   writers(k, a) { // writers keep writing; their extra cost is zero
     g.globalAlpha = a; for (let i = 0; i < 4; i++) { const x = 160 + (i % 2) * 400, y = 620 + Math.floor(i / 2) * 420; rr(x, y, 360, 340, 24); g.fillStyle = '#0e1a2c'; g.fill()
@@ -76,9 +76,9 @@ const SCENES = {
     g.globalAlpha = a * ease(k * 2 - 0.8); text('extra cost: ' + D.writers.extra_cost, 540, 1560, 60, C.mint, 800, 'center'); g.globalAlpha = 1 },
   ontologist(k, a) { // writers as they are; one ontologist on Opus; three meters
     g.globalAlpha = a; const o = D.ontologist, m = [['entities found', o.entities], ['links right', o.links], ['same term, same node', o.same_id]]
-    for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 640, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 705, 30, C.dim, 600, 'center') }
-    g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 920, 95, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 1065, 42, C.mint, 800, 'center')
-    m.forEach((r, i) => { const y = 1170 + i * 180, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
+    for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 720, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 785, 30, C.dim, 600, 'center') }
+    g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 980, 85, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 1115, 42, C.mint, 800, 'center')
+    m.forEach((r, i) => { const y = 1210 + i * 170, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
       rr(150, y + 24, 780, 70, 35); g.fillStyle = '#122036'; g.fill(); g.fillStyle = C.mint; rr(150, y + 24, 780 * r[1] * p, 70, 35); g.fill(); text(Math.round(r[1] * 100) + '%', 930, y, 46, C.mint, 800, 'right') })
     g.globalAlpha = a * ease(k * 2.4 - 1.8); text('missed ' + D.ontologist.missed.split(' asks')[0] + ' asks, holds, decisions', 540, 1760, 42, C.amber, 700, 'center'); g.globalAlpha = 1 },
   slip(k, a) { // words falling off a line: details lost or changed
