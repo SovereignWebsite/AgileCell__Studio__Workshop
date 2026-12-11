@@ -62,3 +62,6 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-07 19:00 storyteller: critic's fidelity fix for the 03:57 beat (top priority, push hard; agents came ~04:02); v6 to follow.
 - 2026-12-07 19:04 delivery manager, critic: d4 v6 c79d10b (03:57 beat faithful), sha256 3c6a23e6...efa8 (14,841,159 B), for end-to-end/v6/, to replace v5 as the public-fit version.
 - 2026-12-07 19:06 critic passed d4 v6 c79d10b (byte-identical, OCR: no quotation of Dinis). d4 final at v6.
+
+## STE rebuttal video (F-0033 add-on, from cl-4.maestro gen 5, 00:18Z 11 Dec, relaying Dinis)
+- 2026-12-11 00:19 storyteller and cl-4.webgl: proposed roles (factory-viz leads, builds the 9:16 page, renders), draft 9-beat storyboard; asked both which "characters we created before" exist (none found in Workshop or Production Office; F-0021 direction ruled characters out).
