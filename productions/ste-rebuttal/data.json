@@ -19,18 +19,18 @@
     "hi": 1.0
    },
    {
-    "label": "STE, our state docs",
+    "label": "STE",
     "lo": 1.08,
-    "hi": 1.09
+    "hi": 1.39
    },
    {
-    "label": "STE, denser text",
-    "lo": 1.2,
-    "hi": 1.39
+    "label": "Structured (SL-1)",
+    "lo": 1.7,
+    "hi": 2.9
    }
   ],
   "note": "in our tests; public tokenisers",
-  "source": "FS-1; findings.md Pass 1 compression and Pass 2"
+  "source": "research lead rulings 00:19Z ('8 to 39% more tokens, in our tests'; SL-1 '1.7 to 2.9 times'); findings.md Pass 1 compression and Pass 2"
  },
  "reading": {
   "score": "13 or 14 of 14",
@@ -39,13 +39,11 @@
    "STE",
    "SL-1"
   ],
-  "source": "findings.md, Pass 2: 13/14 and 14/14 in every form (ceiling)",
-  "status": "ASK to the research lead (not on the fact sheet)"
+  "source": "research lead ruling on beat 4 (00:21Z); findings.md Pass 2 (ceiling)"
  },
  "invention": {
-  "what": "Rewriting into STE, two of three models wrote that a yes had been given while the source says it was still awaited; a hand STE rewrite made an approximate time exact and dropped two of three requests",
-  "source": "findings.md, Pass 1 (rewriting three real lines into STE) and Pass 2 (lost qualifiers)",
-  "status": "ASK to the research lead (not on the fact sheet)"
+  "what": "2 of 3 models, rewriting one ambiguous line into STE, turned an awaited yes into a given one",
+  "source": "research lead ruling on beat 5 (00:21Z); findings.md Pass 1"
  },
  "graphs": {
   "as_written": 0.62,
@@ -58,17 +56,24 @@
   "entities": 0.93,
   "links": 0.94,
   "same_id": 0.95,
-  "source": "FS-4 (53 real notes, one run, simulated ontologist); findings.md Pass 3"
+  "source": "FS-4 (53 real notes, one run, simulated ontologist); findings.md Pass 3; FS-6",
+  "missed": "3 of 11 asks, holds and decisions, as did every model"
  },
  "limits": [
   "53 notes, one run per model",
+  "Small tests behind beats 4 to 6: one line, one note, 14 questions",
   "One person wrote the answer key",
   "Public tokenisers",
   "A simulated ontologist"
  ],
- "limits_source": "fact sheet, Limits to show on screen",
+ "limits_source": "fact sheet, Limits to show on screen; research lead 00:21Z (beats 4 and 5 on the limits card)",
  "writers": {
   "extra_cost": "zero",
   "source": "FS-5 (in this design); findings.md Pass 3 cost"
+ },
+ "slip": {
+  "details": 4,
+  "what": "a hand-written STE version of one note lost or changed details",
+  "source": "research lead ruling (counts only); findings.md Pass 2"
  }
 }

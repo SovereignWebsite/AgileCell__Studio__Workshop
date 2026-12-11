@@ -45,10 +45,10 @@ const SCENES = {
     const m = D.test.models; m.forEach((name, i) => { const on = ease(k * 3 - 1.4 - i * 0.2); g.globalAlpha = a * on; rr(160 + i * 260, 1500, 240, 90, 45); g.fillStyle = '#122036'; g.fill(); text(name, 280 + i * 260, 1560, 40, C.ink, 700, 'center') })
     g.globalAlpha = a; text(`${n} notes · ${D.test.documents} documents · ${m.length} models`, 540, 470, 46, C.dim, 600, 'center'); g.globalAlpha = 1 },
   bars(k, a) { // tokens, ratio to the original
-    g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 640, sc = wMax / 1.45
+    g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 600, sc = wMax / 2.95
     bars.forEach((b, i) => { const y = 620 + i * 240, p = ease(k * 2.2 - i * 0.25), col = i === 0 ? C.mint : i === 1 ? C.amber : C.coral
       text(b.label, x0, y - 24, 44, C.ink, 700); g.fillStyle = col; g.globalAlpha = a * 0.35; rr(x0, y, sc * b.hi * p, 90, 12); g.fill(); g.globalAlpha = a; rr(x0, y, sc * b.lo * p, 90, 12); g.fill()
-      const lbl = b.lo === b.hi ? '1×' : `${b.lo.toFixed(2).replace(/0$/, '')} to ${b.hi.toFixed(2).replace(/0$/, '')}×`
+      const f = v => String(+v.toFixed(2)), lbl = b.lo === b.hi ? '1×' : `${f(b.lo)} to ${f(b.hi)}×`
       g.globalAlpha = a * ease(k * 2.2 - i * 0.25 - 0.4); text(lbl, x0 + sc * b.hi * p + 24, y + 62, 44, col, 800) })
     g.globalAlpha = a; text('tokens against the notes as written · ' + D.length.note, 540, 1640, 36, C.dim, 500, 'center'); g.globalAlpha = 1 },
   tie(k, a) { // the same score in every form
@@ -76,12 +76,17 @@ const SCENES = {
     g.globalAlpha = a * ease(k * 2 - 0.8); text('extra cost: ' + D.writers.extra_cost, 540, 1560, 60, C.mint, 800, 'center'); g.globalAlpha = 1 },
   ontologist(k, a) { // writers as they are; one ontologist on Opus; three meters
     g.globalAlpha = a; const o = D.ontologist, m = [['entities found', o.entities], ['links right', o.links], ['same term, same node', o.same_id]]
-    for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 500, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 565, 30, C.dim, 600, 'center') }
-    g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 790, 95, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 935, 42, C.mint, 800, 'center')
-    m.forEach((r, i) => { const y = 1060 + i * 200, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
+    for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 640, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 705, 30, C.dim, 600, 'center') }
+    g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 920, 95, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 1065, 42, C.mint, 800, 'center')
+    m.forEach((r, i) => { const y = 1170 + i * 180, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
       rr(150, y + 24, 780, 70, 35); g.fillStyle = '#122036'; g.fill(); g.fillStyle = C.mint; rr(150, y + 24, 780 * r[1] * p, 70, 35); g.fill(); text(Math.round(r[1] * 100) + '%', 930, y, 46, C.mint, 800, 'right') })
-    g.globalAlpha = 1 },
-  limits(k, a) { g.globalAlpha = a; D.limits.forEach((l, i) => { g.globalAlpha = a * ease(k * 3 - i * 0.3); rr(130, 640 + i * 260, 820, 200, 20); g.fillStyle = '#0e1a2c'; g.fill(); text(l, 180, 720 + i * 260, 44, C.ink, 600, 'left', 720) }); g.globalAlpha = 1 },
+    g.globalAlpha = a * ease(k * 2.4 - 1.8); text('missed ' + D.ontologist.missed.split(' asks')[0] + ' asks, holds, decisions', 540, 1760, 42, C.amber, 700, 'center'); g.globalAlpha = 1 },
+  slip(k, a) { // words falling off a line: details lost or changed
+    g.globalAlpha = a; rr(130, 700, 820, 200, 20); g.fillStyle = '#0e1a2c'; g.fill(); const n = D.slip.details
+    for (let i = 0; i < 7; i++) { const lost = i % 2 === 1 && Math.floor(i / 2) < n, p = lost ? ease(k * 2 - 0.4 - i * 0.08) : 0, x = 170 + i * 110, y = 790 + p * 700
+      g.globalAlpha = a * (1 - p * 0.7); rr(x, y, 90, 30, 8); g.fillStyle = lost ? C.coral : C.blue; g.fill() }
+    g.globalAlpha = a * ease(k * 2 - 1); text(n + ' details lost or changed', 540, 1600, 56, C.coral, 800, 'center'); g.globalAlpha = 1 },
+  limits(k, a) { g.globalAlpha = a; D.limits.forEach((l, i) => { g.globalAlpha = a * ease(k * 3 - i * 0.3); rr(130, 600 + i * 210, 820, 170, 20); g.fillStyle = '#0e1a2c'; g.fill(); text(l, 180, 670 + i * 210, 40, C.ink, 600, 'left', 720) }); g.globalAlpha = 1 },
   close(k, a) { g.globalAlpha = a * ease(k * 3); g.beginPath(); g.arc(540, 900, 140, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1 }
 }
 
@@ -93,7 +98,7 @@ function draw(s) {
   const sc = SCENES[b.scene]; if (sc) sc(k, clamp(a, 0, 1))
   // words: headline at the top, subline under it; source tag at the bottom
   g.globalAlpha = clamp(a, 0, 1); const hh = text(b.headline || '', 70, 190, 76, C.ink, 800); if (b.subline) text(b.subline, 70, 190 + hh + 20, 44, C.dim, 500)
-  g.globalAlpha = 1; text(b.tag || D.release, 70, H - 70, 30, 'rgba(143,160,189,0.8)', 500, 'left', W - 140)
+  g.globalAlpha = 1; { const tg = b.tag || D.release; g.font = '500 26px Inter,system-ui,sans-serif'; const two = g.measureText(tg).width > W - 140; text(tg, 70, H - (two ? 102 : 70), 26, 'rgba(143,160,189,0.8)', 500, 'left', W - 140) }
   g.fillStyle = 'rgba(143,160,189,0.25)'; g.fillRect(70, H - 40, W - 140, 4); g.fillStyle = C.mint; g.fillRect(70, H - 40, (W - 140) * clamp(s / LOOP, 0, 1), 4)
 }
 </script>
