@@ -63,10 +63,10 @@ const SCENES = {
     g.globalAlpha = a; text('questions answered right', 540, 1620, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
   invent(k, a) { // an open yes that becomes a given yes, in red
     g.globalAlpha = a; text('Source', 150, 640, 40, C.dim, 600); rr(150, 670, 780, 220, 20); g.fillStyle = '#0e1a2c'; g.fill()
-    text('decision: waiting for a yes', 200, 800, 50, C.amber, 700)
+    text('status: waiting for a yes', 200, 800, 50, C.amber, 700)
     const p = ease(k * 2 - 0.5); g.globalAlpha = a * p; g.strokeStyle = C.dim; g.lineWidth = 6; g.beginPath(); g.moveTo(540, 920); g.lineTo(540, 1040); g.stroke()
     text('STE rewrite', 150, 1100, 40, C.dim, 600); rr(150, 1130, 780, 220, 20); g.fillStyle = 'rgba(255,107,107,0.12)'; g.fill(); g.strokeStyle = C.coral; g.lineWidth = 4; g.stroke()
-    text('decision: yes given', 200, 1260, 50, C.coral, 800)
+    text('rewrite: yes given', 200, 1260, 50, C.coral, 800)
     g.globalAlpha = a * ease(k * 2 - 1.2); text('2 of 3 models', 540, 1480, 56, C.coral, 800, 'center'); g.globalAlpha = 1 },
   graph(k, a) { // named things found, as written against STE
     g.globalAlpha = a; const rows = [['As written', D.graphs.as_written, C.mint], ['STE', D.graphs.ste, C.amber]]
@@ -80,7 +80,7 @@ const SCENES = {
       for (let l = 0; l < 6; l++) { const on = clamp(k * 6 - l * 0.6 - i * 0.3, 0, 1); g.fillStyle = 'rgba(111,184,255,0.7)'; g.fillRect(x + 30, y + 40 + l * 46, (220 + ((l * 53 + i * 31) % 90)) * on, 14) } }
     g.globalAlpha = a * ease(k * 2 - 0.8); text(D.writers.label, 540, 1560, 46, C.mint, 800, 'center', 900); g.globalAlpha = 1 },
   ontologist(k, a) { // writers as they are; one ontologist on Opus; three meters
-    g.globalAlpha = a; const o = D.ontologist, m = [['entities found', o.entities], ['links right', o.links], ['same term, same node', o.same_id]]
+    g.globalAlpha = a; const o = D.ontologist, m = [['named things found', o.entities], ['links right', o.links], ['same thing, same id', o.same_id]]
     for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 720, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 785, 30, C.dim, 600, 'center') }
     g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 980, 85, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 1115, 42, C.mint, 800, 'center')
     m.forEach((r, i) => { const y = 1210 + i * 170, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
@@ -92,7 +92,13 @@ const SCENES = {
       g.globalAlpha = a * (1 - p * 0.7); rr(x, y, 80, 30, 8); g.fillStyle = lost ? C.coral : C.blue; g.fill() }
     g.globalAlpha = a * ease(k * 2 - 1); text(D.slip.label, 540, 1600, 50, C.coral, 800, 'center'); g.globalAlpha = 1 },
   limits(k, a) { g.globalAlpha = a; D.limits.forEach((l, i) => { g.globalAlpha = a * ease(k * 3 - i * 0.3); rr(130, 600 + i * 210, 820, 170, 20); g.fillStyle = '#0e1a2c'; g.fill(); text(l, 180, 670 + i * 210, 40, C.ink, 600, 'left', 720) }); g.globalAlpha = 1 },
-  close(k, a) { g.globalAlpha = a * ease(k * 3); g.beginPath(); g.arc(540, 900, 140, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1 }
+  close(k, a) { g.globalAlpha = a * ease(k * 3); g.beginPath(); g.arc(540, 900, 140, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke()
+    // a few nodes settle into the circle and link up: one agent builds the graph
+    const N = [[-60, -50], [55, -65], [80, 30], [-15, 15], [-75, 55], [25, 85]], L = [[0, 3], [1, 3], [2, 3], [4, 3], [5, 3], [0, 1], [2, 5]]
+    const pos = N.map(([x, y], i) => { const p = ease(k * 2.5 - 0.3 - i * 0.08), ang = i * 1.1 + 0.4, r = 420 * (1 - p); return [540 + x + Math.cos(ang) * r, 900 + y + Math.sin(ang) * r, p] })
+    g.strokeStyle = C.mint; g.lineWidth = 3; L.forEach(([u, v]) => { const q = Math.min(pos[u][2], pos[v][2]); if (q < 0.95) return; g.globalAlpha = a * ease((q - 0.95) * 20) * 0.7; g.beginPath(); g.moveTo(pos[u][0], pos[u][1]); g.lineTo(pos[v][0], pos[v][1]); g.stroke() })
+    pos.forEach(([x, y, p]) => { g.globalAlpha = a * ease(p * 2); g.beginPath(); g.arc(x, y, 14, 0, 7); g.fillStyle = C.mint; g.fill() })
+    g.globalAlpha = 1 }
 }
 
 function draw(s) {
