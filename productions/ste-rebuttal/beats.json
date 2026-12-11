@@ -1,0 +1,15 @@
+{
+  "about": "PLACEHOLDER words by factory-viz to test the picture; the storyteller's script replaces them. Paraphrase only; no quotes of Dinis; the other short's creator is not named.",
+  "duration": 48,
+  "beats": [
+    {"at": 0, "len": 4, "scene": "claim", "headline": "Write your agent docs like an aircraft manual?", "subline": "A viral short says yes."},
+    {"at": 4, "len": 4, "scene": "test", "headline": "We tested it on our own notes.", "subline": ""},
+    {"at": 8, "len": 7, "scene": "bars", "headline": "Our notes are already short.", "subline": "STE made them longer. Structure, longer still."},
+    {"at": 15, "len": 5, "scene": "tie", "headline": "Agents understood every version.", "subline": "A tie."},
+    {"at": 20, "len": 7, "scene": "invent", "headline": "STE rewrites made things up.", "subline": "An open decision became a yes."},
+    {"at": 27, "len": 5, "scene": "graph", "headline": "And the graph got worse.", "subline": "STE alone lost named things."},
+    {"at": 32, "len": 10, "scene": "ontologist", "headline": "Instead: write as you do.", "subline": "One ontologist agent, on Opus, owns the words and builds the graph."},
+    {"at": 42, "len": 4, "scene": "limits", "headline": "Our limits.", "subline": ""},
+    {"at": 46, "len": 2, "scene": "close", "headline": "Keep writing. Let one agent keep the words.", "subline": ""}
+  ]
+}

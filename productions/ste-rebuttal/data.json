@@ -1,0 +1,17 @@
+{
+  "about": "Every number on screen, with the line of the F-0033 release it comes from (SovereignWebsite/Site__Agent__Researcher dev 4aa40e3, site/factory/dinis-cruz/cl-4/research-lead/release/f-0033/). Checked by cl-4.research.lead before render.",
+  "release": "F-0033 release 1.0, Site__Agent__Researcher 4aa40e3",
+  "test": {"notes": 53, "documents": 9, "models": ["Haiku", "Sonnet", "Opus"], "source": "findings.md, Pass 3: 53 real notes in 9 documents, with Haiku, Sonnet and Opus"},
+  "length": {"bars": [
+    {"label": "As written", "lo": 1.0, "hi": 1.0},
+    {"label": "STE", "lo": 1.20, "hi": 1.39},
+    {"label": "Structured (SL-1)", "lo": 2.2, "hi": 2.9},
+    {"label": "JSON", "lo": 2.18, "hi": 3.23}],
+    "source": "findings.md, Pass 1 compression table and 'Pass 2 on denser text gave STE 1.20 to 1.39 and SL-1 2.2 to 2.9'; JSON 2.18 to 3.23 (Pass 1 table, compact to pretty)"},
+  "reading": {"score": "13 or 14 of 14", "forms": ["As written", "STE", "SL-1"], "source": "findings.md, Pass 2: 13/14 and 14/14 in every form (ceiling)"},
+  "invention": {"what": "Rewriting into STE, two of three models wrote that a yes had been given while the source says it was still awaited; a hand STE rewrite made an approximate time exact and dropped two of three requests", "source": "findings.md, Pass 1 (rewriting three real lines into STE) and Pass 2 (lost qualifiers)"},
+  "graphs": {"as_written": "0.62 to 0.83", "ste": "0.50 to 0.79", "what": "named things found", "source": "findings.md, Pass 1 graphs table: STE alone did not help"},
+  "ontologist": {"model": "Opus", "entities": 0.93, "links": 0.94, "same_id": 0.95, "false_yes": 0, "source": "findings.md, Pass 3 table (Opus column)"},
+  "limits": ["Small samples: 53 notes, one run per model", "Public tokenisers: trust the ratios, not the counts", "One gold writer"],
+  "limits_source": "findings.md, Limits first"
+}

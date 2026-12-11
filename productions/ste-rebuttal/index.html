@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write Like a Manual?</title>
+<style>
+html,body{margin:0;height:100%;background:#05080f;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{height:100vh;width:56.25vh;max-width:100vw;max-height:177.78vw;display:block}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="1080" height="1920" aria-label="A 9:16 film: should you write your agent docs in Simplified Technical English? Our F-0033 data says no, and shows what works instead"></canvas></div>
+<script>
+'use strict';
+// STE rebuttal (F-0033 add-on). A 9:16 film drawn from data.json, every number sourced to the F-0033 release.
+// Deterministic: ?export=1 gives window.filmReady and window.seek(t); the same t always draws the same frame.
+// Words on screen come from beats.json (the storyteller's script); the scenes are drawn here.
+const W = 1080, H = 1920, cv = document.getElementById('c'), g = cv.getContext('2d')
+const EXPORT = /export=1/.test(location.search)
+const C = { bg: '#05080f', ink: '#eef3fb', dim: '#8fa0bd', mint: '#5ff0c4', amber: '#ffc35a', coral: '#ff6b6b', blue: '#6fb8ff', pink: '#ff78dc' }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
+let D, B, LOOP = 48
+window.filmReady = Promise.all([fetch('data.json').then(r => r.json()), fetch('beats.json').then(r => r.json())]).then(([d, b]) => { D = d; B = b.beats; LOOP = b.duration || LOOP; window.duration = LOOP; if (EXPORT) draw(0); else requestAnimationFrame(loop) })
+window.seek = t => { if (D) draw(t) }
+let t0 = null
+function loop(now) { requestAnimationFrame(loop); if (t0 === null) t0 = now; let s = (now - t0) / 1000; if (s > LOOP) { t0 = now; s = 0 } draw(s) }
+
+function text(s, x, y, size, col, weight = 700, align = 'left', maxW = W - 120) {
+  g.font = `${weight} ${size}px Inter,system-ui,sans-serif`; g.fillStyle = col; g.textAlign = align
+  const words = String(s).split(' '); let line = '', yy = y, lines = []
+  for (const w of words) { const tl = line ? line + ' ' + w : w; if (g.measureText(tl).width > maxW && line) { lines.push(line); line = w } else line = tl }
+  lines.push(line); lines.forEach((l, i) => g.fillText(l, x, yy + i * size * 1.18)); return lines.length * size * 1.18
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r) }
+
+// scenes: k is the beat's own progress 0..1, a its fade
+const SCENES = {
+  claim(k, a) { // a manual-like page of short rigid lines, a question mark
+    g.globalAlpha = a; rr(190, 520, 700, 820, 18); g.fillStyle = '#0d1626'; g.fill(); g.strokeStyle = 'rgba(143,160,189,0.35)'; g.lineWidth = 3; g.stroke()
+    for (let i = 0; i < 14; i++) { const w = 380 + ((i * 97) % 220), on = ease(k * 3 - i * 0.12); g.fillStyle = `rgba(143,160,189,${0.55 * on})`; g.fillRect(250, 600 + i * 50, w * on, 16) }
+    g.globalAlpha = a * ease(k * 2 - 0.6); text('?', 540, 1290, 300, C.amber, 800, 'center'); g.globalAlpha = 1 },
+  test(k, a) { // 53 notes falling into 9 documents, tested by 3 models
+    g.globalAlpha = a; const n = D.test.notes
+    for (let i = 0; i < n; i++) { const d = i % 9, col = d % 3, row = Math.floor(d / 3), tx = 250 + col * 290 + ((i * 37) % 120) - 60, ty = 700 + row * 260 + ((i * 53) % 90) - 45
+      const p = ease(k * 1.6 - i / n * 0.6), y = 380 + (ty - 380) * p; g.fillStyle = C.blue; g.globalAlpha = a * (0.3 + 0.7 * p); rr(tx - 22, y - 14, 44, 28, 6); g.fill() }
+    g.globalAlpha = a; for (let d = 0; d < 9; d++) { const col = d % 3, row = Math.floor(d / 3); g.strokeStyle = 'rgba(111,184,255,0.35)'; g.lineWidth = 3; rr(250 + col * 290 - 120, 700 + row * 260 - 100, 240, 200, 16); g.stroke() }
+    const m = D.test.models; m.forEach((name, i) => { const on = ease(k * 3 - 1.4 - i * 0.2); g.globalAlpha = a * on; rr(160 + i * 260, 1500, 240, 90, 45); g.fillStyle = '#122036'; g.fill(); text(name, 280 + i * 260, 1560, 40, C.ink, 700, 'center') })
+    g.globalAlpha = a; text(`${n} notes · ${D.test.documents} documents · ${m.length} models`, 540, 470, 46, C.dim, 600, 'center'); g.globalAlpha = 1 },
+  bars(k, a) { // tokens, ratio to the original
+    g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 560, sc = wMax / 3.25
+    bars.forEach((b, i) => { const y = 620 + i * 240, p = ease(k * 2.2 - i * 0.25), col = i === 0 ? C.mint : i === 1 ? C.amber : C.coral
+      text(b.label, x0, y - 24, 44, C.ink, 700); g.fillStyle = col; g.globalAlpha = a * 0.35; rr(x0, y, sc * b.hi * p, 90, 12); g.fill(); g.globalAlpha = a; rr(x0, y, sc * b.lo * p, 90, 12); g.fill()
+      const lbl = b.lo === b.hi ? '1×' : `${b.lo.toFixed(2).replace(/0$/, '')} to ${b.hi.toFixed(2).replace(/0$/, '')}×`
+      g.globalAlpha = a * ease(k * 2.2 - i * 0.25 - 0.4); text(lbl, x0 + sc * b.hi * p + 24, y + 62, 44, col, 800) })
+    g.globalAlpha = a; text('tokens, against the notes as written', 540, 1640, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+  tie(k, a) { // the same score in every form
+    g.globalAlpha = a; D.reading.forms.forEach((f, i) => { const y = 640 + i * 300, on = ease(k * 2.5 - i * 0.3); g.globalAlpha = a * on
+      rr(150, y, 780, 220, 26); g.fillStyle = '#0e1a2c'; g.fill(); g.strokeStyle = 'rgba(95,240,196,0.5)'; g.lineWidth = 3; g.stroke()
+      text(f, 200, y + 90, 46, C.ink, 700); text('13–14 / 14', 880, y + 150, 76, C.mint, 800, 'right') })
+    g.globalAlpha = a; text('questions answered right', 540, 1620, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+  invent(k, a) { // an open yes that becomes a given yes, in red
+    g.globalAlpha = a; text('Source', 150, 640, 40, C.dim, 600); rr(150, 670, 780, 220, 20); g.fillStyle = '#0e1a2c'; g.fill()
+    text('decision: waiting for a yes', 200, 800, 50, C.amber, 700)
+    const p = ease(k * 2 - 0.5); g.globalAlpha = a * p; g.strokeStyle = C.dim; g.lineWidth = 6; g.beginPath(); g.moveTo(540, 920); g.lineTo(540, 1040); g.stroke()
+    text('STE rewrite', 150, 1100, 40, C.dim, 600); rr(150, 1130, 780, 220, 20); g.fillStyle = 'rgba(255,107,107,0.12)'; g.fill(); g.strokeStyle = C.coral; g.lineWidth = 4; g.stroke()
+    text('decision: yes given', 200, 1260, 50, C.coral, 800)
+    g.globalAlpha = a * ease(k * 2 - 1.2); text('2 of 3 models', 540, 1480, 56, C.coral, 800, 'center'); g.globalAlpha = 1 },
+  graph(k, a) { // named things found, as written against STE
+    g.globalAlpha = a; const rows = [['As written', D.graphs.as_written, C.mint], ['STE', D.graphs.ste, C.amber]]
+    rows.forEach((r, i) => { const [lo, hi] = r[1].split(' to ').map(Number), y = 720 + i * 360, p = ease(k * 2.2 - i * 0.3), x0 = 150, w = 780
+      text(r[0], x0, y - 30, 46, C.ink, 700); rr(x0, y, w, 90, 12); g.fillStyle = '#122036'; g.fill()
+      g.fillStyle = r[2]; g.globalAlpha = a * 0.4; rr(x0, y, w * hi * p, 90, 12); g.fill(); g.globalAlpha = a; rr(x0, y, w * lo * p, 90, 12); g.fill()
+      text(r[1], x0 + w, y + 170, 52, r[2], 800, 'right') })
+    text('named things found in the graph', 540, 1560, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+  ontologist(k, a) { // writers as they are; one ontologist on Opus; three meters
+    g.globalAlpha = a; const o = D.ontologist, m = [['entities found', o.entities], ['links right', o.links], ['same term, same node', o.same_id]]
+    for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 500, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 565, 30, C.dim, 600, 'center') }
+    g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 790, 95, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 935, 42, C.mint, 800, 'center')
+    m.forEach((r, i) => { const y = 1060 + i * 200, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
+      rr(150, y + 24, 780, 70, 35); g.fillStyle = '#122036'; g.fill(); g.fillStyle = C.mint; rr(150, y + 24, 780 * r[1] * p, 70, 35); g.fill(); text(r[1].toFixed(2), 930, y, 46, C.mint, 800, 'right') })
+    g.globalAlpha = a * ease(k * 2.4 - 1.8); text('false yes: ' + o.false_yes, 540, 1720, 52, C.mint, 800, 'center'); g.globalAlpha = 1 },
+  limits(k, a) { g.globalAlpha = a; D.limits.forEach((l, i) => { g.globalAlpha = a * ease(k * 3 - i * 0.3); rr(130, 640 + i * 260, 820, 200, 20); g.fillStyle = '#0e1a2c'; g.fill(); text(l, 180, 720 + i * 260, 44, C.ink, 600, 'left', 720) }); g.globalAlpha = 1 },
+  close(k, a) { g.globalAlpha = a * ease(k * 3); g.beginPath(); g.arc(540, 900, 140, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1 }
+}
+
+function draw(s) {
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H)
+  const bg = g.createRadialGradient(540, 900, 50, 540, 900, 1100); bg.addColorStop(0, 'rgba(40,70,120,0.28)'); bg.addColorStop(1, 'rgba(5,8,15,0)'); g.fillStyle = bg; g.fillRect(0, 0, W, H)
+  let i = B.length - 1; for (let j = 0; j < B.length; j++) if (s < B[j].at + B[j].len) { i = j; break }
+  const b = B[i], k = clamp((s - b.at) / b.len, 0, 1), a = Math.min(1, (s - b.at) / 0.35, (b.at + b.len - s) / 0.35, 1)
+  const sc = SCENES[b.scene]; if (sc) sc(k, clamp(a, 0, 1))
+  // words: headline at the top, subline under it; source tag at the bottom
+  g.globalAlpha = clamp(a, 0, 1); const hh = text(b.headline || '', 70, 190, 76, C.ink, 800); if (b.subline) text(b.subline, 70, 190 + hh + 20, 44, C.dim, 500)
+  g.globalAlpha = 1; text(b.tag || D.release, 70, H - 70, 30, 'rgba(143,160,189,0.8)', 500, 'left', W - 140)
+  g.fillStyle = 'rgba(143,160,189,0.25)'; g.fillRect(70, H - 40, W - 140, 4); g.fillStyle = C.mint; g.fillRect(70, H - 40, (W - 140) * clamp(s / LOOP, 0, 1), 4)
+}
+</script>
+</body></html>
