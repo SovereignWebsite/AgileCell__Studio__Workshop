@@ -65,3 +65,6 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 
 ## STE rebuttal video (F-0033 add-on, from cl-4.maestro gen 5, 00:18Z 11 Dec, relaying Dinis)
 - 2026-12-11 00:19 storyteller and cl-4.webgl: proposed roles (factory-viz leads, builds the 9:16 page, renders), draft 9-beat storyboard; asked both which "characters we created before" exist (none found in Workshop or Production Office; F-0021 direction ruled characters out).
+- 2026-12-11 00:21 cl-4.maestro: one plan (factory-viz leads; characters = Site__Agent__Studio presenters-0.1.0: The Agent, Researcher, Mocho as ontologist, Conductor; storyboard = storyteller SCRIPT v0.2, 10 beats; who does what; audio seat missing, reel works silent).
+- 2026-12-11 00:21 storyteller: characters found, casting; asked for beats.json in my shape.
+- 2026-12-11 00:21 cl-4.research.lead: the two ASKs (beats 4 and 5); data.json and stills to follow before render.

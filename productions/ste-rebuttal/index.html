@@ -45,12 +45,12 @@ const SCENES = {
     const m = D.test.models; m.forEach((name, i) => { const on = ease(k * 3 - 1.4 - i * 0.2); g.globalAlpha = a * on; rr(160 + i * 260, 1500, 240, 90, 45); g.fillStyle = '#122036'; g.fill(); text(name, 280 + i * 260, 1560, 40, C.ink, 700, 'center') })
     g.globalAlpha = a; text(`${n} notes · ${D.test.documents} documents · ${m.length} models`, 540, 470, 46, C.dim, 600, 'center'); g.globalAlpha = 1 },
   bars(k, a) { // tokens, ratio to the original
-    g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 560, sc = wMax / 3.25
+    g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 640, sc = wMax / 1.45
     bars.forEach((b, i) => { const y = 620 + i * 240, p = ease(k * 2.2 - i * 0.25), col = i === 0 ? C.mint : i === 1 ? C.amber : C.coral
       text(b.label, x0, y - 24, 44, C.ink, 700); g.fillStyle = col; g.globalAlpha = a * 0.35; rr(x0, y, sc * b.hi * p, 90, 12); g.fill(); g.globalAlpha = a; rr(x0, y, sc * b.lo * p, 90, 12); g.fill()
       const lbl = b.lo === b.hi ? '1×' : `${b.lo.toFixed(2).replace(/0$/, '')} to ${b.hi.toFixed(2).replace(/0$/, '')}×`
       g.globalAlpha = a * ease(k * 2.2 - i * 0.25 - 0.4); text(lbl, x0 + sc * b.hi * p + 24, y + 62, 44, col, 800) })
-    g.globalAlpha = a; text('tokens, against the notes as written', 540, 1640, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+    g.globalAlpha = a; text('tokens against the notes as written · ' + D.length.note, 540, 1640, 36, C.dim, 500, 'center'); g.globalAlpha = 1 },
   tie(k, a) { // the same score in every form
     g.globalAlpha = a; D.reading.forms.forEach((f, i) => { const y = 640 + i * 300, on = ease(k * 2.5 - i * 0.3); g.globalAlpha = a * on
       rr(150, y, 780, 220, 26); g.fillStyle = '#0e1a2c'; g.fill(); g.strokeStyle = 'rgba(95,240,196,0.5)'; g.lineWidth = 3; g.stroke()
@@ -65,18 +65,22 @@ const SCENES = {
     g.globalAlpha = a * ease(k * 2 - 1.2); text('2 of 3 models', 540, 1480, 56, C.coral, 800, 'center'); g.globalAlpha = 1 },
   graph(k, a) { // named things found, as written against STE
     g.globalAlpha = a; const rows = [['As written', D.graphs.as_written, C.mint], ['STE', D.graphs.ste, C.amber]]
-    rows.forEach((r, i) => { const [lo, hi] = r[1].split(' to ').map(Number), y = 720 + i * 360, p = ease(k * 2.2 - i * 0.3), x0 = 150, w = 780
+    rows.forEach((r, i) => { const v = r[1], y = 720 + i * 360, p = ease(k * 2.2 - i * 0.3), x0 = 150, w = 780
       text(r[0], x0, y - 30, 46, C.ink, 700); rr(x0, y, w, 90, 12); g.fillStyle = '#122036'; g.fill()
-      g.fillStyle = r[2]; g.globalAlpha = a * 0.4; rr(x0, y, w * hi * p, 90, 12); g.fill(); g.globalAlpha = a; rr(x0, y, w * lo * p, 90, 12); g.fill()
-      text(r[1], x0 + w, y + 170, 52, r[2], 800, 'right') })
-    text('named things found in the graph', 540, 1560, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+      g.fillStyle = r[2]; rr(x0, y, w * v * p, 90, 12); g.fill()
+      text(Math.round(v * 100 * p) + '%', x0 + w, y + 170, 56, r[2], 800, 'right') })
+    text(D.graphs.what, 540, 1560, 38, C.dim, 500, 'center'); g.globalAlpha = 1 },
+  writers(k, a) { // writers keep writing; their extra cost is zero
+    g.globalAlpha = a; for (let i = 0; i < 4; i++) { const x = 160 + (i % 2) * 400, y = 620 + Math.floor(i / 2) * 420; rr(x, y, 360, 340, 24); g.fillStyle = '#0e1a2c'; g.fill()
+      for (let l = 0; l < 6; l++) { const on = clamp(k * 6 - l * 0.6 - i * 0.3, 0, 1); g.fillStyle = 'rgba(111,184,255,0.7)'; g.fillRect(x + 30, y + 40 + l * 46, (220 + ((l * 53 + i * 31) % 90)) * on, 14) } }
+    g.globalAlpha = a * ease(k * 2 - 0.8); text('extra cost: ' + D.writers.extra_cost, 540, 1560, 60, C.mint, 800, 'center'); g.globalAlpha = 1 },
   ontologist(k, a) { // writers as they are; one ontologist on Opus; three meters
     g.globalAlpha = a; const o = D.ontologist, m = [['entities found', o.entities], ['links right', o.links], ['same term, same node', o.same_id]]
     for (let i = 0; i < 5; i++) { const on = ease(k * 3 - i * 0.1); g.globalAlpha = a * on; rr(110 + i * 180, 500, 140, 100, 12); g.fillStyle = '#122036'; g.fill(); text('notes', 180 + i * 180, 565, 30, C.dim, 600, 'center') }
     g.globalAlpha = a * ease(k * 3 - 0.6); g.beginPath(); g.arc(540, 790, 95, 0, 7); g.fillStyle = 'rgba(95,240,196,0.18)'; g.fill(); g.strokeStyle = C.mint; g.lineWidth = 5; g.stroke(); text('ontologist · ' + o.model, 540, 935, 42, C.mint, 800, 'center')
     m.forEach((r, i) => { const y = 1060 + i * 200, p = ease(k * 2.4 - 1 - i * 0.2); g.globalAlpha = a; text(r[0], 150, y, 40, C.ink, 600)
-      rr(150, y + 24, 780, 70, 35); g.fillStyle = '#122036'; g.fill(); g.fillStyle = C.mint; rr(150, y + 24, 780 * r[1] * p, 70, 35); g.fill(); text(r[1].toFixed(2), 930, y, 46, C.mint, 800, 'right') })
-    g.globalAlpha = a * ease(k * 2.4 - 1.8); text('false yes: ' + o.false_yes, 540, 1720, 52, C.mint, 800, 'center'); g.globalAlpha = 1 },
+      rr(150, y + 24, 780, 70, 35); g.fillStyle = '#122036'; g.fill(); g.fillStyle = C.mint; rr(150, y + 24, 780 * r[1] * p, 70, 35); g.fill(); text(Math.round(r[1] * 100) + '%', 930, y, 46, C.mint, 800, 'right') })
+    g.globalAlpha = 1 },
   limits(k, a) { g.globalAlpha = a; D.limits.forEach((l, i) => { g.globalAlpha = a * ease(k * 3 - i * 0.3); rr(130, 640 + i * 260, 820, 200, 20); g.fillStyle = '#0e1a2c'; g.fill(); text(l, 180, 720 + i * 260, 44, C.ink, 600, 'left', 720) }); g.globalAlpha = 1 },
   close(k, a) { g.globalAlpha = a * ease(k * 3); g.beginPath(); g.arc(540, 900, 140, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1 }
 }
