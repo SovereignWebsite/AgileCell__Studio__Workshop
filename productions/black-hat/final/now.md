@@ -97,3 +97,6 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 17:40 (8 Dec) | conductor | hourly: no change |
 | 18:40 (8 Dec) | conductor | hourly: no change |
 | 18:51 (8 Dec) | conductor | stand-down on pages.yml acknowledged: cl-1 deployed it on all five frozen heads, all five github.io sites 200 (checked 18:51Z); nothing more pushed to delivery repos |
+| 18:52 (8 Dec) | conductor | my error: 33da5eb's Agent: trailer was not in the final trailer paragraph; refused by signers; sent to cl-4.infra with 30f6206, no rewrite |
+| 19:40 (8 Dec) to 23:40 (10 Dec) | conductor | hourly by message only, no change each hour (Workshop pushes held at the conductor's ask) |
+| 00:37 (11 Dec) | conductor | infra overrides landed (IaC 5c93bc4, 7cc26ba); Workshop Signers and Pages green on 7162c52 and c4a1921; pushes resume |
