@@ -1,0 +1,53 @@
+{
+ "about": "v2 headlines per scene: the storyteller's fact-checked headlines and tags (beats.json) plus two new scenes, verdict and origin (draft by factory-viz, for the storyteller and research lead). The sublines are now spoken (vo.json) and shown as subtitles.",
+ "scenes": {
+  "verdict": {
+   "headline": "Write agent notes like an aircraft manual? In our tests: no.",
+   "tag": "F-0033 findings and recommendation (not adopted)"
+  },
+  "origin": {
+   "headline": "Simplified Technical English comes from aerospace.",
+   "tag": "Kept by ASD. The claim: a short video."
+  },
+  "test": {
+   "headline": "We tested it on our own agents.",
+   "tag": "F-0033 release 1.0, passes 1 to 3"
+  },
+  "bars": {
+   "headline": "Our docs are already short.",
+   "tag": "F-0033 findings, passes 1 and 2; public tokenisers"
+  },
+  "tie": {
+   "headline": "Not measurably clearer to the agents.",
+   "tag": "F-0033 findings, pass 2"
+  },
+  "invent": {
+   "headline": "Rewrites can invent.",
+   "tag": "F-0033 findings, pass 1"
+  },
+  "slip": {
+   "headline": "Details slip.",
+   "tag": "F-0033 findings, pass 2"
+  },
+  "graph": {
+   "headline": "And the graph got no better.",
+   "tag": "F-0033 findings, pass 1; 2 documents"
+  },
+  "writers": {
+   "headline": "What worked: leave the writers alone.",
+   "tag": "F-0033 findings, pass 3"
+  },
+  "ontologist": {
+   "headline": "One ontologist agent builds the graph.",
+   "tag": "F-0033 findings, pass 3; one run"
+  },
+  "limits": {
+   "headline": "Our limits.",
+   "tag": "F-0033 findings, limits"
+  },
+  "close": {
+   "headline": "For agent docs, in our tests: let writers write. Give one agent the graph.",
+   "tag": "F-0033 recommendation; not adopted"
+  }
+ }
+}

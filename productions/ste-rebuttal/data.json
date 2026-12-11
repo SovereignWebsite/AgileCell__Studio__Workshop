@@ -65,7 +65,7 @@
  "limits": [
   "53 notes, one run per model",
   "Small tests behind beats 4 to 6: one line, one note, 14 questions",
-  "One person wrote the answer key",
+  "One agent wrote the answer key",
   "Public tokenisers",
   "A simulated ontologist"
  ],

@@ -23,7 +23,7 @@ import { loadData, Stage, Director, CH, LABEL } from './vendor/presenters-0.1.0/
 
 export const CAST = ['agent', 'researcher', 'owl', 'conductor']
 const SLOTS = { agent: [-1.25, -0.5], researcher: [1.0, -0.5], owl: [1.35, 0], conductor: [0.05, -0.5] }
-const BAND = { y: 1300, h: 550 }       // the lower third, under the lead's charts
+const BAND = { y: 1390, h: 500 }       // the lower third, under the lead's charts and the subtitles (v2: lowered for the subtitles)
 const BANNER = { y: 20, h: 60 }        // the library's banner, at the top edge, above the headlines (from y 190)
 
 // Per scene: who is on screen (two at most, three at the close), the shot, and the moves (as fractions of the beat).
@@ -54,13 +54,15 @@ export function choreography(beats) {
   return { camera, cues: cues.sort((a, b) => a.t - b.t) }
 }
 
-export async function mount(el, { width = 1080, height = 1920, beats, duration } = {}) {
+export async function mount(el, { width = 1080, height = 1920, beats, duration, direction, tracks = {}, auto } = {}) {
   if (!beats || !beats.length) throw new Error('characters.mount: give it the beats')
   const data = await loadData(), all = data.characters.presenters
   const specs = CAST.map((id) => ({ ...all.find((p) => p.id === id), slot: SLOTS[id] }))
-  const { camera, cues } = choreography(beats)
+  // v2 (factory-viz, on Dinis's ask for speaking, moving characters): a caller may pass its own direction { camera, cues }
+  // and Rhubarb-style mouth tracks { name: { mouthCues } } for the library's speak move
+  const { camera, cues } = direction || choreography(beats)
   const dur = duration || Math.max(...beats.map((b) => b.at + b.len))
-  const chor = { version: 'ste-reel', duration: dur, auto: { idle: true, blink: true, fidget: false }, groups: { all: CAST }, beats: [], camera, cues }
+  const chor = { version: 'ste-reel', duration: dur, auto: { idle: true, blink: true, fidget: false, ...(auto || {}) }, groups: { all: CAST }, beats: [], camera, cues }
 
   // the WebGL band, off-screen, transparent, with the stage's set hidden: only the figures (and their soft shadows)
   const gl = document.createElement('canvas'); gl.width = width; gl.height = BAND.h
@@ -69,7 +71,7 @@ export async function mount(el, { width = 1080, height = 1920, beats, duration }
   const stage = new Stage(gl, specs, { alpha: true })
   stage.setSize(width, BAND.h)
   if (stage.set) stage.set.visible = false
-  const director = new Director({ specs, moves: data.moves, chor, chars: stage.byId, tracks: {} })
+  const director = new Director({ specs, moves: data.moves, chor, chars: stage.byId, tracks })
 
   // the layer the lead draws from: transparent, full frame
   const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height

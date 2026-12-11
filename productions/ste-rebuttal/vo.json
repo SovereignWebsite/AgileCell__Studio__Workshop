@@ -1,25 +1,111 @@
 {
-  "about": "Spoken script (v2) for the STE rebuttal reel: conclusion first, then where STE comes from, then our data. Each line is spoken by one synthetic presenter (ElevenLabs voice) and shown as rolling subtitles. Numbers as in data.json (research lead pass at 41f64d9 and 1a1e352). Draft by factory-viz for the research lead's fact-check and the storyteller's words.",
-  "voices": {
-    "agent": { "name": "The Agent", "voice": "Hartley - Curious British Explainer", "voice_id": "mwQAr9Sf3hyS0e4rIpYV" },
-    "researcher": { "name": "Researcher", "voice": "Alice - Clear, Engaging Educator", "voice_id": "Xb7hH8MSUJpSbSDYk0k2" },
-    "owl": { "name": "Mocho", "voice": "Lily - Velvety Actress", "voice_id": "pFZP5JQG7iQjIQuC4Bku" },
-    "conductor": { "name": "Conductor", "voice": "Daniel - Steady Broadcaster", "voice_id": "onwK4e9ZLuTAKqWW03F9" }
+ "about": "Spoken script (v2) for the STE rebuttal reel: conclusion first, then where STE comes from, then our data. Each line is spoken by one synthetic presenter (ElevenLabs voice) and shown as rolling subtitles. Numbers as in data.json (research lead pass at 41f64d9 and 1a1e352). Research lead rulings 00:43Z (v03 to v07, v10, v11, v13 changed) and storyteller wording 00:44Z (v08, v10) applied; v13 'one agent wrote the answer key' (research lead 00:46Z, on the critic's catch).",
+ "voices": {
+  "agent": {
+   "name": "The Agent",
+   "voice": "Hartley - Curious British Explainer",
+   "voice_id": "mwQAr9Sf3hyS0e4rIpYV"
   },
-  "lines": [
-    { "id": "v01", "scene": "verdict", "who": "agent", "text": "Should AI agents write their notes like an aircraft manual? We tested it. In our tests: no." },
-    { "id": "v02", "scene": "verdict", "who": "conductor", "text": "Let writers write. Give one agent the graph." },
-    { "id": "v03", "scene": "origin", "who": "researcher", "text": "Simplified Technical English comes from the aerospace industry. It was made for aircraft maintenance manuals." },
-    { "id": "v04", "scene": "origin", "who": "researcher", "text": "A short video says it makes AI answers clearer. So we tested it: 53 real notes, 9 documents, 3 models." },
-    { "id": "v05", "scene": "bars", "who": "researcher", "text": "Our notes are already short. In STE they got 8 to 39 percent longer." },
-    { "id": "v06", "scene": "tie", "who": "agent", "text": "And no clearer to us. 13 or 14 of 14 right, in every form." },
-    { "id": "v07", "scene": "invent", "who": "agent", "text": "Worse, rewrites can invent. 2 of 3 models turned an awaited yes into a given one." },
-    { "id": "v08", "scene": "slip", "who": "researcher", "text": "One hand-written STE note lost or changed at least 4 details." },
-    { "id": "v09", "scene": "graph", "who": "researcher", "text": "And the graph got no better. On one of two documents, named things found fell from 62 to 50 percent." },
-    { "id": "v10", "scene": "writers", "who": "agent", "text": "So what worked? Leave the writers alone. Extra cost to writers: zero." },
-    { "id": "v11", "scene": "ontologist", "who": "owl", "text": "Then one ontologist agent builds the graph. That's my job. 93 percent of named things, 94 percent of links." },
-    { "id": "v12", "scene": "ontologist", "who": "owl", "text": "I still missed 3 of 11 asks, holds and decisions. So did every model." },
-    { "id": "v13", "scene": "limits", "who": "researcher", "text": "Our limits: small samples, one run per model, one person wrote the answer key, and a simulated ontologist." },
-    { "id": "v14", "scene": "close", "who": "conductor", "text": "For agent docs, in our tests: let writers write, and give one agent the graph. A recommendation, not yet adopted." }
-  ]
+  "researcher": {
+   "name": "Researcher",
+   "voice": "Alice - Clear, Engaging Educator",
+   "voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+  },
+  "owl": {
+   "name": "Mocho",
+   "voice": "Lily - Velvety Actress",
+   "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+  },
+  "conductor": {
+   "name": "Conductor",
+   "voice": "Daniel - Steady Broadcaster",
+   "voice_id": "onwK4e9ZLuTAKqWW03F9"
+  }
+ },
+ "lines": [
+  {
+   "id": "v01",
+   "scene": "verdict",
+   "who": "agent",
+   "text": "Should AI agents write their notes like an aircraft manual? We tested it. In our tests: no."
+  },
+  {
+   "id": "v02",
+   "scene": "verdict",
+   "who": "conductor",
+   "text": "Let writers write. Give one agent the graph."
+  },
+  {
+   "id": "v03",
+   "scene": "origin",
+   "who": "researcher",
+   "text": "Simplified Technical English comes from the aerospace industry. It is kept by ASD, Europe's aerospace and defence industries association."
+  },
+  {
+   "id": "v04",
+   "scene": "test",
+   "who": "researcher",
+   "text": "A short video says it makes AI answers clearer. So we tested it on our own real notes, with three models."
+  },
+  {
+   "id": "v05",
+   "scene": "bars",
+   "who": "researcher",
+   "text": "Our notes are already short. In STE they took 8 to 39 percent more tokens."
+  },
+  {
+   "id": "v06",
+   "scene": "tie",
+   "who": "agent",
+   "text": "Not measurably clearer to us: 13 or 14 of 14 questions right in every form. The test was too easy to tell."
+  },
+  {
+   "id": "v07",
+   "scene": "invent",
+   "who": "agent",
+   "text": "Worse, rewrites can invent. Rewriting one ambiguous line, 2 of 3 models turned an awaited yes into a given one."
+  },
+  {
+   "id": "v08",
+   "scene": "slip",
+   "who": "researcher",
+   "text": "A hand-written STE version of one note lost or changed at least 4 details."
+  },
+  {
+   "id": "v09",
+   "scene": "graph",
+   "who": "researcher",
+   "text": "And the graph got no better. On one of two documents, named things found fell from 62 to 50 percent."
+  },
+  {
+   "id": "v10",
+   "scene": "writers",
+   "who": "agent",
+   "text": "So what worked? Leave the writers alone. Extra cost to the writers, in this design: zero."
+  },
+  {
+   "id": "v11",
+   "scene": "ontologist",
+   "who": "owl",
+   "text": "Then one ontologist agent builds the graph. That's my job. On 53 real notes, as Opus, one run: 93 percent of named things, 94 percent of links."
+  },
+  {
+   "id": "v12",
+   "scene": "ontologist",
+   "who": "owl",
+   "text": "I still missed 3 of 11 asks, holds and decisions. So did every model."
+  },
+  {
+   "id": "v13",
+   "scene": "limits",
+   "who": "researcher",
+   "text": "Our limits: small samples, one run per model, one agent wrote the answer key, public tokenisers, and a simulated ontologist."
+  },
+  {
+   "id": "v14",
+   "scene": "close",
+   "who": "conductor",
+   "text": "For agent docs, in our tests: let writers write, and give one agent the graph. A recommendation, not yet adopted."
+  }
+ ]
 }

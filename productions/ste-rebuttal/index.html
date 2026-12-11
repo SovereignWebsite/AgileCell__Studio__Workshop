@@ -6,23 +6,26 @@ html,body{margin:0;height:100%;background:#05080f;overflow:hidden}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 canvas{height:100vh;width:56.25vh;max-width:100vw;max-height:177.78vw;display:block}
 </style></head><body>
-<div id="wrap"><canvas id="c" width="1080" height="1920" aria-label="A 9:16 film: should you write your agent docs in Simplified Technical English? Our F-0033 data says no, and shows what works instead"></canvas></div>
+<div id="wrap"><canvas id="c" width="1080" height="1920" aria-label="A 9:16 film with voices and subtitles: should agents write their notes in Simplified Technical English? In our F-0033 tests, no: let writers write and give one agent the graph"></canvas></div>
 <script type="module">
 'use strict';
 import { mount as mountCast } from './cast/characters.js'
+import { direct } from './cast/direction.js'
 // STE rebuttal (F-0033 add-on). A 9:16 film drawn from data.json, every number sourced to the F-0033 release.
 // Deterministic: ?export=1 gives window.filmReady and window.seek(t); the same t always draws the same frame.
-// Words on screen come from beats.json (the storyteller's script); the scenes are drawn here.
+// v2 (Dinis's ask): voices and rolling subtitles from timeline.json (tools/build_timeline.py over vo.json and the
+// ElevenLabs clips in audio/), headlines from headlines.json, the conclusion first; the scenes are drawn here.
 const W = 1080, H = 1920, cv = document.getElementById('c'), g = cv.getContext('2d')
 const EXPORT = /export=1/.test(location.search)
 const C = { bg: '#05080f', ink: '#eef3fb', dim: '#8fa0bd', mint: '#5ff0c4', amber: '#ffc35a', coral: '#ff6b6b', blue: '#6fb8ff', pink: '#ff78dc' }
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x)
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
-let D, B, LOOP = 48
+let D, B, TL, LOOP = 48
 const NOCAST = /nocast=1/.test(location.search)
 let CAST = null
-window.filmReady = Promise.all([fetch('data.json').then(r => r.json()), fetch('beats.json').then(r => r.json())]).then(async ([d, b]) => { D = d; B = b.beats; LOOP = b.duration || LOOP; window.duration = LOOP
-  if (!NOCAST) CAST = await mountCast(document.body, { width: W, height: H, beats: B, duration: LOOP })
+window.filmReady = Promise.all(['data.json', 'timeline.json', 'headlines.json'].map(f => fetch(f).then(r => r.json()))).then(async ([d, tl, hl]) => { D = d; TL = tl
+  B = tl.beats.map(b => ({ ...b, ...hl.scenes[b.scene] })); LOOP = tl.duration; window.duration = LOOP
+  if (!NOCAST) { const dir = direct(tl); CAST = await mountCast(document.body, { width: W, height: H, beats: B, duration: LOOP, direction: dir, tracks: dir.tracks, auto: { fidget: true } }) }
   if (EXPORT) draw(0); else requestAnimationFrame(loop) })
 window.seek = t => { if (D) draw(t) }
 let t0 = null
@@ -38,17 +41,38 @@ function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r) }
 
 // scenes: k is the beat's own progress 0..1, a its fade
 const SCENES = {
+  verdict(k, a) { // the answer first: STE rewrite crossed out; one agent's graph ticked
+    g.globalAlpha = a; rr(110, 560, 380, 500, 18); g.fillStyle = '#0d1626'; g.fill(); g.strokeStyle = 'rgba(143,160,189,0.35)'; g.lineWidth = 3; g.stroke()
+    for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(143,160,189,0.55)'; g.fillRect(150, 620 + i * 52, 200 + ((i * 71) % 110), 14) }
+    text('STE rewrite', 300, 1130, 40, C.dim, 700, 'center')
+    const x = ease(k * 3 - 0.4); g.strokeStyle = C.coral; g.lineWidth = 16; g.lineCap = 'round'; g.globalAlpha = a * x
+    g.beginPath(); g.moveTo(150, 600); g.lineTo(150 + 300 * x, 600 + 420 * x); g.stroke(); g.beginPath(); g.moveTo(450, 600); g.lineTo(450 - 300 * x, 600 + 420 * x); g.stroke(); g.lineCap = 'butt'
+    const y = ease(k * 3 - 1.2); g.globalAlpha = a * y; g.beginPath(); g.arc(780, 810, 190, 0, 7); g.strokeStyle = C.mint; g.lineWidth = 6; g.stroke()
+    const N = [[-90, -70], [70, -90], [110, 40], [-10, 20], [-100, 80], [40, 120]], L = [[0, 3], [1, 3], [2, 3], [4, 3], [5, 3], [0, 1], [2, 5]]
+    g.strokeStyle = C.mint; g.lineWidth = 4; L.forEach(([u, v]) => { g.beginPath(); g.moveTo(780 + N[u][0] * y, 810 + N[u][1] * y); g.lineTo(780 + N[v][0] * y, 810 + N[v][1] * y); g.stroke() })
+    N.forEach(([px, py]) => { g.beginPath(); g.arc(780 + px * y, 810 + py * y, 18, 0, 7); g.fillStyle = C.mint; g.fill() })
+    text("one agent's graph", 780, 1130, 40, C.mint, 700, 'center'); g.globalAlpha = 1 },
+  origin(k, a) { // where STE comes from: aerospace; the claim about AI answers
+    g.globalAlpha = a; const px = 160 + 760 * ease(k * 1.4), py = 640 - 60 * Math.sin(k * 3)
+    g.save(); g.translate(px, py); g.rotate(-0.12); g.fillStyle = C.blue; g.beginPath()
+    g.moveTo(130, 0); g.lineTo(60, -14); g.lineTo(10, -90); g.lineTo(-14, -90); g.lineTo(10, -14); g.lineTo(-70, -12); g.lineTo(-100, -46); g.lineTo(-118, -46); g.lineTo(-104, 0)
+    g.lineTo(-118, 46); g.lineTo(-100, 46); g.lineTo(-70, 12); g.lineTo(10, 14); g.lineTo(-14, 90); g.lineTo(10, 90); g.lineTo(60, 14); g.closePath(); g.fill(); g.restore()
+    g.globalAlpha = a * ease(k * 3 - 0.3); text('aerospace', 540, 820, 54, C.blue, 800, 'center')
+    rr(250, 880, 580, 230, 18); g.fillStyle = '#0d1626'; g.fill(); g.strokeStyle = 'rgba(143,160,189,0.35)'; g.lineWidth = 3; g.stroke()
+    for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(143,160,189,0.6)'; g.fillRect(290, 920 + i * 50, 300 + ((i * 89) % 150), 14) }
+    text('Simplified Technical English', 540, 1170, 40, C.ink, 700, 'center')
+    g.globalAlpha = a * ease(k * 2.5 - 1.4); text('kept by ASD', 540, 1230, 38, C.dim, 600, 'center'); g.globalAlpha = 1 },
   claim(k, a) { // a manual-like page of short rigid lines, a question mark
     g.globalAlpha = a; rr(190, 520, 700, 820, 18); g.fillStyle = '#0d1626'; g.fill(); g.strokeStyle = 'rgba(143,160,189,0.35)'; g.lineWidth = 3; g.stroke()
     for (let i = 0; i < 14; i++) { const w = 380 + ((i * 97) % 220), on = ease(k * 3 - i * 0.12); g.fillStyle = `rgba(143,160,189,${0.55 * on})`; g.fillRect(250, 600 + i * 50, w * on, 16) }
     g.globalAlpha = a * ease(k * 2 - 0.6); text('?', 540, 1290, 300, C.amber, 800, 'center'); g.globalAlpha = 1 },
-  test(k, a) { // 53 notes falling into 9 documents, tested by 3 models
-    g.globalAlpha = a; const n = D.test.notes
-    for (let i = 0; i < n; i++) { const d = i % 9, col = d % 3, row = Math.floor(d / 3), tx = 250 + col * 290 + ((i * 37) % 120) - 60, ty = 700 + row * 260 + ((i * 53) % 90) - 45
-      const p = ease(k * 1.6 - i / n * 0.6), y = 380 + (ty - 380) * p; g.fillStyle = C.blue; g.globalAlpha = a * (0.3 + 0.7 * p); rr(tx - 22, y - 14, 44, 28, 6); g.fill() }
-    g.globalAlpha = a; for (let d = 0; d < 9; d++) { const col = d % 3, row = Math.floor(d / 3); g.strokeStyle = 'rgba(111,184,255,0.35)'; g.lineWidth = 3; rr(250 + col * 290 - 120, 700 + row * 260 - 100, 240, 200, 16); g.stroke() }
+  test(k, a) { // real notes falling into the 3 tests (passes 1 to 3), run on 3 models (research lead 00:46Z: 53 notes belong to the ontologist beat only)
+    g.globalAlpha = a; const n = 27
+    for (let i = 0; i < n; i++) { const d = i % 3, tx = 250 + d * 290 + ((i * 37) % 120) - 60, ty = 860 + ((i * 53) % 160) - 80
+      const p = ease(k * 1.6 - i / n * 0.6), y = 560 + (ty - 560) * p; g.fillStyle = C.blue; g.globalAlpha = a * (0.3 + 0.7 * p); rr(tx - 22, y - 14, 44, 28, 6); g.fill() }
+    g.globalAlpha = a; for (let d = 0; d < 3; d++) { g.strokeStyle = 'rgba(111,184,255,0.35)'; g.lineWidth = 3; rr(250 + d * 290 - 125, 740, 250, 250, 16); g.stroke(); text('test ' + (d + 1), 250 + d * 290, 1050, 38, C.dim, 700, 'center') }
     const m = D.test.models; m.forEach((name, i) => { const on = ease(k * 3 - 1.4 - i * 0.2); g.globalAlpha = a * on; rr(160 + i * 260, 1500, 240, 90, 45); g.fillStyle = '#122036'; g.fill(); text(name, 280 + i * 260, 1560, 40, C.ink, 700, 'center') })
-    g.globalAlpha = a; text(`${n} notes · ${D.test.documents} documents · ${m.length} models`, 540, 470, 46, C.dim, 600, 'center'); g.globalAlpha = 1 },
+    g.globalAlpha = a; text(`Real notes · 3 tests · ${m.length} models`, 540, 470, 46, C.dim, 600, 'center'); g.globalAlpha = 1 },
   bars(k, a) { // tokens, ratio to the original
     g.globalAlpha = a; const bars = D.length.bars, x0 = 120, wMax = 600, sc = wMax / 2.95
     bars.forEach((b, i) => { const y = 620 + i * 240, p = ease(k * 2.2 - i * 0.25), col = i === 0 ? C.mint : i === 1 ? C.amber : C.coral
@@ -101,19 +125,38 @@ const SCENES = {
     g.globalAlpha = 1 }
 }
 
+// rolling subtitles: the line being spoken, two rows at a time; said words white, the word being said in mint, the rest dim
+const NAMES = { agent: 'The Agent', researcher: 'Researcher', owl: 'Mocho', conductor: 'Conductor' }
+function subtitles(s) {
+  const ln = TL.lines.find(l => s >= l.at - 0.05 && s < l.at + l.dur + 0.35); if (!ln) return
+  const fade = clamp(Math.min((s - ln.at + 0.05) / 0.15, (ln.at + ln.dur + 0.35 - s) / 0.2), 0, 1)
+  const size = 50, maxW = 940; g.font = `800 ${size}px Inter,system-ui,sans-serif`
+  const rows = [[]]; let w = 0
+  for (const wd of ln.words) { const ww = g.measureText(wd.w + ' ').width; if (w + ww > maxW && rows[rows.length - 1].length) { rows.push([]); w = 0 } rows[rows.length - 1].push({ ...wd, ww }); w += ww }
+  let cur = 0; rows.forEach((r, i) => { if (r[0].start <= s) cur = i })
+  const page = Math.floor(cur / 2) * 2, show = rows.slice(page, page + 2), y0 = 1172, h = 50 + show.length * 64
+  g.globalAlpha = fade; rr(50, y0, W - 100, h, 22); g.fillStyle = 'rgba(5,8,15,0.82)'; g.fill(); g.strokeStyle = 'rgba(95,240,196,0.35)'; g.lineWidth = 2; g.stroke()
+  g.font = '700 26px Inter,system-ui,sans-serif'; g.fillStyle = C.mint; g.textAlign = 'left'; g.fillText(NAMES[ln.who] || '', 80, y0 + 34)
+  g.font = `800 ${size}px Inter,system-ui,sans-serif`
+  show.forEach((r, i) => { let x = 80; const y = y0 + 94 + i * 64
+    for (const wd of r) { g.fillStyle = s >= wd.end ? C.ink : s >= wd.start ? C.mint : 'rgba(238,243,251,0.38)'; g.fillText(wd.w, x, y); x += wd.ww } })
+  g.globalAlpha = 1
+}
+
 function draw(s) {
   g.fillStyle = C.bg; g.fillRect(0, 0, W, H)
   const bg = g.createRadialGradient(540, 900, 50, 540, 900, 1100); bg.addColorStop(0, 'rgba(40,70,120,0.28)'); bg.addColorStop(1, 'rgba(5,8,15,0)'); g.fillStyle = bg; g.fillRect(0, 0, W, H)
   let i = B.length - 1; for (let j = 0; j < B.length; j++) if (s < B[j].at + B[j].len) { i = j; break }
-  const b = B[i], k = clamp((s - b.at) / b.len, 0, 1), a = Math.min(1, (s - b.at) / 0.35, (b.at + b.len - s) / 0.35, 1)
+  const b = B[i], k = clamp((s - b.at) / Math.min(b.len, 6.5), 0, 1), a = Math.min(1, (s - b.at) / 0.35, (b.at + b.len - s) / 0.35, 1)
   // the charts sit above the cast band: scaled to fit between the words and the band (the cast is characters only, no numbers)
-  const S = CAST ? 0.62 : 1
+  const S = CAST ? 0.54 : 1
   g.save(); g.translate(540 * (1 - S), 470 * (1 - S)); g.scale(S, S)
   const sc = SCENES[b.scene]; if (sc) sc(k, clamp(a, 0, 1))
   g.restore()
   if (CAST) { CAST.renderAt(s); g.drawImage(CAST.canvas, 0, 0) }
   // words: headline at the top, subline under it; source tag at the bottom
-  g.globalAlpha = clamp(a, 0, 1); const hh = text(b.headline || '', 70, 190, 76, C.ink, 800); if (b.subline) text(b.subline, 70, 190 + hh + 20, 44, C.dim, 500)
+  g.globalAlpha = clamp(a, 0, 1); text(b.headline || '', 70, 190, 76, C.ink, 800); g.globalAlpha = 1
+  subtitles(s)
   g.globalAlpha = 1; { const tg = b.tag || D.release; g.font = '500 26px Inter,system-ui,sans-serif'; const two = g.measureText(tg).width > W - 140; text(tg, 70, H - (two ? 52 : 22), 26, 'rgba(143,160,189,0.8)', 500, 'left', W - 140) }
   g.fillStyle = 'rgba(143,160,189,0.25)'; g.fillRect(0, H - 6, W, 6); g.fillStyle = C.mint; g.fillRect(0, H - 6, W * clamp(s / LOOP, 0, 1), 6)
 }
