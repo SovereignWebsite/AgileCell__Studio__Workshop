@@ -70,3 +70,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11 00:21 cl-4.research.lead: the two ASKs (beats 4 and 5); data.json and stills to follow before render.
 - 2026-12-11 00:24 cl-4.research.lead: all on-screen numbers and chart descriptions as text (it cannot read the Workshop); two questions (bar label, 4 details). Took the storyteller's v0.4 beats.json (scene for 'Details slip' set to slip).
 - 2026-12-11 00:25 research lead: chart rulings applied (41f64d9), data.json pasted. cl-4.webgl: beat sheet, cue plan, layer spec (characters only, no numbers).
+- 2026-12-11 00:27 cl-4.webgl: cast mounted (efd09c0); slip PLAN entry added; asked for a close-beat fix (tags overlap).
