@@ -4,5 +4,5 @@ A vertical film (1080x1920, about 48 s) answering a viral short that says to wri
 
 - `data.json`: every number on screen, each with the release line it comes from.
 - `beats.json`: the words and timing (the storyteller's script; until it lands, placeholder words by factory-viz, marked so).
-- `index.html`: the scenes. `?export=1` gives `window.filmReady` and `window.seek(t)`; the same t always draws the same frame. Record with `../black-hat/factory-viz/record.js` (`URL=.../ste-rebuttal/index.html?export=1`, viewport 1080x1920).
+- `index.html`: the scenes. `?export=1` gives `window.filmReady` and `window.seek(t)`; the same t always draws the same frame. Record with `../black-hat/factory-viz/record.js` (`URL=.../ste-rebuttal/index.html?export=1`, VW=1080 VH=1920).
 - Rules kept: Dinis is paraphrased, never quoted; the other short's creator is not named (the claim is); the STE dictionary and the ASD cover art are not shown; no private person; plain British English.
