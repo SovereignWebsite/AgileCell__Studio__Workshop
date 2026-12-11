@@ -30,7 +30,7 @@ No human-looking presenter and no figure for any person.
 | 7 | 0:29 to 0:34 | graph | **And the graph got no better.** / On one of two documents, named things found fell from 62% to 50%. | A knowledge graph loses nodes. | findings pass 1 graphs (STE vs as written, Haiku extractor); research lead ruling 00:21Z |
 | 8 | 0:34 to 0:38 | writers | **What worked: leave the writers alone.** / Extra cost to the writers, in this design: zero. | The Agent keeps writing. | approved message; fact sheet FS-5 (in this design) |
 | 9 | 0:38 to 0:46 | ontologist | **One ontologist agent builds the graph.** / Opus as the ontologist, 53 real notes, one run: 93% of named things, 94% of links, 95% same thing same id. It still missed 3 of 11 asks, holds and decisions (so did every model). | Mocho gathers the notes into a clean graph, every node tied to its source line. | findings pass 3; research lead ruling 00:21Z |
-| 10 | 0:46 to 0:50 | limits | **Our limits.** / Small samples, one run per model, one person wrote the answer key, public tokenisers, a simulated ontologist. | Limits card, held. | research lead ruling 00:21Z (limits card) |
+| 10 | 0:46 to 0:50 | limits | **Our limits.** / Small samples, one run per model, one agent wrote the answer key, public tokenisers, a simulated ontologist. | Limits card, held. | research lead ruling 00:21Z (limits card) |
 | 11 | 0:50 to 0:53 | close | **For agent docs, in our tests: let writers write. Give one agent the graph.** / A recommendation, not yet adopted. F-0033. | Conductor and the team; the graph settles. | approved message (fact sheet); do not say adopted |
 
 ## What changed, and why
