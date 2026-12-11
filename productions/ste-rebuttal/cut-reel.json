@@ -1,0 +1,30 @@
+{
+ "about": "A reel cut of the same recordings (storyteller 00:58Z): v06 and v08 dropped; v03 and v14 trimmed at word boundaries to ruled wording. Needs the research lead's yes. Research lead 00:59Z: yes, with the ASD tag on screen during v03, the close headline during v14, and the limits row 'A small test behind the invented yes: one line, three models'.",
+ "drop": [
+  "v06",
+  "v08"
+ ],
+ "trim": {
+  "v03": {
+   "clip": [
+    0,
+    3.8
+   ],
+   "text": "Simplified Technical English comes from the aerospace industry."
+  },
+  "v14": {
+   "clip": [
+    6.34,
+    9.4
+   ],
+   "text": "A recommendation, not yet adopted."
+  }
+ },
+ "limits": [
+  "53 notes, one run per model",
+  "A small test behind the invented yes: one line, three models",
+  "One agent wrote the answer key",
+  "Public tokenisers",
+  "A simulated ontologist"
+ ]
+}

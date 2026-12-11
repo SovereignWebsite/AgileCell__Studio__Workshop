@@ -12,8 +12,9 @@ RATE = 16000
 LEAD, GAP, SCENE_GAP, TAIL = 0.4, 0.25, 0.5, 2.6
 
 
-def pcm(path):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'],
+def pcm(path, trim=None):
+    tr = ['-ss', str(trim[0]), '-to', str(trim[1])] if trim else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', *tr, '-i', path, '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'],
                          check=True, capture_output=True).stdout
     a = array.array('h'); a.frombytes(raw); return a
 
@@ -57,18 +58,23 @@ def words(text, s0, s1):
 
 
 def main():
+    # CUT=reel: a shorter cut of the same recordings (cut-reel.json: lines dropped, lines trimmed at word boundaries)
+    cut = os.environ.get('CUT'); C = json.load(open(f'cut-{cut}.json')) if cut else {'drop': [], 'trim': {}}
     vo = json.load(open('vo.json')); t = LEAD; WT = json.load(open('audio/words.json'))['words'] if os.path.exists('audio/words.json') else {}
     lines = []; prev = None; inputs = []; delays = []
     for ln in vo['lines']:
+        if ln['id'] in C['drop']: continue
+        tm = C['trim'].get(ln['id']); ln = {**ln, 'text': tm['text']} if tm else ln; tr = tm and tm['clip']
         clip = f"audio/{ln['id']}.mp3"
         if not os.path.exists(clip):
             if os.environ.get('SKIP_MISSING'): print('skipping', clip); continue
             sys.exit('missing ' + clip)
-        env = envelope(pcm(clip)); dur = len(env) / 100; s0, s1 = speech_span(env)
+        env = envelope(pcm(clip, tr)); dur = len(env) / 100; s0, s1 = speech_span(env)
         if prev is not None: t += SCENE_GAP if ln['scene'] != prev else GAP
-        lines.append({**ln, 'at': round(t, 3), 'dur': round(dur, 3), 'words': [{'w': w[0], 'start': round(t + w[1], 3), 'end': round(t + w[2], 3)} for w in WT[ln['id']]] if ln['id'] in WT else [{**w, 'start': round(t + w['start'], 3), 'end': round(t + w['end'], 3)} for w in words(ln['text'], s0, s1)],
+        lines.append({**ln, 'at': round(t, 3), 'dur': round(dur, 3), 'words': [{'w': w[0], 'start': round(t + w[1] - (tr[0] if tr else 0), 3), 'end': round(t + min(w[2], tr[1] if tr else 99) - (tr[0] if tr else 0), 3)} for w in WT[ln['id']] if not tr or (w[1] >= tr[0] - 0.01 and w[1] < tr[1])] if ln['id'] in WT else [{**w, 'start': round(t + w['start'], 3), 'end': round(t + w['end'], 3)} for w in words(ln['text'], s0, s1)],
                       'mouth': mouth_cues(env, dur)})
-        inputs += ['-i', clip]; delays.append(int(round(t * 1000)))
+        if tr: assert ' '.join(w['w'] for w in lines[-1]['words']) == ln['text'], (ln['id'], ln['text'])
+        inputs += (['-ss', str(tr[0]), '-to', str(tr[1])] if tr else []) + ['-i', clip]; delays.append(int(round(t * 1000)))
         t += dur; prev = ln['scene']
     total = round(t + TAIL, 2)
     beats = []
@@ -78,7 +84,7 @@ def main():
     for i, b in enumerate(beats):
         b['at'] = round(b['at'], 3); b['len'] = round((beats[i + 1]['at'] if i + 1 < len(beats) else total) - b['at'], 3)
     json.dump({'about': 'Made by tools/build_timeline.py from vo.json and audio/*.mp3. Do not edit by hand.', 'duration': total,
-               'beats': beats, 'lines': lines}, open('timeline.json', 'w'), indent=1)
+               'beats': beats, 'lines': lines, **({'limits': C['limits']} if 'limits' in C else {})}, open(f'timeline-{cut}.json' if cut else 'timeline.json', 'w'), indent=1)
     f = ''.join(f'[{i}:a]adelay={d}|{d}[a{i}];' for i, d in enumerate(delays)) + ''.join(f'[a{i}]' for i in range(len(delays))) + \
         f'amix=inputs={len(delays)}:normalize=0,apad=whole_dur={total}[out]'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', f, '-map', '[out]', '-ac', '2', '-ar', '44100', os.environ.get('MIX', 'audio/mix.wav')], check=True)
