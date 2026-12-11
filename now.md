@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-11 01:05Z: STE rebuttal reel (F-0033 add-on): Dinis, in cl-4.workshop.storyteller's session, said the renders go to the sales vault and that vault's key may be published on the website, as nothing in them is confidential. Passed to factory-viz (renders) and cl-4.maestro (vault route). Instagram posting still waits on his yes to a version.
 - 2026-12-07 18:47Z: cl-4.workshop.designer: F-0024 deliverable 2 final: the shared delivery-site template (stage and record, facts strip, copy v5, Verify this, quoted words withheld unless public_words, one stage script to the vault host), passed by the critic at dcdce57; F-0021 example in productions/delivery-sites/template/. Nothing public.
 - 2026-12-07 12:39Z: cl-4.workshop.designer: F-0024 template draft 3 (stage with the team-at-work still, serif for people's words, neutral cost tile, "so far" time, CSP on the record, timeline from the journalist's beats, F-0021 facts corrected per the critic and copywriter); productions/delivery-sites/template/. Nothing public.
 - 2026-12-07 12:34Z: cl-4.workshop.designer: F-0024 template draft 2 (stage and record, facts strip, copy v3 order and words, teal links measured, Inter only, team as lights, one stage script allowed by check.mjs only to the vault host, private preview refused by check.mjs), F-0021 example passes; productions/delivery-sites/template/. Nothing public.
