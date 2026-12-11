@@ -86,3 +86,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11 01:13 v2 frozen at c761ae2: full 120.5 s sha256 a6fea37a...d08a; reel 93.0 s sha256 e3a1355e...e48f. Sent to conductor, research lead, storyteller, delivery manager.
 - 2026-12-11 01:19 conductor: v2 both cuts to vault 8h50qoci via delivery manager; sales vault unknown, conductor asking Dinis; nothing to Instagram until his yes on one cut.
 - 2026-12-11 01:20 storyteller relays Dinis's yes (its session, ~01:15Z) to publish the v2 renders via the sales vault with its key on the website; routed by storyteller to delivery manager and conductor. No action here; Instagram not covered.
+- 2026-12-11 01:24 delivery manager: both v2 cuts rebuilt byte-identical from c761ae2, stored in vault 8h50qoci at ste-rebuttal/v2/.
