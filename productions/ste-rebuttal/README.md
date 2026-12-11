@@ -14,4 +14,4 @@ A vertical film (1080x1920; v1 53 s silent, v2 voiced, about two minutes) answer
 - `tools/build_timeline.py`: from vo.json and the clips, writes `timeline.json` (line times, words, mouth cues from loudness, beats) and the voice mix (`MIX=path`, not in git).
 - `cast/direction.js`: who stands where per scene, entrances and walks, each speaker's gestures and mouth (the library's speak move), the listeners' looks and reactions.
 - `headlines.json`: the headline and source tag per scene (two new scenes: verdict, origin).
-- Render: record.js (VW=1080 VH=1920, SECS from timeline.json), then ffmpeg with the voice mix: `-i mix.wav -c:a aac -b:a 160k -shortest`.
+- Render: record.js (VW=1080 VH=1920, SECS from timeline.json), then ffmpeg with the voice mix: `-i mix.wav -c:a aac -b:a 160k -shortest`, then a second pass `-c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 160k -movflags +faststart` (phone loudness).
