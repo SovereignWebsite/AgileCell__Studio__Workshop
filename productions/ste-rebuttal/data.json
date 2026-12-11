@@ -16,21 +16,24 @@
    {
     "label": "As written",
     "lo": 1.0,
-    "hi": 1.0
+    "hi": 1.0,
+    "text": "1\u00d7"
    },
    {
     "label": "STE",
     "lo": 1.08,
-    "hi": 1.39
+    "hi": 1.39,
+    "text": "+8 to 39%"
    },
    {
     "label": "Structured (SL-1)",
-    "lo": 1.7,
-    "hi": 2.9
+    "lo": 1.71,
+    "hi": 2.86,
+    "text": "1.7 to 2.9\u00d7"
    }
   ],
   "note": "in our tests; public tokenisers",
-  "source": "research lead rulings 00:19Z ('8 to 39% more tokens, in our tests'; SL-1 '1.7 to 2.9 times'); findings.md Pass 1 compression and Pass 2"
+  "source": "research lead rulings 00:19Z ('8 to 39% more tokens, in our tests'; SL-1 '1.7 to 2.9 times'); findings.md Pass 1 compression and Pass 2; research lead chart ruling 00:24Z (bar label '+8 to 39%'; SL-1 1.71 to 2.86 shown as 1.7 to 2.9)"
  },
  "reading": {
   "score": "13 or 14 of 14",
@@ -48,7 +51,7 @@
  "graphs": {
   "as_written": 0.62,
   "ste": 0.5,
-  "what": "named things found, one document",
+  "what": "named things found, one of two documents",
   "source": "FS-2 (2 documents, one run each); findings.md Pass 1 graphs"
  },
  "ontologist": {
@@ -69,11 +72,13 @@
  "limits_source": "fact sheet, Limits to show on screen; research lead 00:21Z (beats 4 and 5 on the limits card)",
  "writers": {
   "extra_cost": "zero",
-  "source": "FS-5 (in this design); findings.md Pass 3 cost"
+  "source": "FS-5 (in this design); findings.md Pass 3 cost",
+  "label": "extra cost to writers, in this design: zero"
  },
  "slip": {
   "details": 4,
   "what": "a hand-written STE version of one note lost or changed details",
-  "source": "research lead ruling (counts only); findings.md Pass 2"
+  "source": "research lead ruling (counts only); findings.md Pass 2; research lead 00:24Z: 'at least 4' (the working report lists more); chips generic, no words of the note",
+  "label": "at least 4 details lost or changed"
  }
 }
