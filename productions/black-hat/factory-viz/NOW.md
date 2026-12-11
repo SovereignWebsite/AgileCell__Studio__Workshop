@@ -72,3 +72,5 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11 00:25 research lead: chart rulings applied (41f64d9), data.json pasted. cl-4.webgl: beat sheet, cue plan, layer spec (characters only, no numbers).
 - 2026-12-11 00:27 cl-4.webgl: cast mounted (efd09c0); slip PLAN entry added; asked for a close-beat fix (tags overlap).
 - 2026-12-11T00:30Z to cl-4.webgl: staying on cast v2 (8498d7a, no band); v3 5c9804b not adopted; asked to be told if the no-band path changed.
+- 2026-12-11 00:33 research lead: beat-by-beat on-screen text of the cast render (a455e20, sha256 117926f2...702c) for a fidelity pass.
+- 2026-12-11 00:33 storyteller: contact sheets (ab15803) for a caption pass; freeze after both pass.
