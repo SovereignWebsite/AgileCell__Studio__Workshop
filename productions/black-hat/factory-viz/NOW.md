@@ -74,3 +74,5 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11T00:30Z to cl-4.webgl: staying on cast v2 (8498d7a, no band); v3 5c9804b not adopted; asked to be told if the no-band path changed.
 - 2026-12-11 00:33 research lead: beat-by-beat on-screen text of the cast render (a455e20, sha256 117926f2...702c) for a fidelity pass.
 - 2026-12-11 00:33 storyteller: contact sheets (ab15803) for a caption pass; freeze after both pass.
+- 2026-12-11 00:35 research lead: fact-check passed a455e20; sent the three on-screen changes at 1a1e352 for a re-pass, and asked about the limits row.
+- 2026-12-11 00:35 storyteller: caption pass with one fix (ontologist labels), applied at 1a1e352 with the close nodes and the beat 5 polish.
