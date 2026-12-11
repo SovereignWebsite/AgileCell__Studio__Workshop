@@ -83,3 +83,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11 00:57 v2 render of 17b5e42: 120.4 s, 19,159,853 B, sha256 6dbe53cb...ec09 (loudness -16 LUFS); sent to research lead and storyteller for passes.
 - 2026-12-11 00:58 research lead: on-screen v2 passed; sent the 14 final lines (from vo.json at 17b5e42) for the spoken-line pass.
 - 2026-12-11 01:00 research lead and storyteller: v2 full passed; origin tag 'Kept by ASD, the aerospace and defence industries association' (both); reel cut (~93 s) approved with ASD label on screen from v03's start and limits row 'A small test behind the invented yes: one line, three models'. Rendering both.
+- 2026-12-11 01:13 v2 frozen at c761ae2: full 120.5 s sha256 a6fea37a...d08a; reel 93.0 s sha256 e3a1355e...e48f. Sent to conductor, research lead, storyteller, delivery manager.
