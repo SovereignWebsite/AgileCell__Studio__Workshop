@@ -78,3 +78,4 @@ Session: https://claude.ai/code/session_015gaHdepqmjWDAajN32SMoU. Seat: the F-00
 - 2026-12-11 00:35 storyteller: caption pass with one fix (ontologist labels), applied at 1a1e352 with the close nodes and the beat 5 polish.
 - 2026-12-11 00:37 STE reel frozen at 1a1e352: sha256 1d1d72b6...b653, 7,033,918 B. Research lead: hash for the record. Conductor and maestro: frozen version for Dinis's yes.
 - 2026-12-11 00:38 conductor: STE head 1a1e352/dd397e4 is with the critic; no pushes to productions/ste-rebuttal/ until it replies. Delivery manager: asked to vault the render (7,033,918 B, sha256 1d1d72b6...b653) and how to hand it over.
+- 2026-12-11 00:43 Dinis (direct, in this session): v2 of the STE reel: ElevenLabs voices, characters speaking and moving much more, rolling subtitles, conclusion first, short origin note (aerospace). Sent vo.json draft to research lead (fact-check) and storyteller (words); told conductor 1a1e352 is superseded and pushes resume.
