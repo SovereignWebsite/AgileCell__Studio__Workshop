@@ -100,3 +100,5 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 18:52 (8 Dec) | conductor | my error: 33da5eb's Agent: trailer was not in the final trailer paragraph; refused by signers; sent to cl-4.infra with 30f6206, no rewrite |
 | 19:40 (8 Dec) to 23:40 (10 Dec) | conductor | hourly by message only, no change each hour (Workshop pushes held at the conductor's ask) |
 | 00:37 (11 Dec) | conductor | infra overrides landed (IaC 5c93bc4, 7cc26ba); Workshop Signers and Pages green on 7162c52 and c4a1921; pushes resume |
+| 00:40 (11 Dec) to 10:40 (13 Dec) | conductor | hourly by message only, no change each hour; Workshop green |
+| 10:40 (13 Dec) | conductor | hourly; context compacted just before this wake (about 784k of 1M at the threshold, get_session still shows 783k); RC4 vault check still waits on Dinis's song |
