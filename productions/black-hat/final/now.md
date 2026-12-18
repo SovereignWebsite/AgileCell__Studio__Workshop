@@ -102,3 +102,5 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 00:37 (11 Dec) | conductor | infra overrides landed (IaC 5c93bc4, 7cc26ba); Workshop Signers and Pages green on 7162c52 and c4a1921; pushes resume |
 | 00:40 (11 Dec) to 10:40 (13 Dec) | conductor | hourly by message only, no change each hour; Workshop green |
 | 10:40 (13 Dec) | conductor | hourly; context compacted just before this wake (about 784k of 1M at the threshold, get_session still shows 783k); RC4 vault check still waits on Dinis's song |
+| 11:40 (13 Dec) to 06:40 (18 Dec) | conductor | hourly by message only, no change each hour; Workshop green (dev heads 468d29a, 3f97196, 93f0147 were IaC refreshes, none mine) |
+| 07:40 (18 Dec) | conductor | hourly; context compacted just before this wake (775k at 06:40, threshold 784k; get_session still shows 780k, stale); RC4 vault check still waits on Dinis's song |
