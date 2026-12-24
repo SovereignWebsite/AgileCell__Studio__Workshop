@@ -104,3 +104,5 @@ Five delivery heads frozen until the conductor's OK: F-0021 7ef7a5b, F-0012 d357
 | 10:40 (13 Dec) | conductor | hourly; context compacted just before this wake (about 784k of 1M at the threshold, get_session still shows 783k); RC4 vault check still waits on Dinis's song |
 | 11:40 (13 Dec) to 06:40 (18 Dec) | conductor | hourly by message only, no change each hour; Workshop green (dev heads 468d29a, 3f97196, 93f0147 were IaC refreshes, none mine) |
 | 07:40 (18 Dec) | conductor | hourly; context compacted just before this wake (775k at 06:40, threshold 784k; get_session still shows 780k, stale); RC4 vault check still waits on Dinis's song |
+| 08:40 (18 Dec) to 20:40 (24 Dec) | conductor | hourly by message only, no change each hour; Workshop dev 1b19f86 green throughout |
+| 21:40 (24 Dec) | conductor | hourly; context compacted just before this wake (777k at 20:40, threshold 784k; get_session still shows 781k, stale); RC4 vault check still waits on Dinis's song |
